@@ -95,6 +95,8 @@ description. Avoid medical treatment instructions, weapons, and anything that co
    least one craft improvement to `engine/` per run when practical (smoother motion, more detail, better
    lighting, new props/locations, nicer transitions, facial expressions…), test it on a still, and commit it.
    Keep an "Engine improvement backlog" at the top of `log/reviews.md`.
+   **Credits matter to the owner**: a run with no slot to fill should only log one line and stop; do engine
+   improvements during episode runs, not in separate runs.
 9. **Report**: finish with a short summary (what you uploaded or why you skipped, the analytics takeaway,
    what you'll try next) via SendUserMessage.
 
@@ -115,8 +117,8 @@ description. Avoid medical treatment instructions, weapons, and anything that co
 
 ## Posting schedule — how many per day and when (decide with data, write down why)
 The owner wants a researched schedule at the times the audience is actually watching, with the reasoning
-recorded. Runs happen 3 times a day (10:23, 13:23, 18:23 UK); each run fills one upcoming slot, so the maximum is
-3 posts per day. Favour the evening windows, where research says Shorts viewers are most active.
+recorded. Runs happen 2 times a day (10:23 and 18:23 UK); each run fills one upcoming slot, so the maximum is
+2 posts per day. Whether a day gets 1 or 2 posts is your call from the analytics. Favour the evening windows, where research says Shorts viewers are most active.
 - **Plan file**: `log/schedule.md`. Each daily plan lists: date, number of posts, slot times in UK time and UTC,
   and the reason for each (research finding or our own data). Mark slots ✅ with the video link when filled.
 - **Starting hypothesis (from public studies, Dec 2026)**: Shorts peak in the evening; weekdays 6–9 pm US Eastern
@@ -134,8 +136,9 @@ recorded. Runs happen 3 times a day (10:23, 13:23, 18:23 UK); each run fills one
      (morning / afternoon / evening / late, weekday vs weekend, in the audience's time zone).
   3. Spread test slots across different blocks during the first week so there is something to compare.
 - **How many per day**: start at 2 per day (week 1) to collect slot data without flooding a brand-new channel.
-  Each week: if per-video engaged views and average view % held steady or rose, add 1 post/day (max 3).
+  Each week: if per-video engaged views and average view % held steady or rose, keep 2/day; if per-video
+  results fall when posting twice, drop to 1/day (max 2).
   If per-video results drop clearly, go back down by 1. Always keep quality first.
-- **Limits**: max 3 per day; at least 3 hours between posts; if Windsor/YouTube returns a quota or rate error,
+- **Limits**: max 2 per day; at least 3 hours between posts; if Windsor/YouTube returns a quota or rate error,
   log it and lower the next day's count.
 - Change at most two creative things per episode so the analytics can tell you what worked.

@@ -8,7 +8,7 @@ Each run fills the earliest open slot ≥ 2 h away. Times in UK (UTC in brackets
 - Frequency: start at 2/day on a brand-new channel. More Shorts per day raise total daily views but not
   per-video views (OverseerOS, 16.8k Shorts), so scale only if per-video results hold. vidIQ (10.2M channels):
   more frequent uploading tracks with faster growth (correlation).
-- Owner's steer: favour evenings, when research says Shorts viewers are most active. Max 3 runs/day = max 3 posts/day.
+- Owner's steer: favour evenings, when research says Shorts viewers are most active. Max 2 runs/day = max 2 posts/day; 1 or 2 per day decided from the analytics.
 - Week-1 test design (both evening slots): slot A = UK evening 19:30 (also US lunchtime);
   slot B = US evening prime time 00:30 UK (7:30 pm ET). Weekend: both slots inside the US weekend afternoon window.
   Compare first-48-hour engaged views and average view % per slot at the end of the week.
