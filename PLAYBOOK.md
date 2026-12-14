@@ -17,22 +17,26 @@ the owner is usually not watching. Write your reasoning into `log/analytics.md` 
 ## Characters (keep consistent)
 - **Bramble**: ginger beard, round glasses that fog up when warm air hits them (running gag), red-and-black
   checked jacket, teal bobble hat. Cheerful, a bit overconfident. Narration talks about him in the third person.
-- **Biscuit**: Bramble's grey-and-white husky pup with bright blue eyes. Say his name in the narration at least
-  twice per episode and give him a real role (he notices the danger, helps, or saves the day). Show a "BISCUIT"
-  name chip the first time he appears.
+- **Biscuit**: Bramble's grey-and-white husky pup with bright blue eyes. Name him at least once per episode so
+  viewers get to know him (a "BISCUIT" name chip the first time he appears is a good way). Give him a role
+  when it fits the story; it doesn't have to be every time.
 - **No moose / Gerald.** Dropped by the owner. No other recurring animal antagonists.
 - Narrator voice: Kokoro `am_michael` speed 1.08. Bramble's own lines: `bm_george` speed 1.15.
 - Never depict or name real people, other creators or their channels (e.g. no "Outdoor Boys"). All visuals,
   music and sound are generated in code; no copyrighted material.
 
-## Episode formula (owner's brief)
-55–70 seconds, 1080x1920, 30 fps, burned-in captions, music + sfx, loudness -14 LUFS.
-1. **Hook (0–4 s)**: big title on screen + Bramble in the scene. First frame = thumbnail (title readable).
-2. **Facts (3–5)**: real, specific, useful facts that teach the skill and *why* it works, each shown as an
-   on-screen chip. Every fact must come from a web search this run; list the sources in the description.
-3. **Something goes wrong**: Bramble makes a realistic mistake (drama). Biscuit notices or reacts.
-4. **The fix**: show how to fix/avoid it — the lesson of the episode, said clearly.
-5. **Outro**: question to comment on + "follow for the next one".
+## Episode formats (owner's brief: educational, with real facts; formats are yours to test)
+1080x1920, 30 fps, burned-in captions, music + sfx, loudness -14 LUFS. Length is yours to test (30–75 s).
+Always: a strong hook in the first 2–3 s (the first frame works as the cover), real facts that teach something
+useful and *why* it works (every fact from a web search this run, sources in the description), and a clear
+ending (question to comment on / follow). Formats to try and compare in the analytics, e.g.:
+- **Facts → it goes wrong → the fix** (ep01 style: Bramble makes a realistic mistake, then the lesson). The owner
+  liked this one; test it, don't force it every time.
+- **Myth vs fact** (Bramble believes a common myth, the video busts it).
+- **Speed build / timelapse** of one skill with 3–4 fact pop-ups.
+- **"Would you survive?"** quick-fire choices with the right answer revealed.
+- **Biscuit's point of view** episode.
+Track which format each episode used (`format` in `log/episodes.json`) so the analytics can compare them.
 Safety: give conservative, correct advice; add "animated story for learning, get proper training" in the
 description. Avoid medical treatment instructions, weapons, and anything that could get someone hurt if copied.
 
@@ -82,7 +86,16 @@ description. Avoid medical treatment instructions, weapons, and anything that co
 7. **Record**: copy the episode's `main.js`, `audio.py`, `lines.json`, `l2.json` into `episodes/epNN-slug/`;
    append to `log/episodes.json` (number, slug, title, topic, video_id, url, date, length_s, facts, sources,
    experiment); mark the topic used in `TOPICS.md`; add any new topic ideas. Commit + push.
-8. **Report**: finish with a short summary (what you uploaded or why you skipped, the analytics takeaway,
+8. **Post-upload review (every upload, even before any views come in)**: pick the episode apart honestly and
+   write it in `log/reviews.md`: watch 10–12 frames of the final file plus the contact sheets, and judge the
+   hook, story clarity, pacing (any dead seconds?), fact quality, caption readability, camera work, lighting,
+   animation smoothness and detail (stiff limbs? popping? characters blocking each other?), sound mix and voice.
+   For older episodes, add what the analytics now say (views, engaged views, average view %, where the
+   retention curve drops) next to what you predicted. End with concrete improvements, then actually make at
+   least one craft improvement to `engine/` per run when practical (smoother motion, more detail, better
+   lighting, new props/locations, nicer transitions, facial expressions…), test it on a still, and commit it.
+   Keep an "Engine improvement backlog" at the top of `log/reviews.md`.
+9. **Report**: finish with a short summary (what you uploaded or why you skipped, the analytics takeaway,
    what you'll try next) via SendUserMessage.
 
 ## Engine map (`engine/main.js`, three.js r170, rendered headless with SwiftShader)
@@ -101,8 +114,9 @@ description. Avoid medical treatment instructions, weapons, and anything that co
 - Keep text inside x 80–1000 and y 200–1500 (Shorts UI covers the bottom ~380 px and right edge).
 
 ## Posting schedule — how many per day and when (decide with data, write down why)
-The owner wants a varied, researched schedule: 1–5 posts a day, at the times the audience is actually watching,
-with the reasoning recorded. Runs happen ~6 times a day; each run fills one upcoming slot.
+The owner wants a researched schedule at the times the audience is actually watching, with the reasoning
+recorded. Runs happen 3 times a day (10:23, 13:23, 18:23 UK); each run fills one upcoming slot, so the maximum is
+3 posts per day. Favour the evening windows, where research says Shorts viewers are most active.
 - **Plan file**: `log/schedule.md`. Each daily plan lists: date, number of posts, slot times in UK time and UTC,
   and the reason for each (research finding or our own data). Mark slots ✅ with the video link when filled.
 - **Starting hypothesis (from public studies, Dec 2026)**: Shorts peak in the evening; weekdays 6–9 pm US Eastern
@@ -120,8 +134,8 @@ with the reasoning recorded. Runs happen ~6 times a day; each run fills one upco
      (morning / afternoon / evening / late, weekday vs weekend, in the audience's time zone).
   3. Spread test slots across different blocks during the first week so there is something to compare.
 - **How many per day**: start at 2 per day (week 1) to collect slot data without flooding a brand-new channel.
-  Each week: if per-video engaged views and average view % held steady or rose, add 1 post/day (max 5).
+  Each week: if per-video engaged views and average view % held steady or rose, add 1 post/day (max 3).
   If per-video results drop clearly, go back down by 1. Always keep quality first.
-- **Limits**: max 5 per day; at least 3 hours between posts; if Windsor/YouTube returns a quota or rate error,
+- **Limits**: max 3 per day; at least 3 hours between posts; if Windsor/YouTube returns a quota or rate error,
   log it and lower the next day's count.
 - Change at most two creative things per episode so the analytics can tell you what worked.
