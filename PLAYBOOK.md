@@ -49,10 +49,13 @@ description. Avoid medical treatment instructions, weapons, and anything that co
    - YouTube analytics lag 1–3 days; with tiny numbers, don't over-react. Note what you can and can't conclude.
    - Write a dated entry in `log/analytics.md`: table of results, what worked, what didn't, and ONE or TWO
      deliberate changes you will test in today's episode (hook style, length, pacing, fact density, title style…).
-3. **Decide whether to upload today.** Default cadence: one episode per run (the schedule runs daily).
-   Skip and log why if the episode fails your quality check, a source can't be verified, or analytics show the
-   last uploads were rushed. Never upload two episodes in one run. Every episode must be clearly different
-   (topic, setting, story) — YouTube demonetises mass-produced, repetitive, template-looking content.
+3. **Posting plan (see "Posting schedule" below).** Open `log/schedule.md`. If there is no plan covering the next
+   24 hours, write one now (number of posts + exact slot times + the reasoning/data behind them). Then pick the
+   earliest slot that has no episode yet and is at least 2 hours away; that is this run's job. If every slot in
+   the next 20 hours is already filled, stop here (append one line to the schedule log, no report needed).
+   Make at most ONE episode per run. Skip a slot (and log why) if the episode fails your quality check or a
+   source can't be verified. Every episode must be clearly different (topic, setting, story) — YouTube
+   demonetises mass-produced, repetitive, template-looking content.
 4. **Pick the topic** from `TOPICS.md` (or a better idea from comments/analytics). Research it with web search;
    collect 3–5 facts with source URLs. Write the script: `lines.json` (narrator) + `l2.json` (Bramble lines).
 5. **Build** in a work folder: `W=$(bash tools/new_episode.sh epNN-slug)`; `cd $W`.
@@ -70,7 +73,9 @@ description. Avoid medical treatment instructions, weapons, and anything that co
      `bash <repo>/tools/finish.sh $W "$W/epNN-slug.mp4"`. Check 6–8 frames of the final file.
    - Thumbnail (16:9 1280x720, big 2–3 word text): adapt `window.renderThumb` in `main.js`, `node brand.mjs thumb`.
 6. **Upload**: copy mp4 to `videos/`, thumb to `thumbs/`, commit, push (`git -c push.negotiate=true push`),
-   check the raw URL returns 200, then Windsor `youtube_upload_video`: account 203015, `privacy_status` public,
+   check the raw URL returns 200, then Windsor `youtube_upload_video`: account 203015, `privacy_status` "private"
+   with `publish_at` = the slot time (ISO 8601 with offset, e.g. 2026-12-16T00:30:00+00:00) so YouTube publishes
+   it exactly at the slot; if the slot is less than 15 minutes away, use `privacy_status` public and no publish_at.
    `made_for_kids` false, `category_id` "27" (Education), title ≤ 70 chars + " #shorts", description =
    2-line story hook + "What you'll learn" bullet facts + "Sources:" URLs + safety line + 5–7 hashtags, 8–12 tags.
    Then try the thumbnail once. Then `git rm` the mp4, commit, push.
@@ -95,7 +100,28 @@ description. Avoid medical treatment instructions, weapons, and anything that co
 - `render.mjs stills <t…>` / `render.mjs full [scene…]` (one mp4 per scene in `parts/`).
 - Keep text inside x 80–1000 and y 200–1500 (Shorts UI covers the bottom ~380 px and right edge).
 
-## Upload cadence & growth rules
-- Daily by default. If retention (average_view_percentage) is strong and rising for a week, consider making the
-  episodes better rather than more frequent. Quality over volume.
-- Change at most two things per episode so the analytics can tell you what worked.
+## Posting schedule — how many per day and when (decide with data, write down why)
+The owner wants a varied, researched schedule: 1–5 posts a day, at the times the audience is actually watching,
+with the reasoning recorded. Runs happen ~6 times a day; each run fills one upcoming slot.
+- **Plan file**: `log/schedule.md`. Each daily plan lists: date, number of posts, slot times in UK time and UTC,
+  and the reason for each (research finding or our own data). Mark slots ✅ with the video link when filled.
+- **Starting hypothesis (from public studies, Dec 2026)**: Shorts peak in the evening; weekdays 6–9 pm US Eastern
+  (23:00–02:00 UK), weekends 12–6 pm Eastern (17:00–23:00 UK); Friday 4–7 pm Eastern is often the strongest
+  window. Timing gives only a few-percent nudge; content matters far more. More posts per day raise total daily
+  views but not views per Short, so only add posts while per-video results hold up.
+  Sources: bloggingwizard.com/best-time-post-youtube-shorts, mubert.com/blog/best-time-to-post-on-youtube,
+  iconosquare.com/blog/best-time-to-post-on-youtube, overseeros.com/blog/how-many-youtube-shorts-per-day,
+  vidiq.com/research/youtube-upload-frequency-study.
+- **Our own data beats the studies.** Windsor has no hour-of-day viewing data, so learn it by experiment:
+  1. Where viewers are: `get_data` fields `country, views, engaged_views` (since launch). Convert the slot
+     windows to the time zone of the top countries.
+  2. Which slots work: for each video, its first-48-hour `views`/`engaged_views` (fields `video, date, views,
+     engaged_views`, grouped by date) and `average_view_percentage`, grouped by the slot it was published in
+     (morning / afternoon / evening / late, weekday vs weekend, in the audience's time zone).
+  3. Spread test slots across different blocks during the first week so there is something to compare.
+- **How many per day**: start at 2 per day (week 1) to collect slot data without flooding a brand-new channel.
+  Each week: if per-video engaged views and average view % held steady or rose, add 1 post/day (max 5).
+  If per-video results drop clearly, go back down by 1. Always keep quality first.
+- **Limits**: max 5 per day; at least 3 hours between posts; if Windsor/YouTube returns a quota or rate error,
+  log it and lower the next day's count.
+- Change at most two creative things per episode so the analytics can tell you what worked.
