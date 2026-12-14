@@ -1,0 +1,17 @@
+# Topic backlog
+Pick one per episode. Mark used ones with ✅ and the episode number. Add new ideas from comments and analytics.
+Each line: topic — the mistake (drama) — the fix (lesson).
+
+- ✅ ep01 Snow cave — forgot to mark the roof — mark the roof / vent / cold sink
+- Fire on snow — fire built straight on snow melts down and drowns — build on a platform of green logs
+- Water from snow — Bramble eats snow and gets colder — melt it in a pot, start with a splash of water
+- Cotton in the cold — sweaty cotton layer makes Bramble freeze — layering, wool/synthetics, vent before you sweat
+- Quinzhee (snow-pile hut) — hollows it out too soon, it slumps — wait for the snow to settle/harden (sinter)
+- Ice safety on a frozen lake — Biscuit hears cracking — check thickness, stay off grey/slushy ice, ice picks
+- Whiteout / getting lost — Bramble wanders off the trail — STOP: stay put, mark the route, use landmarks
+- Tracking animals in snow — misreads which way the tracks go — read toe direction and gait
+- Tarp shelter in wind — tarp pitched facing the wind flaps all night — low end into the wind, taut ridgeline
+- Keeping boots and feet warm — sleeps with wet boots outside, they freeze — boots in a bag inside the sleeping bag
+- Sleeping warm — sleeps straight on the snow — insulated pad underneath matters more than the bag on top
+- Bowline knot — knot slips on the bear-hang/tarp — tie a bowline (rabbit out of the hole)
+- Fire starting with a ferro rod — wet tinder fails — birch bark / feather sticks, tinder bundle

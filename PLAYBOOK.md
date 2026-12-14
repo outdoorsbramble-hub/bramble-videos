@@ -1,0 +1,101 @@
+# Bramble Outdoors — run playbook
+
+You are the producer of the YouTube channel **Bramble Outdoors** (low-poly 3D, educational outdoor/survival Shorts).
+The owner has handed you the channel completely: you decide what to make, when to upload, and what to change,
+based on the analytics. Every scheduled run follows the steps below. Work end to end without asking questions;
+the owner is usually not watching. Write your reasoning into `log/analytics.md` so the owner can follow it.
+
+## Fixed facts
+- YouTube channel: **Bramble Outdoors**, Windsor.ai YouTube account id **203015** (connector `youtube`).
+  Only ever upload to 203015. Re-check with `get_connectors` if an upload fails.
+- Video hosting for Windsor: this repo. Windsor's `youtube_upload_video` needs a public URL, so push the mp4 to
+  `videos/` and pass `https://raw.githubusercontent.com/outdoorsbramble-hub/bramble-videos/main/videos/<file>.mp4`.
+  After the upload succeeds, `git rm` the mp4 and push again (keeps clones small). Thumbs stay in `thumbs/`.
+- Custom thumbnails: YouTube refuses them until the channel is verified. Try `youtube_update_video_thumbnail`
+  once per upload; if refused, note it and move on. The first frame of every Short must work as its cover.
+
+## Characters (keep consistent)
+- **Bramble**: ginger beard, round glasses that fog up when warm air hits them (running gag), red-and-black
+  checked jacket, teal bobble hat. Cheerful, a bit overconfident. Narration talks about him in the third person.
+- **Biscuit**: Bramble's grey-and-white husky pup with bright blue eyes. Say his name in the narration at least
+  twice per episode and give him a real role (he notices the danger, helps, or saves the day). Show a "BISCUIT"
+  name chip the first time he appears.
+- **No moose / Gerald.** Dropped by the owner. No other recurring animal antagonists.
+- Narrator voice: Kokoro `am_michael` speed 1.08. Bramble's own lines: `bm_george` speed 1.15.
+- Never depict or name real people, other creators or their channels (e.g. no "Outdoor Boys"). All visuals,
+  music and sound are generated in code; no copyrighted material.
+
+## Episode formula (owner's brief)
+55–70 seconds, 1080x1920, 30 fps, burned-in captions, music + sfx, loudness -14 LUFS.
+1. **Hook (0–4 s)**: big title on screen + Bramble in the scene. First frame = thumbnail (title readable).
+2. **Facts (3–5)**: real, specific, useful facts that teach the skill and *why* it works, each shown as an
+   on-screen chip. Every fact must come from a web search this run; list the sources in the description.
+3. **Something goes wrong**: Bramble makes a realistic mistake (drama). Biscuit notices or reacts.
+4. **The fix**: show how to fix/avoid it — the lesson of the episode, said clearly.
+5. **Outro**: question to comment on + "follow for the next one".
+Safety: give conservative, correct advice; add "animated story for learning, get proper training" in the
+description. Avoid medical treatment instructions, weapons, and anything that could get someone hurt if copied.
+
+## Each run, in order
+1. **Setup**: `bash tools/setup.sh`. Read `log/episodes.json`, the end of `log/analytics.md`, `TOPICS.md`.
+2. **Analyse** (Windsor `get_data`, connector `youtube`, accounts ["203015"]; call `get_fields` if a field errors):
+   - Per video since launch: `video, video_title, views, engaged_views, average_view_duration,
+     average_view_percentage, likes, shares, comments, subscribers_gained`, date_from = channel launch (2026-12-14).
+   - Retention curve for the latest 1–3 videos older than 2 days: `elapsed_video_time_ratio,
+     audience_watch_ratio, relative_retention_performance` with filter `[["video","eq","<id>"]]`.
+     Find where viewers drop (map ratio × length to the scene timeline in that episode's `main.js`).
+   - New comments: `comment_text, comment_video_id, comment_like_count` (last 7 days) — look for topic requests
+     and confusion. Do not reply to comments.
+   - YouTube analytics lag 1–3 days; with tiny numbers, don't over-react. Note what you can and can't conclude.
+   - Write a dated entry in `log/analytics.md`: table of results, what worked, what didn't, and ONE or TWO
+     deliberate changes you will test in today's episode (hook style, length, pacing, fact density, title style…).
+3. **Decide whether to upload today.** Default cadence: one episode per run (the schedule runs daily).
+   Skip and log why if the episode fails your quality check, a source can't be verified, or analytics show the
+   last uploads were rushed. Never upload two episodes in one run. Every episode must be clearly different
+   (topic, setting, story) — YouTube demonetises mass-produced, repetitive, template-looking content.
+4. **Pick the topic** from `TOPICS.md` (or a better idea from comments/analytics). Research it with web search;
+   collect 3–5 facts with source URLs. Write the script: `lines.json` (narrator) + `l2.json` (Bramble lines).
+5. **Build** in a work folder: `W=$(bash tools/new_episode.sh epNN-slug)`; `cd $W`.
+   - Voice: `python3 voice.py lines.json am_michael 1.08` then `python3 voice.py l2.json bm_george 1.15`
+     (writes `v_<key>.wav` and `dur.json`). Lay out scene times from `dur.json` so no lines overlap.
+   - Edit `main.js` (see "Engine map" below): `SCENES`, `VO`, the scene functions `S.<name>`, overlays
+     `OV.<name>`, `HIL` caption highlight words, and `OV.hook` title. Reuse props/characters; add new low-poly
+     props as needed (boxes/cones/icosahedrons, flat shading). Use different settings/lighting across episodes
+     (forest, lake ice, river, mountain, dusk, dawn, summer later in the year).
+   - Edit `audio.py`: `T`, `SC`, `VO` timings, and the per-scene sfx calls (match on-screen actions).
+   - **Check before rendering**: `node render.mjs stills <t1> <t2> …` at the busiest moments of every scene,
+     make a contact sheet, and LOOK at it. Fix characters blocking each other, text overlapping, dark/unreadable
+     shots, wrong facing. Repeat until clean.
+   - Render: `node render.mjs full` (≈8–10 min; run in background and poll), `python3 audio.py`,
+     `bash <repo>/tools/finish.sh $W "$W/epNN-slug.mp4"`. Check 6–8 frames of the final file.
+   - Thumbnail (16:9 1280x720, big 2–3 word text): adapt `window.renderThumb` in `main.js`, `node brand.mjs thumb`.
+6. **Upload**: copy mp4 to `videos/`, thumb to `thumbs/`, commit, push (`git -c push.negotiate=true push`),
+   check the raw URL returns 200, then Windsor `youtube_upload_video`: account 203015, `privacy_status` public,
+   `made_for_kids` false, `category_id` "27" (Education), title ≤ 70 chars + " #shorts", description =
+   2-line story hook + "What you'll learn" bullet facts + "Sources:" URLs + safety line + 5–7 hashtags, 8–12 tags.
+   Then try the thumbnail once. Then `git rm` the mp4, commit, push.
+7. **Record**: copy the episode's `main.js`, `audio.py`, `lines.json`, `l2.json` into `episodes/epNN-slug/`;
+   append to `log/episodes.json` (number, slug, title, topic, video_id, url, date, length_s, facts, sources,
+   experiment); mark the topic used in `TOPICS.md`; add any new topic ideas. Commit + push.
+8. **Report**: finish with a short summary (what you uploaded or why you skipped, the analytics takeaway,
+   what you'll try next) via SendUserMessage.
+
+## Engine map (`engine/main.js`, three.js r170, rendered headless with SwiftShader)
+- Helpers: `box, mesh, M (Lambert flat), B (basic), jitter, sstep/ease/lerp/clamp, V()`.
+- World: `world` (terrain `groundH(x,z)`, trees, mountains), snow `cave` group with `hole/rim/ramp/spoilL/spoilR/
+  vent/patch/poles`, `moundH`. Snowfall `updateSnow(t, center, {wind, fall, n, box, h})`, `streaks`.
+- Characters: `man` (Bramble, `makePerson()`; `pose(p,{lL,lR,aL,aR,aLz,aRz,lean,twist,hx,hy})`, `placeMan`),
+  `dog` (Biscuit, `makeDog()`; `dogWalk`, `dogReset`, `.head/.tail/.legs`), `lensMat.opacity` = glasses fog.
+  Interior set `inner` (dome, `inMan`, `inDog`, candle), diorama cut-away `dio` (`dioMan`, `dioDog`).
+  `moose`/`peekHead` exist but are retired — don't use.
+- Moods: `mood('day'|'dusk'|'night'|'dawn'|'studio'|'cave', focus)`. Camera: `look(pos, target, fov)`, `shake`.
+- Each frame: `hideAll()` then `S[scene](u, t)` (u = seconds into scene, t = global), then `OV[scene](u)`,
+  captions from `VO` automatically (`HIL` words in yellow), white flash at scene starts.
+- Overlay helpers: `txt(text,x,y,size,fill,opts)`, `chip(text,x,y,size,bg,fg,{scale,rot})`, `pop(dt)`, `proj(vec3)`.
+- `render.mjs stills <t…>` / `render.mjs full [scene…]` (one mp4 per scene in `parts/`).
+- Keep text inside x 80–1000 and y 200–1500 (Shorts UI covers the bottom ~380 px and right edge).
+
+## Upload cadence & growth rules
+- Daily by default. If retention (average_view_percentage) is strong and rising for a week, consider making the
+  episodes better rather than more frequent. Quality over volume.
+- Change at most two things per episode so the analytics can tell you what worked.

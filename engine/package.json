@@ -1,0 +1,2 @@
+{ "name": "bramble-engine", "private": true, "type": "module",
+  "dependencies": { "three": "0.170.0", "playwright-core": "^1.50.0", "@fontsource/luckiest-guy": "^5.0.0" } }
