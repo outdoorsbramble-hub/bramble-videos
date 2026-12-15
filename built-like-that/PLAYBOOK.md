@@ -79,16 +79,16 @@ a respelled copy).
    captions, sound) and make at least one concrete engine/template improvement when practical. Commit and push.
 9. Send the owner a short summary (SendUserMessage): title, link, go-live time, honest review, analytics takeaway.
 
-## Timing and frequency (owner: "you decide")
-Starting point from 2026 studies (log/schedule.md has sources): 1 Short/day during launch (first 30–90 days,
-consistency beats volume); English-speaking audience split UK/US, so evening UK = afternoon US East.
-Candidate slots (Europe/London): A 17:00, B 19:00, C 21:00. Weeks 1–3: rotate A/B/C day by day so each slot
-gets ≥5 episodes, then compare views after 48 h and average view % per slot (same platform) and lock in the
-winner; keep testing one challenger slot one day a week. Consider 2/day only after 3 weeks if 48-h views per
-episode stay steady AND quality checks pass; never more than 2/day. Write every change + reason in
-log/schedule.md.
+## Timing and frequency (owner decision 2026-12-15: 2 a day, lunchtime + evening)
+Two slots per day (Europe/London): **lunch 12:30** and **evening**, at least 4 hours apart. The task runs
+twice a day (09:41 and 12:41 UK); each run makes ONE episode for the earliest open slot that is at least
+2 hours away and within the next 30 hours. If none, log one line and stop.
+Testing inside the owner's plan: evening slot rotates 17:00 / 19:00 / 21:00 day by day for three weeks
+(≥5 episodes each), then lock in the winner. Lunch stays 12:30 for three weeks, then test 12:00 vs 13:00.
+Compare views after 48 h and average view % per slot on the same platform. Never more than 2 posts a day.
+Write every change + reason in log/schedule.md.
 
 ## Hard rules
-One episode per run, one per day. Account 203257 only. Accurate, sourced facts; when unsure, leave it out.
+One episode per run, max two posts per day, ≥4 h apart. Account 203257 only. Accurate, sourced facts; when unsure, leave it out.
 Never depict or name real private people; historic accidents shown schematically and respectfully.
 No copyrighted characters, logos or other channels' content. Every episode clearly different.
