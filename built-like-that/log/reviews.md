@@ -162,3 +162,16 @@ Built engine/lowpoly (three.js in headless Chromium, ~160 ms/frame). Style test 
 the twisting road, road tears at 1.2 s, camera follows the car down, splash ~2.3 s, crane up to the wreck. Sent to owner.
 Data note: still no real view numbers in Buffer/Windsor (ep02 ~6 h old, ep01 not yet live on YT/IG), so this pivot is
 judgement-led; first proper comparison = blueprint ep01/ep02 vs first low-poly episodes at 48 h.
+
+## ep03 v4 — full LOW-POLY remake (2026-12-15 ~18:15, owner chose "remake it now")
+Same script/voice/sources as v3; every scene rebuilt in engine/lowpoly: chase-cam car hook; wreck + question + date; opening-day
+traffic on the rolling deck (Galloping Gertie); floating "cut-away studio" with the 25 ft truss plan squashing into the 8 ft
+solid girders; 7 Nov aerial with wind, cable-band glow, bounce→twist; end-on wind test with orange vortex rings (flutter);
+water-level 11:02 collapse with the car and splash; 1950 deep open truss with wind through the grates; wind tunnel with a
+scale model; side-by-side 1940 vs 1950 in the same wind; orbiting 1950 bridge for the question.
+Gate (final file, 0.5 s→5 s then 3 s): frame 0 = red car on the twisting road under the title (strong thumbnail); tear 1.2 s,
+car over the edge 1.5–2.2 s, splash 2.3 s; no dead stretch; text clear of captions/UI; facts unchanged (2 sources each);
+84.8 s; flags unchanged (stylised animation → YT not "realistic AI"). Scores: hook 9, clarity 8, visuals 8, pacing 8,
+ending 7, accuracy 10 → PASS. Bugs fixed in build: stamp() argument order (no stamps were drawing), splash rings too big,
+cloud blobs floating through the studio shots, camera framings. Weak spots: the Galloping Gertie and wind-tunnel shots are
+wide and a bit small; the end-on flutter shot is plain. Render: ~160 ms/frame (≈7 min per episode on 2 processes).

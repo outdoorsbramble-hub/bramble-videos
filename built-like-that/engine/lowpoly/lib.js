@@ -111,9 +111,10 @@ export class Engine {
       const grp = new THREE.Group();
       for (let j = 0; j < 4; j++) {
         const b = new THREE.Mesh(g, m); const s = 14 + ((i * 7 + j * 5) % 10) * 2.2;
-        b.scale.set(s * 1.4, s * 0.8, s); b.position.set(j * 18 - 27, (j % 2) * 5, (j * 13) % 10); grp.add(b);
+        b.scale.set(s * 1.8, s * 0.55, s * 1.2); b.position.set(j * 18 - 27, (j % 2) * 5, (j * 13) % 10); grp.add(b);
       }
-      grp.position.set(-spread / 2 + (i * 0.618 % 1) * spread, y + (i % 3) * 25, -spread / 2 + ((i * 0.414) % 1) * spread);
+      const ang = i * 2.399, rad = spread * (0.75 + 0.25 * ((i * 0.618) % 1));   // a ring far from the action
+      grp.position.set(Math.cos(ang) * rad, y + (i % 3) * 25, Math.sin(ang) * rad);
       this.scene.add(grp); this._clouds.push(grp);
     }
   }
@@ -148,8 +149,8 @@ export class Engine {
         b.scale.setScalar((0.35 + (i % 3) * 0.25) * s.size * (1 - u / 2.6));
       }
       for (let k = 0; k < 2 && ri < this._rings.length; k++, ri++) {
-        const r = this._rings[ri]; const uu = u - k * 0.25; if (uu < 0) { r.visible = false; continue; }
-        r.visible = true; r.position.set(s.x, 0.6, s.z); r.scale.setScalar((2 + 9 * uu) * s.size); r.material.opacity = 0.8 * (1 - uu / 2.2);
+        const r = this._rings[ri]; const uu = u - k * 0.25; if (uu < 0 || uu > 1.3) { r.visible = false; continue; }
+        r.visible = true; r.position.set(s.x, 0.6, s.z); r.scale.setScalar((1.5 + 5 * uu) * s.size); r.material.opacity = 0.7 * (1 - uu / 1.3);
       }
     }
     for (; pi < this._spl.length; pi++) this._spl[pi].visible = false;
@@ -188,7 +189,7 @@ export class Engine {
     c.beginPath(); c.roundRect(x - w / 2 - 18, y - size * 0.95, w + 36, size * 1.4, 12); c.fill();
     c.fillStyle = color; c.textAlign = 'center'; c.fillText(s, x, y); c.globalAlpha = 1;
   }
-  stamp(s, x, y, size, color, p, rot = -0.06) {
+  stamp(s, x, y, color, p, size = 60, rot = -0.06) {   // same argument order as the old engine's stamp()
     if (p <= 0) return; const c = this.ctx; c.save(); c.translate(x, y); c.rotate(rot); const sc = 1.35 - 0.35 * p; c.scale(sc, sc);
     this.font(size); const w = c.measureText(s).width + 60; c.globalAlpha = p;
     c.fillStyle = color; c.beginPath(); c.roundRect(-w / 2, -size * 0.95, w, size * 1.35, 16); c.fill();
