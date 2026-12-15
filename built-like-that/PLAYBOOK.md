@@ -3,12 +3,17 @@
 Everything for the channel **Built Like That** lives in `built-like-that/`. Never touch Bramble Outdoors files
 outside this folder, and never use Bramble's YouTube account.
 
-- YouTube channel: **Built Like That**, Windsor.ai YouTube account id **203257** (connector `youtube`).
-  Bramble Outdoors is 203015 — NEVER upload, read or comment as 203015 from this playbook.
-- Hosting for Windsor: push the mp4 to `built-like-that/videos/<slug>.mp4`, pass
-  `https://raw.githubusercontent.com/outdoorsbramble-hub/bramble-videos/main/built-like-that/videos/<slug>.mp4`,
-  check it returns 200 first, and delete the file in a follow-up commit after YouTube accepts the upload.
-- Pace: **1 episode per day.** Owner wants no questions; decide and log the reason.
+- Publishing: **Buffer** (organization "twitchclipdd", id 6828b15830d408bb78643809). Built Like That channels:
+  YouTube "Built Like That" **6b208536b77058c040c71f13**, TikTok "builtlikethat_" **6b208a4bb77058c040c79d8e**,
+  Instagram "builtlikethat_ig" **6b20893eb77058c040c790e8**. Use ONLY these three ids (check with list_channels
+  if anything errors; never guess). Every episode goes to all three.
+- Windsor.ai is NOT used to upload Built Like That (its free plan's 1 upload/day belongs to Bramble). Windsor may
+  be used read-only for YouTube analytics: connector `youtube`, accounts ["203257"] (Built Like That) only.
+- Hosting: push the mp4 to `built-like-that/videos/<slug>.mp4`, then Buffer `upload_asset` with
+  url `https://raw.githubusercontent.com/outdoorsbramble-hub/bramble-videos/main/built-like-that/videos/<slug>.mp4`
+  (one asset, reused for all three posts). Once the asset is "ready", delete the mp4 from the repo and push.
+- The owner has handed over all posting decisions: how many per day, which times, what works. No questions; log
+  every decision with its reason in `log/schedule.md`.
 
 ## What the channel is
 Blueprint-style animated Shorts on the engineering behind everyday things: why it is *built like that*.
@@ -51,22 +56,37 @@ a respelled copy).
    ~/.fonts from GitHub (Space Grotesk 2.0.0 release zip from floriankarsten/space-grotesk, JetBrains Mono v2.304
    release zip), delete any __MACOSX folder, `fc-cache -f`. make_voice.py downloads the model on first use.
 1. Read this file, `TOPICS.md`, `log/episodes.json`, `log/reviews.md`.
-2. Analytics (Windsor `get_data`, connector youtube, accounts ["203257"] only; `get_fields` first): views,
-   average view percentage, likes, comments, subscribers gained per video. Note what worked in reviews.md.
+2. Analytics: YouTube via Windsor `get_data` (connector youtube, accounts ["203257"] only; `get_fields` first):
+   views, average view percentage, likes, comments, subscribers gained per video. TikTok/Instagram via Buffer
+   `list_posts` (channelIds = the three above, includeMetrics true). Record per-episode numbers by slot in
+   log/schedule.md and note what worked in reviews.md.
 3. Pick the next topic (the one promised by the last episode's NEXT teaser). Research with web search; every fact
    from ≥2 sources found this run; list them in `episodes/<slug>/sources.md` and in the description.
 4. Copy `engine/render_template.py` + `mix.py` into `episodes/epNN-<slug>/`, rewrite the scenes for the topic,
    write `voice/lines.json` (captions) and spoken text, generate voice.
 5. Draw key frames at full size (busiest moments), view a contact sheet, fix layout faults BEFORE the full render.
 6. Render, mix, assemble (`render.py video`, `mix.py`, concat, mux). Check 3–4 frames of the final file.
-7. Upload: account 203257, title "<Question>? #shorts" (≤100 chars), description = 2–3 sentence summary +
-   "Sources:" list + "#engineering #howthingswork #shorts", tags, category_id "27" (Education),
-   made_for_kids false. Publish slot: private + `publish_at` at the slot (default 19:00 Europe/London unless the
-   data says otherwise; log why). Public immediately only if the slot is <15 min away.
-8. Remove the mp4 from `videos/`, append to `log/episodes.json`, mark the topic done in TOPICS.md, write an
-   honest review in `log/reviews.md` (hook, pacing, facts, animation, captions, sound) and make at least one
-   concrete engine/template improvement when practical. Commit and push.
+7. Schedule (Buffer `create_post`, schedulingType automatic, mode customScheduled, dueAt with +00:00/+01:00
+   Europe/London offset, at least 30 min in the future):
+   - YouTube: metadata.youtube {type "short", title "<Question>? #shorts" (≤100 chars), categoryId "27",
+     madeForKids false, privacy "public"}; text = 2–3 sentence summary + viewer question + "Next episode: …" +
+     "Sources:" list + "#engineering #howthingswork #shorts" (+1–2 topic tags).
+   - TikTok: metadata.tiktok {title "<Question>?"}; text = 1–2 punchy lines + viewer question + 4–5 hashtags.
+   - Instagram: metadata.instagram {type "reel", shouldShareToFeed true}; text = 2 lines + question + hashtags.
+   Slot: the slot chosen in log/schedule.md for today (see "Timing" below). Never post at night/early morning UK.
+8. Delete the mp4 from `videos/`, append to `log/episodes.json` (slug, title, date, slot, Buffer post ids),
+   mark the topic done in TOPICS.md, write an honest review in `log/reviews.md` (hook, pacing, facts, animation,
+   captions, sound) and make at least one concrete engine/template improvement when practical. Commit and push.
 9. Send the owner a short summary (SendUserMessage): title, link, go-live time, honest review, analytics takeaway.
+
+## Timing and frequency (owner: "you decide")
+Starting point from 2026 studies (log/schedule.md has sources): 1 Short/day during launch (first 30–90 days,
+consistency beats volume); English-speaking audience split UK/US, so evening UK = afternoon US East.
+Candidate slots (Europe/London): A 17:00, B 19:00, C 21:00. Weeks 1–3: rotate A/B/C day by day so each slot
+gets ≥5 episodes, then compare views after 48 h and average view % per slot (same platform) and lock in the
+winner; keep testing one challenger slot one day a week. Consider 2/day only after 3 weeks if 48-h views per
+episode stay steady AND quality checks pass; never more than 2/day. Write every change + reason in
+log/schedule.md.
 
 ## Hard rules
 One episode per run, one per day. Account 203257 only. Accurate, sourced facts; when unsure, leave it out.

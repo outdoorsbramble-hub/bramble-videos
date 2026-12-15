@@ -1,7 +1,7 @@
 # Built Like That — topics (in order; first unchecked is next)
 Each needs a breaking/failure hook. Verify every fact by web search before use.
 
-- [x] ep01 Why are plane windows round? (de Havilland Comet, 1954) — published 2026-12-15
+- [x] ep01 Why are plane windows round? (de Havilland Comet, 1954) — scheduled 2026-12-15 19:00
 - [ ] ep02 Why are manhole covers round? (hook: square cover twists and drops through its own diagonal)
 - [ ] ep03 Why do train wheels have a slope? (coned wheels steer round bends; flat wheels grind and derail)
 - [ ] ep04 Why do bridges have gaps in the road? (expansion joints; sun-kinked rails / buckled roads)
