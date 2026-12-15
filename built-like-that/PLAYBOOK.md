@@ -38,6 +38,28 @@ Length **65–85 s** (owner wants over a minute). 1080x1920, 30 fps. Scenes, in 
    with rounded corners for the same reason? Tell me in the comments."), big "?" + COMMENT BELOW, then
    "NEXT: <next episode's question>" (must match the next topic in TOPICS.md).
 
+## The hook is everything (owner priority)
+The first 3 seconds must make a viewer think "wait — WHY?". Pick topics and framings with a genuinely dramatic,
+visual hook: something real breaking, collapsing, exploding, sinking or failing (historic disasters shown
+schematically and respectfully), or a striking "what would happen if" that looks dangerous. A dry fact is not
+a hook. Before writing, score the hook 1–10 for drama and curiosity; under 7 → find a stronger angle or a
+different topic (except the topic promised by the last NEXT teaser — then find its most dramatic angle).
+The title card question + the first broken-design frame must work as the thumbnail on their own.
+
+## Quality gate — a proper think before every upload (owner priority)
+Never schedule a video that has not passed this, and write the result in log/reviews.md:
+1. **Account analysis first** (before choosing the angle): per episode and platform — views at 48 h, average
+   view % / retention, likes, comments, shares, subs gained. What do the best and worst have in common (topic,
+   hook type, length, slot)? Write 2–3 concrete lessons and APPLY at least one to this episode.
+2. **Watch it yourself**: extract frames from the FINAL file — every 0.5 s for the first 5 s, then every 3 s —
+   view them as contact sheets, and check: does frame 0 work as a thumbnail? is something dramatic happening
+   by 1.5 s? any dead/static stretch over ~3 s? text readable, nothing clipped or covered by captions or the
+   Shorts UI? captions in sync with voice durations? every fact on screen matches sources.md?
+3. **Score it** 1–10 on: hook, clarity of explanation, visuals/animation, pacing, ending/CTA, accuracy.
+   Publish only if hook ≥ 7, accuracy = 10, and no other score < 6. Otherwise fix and re-render (max 2 fix
+   rounds; if it still fails, skip the slot rather than post something weak, and log why).
+4. Be honest: "would I stop scrolling for this?" If not, it isn't ready.
+
 ## Style (fixed brand)
 Navy #0E2747 blueprint grid (48 px minor, 240 px major), frame border, header "BUILT LIKE THAT" / "DWG No. NNN".
 Ink #EAF2FF, dim #9CC4FF, orange #FF8A3D (danger/stress/emphasis), cyan #6FD3FF (correct/flow).
@@ -65,7 +87,7 @@ a respelled copy).
 4. Copy `engine/render_template.py` + `mix.py` into `episodes/epNN-<slug>/`, rewrite the scenes for the topic,
    write `voice/lines.json` (captions) and spoken text, generate voice.
 5. Draw key frames at full size (busiest moments), view a contact sheet, fix layout faults BEFORE the full render.
-6. Render, mix, assemble (`render.py video`, `mix.py`, concat, mux). Check 3–4 frames of the final file.
+6. Render, mix, assemble (`render.py video`, `mix.py`, concat, mux). Then run the **Quality gate** above.
 7. Schedule (Buffer `create_post`, schedulingType automatic, mode customScheduled, dueAt with +00:00/+01:00
    Europe/London offset, at least 30 min in the future):
    - YouTube: metadata.youtube {type "short", title "<Question>? #shorts" (≤100 chars), categoryId "27",
