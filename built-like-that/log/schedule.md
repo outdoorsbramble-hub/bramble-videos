@@ -47,3 +47,29 @@ YouTube channel (Windsor, account 203257, last 7 days): 0 views, 0 engaged views
   public uploads in 90 days: 0/3 (will be 2 by tonight). NOTE: from 1 Feb 2027 new applicants need 20M/90 days.
 - TikTok Creator Rewards: followers ? / 10,000 (not exposed by Buffer); 30-day views 0 / 100,000. All videos ≥ 62 s ✓.
 - Instagram: followers ? (not exposed by Buffer). Track from post reach once posts exist.
+
+## 2026-12-15 12:41 run — ep03 Tacoma Narrows → Wed 16 Dec 12:30 (lunch slot)
+- Slot check (Buffer list_posts, 12:42 UK): sent = ep01 TikTok 06:26, ep02 YT/TikTok/IG 12:30 today; scheduled = ep01 YT+IG
+  19:00 today; nothing for Wednesday. Today already has 2 posts → earliest open slot ≥2 h away and <30 h = Wed 12:30 lunch.
+  Wed 12:30 → evening post (Wed 09:41 run fills Wed 17:00, the next evening test slot) is 4.5 h later ✓.
+- Timing/frequency: unchanged (2/day, lunch 12:30 + rotating 17/19/21 evening). Reason: still zero usable numbers — ep02
+  went live 12 min before this run, ep01 YT/IG not live yet, Buffer TikTok metrics have not refreshed since send
+  (metricsUpdatedAt = creation time, so TikTok "0 views" is a stale reading, not a real zero). First real 48 h read: Thu 17 Dec
+  12:41 run (ep02 at 48 h). First frequency verdict still planned after ≥5 days of 2/day.
+
+### Analytics snapshot 2026-12-15 12:42 UK
+| ep | platform | slot | went out | views | likes | comments | shares | note |
+|---|---|---|---|---|---|---|---|---|
+| 01 | TikTok | 06:26 (accidental) | Tue | 0 | 0 | 0 | 0 | Buffer metrics stale (updated 06:26) |
+| 02 | YouTube | 12:30 | Tue | 0 | 0 | 0 | – | 12 min old |
+| 02 | TikTok | 12:30 | Tue | 0 | 0 | 0 | 0 | metrics stale (updated 09:51) |
+| 02 | Instagram | 12:30 | Tue | – | – | – | – | no metrics yet |
+| 01 | YouTube/IG | 19:00 | tonight | – | – | – | – | scheduled |
+YouTube channel (Windsor 203257, last 7 days incl. today, cache 3 h old): 0 views, 0 engaged views, 0 subs.
+
+### Monetisation progress (2026-12-15 12:42)
+- YouTube YPP: 0/1,000 subs; 0/10M engaged Shorts views (90 d). Early tier 0/500 subs, 0/3M views; public uploads 1/3
+  (ep02), 2/3 tonight, 3/3 after ep03 Wed → the 3-upload condition is met Wed 16 Dec. New applicants from 1 Feb 2027 need
+  20M/90 d — applying before then is only realistic if a Short breaks out; don't plan around it.
+- TikTok Creator Rewards: followers ?/10,000 (Buffer doesn't expose), 30-day views 0/100,000. All videos > 60 s ✓ (ep03 78 s).
+- Instagram: no metrics yet.

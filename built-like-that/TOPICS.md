@@ -5,8 +5,8 @@ joints/sun-kinked rails, Ferrybridge towers, then the rest. Add new high-drama i
 
 - [x] ep01 Why are plane windows round? (de Havilland Comet, 1954) — scheduled 2026-12-15 19:00
 - [x] ep02 Why are manhole covers round? (cable-fire blast + square lid through its diagonal; Reuleaux twist) — scheduled 2026-12-15 12:30
-- [ ] ep03 Why do suspension bridges have stiff decks? (Tacoma Narrows, 1940 — wind made it twist apart) — PROMISED by ep02 teaser "NEXT: the bridge that twisted itself apart"
-- [ ] ep04 Why do bridges have gaps in the road? (expansion joints; sun-kinked rails / buckled roads)
+- [x] ep03 Why are big bridges so thick? (Tacoma Narrows, 1940 — flutter twisted it apart) — scheduled 2026-12-16 12:30
+- [ ] ep04 Why do bridges have gaps in the road? (expansion joints; sun-kinked rails / buckled roads) — PROMISED by ep03 teaser "NEXT: the rails that bent in the sun" → open on a buckled rail
 - [ ] ep05 Why are cooling towers that curved shape? (Ferrybridge towers collapse in wind, 1965)
 - [ ] ep06 Why do train wheels have a slope? (coned wheels steer round bends; flat wheels grind and derail)
 - [ ] ep07 Why do skyscrapers have a giant ball inside? (tuned mass dampers, e.g. Taipei 101)

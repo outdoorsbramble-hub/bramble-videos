@@ -72,3 +72,45 @@ Fixed in gate: crash came at ~6.5 s in the first v2 cut → added the 1.5 s cras
 Unheard: the new voice (can't listen here) and the "Roo-low" respelling.
 Post text: owner said the caption was too long → TikTok/IG now title + hashtags only; YouTube description = title, the
 comment question, sources (hard rule), hashtags.
+
+## Account analysis 2026-12-15 12:42 (before ep03)
+Still no audience numbers (ep02 live 12 min; ep01 YT/IG tonight; Buffer TikTok metrics not refreshed since send — note:
+metricsUpdatedAt equals the post's creation time, so treat Buffer zeros as "unknown" until that field moves past sentAt).
+Lessons from my own review of ep01/ep02 + owner feedback:
+1. The hook must be the failure the design prevents, visible at frame 0 (owner). → Applied: frame 0 = the bridge already
+   twisting under "Why are big bridges so THICK?", hangers snap at 1.45 s, the centre span falls at ~6.6 s, and the same
+   twist comes back at the payoff (split screen: 1940 thin deck twisting ✗ vs 1950 deep truss steady ✓).
+2. Every episode needs a new shape (monetisation: no "same setup, same outcome"). ep01 = history story, ep02 = lab test +
+   tape-rewind replay. → ep03 = live timeline (calendar + clock), oblique 3D bridge instead of flat plan views, X-ray
+   cross-sections, a myth-bust beat ("textbooks say resonance — wrong, flutter"), a wind-tunnel scene. No rewind device.
+3. Comment questions should be answerable in one word. → ep03 asks a yes/no ("Have you ever felt a bridge move under you?")
+   with YES/NO buttons on screen. Check at 48 h: comments per 1k views vs ep01 (harder question) and ep02 (pick one of 3).
+
+## ep03 Why are big bridges so thick? (2026-12-15, for Wed 16 Dec 12:30)
+Topic was promised by ep02's teaser. Hook score before writing: 9/10 (one of the most famous engineering failures; a
+bridge twisting and breaking is instantly readable). Title reframed from "stiff decks" to "so thick?" — a question a
+non-engineer actually has, and the deep deck is the visible answer.
+Quality gate (final file; frames every 0.5 s to 5 s then every 3 s via the new engine/gate.py contact sheets):
+- Thumbnail frame 0: big question + whole bridge twisting with orange stress glows. Works on its own.
+- Drama by 1.5 s: yes (twisting from frame 0; SNAP flash + debris at 1.45 s; collapse + splash 6.6–7.1 s).
+- Dead stretches: none > 3 s; weakest is the cross-section (17–23 s) — added wind streaks behind it in fix round 1.
+- Readability: fixed at key-frame stage — dimension labels crossed x 1000 (sections rescaled to true proportions,
+  39 ft wide = 480 px), text sitting on cables in s3/s5 (moved up), tower cross-beams drawn diagonally, twist phase at frame
+  0 was zero (now cos, so the thumbnail is mid-twist). Fix round 1 after full render: labels in split screen got dark pills.
+- Caption sync: phrase-timed (make_voice.py). Captions at y≈1450, source tags y≈1530 (per playbook).
+- Facts: every on-screen/spoken fact checked against sources.md (≥2 sources each, fetched this run). Deliberately left
+  out single-source numbers (28 ft tilt, 45°, 2,800 ft span). Accuracy 10.
+- Monetisation checklist: 78.3 s ✓ (62–85); distinct from ep01/ep02 in structure, devices and view angles ✓; original
+  researched script, sources on screen and in the YouTube description ✓; no stock/copyrighted art, generic bridge ✓;
+  flags YT isAiGenerated false, TikTok true, IG unset ✓; respectful: no people shown, "No people died" stated ✓.
+- Audio: −15.6 LUFS integrated after two-pass loudnorm (true-peak limit from the thuds stops it reaching −14); fine on phones.
+Scores: hook 8, clarity 8, visuals 8, pacing 7, ending 8, accuracy 10 → PASS (1 small fix round).
+Would I stop scrolling? Yes — a bridge twisting itself apart under "so THICK?" is a strong pattern break.
+Honest weak spots: the cross-section scene is the calmest 6 s; the twist speed is schematic (faster than the real ~5 s
+cycle; no on-screen claim about it); voice still unheard by me.
+Defaults changed: (a) new SFX layer — wind hiss + steel creak under the twisting scenes, low boom on each collapse;
+(b) yes/no comment question with on-screen buttons; (c) engine/render_template.py is now the ep03 file (adds bridge(),
+wind(), section(), clock(), calendar(), splash(), dim_v() helpers). Expected: higher early retention (constant motion +
+sound) and more comments (one-word answer). Check at 48 h vs ep01/ep02.
+Engine improvement: engine/gate.py — one command makes the quality-gate contact sheets (0.5 s to 5 s, then 3 s) with
+Shorts-UI danger lines drawn on every tile, from either the final mp4 or the key-frame stills. Saves a manual step every run.

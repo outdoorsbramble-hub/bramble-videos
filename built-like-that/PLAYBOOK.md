@@ -35,7 +35,7 @@ Length **62–85 s** (owner wants over a minute; TikTok Creator Rewards only pay
 5. **History/proof** — who found out, how, the fix (stamps like "1954", "FLEET GROUNDED").
 6. **Comparison** — wrong vs right side by side.
 7. **Slogan** — "...It's built like that for a reason." + BUILT LIKE THAT stamp.
-8. **Viewer question** — ask something people can answer in the comments ("Can you think of something else
+8. **Viewer question** — since ep03 prefer a one-word answer (yes/no or pick-one, buttons on screen); ask something people can answer in the comments ("Can you think of something else
    with rounded corners for the same reason? Tell me in the comments."), big "?" + COMMENT BELOW, then
    "NEXT: <next episode's question>" (must match the next topic in TOPICS.md).
 
@@ -125,18 +125,22 @@ a respelled copy).
    log/schedule.md and note what worked in reviews.md.
 3. Pick the next topic (the one promised by the last episode's NEXT teaser). Research with web search; every fact
    from ≥2 sources found this run; list them in `episodes/<slug>/sources.md` and in the description.
-4. Copy `engine/render_template.py` (now the ep02 file: phrase-timed captions, stamp/mark/lid helpers) + `mix.py`
+4. Copy `engine/render_template.py` (now the ep03 file: phrase-timed captions, stamp/mark helpers + bridge/wind/section/
+   clock/calendar/splash/dim_v helpers; replace the scenes) + `mix.py`
    (event SFX helper `add`) into `episodes/epNN-<slug>/`, rewrite the scenes for the topic,
    write `voice/lines.json` (captions) and spoken text, generate voice.
-5. Draw key frames at full size (busiest moments), view a contact sheet, fix layout faults BEFORE the full render.
-6. Render, mix, assemble (`render.py video`, `mix.py`, concat, mux). Then run the **Quality gate** above.
+5. Draw key frames at full size (busiest moments), view a contact sheet (`python3 ../../engine/gate.py stills stills <outdir>`),
+   fix layout faults BEFORE the full render. Render scenes in parallel (one `render.py video <key>` process per scene).
+6. Render, mix, assemble (`render.py video`, `mix.py`, concat, mux with two-pass loudnorm). Then run the **Quality gate**
+   above: `python3 ../../engine/gate.py video final.mp4 <outdir>` makes the 0.5 s/3 s contact sheets with UI guide lines.
 7. Schedule (Buffer `create_post`, schedulingType automatic, mode customScheduled, dueAt with +00:00/+01:00
    Europe/London offset, at least 30 min in the future):
    - YouTube: metadata.youtube {type "short", title "<Question>? #shorts" (≤100 chars), categoryId "27",
      madeForKids false, privacy "public", isAiGenerated false}; text = 2–3 sentence summary + viewer question + "Next episode: …" +
      "Sources:" list + "#engineering #howthingswork #shorts" (+1–2 topic tags).
-   - TikTok: metadata.tiktok {title "<Question>?", isAiGenerated true}; text = 1–2 punchy lines + viewer question + 4–5 hashtags.
-   - Instagram: metadata.instagram {type "reel", shouldShareToFeed true}; text = 2 lines + question + hashtags.
+   - TikTok: metadata.tiktok {title "<Question>?", isAiGenerated true}; text = title + 4–5 hashtags only (owner, after ep02).
+   - Instagram: metadata.instagram {type "reel", shouldShareToFeed true}; text = title + hashtags only (owner, after ep02).
+   - YouTube description (owner, after ep02): title, the comment question, Sources list, hashtags. Keep it short.
    Slot: the slot chosen in log/schedule.md for today (see "Timing" below). Never post at night/early morning UK.
 8. Delete the mp4 from `videos/`, append to `log/episodes.json` (slug, title, date, slot, Buffer post ids),
    mark the topic done in TOPICS.md, write an honest review in `log/reviews.md` (hook, pacing, facts, animation,
