@@ -192,3 +192,4 @@ Also fair: big chunky polys, flat-looking water, "nothing going on". Fixes:
 - New gate step `gate.py dense` (every 0.5 s of the whole video) + 0.1 s stills through every action. Made mandatory in PLAYBOOK.
 Gate v5: hook 9, clarity 8, visuals 8, pacing 8, ending 7, accuracy 10 → PASS. Swapped into the three Wed 12:30 posts.
 Lesson: render cost is wasted if QA is coarse — check motion densely BEFORE the full render, not after the owner sees it.
+- Owner (2026-12-15 ~19:35): "we're looking better" — approved ep03 v5 to go out as scheduled (Wed 16 Dec 12:30, all three platforms).
