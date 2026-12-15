@@ -122,3 +122,6 @@ Shorts-UI danger lines drawn on every tile, from either the final mp4 or the key
   v1 lab-test diagrams were the clearest explanation we've made. Check ep04+ retention against ep02 v2/ep03.
 - Owner asked for other voice options → 12 Kokoro samples sent (same ep03 lines): am_fenrir (current), am_puck, am_michael,
   am_eric, am_onyx, bm_fable, bm_george, bm_lewis, af_heart, af_bella, bf_emma, bf_isabella. Waiting for his pick.
+- Owner picked voice sample 03 → `am_michael` 1.08 is the default again from ep04 (with the v1 style). Note: he earlier
+  called it flat when it read a calm script; keep the script short and punchy so the energy comes from the writing.
+  Compare ep04+ retention with ep03 (am_fenrir).

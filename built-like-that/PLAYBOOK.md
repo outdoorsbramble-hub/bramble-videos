@@ -62,7 +62,7 @@ When you change a default, update this playbook so the next run builds on it.
    shape exists to stop THAT." The hook failure and the design must be the SAME story (ep02 opened on a cable-fire blast,
    which roundness does not prevent; the lid crashing down the shaft was the real failure and should have opened).
    Bring the failure back at the payoff ("Remember that? Here's what stops it.") so the viewer is shocked by the why.
-2. **Enthusiastic narrator.** Voice default is now `am_fenrir` speed 1.12 (Kokoro; highest pitch variation of the US
+2. **Enthusiastic narrator.** (Voice SUPERSEDED after ep03: owner chose `am_michael` 1.08 — keep the lively script style.) Voice was `am_fenrir` speed 1.12 (Kokoro; highest pitch variation of the US
    voices tested 2026-12-15; am_michael was flat). Write like an excited friend: short punchy lines, "!" where it
    earns it, direct address ("Look at this!", "Watch what happens."), one "wait, what?" turn per episode. No lecturing.
 3. **More animation.** (SUPERSEDED after ep03 — see the next section: v1 style, no shake/flash.) Nothing static, ever: engine v3 applies a slow push-in + drift to every scene and a punch-zoom,
@@ -80,7 +80,7 @@ Reference: `episodes/ep02-manhole-covers/v1/render.py` (the v1 look). From ep04 
   remove; keep at most a very slow push-in) and no debris storms. Impacts are shown by the drawing itself + a sound.
 - KEEP from the later feedback: the hook (the exact failure the design prevents, moving from frame 0, landing by 1.5 s,
   called back at the payoff), on-screen source tags, phrase-timed captions, sound effects on real events, ≥62 s.
-- Voice: owner is choosing from 12 samples sent 2026-12-15 (am_fenrir stays until he picks; log his choice here).
+- Voice: owner picked sample 03 = Kokoro `am_michael` speed 1.08 (2026-12-15, from 12 samples). Default from ep04.
 - ep03 (bridges, already scheduled for Wed 12:30) was made in the v3 style before this feedback.
 
 ## The hook is everything (owner priority)
@@ -116,8 +116,9 @@ hot spots, dashed animated flow lines. Captions: 70 px Space Grotesk bold on dar
 orange. Keep important content between y 150 and 1500 and x 60–1000 (Shorts UI covers the rest).
 
 ## Voice
-Kokoro local voice `am_fenrir`, speed 1.12 since 2026-12-15 (was am_michael 1.08 for ep01–02; owner wanted more
-enthusiasm). `cd voice && python3 ../../../engine/make_voice.py lines.json am_fenrir 1.12 [keys]`.
+Kokoro local voice `am_michael`, speed 1.08 — owner's pick from 12 samples on 2026-12-15 (ep02 v2 + ep03 used am_fenrir
+1.12). Let the script carry the energy (short punchy lines, direct address).
+`cd voice && python3 ../../../engine/make_voice.py lines.json am_michael 1.08 [keys]`.
 Since ep02 each line is voiced phrase by phrase (split at , . ? ! : ;) and `phrases.json` holds exact start/end per
 phrase; `lines.json` entries are a string or {"cap": caption text, "say": spoken text} with the same phrase count.
 Key animation beats to phrases with `P(key, phrase_index, fraction)` in render.py. Mix ends with loudnorm −14 LUFS
