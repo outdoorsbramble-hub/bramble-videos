@@ -154,3 +154,11 @@ Weak spots: aerial shots still show the bridge small; the wind-test diagram is t
 - Car drawn at 2x scale to match the exaggerated deck width. Trimmed "And after Gertie," and tails to stay ≤ 85 s (84.8 s).
 - Gate: hook 9, clarity 8, visuals 8, pacing 8, ending 7, accuracy 10 → PASS. Lesson for future hooks: put a relatable
   object (car, train, person-free vehicle) in the failure, close to camera — scale and stakes read instantly.
+
+## STYLE PIVOT → LOW-POLY 3D (2026-12-15 ~18:00, owner)
+Owner: blueprint style can't make a captivating hook; views "not going crazy"; pivot to low-poly 3D, and in future change the
+animation completely whenever analytics/my own review say so. Agreed: the line-art look caps how visceral a failure can feel.
+Built engine/lowpoly (three.js in headless Chromium, ~160 ms/frame). Style test = ep03 hook: chase cam behind a red car on
+the twisting road, road tears at 1.2 s, camera follows the car down, splash ~2.3 s, crane up to the wreck. Sent to owner.
+Data note: still no real view numbers in Buffer/Windsor (ep02 ~6 h old, ep01 not yet live on YT/IG), so this pivot is
+judgement-led; first proper comparison = blueprint ep01/ep02 vs first low-poly episodes at 48 h.

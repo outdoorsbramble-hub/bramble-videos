@@ -88,6 +88,24 @@ Reference: `episodes/ep02-manhole-covers/v1/render.py` (the v1 look). From ep04 
   thinks: oh god, that's what happens if it's not built like that") — e.g. ep03 v3's real abandoned car tumbling in. Only
   show what really happened (sourced); never invent victims or show people falling/hurt (accuracy + shock-content rules).
 
+## STYLE PIVOT 2026-12-15 evening (owner): LOW-POLY 3D. Overrides the blueprint look and the "ep02 v1 style" section.
+Owner: "I don't think you're able to make a captivating hook with this animation theme. Pivot to a low-poly 3D art style —
+more free rein to make a proper animation. We don't have to stick to the blueprint thing. Views aren't going crazy."
+- Engine: `engine/lowpoly/` — three.js rendered in headless Chromium (SwiftShader WebGL) by `node render.js <episode>/lowpoly
+  video|stills [keys | key:t ...]` (~160 ms/frame, so an 85 s video renders in ~7 min). `lib.js` = Engine: sky + fog,
+  faceted animated sea, low-poly hills with pine trees, clouds, sun with soft shadows, splash particles, rods, camera paths,
+  2D overlay (big white/orange title with dark outline, TikTok-style captions with yellow key words, tags, stamps, arrows,
+  source tags). Episode = `episodes/<ep>/lowpoly/scene.js` exporting CONFIG, setup(L), SCENES, SRC (see ep03).
+  Setup: `cd engine/lowpoly && npm install` (three 0.160.0); fonts as before.
+- Look: flat-shaded chunky models, stormy/natural palette, ONE saturated hero object (ep03: a red car), real shadows,
+  cinematic moving camera that follows the action (chase cam, over-the-edge follow, crane up to reveal).
+- Hook recipe (ep03 test): frame 0 = chase cam behind the hero object inside the failure (already twisting/cracking),
+  failure lands at ~1.2 s, camera follows the object down, splash/impact by ~2.3 s, then crane up to reveal the whole
+  wreck while the question stays on screen. Only show what really happened (sourced); no people hurt or falling.
+- STANDING RULE (owner): while analysing the videos and analytics, I may completely change the animation style, voice,
+  structure or anything else whenever the data or my own honest review says it isn't working — learn from every video.
+  Change on purpose, log why in reviews.md, and check the change against later numbers.
+
 ## The hook is everything (owner priority)
 The first 3 seconds must make a viewer think "wait — WHY?". Pick topics and framings with a genuinely dramatic,
 visual hook: something real breaking, collapsing, exploding, sinking or failing (historic disasters shown

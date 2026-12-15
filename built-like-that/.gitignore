@@ -7,3 +7,5 @@ episodes/*/*.wav
 episodes/*/voice/*.wav
 episodes/*/concat.txt
 __pycache__/
+engine/lowpoly/node_modules/
+episodes/*/hooktest.wav
