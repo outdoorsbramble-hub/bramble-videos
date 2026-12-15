@@ -22,7 +22,7 @@ Audience goal: monetisation via YouTube Partner Program, so every episode must b
 clearly different from the last, with a real narrative (YouTube's inauthentic-content rules).
 
 ## Episode format (current default)
-Length **65–85 s** (owner wants over a minute). 1080x1920, 30 fps. Scenes, in order:
+Length **62–85 s** (owner wants over a minute; TikTok Creator Rewards only pays for videos over 60 s). 1080x1920, 30 fps. Scenes, in order:
 1. **Title card (2–3 s)** — first frame IS the thumbnail: big question ("Why are plane windows round?", key word
    orange), a wrong-vs-right drawing (✗ / ✓) and the stamp "WHY IS IT BUILT LIKE THAT?". Everything visible at
    frame 0. Voice says ONLY the question — nothing more, go straight into the hook.
@@ -37,6 +37,10 @@ Length **65–85 s** (owner wants over a minute). 1080x1920, 30 fps. Scenes, in 
 8. **Viewer question** — ask something people can answer in the comments ("Can you think of something else
    with rounded corners for the same reason? Tell me in the comments."), big "?" + COMMENT BELOW, then
    "NEXT: <next episode's question>" (must match the next topic in TOPICS.md).
+
+## Monetisation first (owner, 2026-12-15)
+The point of the channel is income. Read MONETISATION.md every run: YouTube Partner Program, TikTok Creator
+Rewards and Instagram rules, plus the per-episode checklist. Creative freedom never overrides it.
 
 ## Creative freedom (owner, 2026-12-15)
 The owner trusts your own judgement as much as the analytics: "go as dramatic as you want; change the art style
@@ -72,6 +76,9 @@ Never schedule a video that has not passed this, and write the result in log/rev
    Publish only if hook ≥ 7, accuracy = 10, and no other score < 6. Otherwise fix and re-render (max 2 fix
    rounds; if it still fails, skip the slot rather than post something weak, and log why).
 4. Be honest: "would I stop scrolling for this?" If not, it isn't ready.
+5. Monetisation checklist (MONETISATION.md): length 62–85 s, clearly distinct from the last 3 episodes in
+   structure and visuals, original script with sources, no stock/copyrighted material, AI flags set per
+   platform. Any fail = fix before scheduling.
 
 ## Style (current default)
 Navy #0E2747 blueprint grid (48 px minor, 240 px major), frame border, header "BUILT LIKE THAT" / "DWG No. NNN".
@@ -104,9 +111,9 @@ a respelled copy).
 7. Schedule (Buffer `create_post`, schedulingType automatic, mode customScheduled, dueAt with +00:00/+01:00
    Europe/London offset, at least 30 min in the future):
    - YouTube: metadata.youtube {type "short", title "<Question>? #shorts" (≤100 chars), categoryId "27",
-     madeForKids false, privacy "public"}; text = 2–3 sentence summary + viewer question + "Next episode: …" +
+     madeForKids false, privacy "public", isAiGenerated false}; text = 2–3 sentence summary + viewer question + "Next episode: …" +
      "Sources:" list + "#engineering #howthingswork #shorts" (+1–2 topic tags).
-   - TikTok: metadata.tiktok {title "<Question>?"}; text = 1–2 punchy lines + viewer question + 4–5 hashtags.
+   - TikTok: metadata.tiktok {title "<Question>?", isAiGenerated true}; text = 1–2 punchy lines + viewer question + 4–5 hashtags.
    - Instagram: metadata.instagram {type "reel", shouldShareToFeed true}; text = 2 lines + question + hashtags.
    Slot: the slot chosen in log/schedule.md for today (see "Timing" below). Never post at night/early morning UK.
 8. Delete the mp4 from `videos/`, append to `log/episodes.json` (slug, title, date, slot, Buffer post ids),
