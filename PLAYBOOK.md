@@ -117,8 +117,8 @@ description. Avoid medical treatment instructions, weapons, and anything that co
 
 ## Posting schedule — how many per day and when (decide with data, write down why)
 The owner wants a researched schedule at the times the audience is actually watching, with the reasoning
-recorded. Runs happen 2 times a day (10:23 and 18:23 UK); each run fills one upcoming slot, so the maximum is
-2 posts per day. Whether a day gets 1 or 2 posts is your call from the analytics. Favour the evening windows, where research says Shorts viewers are most active.
+recorded. **One post per day** (the owner's Windsor plan allows one upload a day). The task runs once a day at
+10:23 UK and fills that day's single slot; choosing the slot time is your call from the analytics. Favour the evening windows, where research says Shorts viewers are most active.
 - **Plan file**: `log/schedule.md`. Each daily plan lists: date, number of posts, slot times in UK time and UTC,
   and the reason for each (research finding or our own data). Mark slots ✅ with the video link when filled.
 - **Starting hypothesis (from public studies, Dec 2026)**: Shorts peak in the evening; weekdays 6–9 pm US Eastern
@@ -135,10 +135,10 @@ recorded. Runs happen 2 times a day (10:23 and 18:23 UK); each run fills one upc
      engaged_views`, grouped by date) and `average_view_percentage`, grouped by the slot it was published in
      (morning / afternoon / evening / late, weekday vs weekend, in the audience's time zone).
   3. Spread test slots across different blocks during the first week so there is something to compare.
-- **How many per day**: start at 2 per day (week 1) to collect slot data without flooding a brand-new channel.
-  Each week: if per-video engaged views and average view % held steady or rose, keep 2/day; if per-video
-  results fall when posting twice, drop to 1/day (max 2).
+- **How many per day**: exactly 1 (Windsor limit). To learn the best time, alternate the daily slot between
+  evening windows in week 1 (UK evening ~19:30 vs US evening ~00:30 UK) and compare, then settle on the winner
+  and keep testing nearby times occasionally.
   If per-video results drop clearly, go back down by 1. Always keep quality first.
-- **Limits**: max 2 per day; at least 3 hours between posts; if Windsor/YouTube returns a quota or rate error,
+- **Limits**: max 1 upload per day; if Windsor/YouTube returns a quota or rate error,
   log it and lower the next day's count.
 - Change at most two creative things per episode so the analytics can tell you what worked.
