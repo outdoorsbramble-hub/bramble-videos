@@ -48,7 +48,7 @@
   "length_s": 84.8,
   "structure": "v2: 3D driver's-eye hook + tear at 1.2 s -> crane to aerial -> question + date + place -> 3D galloping deck with cars -> 3D cut-away 25 ft truss plan squashed into 8 ft girders -> 3D aerial Nov 7: wind, cable band slip, bounce->twist -> 2D wind-test diagram: resonance? WRONG, flutter -> low 3D water-level view of the 11:02 collapse + splash -> 3D cut-away 33 ft open truss with wind through grates -> wind tunnel with 3D model -> split 3D callback 1940 vs 1950 -> slogan -> yes/no",
   "hook": "low-poly chase cam behind the real abandoned red car on the twisting road; road tears at 1.2 s, camera follows the car over the edge, splash ~2.3 s, crane up to the wreck",
-  "buffer_asset": "6b218467d3084a4e546e7fb1",
+  "buffer_asset": "6b2193c88208ab65234e1c1a",
   "posts": {
    "youtube": "6b213870b7759daa2b425715",
    "tiktok": "6b213870ca9abb0f9ab8987c",
@@ -64,10 +64,11 @@
   },
   "voice": "am_michael 1.10",
   "comment_question": "yes/no (have you felt a bridge move?)",
-  "version": 4,
+  "version": 5,
   "buffer_asset_v1_replaced": "6b213862b86d25ab738eab80",
-  "style": "LOW-POLY 3D (engine/lowpoly, three.js) — owner pivot 2026-12-15",
+  "style": "LOW-POLY 3D v2 (world kit: sea, hills+700 pines, mountains, clouds, boats, gulls, flags, debris; 1940s car model)",
   "buffer_asset_v2_replaced": "6b2155a60bd0ffefc8a38090",
-  "buffer_asset_v3_replaced": "6b215af5324f66a45a5ee23b"
+  "buffer_asset_v3_replaced": "6b215af5324f66a45a5ee23b",
+  "buffer_asset_v4_replaced": "6b218467d3084a4e546e7fb1"
  }
 ]

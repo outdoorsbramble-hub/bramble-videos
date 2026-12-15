@@ -1,5 +1,7 @@
 // ep03 low-poly (owner pivot 2026-12-15): Why are big bridges so thick? — Tacoma Narrows, 1940.
 import { THREE, v3, clamp, seg, ease, lerp, COL } from '/engine/lowpoly/lib.js';
+import { Sea, Hills, mountains, Clouds, Gulls, Flag, Boats, Debris, car1940, seaHeight } from '/engine/lowpoly/world.js';
+let WD = null;   // world kit objects (v2: finer, animated, busy)
 
 export const CONFIG = {
   order: ['h', 'q', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'], lead: 0.15, tail: 0.4,
@@ -14,7 +16,7 @@ export const SRC = [['h', 2, 'SOURCES: APS News · Wikipedia'], ['q', 2, 'SOURCE
   ['s6', 0, 'SOURCES: WSDOT · APS News'], ['s6', 3, 'SOURCES: Live Science · Wikipedia']];
 
 // ---------- the bridge model (units = feet / 10; 2,800 ft main span = 280; deck width exaggerated for readability) ----------
-const BW = 9, DECK_Y = 19.5, TOP_Y = 44, SEGL = 5, OM = (2 * Math.PI) / 2.6;
+const BW = 9, DECK_Y = 19.5, TOP_Y = 44, SEGL = 2.5, OM = (2 * Math.PI) / 2.6;
 const CUT = [-30, 30];                        // ~600 ft that fell
 const CAR_X = 18;
 let B = null;
@@ -57,12 +59,16 @@ function buildBridge(L, { depth = 8 / 39 * BW, truss = false, color = COL.steel,
       }
       const rail = new THREE.Mesh(new THREE.BoxGeometry(SEGL, 0.6, 0.15), steelM); rail.position.set(0, 0.55, s * (BW / 2 - 0.2)); g.add(rail);
     }
-    if (((x / SEGL) | 0) % 2 === 0) { const ln = new THREE.Mesh(new THREE.BoxGeometry(SEGL * 0.55, 0.06, 0.25), lineM); ln.position.y = 0.28; g.add(ln); }
+    if (((x / SEGL) | 0) % 2 === 0) { const ln = new THREE.Mesh(new THREE.BoxGeometry(SEGL * 0.6, 0.06, 0.25), lineM); ln.position.y = 0.28; g.add(ln); }
+    for (const s of [-1, 1]) { const post = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.9, 0.15), steelM); post.position.set(0, 0.7, s * (BW / 2 - 0.2)); g.add(post); }
+    if (Math.round(x / SEGL) % 8 === 0 && !(x > 22 && x < 75)) for (const s of [-1, 1]) {   // no lamp right beside the hook camera const lp = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 4.2, 6), steelM); lp.position.set(0, 2.3, s * (BW / 2 - 0.4)); g.add(lp);
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 6), L.mat(0xfff0c0, { emissive: 0xffd27a, emissiveIntensity: 0.6 })); lamp.position.set(0, 4.5, s * (BW / 2 - 0.8)); g.add(lamp); }
     g.userData.x = x + SEGL / 2; grp.add(g); segs.push(g);
   }
   // towers
   for (const tx of [-140, 140]) {
-    for (const s of [-1, 1]) { const leg = L.box(2.4, TOP_Y + 4, 2.4, color); leg.position.set(tx, (TOP_Y + 4) / 2 - 2, s * (BW / 2 + 1)); grp.add(leg); }
+    for (const s of [-1, 1]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.5, TOP_Y + 4, 8), L.mat(color)); leg.castShadow = true; leg.position.set(tx, (TOP_Y + 4) / 2 - 2, s * (BW / 2 + 1)); grp.add(leg); }
+    for (const [y0, y1] of [[17, 31], [33, 44]]) for (const d of [-1, 1]) { const br = L.rod(0.35, color, 6); L.setRod(br, v3(tx, y0, d * (BW / 2 + 1)), v3(tx, y1, -d * (BW / 2 + 1))); grp.add(br); }
     for (const yb of [TOP_Y + 1, 33, 15]) { const cb = L.box(1.8, 1.6, BW + 4.4, color); cb.position.set(tx, yb, 0); grp.add(cb); }
     const pier = L.box(8, 6, BW + 8, COL.concrete); pier.position.set(tx, 0.5, 0); grp.add(pier);
   }
@@ -70,25 +76,18 @@ function buildBridge(L, { depth = 8 / 39 * BW, truss = false, color = COL.steel,
   // cables (static) + hangers (follow the deck)
   const cabM = steelM;
   for (const s of [-1, 1]) for (let x = -250; x < 250; x += 5) {
-    const r = L.rod(0.45, color, 5); L.setRod(r, v3(x, ycable(x), s * BW / 2), v3(x + 5, ycable(x + 5), s * BW / 2)); grp.add(r);
+    const r = L.rod(0.45, color, 10); L.setRod(r, v3(x, ycable(x), s * BW / 2), v3(x + 5, ycable(x + 5), s * BW / 2)); grp.add(r);
   }
   const hangers = [];
-  for (const s of [-1, 1]) for (let x = -245; x <= 245; x += 10) {
-    if (Math.abs(Math.abs(x) - 140) < 4) continue;
-    const r = L.rod(0.15, color, 4); grp.add(r); hangers.push({ r, x, s });
+  for (const s of [-1, 1]) for (let x = -247.5; x <= 247.5; x += 5) {
+    if (Math.abs(Math.abs(x) - 140) < 3) continue;
+    const r = L.rod(0.12, color, 6); grp.add(r); hangers.push({ r, x, s });
   }
   return { grp, segs, hangers, depth };
 }
 
-function buildCar(L) {
-  const g = new THREE.Group(); g.matrixAutoUpdate = false;
-  const body = L.box(6.4, 1.5, 3.0, COL.car); body.position.y = 1.3; g.add(body);
-  const cab = L.box(3.6, 1.3, 2.7, COL.carDark); cab.position.set(-0.4, 2.65, 0); g.add(cab);
-  const gl = L.box(3.65, 0.8, 2.75, COL.glass); gl.position.set(-0.4, 2.7, 0); g.add(gl);
-  for (const [wx, wz] of [[-2, -1.5], [2, -1.5], [-2, 1.5], [2, 1.5]]) {
-    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.6, 8), L.mat(COL.tyre)); w.rotation.x = Math.PI / 2; w.position.set(wx, 0.75, wz); w.castShadow = true; g.add(w);
-  }
-  for (const wz of [-1, 1]) { const hl = L.box(0.2, 0.4, 0.6, 0xfff3c4, { emissive: 0xffe08a, emissiveIntensity: 0.8 }); hl.position.set(3.25, 1.4, wz); g.add(hl); }
+function buildCar(L, color = 0xd6372b) {   // 1940s sedan (world kit), faces +x, wheels touch y = 0
+  const g = new THREE.Group(); g.matrixAutoUpdate = false; const c = car1940(color); g.add(c); g.userData.wheels = c.userData.wheels;
   L.scene.add(g); return g;
 }
 
@@ -114,17 +113,29 @@ function updateBridge(br, t, tw, bo, tbr = null, car = null) {
       const e = v3(0, 0, h.s * BW / 2).applyMatrix4(deckMatrix(h.x, th, yo)); window.__L.setRod(h.r, top, e);
     }
   }
-  if (car) {
-    const tt = broken ? tbr : t; const [th, yo] = pose(CAR_X, tt, tw, bo);
-    const sl = clamp(0.2 - 0.55 * Math.sin(th) * clamp(tt / 1.1), -0.62, 0.62) * BW / 2;   // slides toward the low edge
-    let m = deckMatrix(CAR_X, th, yo).multiply(new THREE.Matrix4().makeTranslation(0, 0.25, sl)).multiply(new THREE.Matrix4().makeRotationY(Math.PI + 0.25 * Math.sin(th)));
-    if (broken) {
-      const u = t - tbr; const k = Math.min(2, Math.floor((CAR_X - CUT[0]) / 20));
-      m = chunkMatrix(k, u).multiply(m).multiply(new THREE.Matrix4().makeRotationX(1.6 * u)).multiply(new THREE.Matrix4().makeRotationZ(0.9 * u));
-      m.premultiply(new THREE.Matrix4().makeTranslation(0, -4 * u * u, 0));
-    }
-    car.matrix.copy(m); car.matrixWorldNeedsUpdate = true; car.visible = m.elements[13] > -6;
+  if (car) car.matrix.copy(carMatrix(t, tw, bo, tbr)), car.matrixWorldNeedsUpdate = true, car.visible = car.matrix.elements[13] > -4;
+}
+// The abandoned car (parked, facing away from the hook camera, i.e. toward -x). Before the break it creeps toward the low
+// side as the road tilts (max 1.2 units). After the break: it slides to the low edge on its own slab, pivots DOWN around
+// that edge (outside the slab, so it can never pass through it) and falls with the slab into the water.
+const CAR_HALF_W = 1.6;
+function carMatrix(t, tw, bo, tbr) {
+  const broken = tbr !== null && t >= tbr, tt = broken ? tbr : t;
+  const [th, yo] = pose(CAR_X, tt, tw, bo);
+  const creep = clamp(-1.2 * Math.sin(th) * clamp(tt / 1.0), -1.2, 1.2);
+  const yaw = new THREE.Matrix4().makeRotationY(Math.PI + 0.06 * Math.sin(th));
+  const base = deckMatrix(CAR_X, th, yo).multiply(new THREE.Matrix4().makeTranslation(0, 0.25, creep));
+  if (!broken) return base.multiply(yaw);
+  const u = t - tbr, k = Math.min(2, Math.floor((CAR_X - CUT[0]) / 20)), low = th >= 0 ? -1 : 1;
+  const edge = low * (BW / 2), z = creep + low * 0.5 * 30 * u * u;          // slides with ~30 units/s² toward the low edge
+  const out = low * (z - edge);                                             // how far the car's centre is past the edge
+  let local;
+  if (out < -CAR_HALF_W) local = new THREE.Matrix4().makeTranslation(0, 0.25, z);      // still fully on the slab
+  else {                                                                    // tipping over the edge: pivot at the edge line
+    const roll = low * clamp((out + CAR_HALF_W) * 0.55, 0, 2.2);
+    local = new THREE.Matrix4().makeTranslation(0, 0.25, edge).multiply(new THREE.Matrix4().makeRotationX(roll)).multiply(new THREE.Matrix4().makeTranslation(0, 0, z - edge));
   }
+  return chunkMatrix(k, u).multiply(deckMatrix(CAR_X, th, yo)).multiply(local).multiply(yaw);
 }
 
 // ---------- world ----------
@@ -134,12 +145,24 @@ let S2 = null;
 export function setup(L) {
   window.__L = L;
   L.sky('#4d6a86', '#d2d9d9', 300, 1500); L.lights(v3(-0.45, 1, -0.75), 200);
-  L.sea(2600, 80); L.splashInit(70); L.clouds(12, 240, 1150);
-  L.hills(-560, -250, -380, 380, 70, 3, 140); L.hills(250, 560, -380, 380, 60, 7, 140);
+  WD = {
+    sea: new Sea(L.scene, { size: 1500, segs: 150 }),
+    hillsW: new Hills(L.scene, { x0: -620, x1: -238, z0: -520, z1: 520, height: 75, seed: 3, trees: 700, side: -1 }),
+    hillsE: new Hills(L.scene, { x0: 238, x1: 620, z0: -520, z1: 520, height: 62, seed: 7, trees: 650, side: 1 }),
+    clouds: new Clouds(L.scene, { n: 16, y: 230, radius: 1300 }),
+    gulls: new Gulls(L.scene, { n: 12, centre: v3(-20, 40, -30), radius: 110 }),
+    boats: new Boats(L.scene, [{ x: -150, z: -150, heading: 0.15, speed: 2.2, size: 1.1, color: 0xf1ede3, accent: 0x2f6fb0 },
+      { x: 90, z: 120, heading: Math.PI + 0.3, speed: 1.6, size: 1.0, color: 0xe9e2cf, accent: 0xb8432f },
+      { x: -60, z: -230, heading: 0, speed: 0, size: 1.3, color: 0xf5f2ea, accent: 0x3f8a4f },
+      { x: 200, z: -90, heading: Math.PI * 0.8, speed: 1.2, size: 0.9, color: 0xf1ede3, accent: 0xd6a23a }]),
+    debris: new Debris(L.scene, 90),
+  };
+  mountains(L.scene, { radius: 2300 });
   B = buildBridge(L); B.car = buildCar(L);
+  WD.flags = [new Flag(L.scene, v3(-140, TOP_Y + 2, 0)), new Flag(L.scene, v3(140, TOP_Y + 2, 0))];
   B2 = buildBridge(L, { depth: 33 / 39 * BW, truss: true, color: 0x6d8fa3 }); B2.grp.position.z = 95;
   // traffic for the "Galloping Gertie" scene
-  B.traffic = [0x2f7fd6, 0xf2c14e, 0x3fa34d].map((c) => { const g = buildCar(L); g.children[0].material = L.mat(c); g.children[1].material = L.mat(new THREE.Color(c).multiplyScalar(0.7)); return g; });
+  B.traffic = [0x2f7fd6, 0xf2c14e, 0x3fa34d, 0x7a4fb0, 0xe8e4d8, 0x2b2b2b].map((c) => buildCar(L, c));
   // wind streaks
   const wm = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35 });
   B.wind = []; for (let i = 0; i < 60; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.15, 9), wm); L.scene.add(m); B.wind.push(m); }
@@ -198,10 +221,13 @@ function studioWind(t, on, through = false, d = 3) {   // streaks flowing across
 function show({ bridge = true, b2 = false, car = false, traffic = false, studio = false, girder = false, plan = false, truss = false, tunnel = false, vort = false }) {
   B.grp.visible = bridge; B.segs.forEach((g) => (g.visible = bridge && g.visible)); B2.grp.visible = b2; B.car.visible = car;
   B.traffic.forEach((c) => (c.visible = traffic));
-  S2.grp.visible = studio; (window.__L._clouds || []).forEach((c) => (c.visible = !studio)); S2.road.visible = studio && !tunnel; S2.girders.visible = girder; S2.plan.visible = plan; S2.truss.visible = truss;
+  S2.grp.visible = studio; WD.clouds.visible = !studio; WD.gulls.visible = !studio; WD.flags.forEach((f) => (f.visible = bridge)); S2.road.visible = studio && !tunnel; S2.girders.visible = girder; S2.plan.visible = plan; S2.truss.visible = truss;
   S2.grates.forEach((g) => (g.visible = truss && !tunnel)); S2.tunnel.visible = tunnel; S2.model.grp.visible = tunnel; S2.vort.forEach((v) => (v.visible = vort));
 }
-function world(L, t) { L.seaUpdate(t); L.cloudsUpdate(t); L.splashUpdate(t); }
+function world(L, t, wind = 1) {
+  WD.sea.update(t, undefined, window.__L.camera); WD.hillsW.update(t, wind); WD.hillsE.update(t, wind); WD.clouds.update(t); WD.gulls.update(t, window.__L.camera);
+  WD.boats.update(t); WD.flags.forEach((f) => f.update(t, wind)); WD.debris.update(t);
+}
 function calendar(L, x, y, mon, day, year, a) {
   if (a <= 0) return; const c = L.ctx; c.save(); c.globalAlpha = a; c.translate(x, y); c.rotate(-0.05);
   c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(-100, -95, 200, 200, 16); c.fill();
@@ -234,8 +260,9 @@ export const SCENES = {
   h(L, t, T) {
     // HOOK: behind the red car on the twisting road; the road ahead tears away at 1.2 s, the car goes with it
     const tbr = 1.2;
-    L._splashes = []; for (let k = 0; k < 3; k++) L.splash(CUT[0] + 10 + 20 * k, 0, tbr + fallHit(k), 1.2);
-    L.splash(CAR_X, 0, tbr + fallHit(2) - 0.05, 1.6);
+    WD.debris.reset(); for (let k = 0; k < 3; k++) WD.debris.splash(CUT[0] + 10 + 20 * k, 0, tbr + fallHit(k), 1.1);
+    WD.debris.splash(CAR_X, 5, tbr + fallHit(2), 1.4);
+    WD.debris.burst(v3(CUT[1], DECK_Y, 0), tbr, 35, 16); WD.debris.burst(v3(CUT[0], DECK_Y, 0), tbr, 30, 14);
     show({ car: true }); updateBridge(B, t, 0.72, 0, tbr, B.car); windUpdate(t);
     // camera rides just behind the car, then follows it over the edge, then cranes up to show the gap
     const carP = new THREE.Vector3().setFromMatrixPosition(B.car.matrix);
@@ -257,7 +284,7 @@ export const SCENES = {
   },
 
   q(L, t, T) {   // the wreck, the question, the date
-    show({}); L._splashes = []; updateBridge(B, t + 30, 0.25, 0, -99); windUpdate(t, 0.25);
+    show({}); WD.debris.reset(); updateBridge(B, t + 30, 0.25, 0, -99); windUpdate(t, 0.25);
     L.camPath([[0, v3(125, 48, -62), v3(0, 14, 0), 46], [T, v3(60, 70, -150), v3(-20, 10, 0), 46]], t); world(L, t);
     return (L) => {
       L.text('Why are big bridges', 540, 250, 92, '#ffffff'); L.text('so THICK?', 540, 385, 142, COL.accent);
@@ -267,16 +294,19 @@ export const SCENES = {
     };
   },
   s1(L, t, T) {  // opening day, Galloping Gertie: the road rolls in waves with traffic on it
-    show({ traffic: true }); L._splashes = [];
-    const bo = 0.8 + 1.8 * seg(t, L.P('s1', 2, 0), L.P('s1', 2, 0.5));
+    show({ traffic: true }); WD.debris.reset();
+    const bo = 1.0 + 2.4 * seg(t, L.P('s1', 2, 0), L.P('s1', 2, 0.5));
     updateBridge(B, t, 0, bo); windUpdate(t, 0.2 * seg(t, L.P('s1', 2, 0), L.P('s1', 2, 0.4)));
     B.traffic.forEach((car, i) => {
-      const x = -230 + ((i * 160 + t * 16) % 460); const [th, yo] = pose(x, t, 0, bo); const lane = (i % 2 ? -1 : 1) * BW / 4;
-      const slope = bo * 3 * Math.PI / 280 * Math.cos(3 * Math.PI * (x + 140) / 280) * Math.sin(4.5 * t);
-      car.matrix.copy(deckMatrix(x, th, yo).multiply(new THREE.Matrix4().makeTranslation(0, 0.25, lane)).multiply(new THREE.Matrix4().makeRotationZ(Math.abs(x) < 140 ? slope : 0)).multiply(new THREE.Matrix4().makeRotationY(i % 2 ? Math.PI : 0)));
-      car.matrixWorldNeedsUpdate = true;
+      const dir = i % 2 ? -1 : 1, speed = 14;                                          // dir +1 drives toward +x
+      const x = -230 + (((180 + i * 40 * (dir > 0 ? 1 : 3) + dir * t * speed) % 460) + 460) % 460; const [th, yo] = pose(x, t, 0, bo);
+      const lane = dir * BW / 4;                                                        // right-hand traffic: +x traffic on +z side
+      const slope = Math.abs(x) < 140 ? bo * 3 * Math.PI / 280 * Math.cos(3 * Math.PI * (x + 140) / 280) * Math.sin(4.5 * t) : 0;
+      car.matrix.copy(deckMatrix(x, th, yo).multiply(new THREE.Matrix4().makeTranslation(0, 0.25, lane)).multiply(new THREE.Matrix4().makeRotationZ(slope)).multiply(new THREE.Matrix4().makeRotationY(dir > 0 ? 0 : Math.PI)));
+      car.matrixWorldNeedsUpdate = true; car.userData.wheels.forEach((w) => (w.rotation.z = -t * speed / 0.62));   // wheels roll forward
     });
-    L.camPath([[0, v3(-60, 17, -58), v3(-45, 20, 0), 50], [T, v3(-15, 17, -58), v3(0, 20, 0), 50]], t); world(L, t);
+    const lead = -50 + t * 14;   // chase the blue car (traffic 0, driving toward +x) along the rolling deck
+    L.look(v3(lead - 22, 31, 2.25), v3(lead + 28, 18.5, 1.5), 54); world(L, t);   // in the blue car's lane, above the lamps
     return (L) => {
       calendar(L, 210, 380, 'JUL', '1', '1940', seg(t, 0, 0.3)); L.stamp('OPEN!', 560, 380, '#5fe08a', seg(t, L.P('s1', 0, 0.5), L.P('s1', 0, 0.7)), 64);
       const gg = seg(t, L.P('s1', 1, 0.5), L.P('s1', 1, 0.8)); L.text('GALLOPING GERTIE', 540, 600, 84, COL.accent, gg);
@@ -301,7 +331,7 @@ export const SCENES = {
     };
   },
   s3(L, t, T) {  // 7 Nov: wind, the cable band slips, bounce turns into twist
-    show({}); L._splashes = [];
+    show({}); WD.debris.reset();
     const tsl = L.P('s3', 4, 0.55); const tw = 0.7 * seg(t, tsl, tsl + 1.4), bo = 1.8 * (1 - seg(t, tsl, tsl + 0.9));
     const wv = seg(t, L.P('s3', 1, 0), L.P('s3', 1, 0.4));
     updateBridge(B, t, tw, bo); windUpdate(t, 0.15 + 0.4 * wv, 60 + 60 * wv);
@@ -346,10 +376,11 @@ export const SCENES = {
   },
   s5(L, t, T) {  // 11:02 — the centre falls; the car goes too; no people died
     const tbr = L.P('s5', 1, 0.05);
-    show({ car: true }); L._splashes = []; for (let k = 0; k < 3; k++) L.splash(CUT[0] + 10 + 20 * k, 0, tbr + fallHit(k), 1.5);
-    L.splash(CAR_X, 0, tbr + fallHit(2) - 0.05, 1.8);
+    show({ car: true }); WD.debris.reset(); for (let k = 0; k < 3; k++) WD.debris.splash(CUT[0] + 10 + 20 * k, 0, tbr + 20 + fallHit(k), 1.4);
+    WD.debris.splash(CAR_X, 5, tbr + 20 + fallHit(2), 1.5);
+    WD.debris.burst(v3(CUT[1], DECK_Y, 0), tbr + 20, 35, 16); WD.debris.burst(v3(CUT[0], DECK_Y, 0), tbr + 20, 30, 14);
     updateBridge(B, t + 20, t < tbr ? 0.7 : 0.7 * (1 - seg(t, tbr, tbr + 3)), 0, tbr + 20, B.car); windUpdate(t, 0.3);
-    L.camPath([[0, v3(-60, 6, -95), v3(5, 22, 0), 46], [T, v3(-48, 4, -88), v3(5, 15, 0), 46]], t); world(L, t + 20);
+    L.camPath([[0, v3(-55, 7, -62), v3(8, 19, 0), 50], [T, v3(-46, 5, -58), v3(8, 13, 0), 50]], t); world(L, t + 20);
     return (L) => {
       clock(L, 860, 370, 95, 11 + 2 / 60, null, 1); L.stamp('11:02 AM', 300, 370, '#ff8a3d', seg(t, 0.05, 0.25), 70);
       dimLine(L, v3(CUT[0], DECK_Y + 8, -BW / 2), v3(CUT[1], DECK_Y + 8, -BW / 2), '≈600 FT', COL.accent, seg(t, tbr + 0.6, tbr + 0.9));
@@ -379,7 +410,7 @@ export const SCENES = {
     return (L) => { L.tag('SCALE MODEL', 540, 1100, 36, COL.cyan, seg(t, tt0 + 0.3, tt0 + 0.6)); L.stamp('WIND TUNNEL TEST', 540, 380, '#ff8a3d', seg(t, tt0 + 0.1, tt0 + 0.35), 60); L.stamp('REQUIRED', 540, 1220, '#6fd3ff', seg(t, L.P('s6', 3, 0.5), L.P('s6', 3, 0.8)), 70); };
   },
   s7(L, t, T) {  // callback: same wind, 1940 deck twists, 1950 deck holds
-    show({ b2: true }); L._splashes = [];
+    show({ b2: true }); WD.debris.reset();
     updateBridge(B, t, 0.7, 0); updateBridge(B2, t, 0.0, 0); windUpdate(t, 0.35, 90);
     L.camPath([[0, v3(-235, 95, -55), v3(0, 10, 48), 40], [T, v3(-215, 88, -75), v3(0, 10, 48), 40]], t); world(L, t);
     return (L) => {
@@ -393,7 +424,8 @@ export const SCENES = {
   },
   s8(L, t, T) {  // question + next
     show({ bridge: false, b2: true }); updateBridge(B2, t, 0, 0.5); windUpdate(t, 0);
-    const a = 0.6 + t * 0.08; L.look(v3(-20 + 190 * Math.sin(a), 55, 95 - 190 * Math.cos(a)), v3(0, 16, 95), 48); world(L, t);
+    // arc stays clear of the towers (old orbit flew past the east tower's flag)
+    const a = 0.2 + t * 0.05; L.look(v3(-20 + 190 * Math.sin(a), 55, 95 - 190 * Math.cos(a)), v3(0, 16, 95), 48); world(L, t);
     return (L) => {
       L.stamp('BUILT LIKE THAT', 540, 300, '#ff8a3d', seg(t, 0, 0.4), 60);
       L.text('?', 540, 980 + 10 * Math.sin(t * 3), 280, COL.accent, seg(t, 0.1, 0.5));

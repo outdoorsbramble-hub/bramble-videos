@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '../..');                     // built-like-that/
 const FONTS = path.join(os.homedir(), '.fonts');
 const args = process.argv.slice(2); const ep = args[0], mode = args[1];
-let scale = 0.75; const rest = [];
+let scale = 1.0; const rest = [];
 for (let i = 2; i < args.length; i++) { if (args[i] === '--scale') scale = parseFloat(args[++i]); else rest.push(args[i]); }
 const TYPES = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.ttf': 'font/ttf' };
 const srv = http.createServer((req, res) => {

@@ -92,7 +92,7 @@ Reference: `episodes/ep02-manhole-covers/v1/render.py` (the v1 look). From ep04 
 Owner: "I don't think you're able to make a captivating hook with this animation theme. Pivot to a low-poly 3D art style —
 more free rein to make a proper animation. We don't have to stick to the blueprint thing. Views aren't going crazy."
 - Engine: `engine/lowpoly/` — three.js rendered in headless Chromium (SwiftShader WebGL) by `node render.js <episode>/lowpoly
-  video|stills [keys | key:t ...]` (~160 ms/frame, so an 85 s video renders in ~7 min). `lib.js` = Engine: sky + fog,
+  video|stills [keys | key:t ...]` (~300 ms/frame at full res + world kit; ~8 min per 85 s video on 2 processes). `lib.js` = Engine: sky + fog,
   faceted animated sea, low-poly hills with pine trees, clouds, sun with soft shadows, splash particles, rods, camera paths,
   2D overlay (big white/orange title with dark outline, TikTok-style captions with yellow key words, tags, stamps, arrows,
   source tags). Episode = `episodes/<ep>/lowpoly/scene.js` exporting CONFIG, setup(L), SCENES, SRC (see ep03).
@@ -105,6 +105,19 @@ more free rein to make a proper animation. We don't have to stick to the bluepri
 - STANDING RULE (owner): while analysing the videos and analytics, I may completely change the animation style, voice,
   structure or anything else whenever the data or my own honest review says it isn't working — learn from every video.
   Change on purpose, log why in reviews.md, and check the change against later numbers.
+
+## Owner feedback 2026-12-15 night (after low-poly v1) — QUALITY BAR. Overrides anything looser above.
+Owner caught a car driving backwards and the falling car clipping through the road: "you shouldn't even be creating the video
+with these simple mistakes … put proper effort in … smaller polys, smoother … more going on … it's unpleasing to watch."
+- MOTION CHECK is now mandatory before ANY full render is scheduled: render stills every 0.1 s through every moving action
+  (falls, crashes, vehicles) and run `python3 engine/gate.py dense final.mp4 <out>` (every 0.5 s of the whole video) and
+  LOOK at every sheet. Fail on: vehicles moving the wrong way for where they face, anything passing through anything,
+  objects flying past the lens, black/unlit or empty frames, floating props left over from another scene.
+- Physics rules: vehicles drive the way they face, on the correct side, wheels turning; anything falling off a surface pivots
+  around that surface's edge and falls clear of it (never through it); debris small and many.
+- Visual density (engine/lowpoly/world.js kit): fine-faceted choppy sea with crest foam, height-coloured hills with hundreds
+  of swaying pines, distant snowy mountains, drifting clouds, boats with wakes, gull flocks, flags, lamps/railings, debris
+  and spray. Every shot needs background life plus a moving hero object. 3D renders at full resolution (scale 1.0).
 
 ## The hook is everything (owner priority)
 The first 3 seconds must make a viewer think "wait — WHY?". Pick topics and framings with a genuinely dramatic,

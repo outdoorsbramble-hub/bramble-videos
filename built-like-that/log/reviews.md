@@ -175,3 +175,20 @@ car over the edge 1.5–2.2 s, splash 2.3 s; no dead stretch; text clear of capt
 ending 7, accuracy 10 → PASS. Bugs fixed in build: stamp() argument order (no stamps were drawing), splash rings too big,
 cloud blobs floating through the studio shots, camera framings. Weak spots: the Galloping Gertie and wind-tunnel shots are
 wide and a bit small; the end-on flutter shot is plain. Render: ~160 ms/frame (≈7 min per episode on 2 processes).
+
+## ep03 v5 — owner caught real bugs in the low-poly v1 (2026-12-15 ~19:00). Honest post-mortem.
+Bugs he saw: (1) opening-day traffic — half the cars faced backwards but moved forwards; (2) the hook car passed through its
+own slab of road as it fell. Both slipped through because my gate sampled every 3 s and motion bugs live between samples.
+Also fair: big chunky polys, flat-looking water, "nothing going on". Fixes:
+- Car physics rewritten: parked car creeps toward the low side; after the break it slides to the low edge, pivots DOWN around
+  that edge (outside the slab) and falls with it. Traffic drives the way it faces, right-hand lanes, wheels rolling.
+- New engine/lowpoly/world.js kit: choppy fine-faceted sea (150×150 segments, vertex-coloured troughs/crests), shoreline
+  hills with sand→grass→forest→rock colouring and ~1,350 instanced swaying pines, snowy mountain ring, drifting clouds,
+  4 boats with wakes, gull flocks, flags on the towers, lamps and railing posts, debris bursts + spray. 1940s sedan model
+  (extruded rounded body, glass greenhouse, chrome, hubcaps). 3D at full resolution.
+- Found and fixed during the new dense check: a flag on the tower flashing past the lens (s8 orbit), gulls flying through the
+  lens (now hidden within 45 units), big pale foam facets near the lens (foam fades in only >120 units away), s8 sea black
+  because a comment had swallowed the world() call, lamp posts in the chase-cam's path (camera moved into the car's lane).
+- New gate step `gate.py dense` (every 0.5 s of the whole video) + 0.1 s stills through every action. Made mandatory in PLAYBOOK.
+Gate v5: hook 9, clarity 8, visuals 8, pacing 8, ending 7, accuracy 10 → PASS. Swapped into the three Wed 12:30 posts.
+Lesson: render cost is wasted if QA is coarse — check motion densely BEFORE the full render, not after the owner sees it.

@@ -2,6 +2,10 @@
   python3 gate.py video final.mp4 outdir   -> frames every 0.5 s for the first 5 s, then every 3 s, tiled into
                                              labelled contact sheets (outdir/sheet_N.png, 5x2 tiles each)
   python3 gate.py stills stills_dir outdir -> tiles every PNG in stills_dir (key frames before the full render)
+  python3 gate.py dense final.mp4 outdir   -> EVERY 0.5 s of the whole video, 48 small tiles per sheet: the motion check
+                                             (cars driving the wrong way, things clipping through each other, objects
+                                             flying past the lens, black/unlit frames). Added after ep03 low-poly v1 shipped
+                                             with a backwards car and a car clipping through the road.
 Each tile shows the timestamp/file name and faint guides for the Shorts UI danger zones (y > 1500 and x > 1000
 on a 1080x1920 frame) so clipped text or captions under the UI are easy to spot. Needs ffmpeg + Pillow."""
 import sys, os, glob, subprocess, json
@@ -37,6 +41,20 @@ def video_times(path):
 if __name__ == "__main__":
     mode, src, outdir = sys.argv[1], sys.argv[2], sys.argv[3]
     tiles = []
+    if mode == "dense":
+        tmp = os.path.join(outdir, "_d"); os.makedirs(tmp, exist_ok=True)
+        dur = float(json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", src]))["format"]["duration"])
+        fs = []
+        for i in range(int(dur / 0.5) + 1):
+            t = i * 0.5; f = f"{tmp}/{t:07.1f}.png"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", src, "-frames:v", "1", "-vf", "scale=216:384", f], check=True); fs.append((f, t))
+        for n in range(0, len(fs), 48):
+            sh = Image.new("RGB", (216 * 8, 384 * 6), (20, 20, 20))
+            for i, (f, t) in enumerate(fs[n:n + 48]):
+                im = Image.open(f).convert("RGB"); d = ImageDraw.Draw(im); d.rectangle([0, 0, 50, 14], fill=(0, 0, 0)); d.text((2, 2), f"{t:.1f}", fill=(255, 255, 0))
+                sh.paste(im, ((i % 8) * 216, (i // 8) * 384))
+            p_ = f"{outdir}/dense_{n // 48 + 1}.png"; sh.save(p_); print(p_)
+        sys.exit(0)
     if mode == "video":
         tmp = os.path.join(outdir, "_f"); os.makedirs(tmp, exist_ok=True)
         for t in video_times(src):
