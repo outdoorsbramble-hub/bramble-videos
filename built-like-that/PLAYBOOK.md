@@ -65,11 +65,23 @@ When you change a default, update this playbook so the next run builds on it.
 2. **Enthusiastic narrator.** Voice default is now `am_fenrir` speed 1.12 (Kokoro; highest pitch variation of the US
    voices tested 2026-12-15; am_michael was flat). Write like an excited friend: short punchy lines, "!" where it
    earns it, direct address ("Look at this!", "Watch what happens."), one "wait, what?" turn per episode. No lecturing.
-3. **More animation.** Nothing static, ever: engine v3 applies a slow push-in + drift to every scene and a punch-zoom,
+3. **More animation.** (SUPERSEDED after ep03 — see the next section: v1 style, no shake/flash.) Nothing static, ever: engine v3 applies a slow push-in + drift to every scene and a punch-zoom,
    shake and flash on every impact (`KICKS` in render.py); use `burst()` debris on failures. Every scene needs a moving
    main object, not just fading labels. Aim for a new visual event at least every 1.5 s.
 4. **Sources on screen.** While a fact is spoken, show a source tag bottom-left (`SRC` in render.py, y≈1530, short
    publisher names, e.g. "SOURCES: Science News · Wikipedia"). Full links stay in the YouTube description.
+
+## Owner feedback 2026-12-15 (after ep03) — STYLE = ep02 v1, with a better hook. Overrides point 3 above.
+Owner: "I actually preferred the style of the first manhole video, all it needed was a better hook at the start."
+Reference: `episodes/ep02-manhole-covers/v1/render.py` (the v1 look). From ep04 on:
+- Look and pacing of ep02 v1: clean blueprint line drawings that explain (plan views, sections, labelled "TEST 01 FAIL /
+  TEST 02 PASS"-style diagrams), one clear idea per scene, labels drawn in as each line is spoken, calm steady framing.
+- Drop the engine-v3 extras that v1 didn't have: NO screen shake, NO white flash, NO punch-zoom (set KICKS strength 0 or
+  remove; keep at most a very slow push-in) and no debris storms. Impacts are shown by the drawing itself + a sound.
+- KEEP from the later feedback: the hook (the exact failure the design prevents, moving from frame 0, landing by 1.5 s,
+  called back at the payoff), on-screen source tags, phrase-timed captions, sound effects on real events, ≥62 s.
+- Voice: owner is choosing from 12 samples sent 2026-12-15 (am_fenrir stays until he picks; log his choice here).
+- ep03 (bridges, already scheduled for Wed 12:30) was made in the v3 style before this feedback.
 
 ## The hook is everything (owner priority)
 The first 3 seconds must make a viewer think "wait — WHY?". Pick topics and framings with a genuinely dramatic,

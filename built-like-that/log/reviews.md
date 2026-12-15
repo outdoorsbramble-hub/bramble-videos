@@ -114,3 +114,11 @@ wind(), section(), clock(), calendar(), splash(), dim_v() helpers). Expected: hi
 sound) and more comments (one-word answer). Check at 48 h vs ep01/ep02.
 Engine improvement: engine/gate.py — one command makes the quality-gate contact sheets (0.5 s to 5 s, then 3 s) with
 Shorts-UI danger lines drawn on every tile, from either the final mp4 or the key-frame stills. Saves a manual step every run.
+
+## Owner feedback 2026-12-15 ~13:10 (after ep03 was scheduled)
+- "I actually preferred the style of the first manhole video, all it needed was a better hook at the start." → PLAYBOOK
+  default changed: ep02 v1 look (clean, diagram-led, steady framing, no shake/flash/punch-zoom) + the crash-first hook,
+  source tags and captions kept. Applies from ep04. My read: fair — the v3 shake/flash adds noise more than clarity, and the
+  v1 lab-test diagrams were the clearest explanation we've made. Check ep04+ retention against ep02 v2/ep03.
+- Owner asked for other voice options → 12 Kokoro samples sent (same ep03 lines): am_fenrir (current), am_puck, am_michael,
+  am_eric, am_onyx, bm_fable, bm_george, bm_lewis, af_heart, af_bella, bf_emma, bf_isabella. Waiting for his pick.
