@@ -121,7 +121,12 @@ twice a day (09:41 and 12:41 UK); each run makes ONE episode for the earliest op
 Testing inside the owner's plan: evening slot rotates 17:00 / 19:00 / 21:00 day by day for three weeks
 (≥5 episodes each), then lock in the winner. Lunch stays 12:30 for three weeks, then test 12:00 vs 13:00.
 Compare views after 48 h and average view % per slot on the same platform. Never more than 2 posts a day.
-Write every change + reason in log/schedule.md.
+Frequency is also yours to analyse (owner, 2026-12-15): start at 2/day, then judge from the data whether
+posting more or less helps. Every few days, compare per-post views at 48 h and retention for days with 2 posts
+vs earlier days, and check whether the lunch post is eating into the evening post's views (or vice versa). If
+2/day lowers per-post performance, or quality drops, go to 1/day; if both posts hold up well for 2+ weeks, you
+may keep 2/day (the task runs twice a day, so 2 is the ceiling). Same for times: drop a slot that keeps
+under-performing, try a new one. Write every change + reason in log/schedule.md.
 
 ## Hard rules
 One episode per run, max two posts per day, ≥4 h apart. Account 203257 only. Accurate, sourced facts; when unsure, leave it out.
