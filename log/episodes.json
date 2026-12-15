@@ -8,9 +8,53 @@
     "url": "https://www.youtube.com/watch?v=26pJnFRGImY",
     "date": "2026-12-14",
     "length_s": 66,
-    "facts": ["fresh snow 90-95% trapped air", "at least ~5 ft of snow", "walls/roof 1 ft thick", "door low: cold sink", "air vent for CO2", "~0C inside at -40 outside", "mark the roof"],
-    "sources": ["https://en.wikipedia.org/wiki/Snow_cave", "https://www.post-journal.com/life/nature/2015/03/climb-under-a-blanket-of-snow-to-keep-warm/", "https://thenextsummit.org/how-to-dig-a-snow-cave/", "https://www.gi.alaska.edu/alaska-science-forum/staying-warm-cool-school"],
+    "facts": [
+      "fresh snow 90-95% trapped air",
+      "at least ~5 ft of snow",
+      "walls/roof 1 ft thick",
+      "door low: cold sink",
+      "air vent for CO2",
+      "~0C inside at -40 outside",
+      "mark the roof"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Snow_cave",
+      "https://www.post-journal.com/life/nature/2015/03/climb-under-a-blanket-of-snow-to-keep-warm/",
+      "https://thenextsummit.org/how-to-dig-a-snow-cave/",
+      "https://www.gi.alaska.edu/alaska-science-forum/staying-warm-cool-school"
+    ],
     "experiment": "baseline episode; included a moose (Gerald) — owner has since dropped the moose",
-    "notes": "Custom thumbnail refused: channel not verified."
+    "notes": "Custom thumbnail refused: channel not verified.",
+    "format": "facts → goes wrong → fix"
+  },
+  {
+    "number": 2,
+    "slug": "ep02-thin-ice",
+    "title": "Biscuit Refused to Cross the Ice… He Was Right 🧊 #shorts",
+    "topic": "Ice safety on a frozen lake",
+    "format": "facts → goes wrong → fix (flash-forward cold open; Biscuit spots the mistake)",
+    "video_id": "I5p16W3qyp4",
+    "url": "https://www.youtube.com/watch?v=I5p16W3qyp4",
+    "date": "2026-12-15",
+    "publish_at": "2026-12-15T19:30:00Z",
+    "slot": "A: UK evening 19:30 / US lunchtime (Tue)",
+    "length_s": 59.8,
+    "facts": [
+      "no such thing as 100% safe ice",
+      "4 in new clear ice to walk; 5-7 in snowmobile",
+      "white ice ~half as strong: double guidelines",
+      "ice can be 2 ft thick in one place and 1 in a few yards away",
+      "flowing water (streams, bridges, culverts) unsafe",
+      "leash dogs near ice; if a pet falls through call for help, don't go in"
+    ],
+    "sources": [
+      "https://www.dnr.state.mn.us/safety/ice/",
+      "https://dnr.state.mn.us/safety/ice/thickness.html",
+      "https://dnr.state.mn.us/safety/ice/ice-formations-conditions.html",
+      "https://edmonton.ca/activities_parks_recreation/parks_rivervalley/dog-ice-safety",
+      "https://www.foxweather.com/learn/7-tips-for-ice-safety"
+    ],
+    "experiment": "1) 2-line question title over a moving cold open (cracks in first second) + flash-forward/REWIND structure; 2) Biscuit is the one who spots the danger",
+    "notes": "Custom thumbnail refused again: channel not verified. New location: frozen lake set."
   }
 ]

@@ -7,7 +7,7 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Water from snow — Bramble eats snow and gets colder — melt it in a pot, start with a splash of water
 - Cotton in the cold — sweaty cotton layer makes Bramble freeze — layering, wool/synthetics, vent before you sweat
 - Quinzhee (snow-pile hut) — hollows it out too soon, it slumps — wait for the snow to settle/harden (sinter)
-- Ice safety on a frozen lake — Biscuit hears cracking — check thickness, stay off grey/slushy ice, ice picks
+- ✅ ep02 Ice safety on a frozen lake — checked once at the shore, Biscuit refuses near a stream inlet — check often, avoid inlets, white ice = double
 - Whiteout / getting lost — Bramble wanders off the trail — STOP: stay put, mark the route, use landmarks
 - Tracking animals in snow — misreads which way the tracks go — read toe direction and gait
 - Tarp shelter in wind — tarp pitched facing the wind flaps all night — low end into the wind, taut ridgeline
@@ -15,3 +15,5 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Sleeping warm — sleeps straight on the snow — insulated pad underneath matters more than the bag on top
 - Bowline knot — knot slips on the bear-hang/tarp — tie a bowline (rabbit out of the hole)
 - Fire starting with a ferro rod — wet tinder fails — birch bark / feather sticks, tinder bundle
+- Pressure ridges on lake ice (MN DNR: 'always dangerous') — Bramble climbs one for the view — go around them
+- Myth vs fact: 'rub frostbite with snow' — explain why not, without treatment instructions beyond 'get medical help'

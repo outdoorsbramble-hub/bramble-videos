@@ -108,7 +108,12 @@ description. Avoid medical treatment instructions, weapons, and anything that co
   `dog` (Biscuit, `makeDog()`; `dogWalk`, `dogReset`, `.head/.tail/.legs`), `lensMat.opacity` = glasses fog.
   Interior set `inner` (dome, `inMan`, `inDog`, candle), diorama cut-away `dio` (`dioMan`, `dioDog`).
   `moose`/`peekHead` exist but are retired — don't use.
-- Moods: `mood('day'|'dusk'|'night'|'dawn'|'studio'|'cave', focus)`. Camera: `look(pos, target, fov)`, `shake`.
+- Frozen-lake set `lake` (ep02): ice ellipse `LK`, `lakeH(x,z)` shore height, stream `INLET`/`STREAM_DIR`,
+  `updateWater(t)` (flow + ripples), `showCracks(x,z,r)`, `auger`, `drillHole`, `setLeash(person, dog, sag)`,
+  `fire`/`flames` campfire, `mugO` (mug in Bramble's hand), `slabClear/slabWhite/water` for studio comparisons.
+  Face rig runs every frame: `faceAnim` (blinks; mouth/brows move during VO keys starting `b_`), `dogBlink`.
+  Bramble's own lines: put them in `VO` as `b_*` keys — captions turn orange and his mouth animates automatically.
+- Moods: `mood('day'|'dusk'|'night'|'dawn'|'studio'|'cave'|'overcast'|'golden', focus)`. Camera: `look(pos, target, fov)`, `shake`.
 - Each frame: `hideAll()` then `S[scene](u, t)` (u = seconds into scene, t = global), then `OV[scene](u)`,
   captions from `VO` automatically (`HIL` words in yellow), white flash at scene starts.
 - Overlay helpers: `txt(text,x,y,size,fill,opts)`, `chip(text,x,y,size,bg,fg,{scale,rot})`, `pop(dt)`, `proj(vec3)`.

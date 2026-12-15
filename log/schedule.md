@@ -15,7 +15,7 @@ Each run fills the earliest open slot ≥ 2 h away. Times in UK (UTC in brackets
 
 ## Plan
 One post per day (Windsor plan limit, owner 2026-12-15). Week 1 alternates the evening slot to find the best one:
-- Tue 2026-12-15 — 19:30 UK (19:30Z): UK evening + US lunchtime/afternoon. ⏳ ep02 thin ice (scheduled)
+- Tue 2026-12-15 — 19:30 UK (19:30Z): UK evening + US lunchtime/afternoon. ✅ ep02 thin ice https://www.youtube.com/watch?v=I5p16W3qyp4 (private, publish_at 19:30Z)
 - Wed 2026-12-16 — 00:30 UK Thu (00:30Z): US evening prime time (7:30 pm ET), weekday Shorts peak.
 - Thu 2026-12-17 — 19:30 UK.  Fri 2026-12-18 — 00:30 UK Sat (Friday US evening, often the strongest window).
 - Sat/Sun — 19:00 UK (2 pm ET, inside the weekend 12–6 pm ET window).
