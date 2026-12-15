@@ -21,7 +21,7 @@ Each episode answers one "why is X shaped/built like that?" question with real h
 Audience goal: monetisation via YouTube Partner Program, so every episode must be original, educational,
 clearly different from the last, with a real narrative (YouTube's inauthentic-content rules).
 
-## Episode format (owner-approved, keep it)
+## Episode format (current default)
 Length **65–85 s** (owner wants over a minute). 1080x1920, 30 fps. Scenes, in order:
 1. **Title card (2–3 s)** — first frame IS the thumbnail: big question ("Why are plane windows round?", key word
    orange), a wrong-vs-right drawing (✗ / ✓) and the stamp "WHY IS IT BUILT LIKE THAT?". Everything visible at
@@ -37,6 +37,19 @@ Length **65–85 s** (owner wants over a minute). 1080x1920, 30 fps. Scenes, in 
 8. **Viewer question** — ask something people can answer in the comments ("Can you think of something else
    with rounded corners for the same reason? Tell me in the comments."), big "?" + COMMENT BELOW, then
    "NEXT: <next episode's question>" (must match the next topic in TOPICS.md).
+
+## Creative freedom (owner, 2026-12-15)
+The owner trusts your own judgement as much as the analytics: "go as dramatic as you want; change the art style
+or the voice; whatever you feel you need to do, do it." So the format, style and voice below are the current
+DEFAULTS, not fixed rules. Change anything that would make the channel better (art style, colour, voice,
+pacing, length, structure, music, captions), but:
+- change on purpose: say what you changed, why, and what result you expect in log/reviews.md, then check it
+  against the numbers on later episodes; keep what works, revert what doesn't;
+- prefer one or two big changes at a time so you can tell what made the difference;
+- keep the channel recognisable (name, "built like that" slogan, a consistent look across a run of episodes)
+  unless you decide a full rebrand is worth it, and log that decision;
+- the hard rules (accuracy, respect, no copyrighted material, slots, Buffer channels) never change.
+When you change a default, update this playbook so the next run builds on it.
 
 ## The hook is everything (owner priority)
 The first 3 seconds must make a viewer think "wait — WHY?". Pick topics and framings with a genuinely dramatic,
@@ -60,7 +73,7 @@ Never schedule a video that has not passed this, and write the result in log/rev
    rounds; if it still fails, skip the slot rather than post something weak, and log why).
 4. Be honest: "would I stop scrolling for this?" If not, it isn't ready.
 
-## Style (fixed brand)
+## Style (current default)
 Navy #0E2747 blueprint grid (48 px minor, 240 px major), frame border, header "BUILT LIKE THAT" / "DWG No. NNN".
 Ink #EAF2FF, dim #9CC4FF, orange #FF8A3D (danger/stress/emphasis), cyan #6FD3FF (correct/flow).
 Fonts: Space Grotesk (titles, captions), JetBrains Mono (labels). Line drawings revealed by stroke, glows on
