@@ -2,258 +2,250 @@
  "h": [
   [
    0.0,
-   1.324,
-   "Why are big bridges so thick?"
+   1.004,
+   "Look at this road!"
   ],
   [
-   1.624,
-   2.422,
-   "Because of this."
+   1.304,
+   2.72,
+   "It's twisting like a ribbon."
   ],
   [
-   2.723,
-   3.562,
+   3.02,
+   4.988,
+   "This bridge is only four months old,"
+  ],
+  [
+   5.148,
+   6.677,
+   "and it's tearing itself apart!"
+  ]
+ ],
+ "q": [
+  [
+   0.0,
+   1.894,
+   "So why are big bridges so thick?"
+  ],
+  [
+   2.194,
+   3.254,
+   "Because of this day:"
+  ],
+  [
+   3.474,
+   4.516,
    "November 7,"
   ],
   [
-   3.722,
-   4.571,
+   4.676,
+   5.664,
    "1940."
-  ],
-  [
-   4.871,
-   5.808,
-   "A brand new bridge,"
-  ],
-  [
-   5.968,
-   7.063,
-   "twisting itself apart!"
   ]
  ],
  "s1": [
   [
    0.0,
-   1.784,
+   2.039,
    "It opened in July 1940."
   ],
   [
-   2.084,
-   3.794,
+   2.339,
+   4.344,
    "Workers nicknamed it Galloping Gertie,"
   ],
   [
-   3.954,
-   5.451,
+   4.504,
+   6.389,
    "because the road bounced in the wind!"
   ]
  ],
  "s2": [
   [
    0.0,
-   1.116,
+   1.429,
    "Look how thin that deck is!"
   ],
   [
-   1.416,
-   3.671,
+   1.729,
+   4.32,
    "The first plan had trusses 25 feet deep."
   ],
   [
-   3.971,
-   4.822,
-   "The bridge they built?"
+   4.62,
+   6.282,
+   "They built solid steel girders,"
   ],
   [
-   5.122,
-   6.25,
-   "Solid steel girders,"
-  ],
-  [
-   6.41,
-   7.403,
+   6.442,
+   7.708,
    "just 8 feet deep."
   ]
  ],
  "s3": [
   [
    0.0,
-   0.415,
-   "Then,"
+   0.695,
+   "That morning:"
   ],
   [
-   0.575,
-   1.439,
-   "November 7th."
+   0.915,
+   1.425,
+   "wind,"
   ],
   [
-   1.739,
-   2.289,
-   "Wind:"
-  ],
-  [
-   2.509,
-   3.734,
+   1.585,
+   3.095,
    "about 40 miles an hour."
   ],
   [
-   4.034,
-   4.906,
-   "Not even a storm!"
+   3.395,
+   4.469,
+   "Just after 10,"
   ],
   [
-   5.206,
-   6.408,
-   "Just after 10 in the morning,"
-  ],
-  [
-   6.568,
-   8.027,
+   4.629,
+   6.368,
    "a cable band in the middle slipped,"
   ],
   [
-   8.187,
-   9.692,
-   "and the bouncing turned into twisting!"
+   6.528,
+   8.255,
+   "and the bouncing turned into twisting."
   ],
   [
-   9.992,
-   10.704,
+   8.555,
+   9.399,
    "One side up,"
   ],
   [
-   10.864,
-   11.811,
+   9.559,
+   10.726,
    "the other side down!"
   ]
  ],
  "s4": [
   [
    0.0,
-   0.432,
-   "Wait."
-  ],
-  [
-   0.732,
-   2.503,
+   2.006,
    "Lots of textbooks call this resonance."
   ],
   [
-   2.803,
-   3.239,
+   2.306,
+   2.807,
    "Wrong!"
   ],
   [
-   3.539,
-   4.235,
+   3.107,
+   3.889,
    "It was flutter."
   ],
   [
-   4.535,
-   5.691,
-   "Each twist caught the wind,"
+   4.189,
+   5.63,
+   "Each twist caught more wind,"
   ],
   [
-   5.851,
-   7.724,
-   "and the wind shoved the twist even harder."
+   5.79,
+   7.363,
+   "and twisted even harder."
   ],
   [
-   8.024,
-   9.293,
+   7.663,
+   9.215,
    "The bridge was feeding itself!"
   ]
  ],
  "s5": [
   [
    0.0,
-   1.238,
+   1.592,
    "Just after 11 o'clock,"
   ],
   [
-   1.398,
-   3.57,
+   1.752,
+   4.193,
    "600 feet of road fell into the water."
   ],
   [
-   3.87,
-   4.864,
+   4.493,
+   5.563,
    "No people died."
   ]
  ],
  "s6": [
   [
    0.0,
-   3.265,
+   3.511,
    "So the 1950 bridge got trusses 33 feet deep,"
   ],
   [
-   3.425,
-   5.012,
+   3.671,
+   5.473,
    "open grates to let the wind through,"
   ],
   [
-   5.172,
-   6.124,
+   5.633,
+   6.834,
    "and shock absorbers."
   ],
   [
-   6.424,
-   7.239,
+   7.134,
+   8.107,
    "And after Gertie,"
   ],
   [
-   7.399,
-   9.858,
+   8.267,
+   11.01,
    "new bridges had to pass a wind tunnel test first."
   ]
  ],
  "s7": [
   [
    0.0,
-   0.99,
+   1.108,
    "Remember that twist?"
   ],
   [
-   1.29,
-   1.958,
+   1.408,
+   2.167,
    "Same wind,"
   ],
   [
-   2.119,
-   2.948,
+   2.327,
+   3.336,
    "deep stiff deck:"
   ],
   [
-   3.168,
-   3.945,
+   3.556,
+   4.493,
    "it holds steady."
   ],
   [
-   4.245,
-   5.891,
+   4.793,
+   6.765,
    "That's why big bridges are so thick."
   ],
   [
-   6.191,
-   7.599,
+   7.065,
+   8.684,
    "It's built like that for a reason."
   ]
  ],
  "s8": [
   [
    0.0,
-   1.848,
+   2.213,
    "Have you ever felt a bridge move under you?"
   ],
   [
-   2.148,
-   2.835,
+   2.513,
+   3.305,
    "Yes or no,"
   ],
   [
-   2.995,
-   3.976,
+   3.465,
+   4.595,
    "tell me in the comments!"
   ]
  ]

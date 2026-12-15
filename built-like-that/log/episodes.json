@@ -45,24 +45,27 @@
   "title": "Why are big bridges so thick?",
   "date": "2026-12-16",
   "slot": "lunch 12:30 (Wed)",
-  "length_s": 78.3,
-  "structure": "live timeline (calendar + clock) story: twisting bridge from frame 0, hangers SNAP 1.45 s, collapse + splash ~6.6 s -> July 1940 opening, Galloping Gertie bouncing with cars -> X-ray cross-section 25 ft truss plan squashed to 8 ft solid girder -> Nov 7: 40 mph wind, cable band slips, bounce->twist -> myth-bust 'textbooks say resonance: WRONG, flutter' with vortices + twist meter -> 11:02 collapse, 600 ft, no people died -> 1950 fix 33 ft open truss, grates, shock absorbers -> wind tunnel REQUIRED -> split-screen callback 1940 vs 1950 -> slogan -> yes/no question",
-  "hook": "suspension bridge already twisting under 'Why are big bridges so THICK?', hangers snap at 1.45 s, centre span falls by 7 s",
-  "buffer_asset": "6b213862b86d25ab738eab80",
+  "length_s": 84.1,
+  "structure": "v2: 3D driver's-eye hook + tear at 1.2 s -> crane to aerial -> question + date + place -> 3D galloping deck with cars -> 3D cut-away 25 ft truss plan squashed into 8 ft girders -> 3D aerial Nov 7: wind, cable band slip, bounce->twist -> 2D wind-test diagram: resonance? WRONG, flutter -> low 3D water-level view of the 11:02 collapse + splash -> 3D cut-away 33 ft open truss with wind through grates -> wind tunnel with 3D model -> split 3D callback 1940 vs 1950 -> slogan -> yes/no",
+  "hook": "driver's-eye 3D view down the twisting road (stress-orange), road ahead tears away at 1.2 s and falls into the water, camera cranes up to the wreck",
+  "buffer_asset": "6b2155a60bd0ffefc8a38090",
   "posts": {
    "youtube": "6b213870b7759daa2b425715",
    "tiktok": "6b213870ca9abb0f9ab8987c",
    "instagram": "6b213871b7759daa2b425718"
   },
   "gate": {
-   "hook": 8,
+   "hook": 9,
    "clarity": 8,
    "visuals": 8,
-   "pacing": 7,
-   "ending": 8,
+   "pacing": 8,
+   "ending": 7,
    "accuracy": 10
   },
-  "voice": "am_fenrir 1.12",
-  "comment_question": "yes/no (have you felt a bridge move?)"
+  "voice": "am_michael 1.10",
+  "comment_question": "yes/no (have you felt a bridge move?)",
+  "version": 2,
+  "buffer_asset_v1_replaced": "6b213862b86d25ab738eab80",
+  "style": "ep02-v1 look (steady, no shake/flash) + 3D engine"
  }
 ]

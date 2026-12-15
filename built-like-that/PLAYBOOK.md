@@ -81,7 +81,9 @@ Reference: `episodes/ep02-manhole-covers/v1/render.py` (the v1 look). From ep04 
 - KEEP from the later feedback: the hook (the exact failure the design prevents, moving from frame 0, landing by 1.5 s,
   called back at the payoff), on-screen source tags, phrase-timed captions, sound effects on real events, ≥62 s.
 - Voice: owner picked sample 03 = Kokoro `am_michael` speed 1.08 (2026-12-15, from 12 samples). Default from ep04.
-- ep03 (bridges, already scheduled for Wed 12:30) was made in the v3 style before this feedback.
+- ep03 was remade (v2) in this style on owner request. Owner also wants MORE 3D ANIMATION and a bigger hook: use the 3D engine
+  (perspective camera moving smoothly through a 3D model of the thing) for most scenes; open inside the failure from a
+  close, dramatic camera (ep03 v2: driver's-eye view of the road tearing away at 1.2 s), question after the shock.
 
 ## The hook is everything (owner priority)
 The first 3 seconds must make a viewer think "wait — WHY?". Pick topics and framings with a genuinely dramatic,
@@ -138,8 +140,9 @@ a respelled copy).
    log/schedule.md and note what worked in reviews.md.
 3. Pick the next topic (the one promised by the last episode's NEXT teaser). Research with web search; every fact
    from ≥2 sources found this run; list them in `episodes/<slug>/sources.md` and in the description.
-4. Copy `engine/render_template.py` (now the ep03 file: phrase-timed captions, stamp/mark helpers + bridge/wind/section/
-   clock/calendar/splash/dim_v helpers; replace the scenes) + `mix.py`
+4. Copy `engine/render_template.py` (now the ep03 v2 file: phrase-timed captions, stamp/mark helpers, 2D wind/section/clock/
+   calendar helpers AND the 3D engine — Cam, cam_path, DL display list, water3d; bridge3d/piece3d are ep03-specific models,
+   write new 3D models for each topic; replace the scenes) + `mix.py`
    (event SFX helper `add`) into `episodes/epNN-<slug>/`, rewrite the scenes for the topic,
    write `voice/lines.json` (captions) and spoken text, generate voice.
 5. Draw key frames at full size (busiest moments), view a contact sheet (`python3 ../../engine/gate.py stills stills <outdir>`),

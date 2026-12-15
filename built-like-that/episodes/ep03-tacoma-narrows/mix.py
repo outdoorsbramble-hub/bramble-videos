@@ -41,15 +41,15 @@ for k, at, st in KICKS:
     add(starts[k] + _kt(k, at), thud(st), 0.25 + 0.25 * st)
 L = int(1.6 * SR); x = np.arange(L) / SR  # blast boom
 boom = np.sin(2 * np.pi * (60 - 30 * x) * x) * np.exp(-x * 2.5) + 0.9 * np.convolve(rng.standard_normal(L), np.ones(150) / 150, "same") * 8 * np.exp(-x * 4)
-for k, ph, f in (("h", 5, 0.45), ("s5", 1, 0.1)):
-    add(starts[k] + P(k, ph, f), boom.astype(np.float32), 0.45)
+for k, at in (("h", 1.2 + 0.94), ("s5", P("s5", 1, 0.05) + 0.94)):
+    add(starts[k] + at, boom.astype(np.float32), 0.45)
 # wind hiss (band-limited noise, swelling) under the storm scenes; steel creak while the deck twists
-for k, g in (("h", 0.05), ("s3", 0.06), ("s4", 0.05), ("s5", 0.05)):
+for k, g in (("h", 0.05), ("q", 0.03), ("s3", 0.06), ("s4", 0.05), ("s5", 0.05)):
     L = int(SCENE_T[k] * SR); x = np.arange(L) / SR
     nz = np.convolve(rng.standard_normal(L), np.ones(30) / 30, "same") * (0.6 + 0.4 * np.sin(2 * np.pi * 0.3 * x))
     nz *= np.minimum(1, x / 0.4) * np.minimum(1, (L / SR - x) / 0.4)
     add(starts[k], nz.astype(np.float32), g)
-for k, a0 in (("h", 0.0), ("s3", P("s3", 7, 0)), ("s5", 0.0)):
+for k, a0 in (("h", 0.0), ("s3", P("s3", 5, 0)), ("s5", 0.0)):
     L = int(2.2 * SR); x = np.arange(L) / SR
     cr = np.sin(2 * np.pi * (140 + 40 * np.sin(2 * np.pi * 0.9 * x)) * x) * (0.5 + 0.5 * np.sin(2 * np.pi * 9 * x)) * np.sin(np.pi * x / 2.2) ** 2
     add(starts[k] + a0, cr.astype(np.float32), 0.07)

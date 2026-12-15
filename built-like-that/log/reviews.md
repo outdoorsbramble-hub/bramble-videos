@@ -125,3 +125,22 @@ Shorts-UI danger lines drawn on every tile, from either the final mp4 or the key
 - Owner picked voice sample 03 → `am_michael` 1.08 is the default again from ep04 (with the v1 style). Note: he earlier
   called it flat when it read a calm script; keep the script short and punchy so the energy comes from the writing.
   Compare ep04+ retention with ep03 (am_fenrir).
+
+## ep03 REMADE before going live (2026-12-15 ~15:00, owner: "remake the bridge video with the advice I gave, I still need more of a hook at the start, more 3D animation")
+v1 kept in episodes/ep03-tacoma-narrows/v1/ (render, mix, voice timings). v2 swapped into the same three Buffer posts
+(asset 6b2155a60bd0ffefc8a38090), still Wed 16 Dec 12:30.
+- Hook: frame 0 = driver's-eye 3D view down the road, which is twisted ~45° and glowing stress-orange; at 1.2 s the road
+  ahead tears away and falls into the water (splash ~2.1 s); the camera cranes up to the wreck while the voice says
+  "Look at this road! It's twisting like a ribbon. This bridge is only four months old, and it's tearing itself apart!".
+  The question comes after the shock (title text is on screen from frame 0 for the thumbnail).
+- 3D: new engine (Cam / DL / bridge3d / piece3d / wind3d / water3d in render.py): real perspective camera paths, painter-
+  sorted faces, stress-tinted deck, 3D cut-aways of the 1940 girder vs 1950 truss, low water-level collapse shot, 3D model
+  in the wind tunnel, 3D split-screen callback. Only the flutter diagram stays 2D (clean lab view).
+- Style: ep02 v1 look — no shake, no white flash, no punch-zoom (KICKS drive sound only). Voice am_michael 1.10 (owner's
+  pick; 1.10 not 1.08 to stay under 85 s). 84.1 s.
+Gate (final file, 0.5 s to 5 s then 3 s via gate.py): thumbnail frame works (question + twisted orange road); tear by
+1.2 s ✓; no dead stretch; text clear of captions/UI; facts unchanged + place/age (2 sources) ✓; monetisation ✓ (84.1 s,
+distinct, original, sources, flags unchanged). Fixed during build: twist invisible at first (deck widened, stress tint,
+camera moved to the centre looking along the span), aerial framings drifting off-frame (along-axis portrait cameras),
+split-screen overlap. Scores: hook 9, clarity 8, visuals 8, pacing 8, ending 7, accuracy 10 → PASS.
+Weak spots: aerial shots still show the bridge small; the wind-test diagram is the least 3D part; −15.7 LUFS.

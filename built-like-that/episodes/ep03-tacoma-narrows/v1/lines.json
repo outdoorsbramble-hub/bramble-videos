@@ -1,0 +1,17 @@
+{
+ "h": {"cap": "Why are big bridges so thick? Because of this. November 7, 1940. A brand new bridge, twisting itself apart!",
+       "say": "Why are big bridges so thick? Because of this. November seventh, nineteen forty. A brand new bridge, twisting itself apart!"},
+ "s1": {"cap": "It opened in July 1940. Workers nicknamed it Galloping Gertie, because the road bounced in the wind!",
+        "say": "It opened in July nineteen forty. Workers nicknamed it Galloping Gertie, because the road bounced in the wind!"},
+ "s2": {"cap": "Look how thin that deck is! The first plan had trusses 25 feet deep. The bridge they built? Solid steel girders, just 8 feet deep.",
+        "say": "Look how thin that deck is! The first plan had trusses twenty-five feet deep. The bridge they built? Solid steel girders, just eight feet deep."},
+ "s3": {"cap": "Then, November 7th. Wind: about 40 miles an hour. Not even a storm! Just after 10 in the morning, a cable band in the middle slipped, and the bouncing turned into twisting! One side up, the other side down!",
+        "say": "Then, November seventh. Wind: about forty miles an hour. Not even a storm! Just after ten in the morning, a cable band in the middle slipped, and the bouncing turned into twisting! One side up, the other side down!"},
+ "s4": "Wait. Lots of textbooks call this resonance. Wrong! It was flutter. Each twist caught the wind, and the wind shoved the twist even harder. The bridge was feeding itself!",
+ "s5": {"cap": "Just after 11 o'clock, 600 feet of road fell into the water. No people died.",
+        "say": "Just after eleven o'clock, six hundred feet of road fell into the water. No people died."},
+ "s6": {"cap": "So the 1950 bridge got trusses 33 feet deep, open grates to let the wind through, and shock absorbers. And after Gertie, new bridges had to pass a wind tunnel test first.",
+        "say": "So the nineteen fifty bridge got trusses thirty-three feet deep, open grates to let the wind through, and shock absorbers. And after Gertie, new bridges had to pass a wind tunnel test first."},
+ "s7": "Remember that twist? Same wind, deep stiff deck: it holds steady. That's why big bridges are so thick. It's built like that for a reason.",
+ "s8": "Have you ever felt a bridge move under you? Yes or no, tell me in the comments!"
+}

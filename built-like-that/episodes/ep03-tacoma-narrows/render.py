@@ -1,4 +1,6 @@
-"""Built Like That - Ep 3: Why are big bridges so thick? (Tacoma Narrows, 1940).
+"""Built Like That - Ep 3 v2 (owner: ep02-v1 style + bigger hook + more 3D): Why are big bridges so thick?
+NEW: a real 3D engine (Cam / DL / bridge3d / piece3d / wind3d / water3d): perspective camera paths, painter-sorted
+faces, steady framing (no shake/flash). Hook = driver's-eye view down the twisting road, which tears away at 1.2 s.
 Structure (distinct from ep01 history story / ep02 lab test + replay): live-timeline story with a clock and
 calendar, oblique 3D bridge that bounces then twists, cross-section X-ray views, wind particles + vortices,
 a "textbooks are wrong" twist (flutter, not resonance), the 1950 fix, wind tunnel, split-screen callback.
@@ -18,11 +20,11 @@ SG, MONO = "Space Grotesk", "JetBrains Mono"
 HERE = os.path.dirname(os.path.abspath(__file__))
 DUR = json.load(open(f"{HERE}/voice/dur.json"))
 PH = json.load(open(f"{HERE}/voice/phrases.json"))
-LEAD, TAIL = 0.25, 0.65
-ORDER = ["h", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"]
-EXTRA = {"h": 0.4, "s3": 0.2, "s5": 0.5, "s8": 1.8}
+LEAD, TAIL = 0.15, 0.45
+ORDER = ["h", "q", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"]
+EXTRA = {"h": 0.2, "s5": 0.3, "s8": 1.4}
 SCENE_T = {k: LEAD + DUR[k] + TAIL + EXTRA.get(k, 0) for k in ORDER}
-HOT = {"thick", "this", "twisting", "apart", "galloping", "gertie", "bounced", "thin", "25", "8", "solid", "40", "storm", "slipped", "twisting", "up", "down", "resonance", "wrong", "flutter", "harder", "itself", "600", "33", "open", "wind", "tunnel", "steady", "reason", "comments", "yes", "no", "fell", "twist"}
+HOT = {"ribbon", "tearing", "months", "road", "thick", "this", "twisting", "apart", "galloping", "gertie", "bounced", "thin", "25", "8", "solid", "40", "storm", "slipped", "twisting", "up", "down", "resonance", "wrong", "flutter", "harder", "itself", "600", "33", "open", "wind", "tunnel", "steady", "reason", "comments", "yes", "no", "fell", "twist"}
 
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
 def ease(x):
@@ -417,224 +419,440 @@ def calendar(c, x, y, mon, day, year, a=1.0, rot=-0.05):
     text(c, year, 0, 88, 26, MONO, True, NAVY, a, "c")
     c.restore()
 
+# ---------- 3D engine (ep03 v2: real perspective camera, painter-sorted faces, steady v1-style framing) ----------
+def v_sub(a, b): return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
+def v_dot(a, b): return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+def v_cross(a, b): return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+def v_norm(a):
+    l = math.sqrt(v_dot(a, a)) or 1.0; return (a[0] / l, a[1] / l, a[2] / l)
+def v_lerp(a, b, u): return tuple(x + (y - x) * u for x, y in zip(a, b))
+
+class Cam:
+    """pinhole camera: eye E looking at T, focal length f (px), image centre (cx, cy). World: x along the span, y up, z across."""
+    def __init__(s, E, T, f=1150, cx=W / 2, cy=880):
+        s.E, s.f, s.cx, s.cy = E, f, cx, cy
+        s.F = v_norm(v_sub(T, E)); s.R = v_norm(v_cross(s.F, (0, 1, 0))); s.U = v_cross(s.R, s.F)
+    def p(s, q):
+        d = v_sub(q, s.E); z = v_dot(d, s.F)
+        if z < 0.8: return None
+        return (s.cx + s.f * v_dot(d, s.R) / z, s.cy - s.f * v_dot(d, s.U) / z, z)
+
+def cam_path(keys, t):
+    """keys: [(time, E, T, f)], smooth (eased) interpolation between keyframes"""
+    if t <= keys[0][0]: k = keys[0]; return Cam(k[1], k[2], k[3])
+    for a, b in zip(keys, keys[1:]):
+        if t <= b[0]:
+            u = ease((t - a[0]) / (b[0] - a[0]))
+            return Cam(v_lerp(a[1], b[1], u), v_lerp(a[2], b[2], u), a[3] + (b[3] - a[3]) * u)
+    k = keys[-1]; return Cam(k[1], k[2], k[3])
+
+class DL:
+    """display list: polygons and line segments in world space, projected and drawn far-to-near"""
+    def __init__(s, cam): s.cam, s.items = cam, []
+    def poly(s, pts, stroke=INK, a=1.0, lw=2.4, fill=NAVY, fa=0.97): s.items.append((pts, stroke, a, lw, fill, fa, True))
+    def line(s, p1, p2, stroke=INK, a=1.0, lw=2.4): s.items.append(((p1, p2), stroke, a, lw, None, 0, False))
+    def draw(s, c, fog_far=900):
+        out = []
+        for pts, stroke, a, lw, fill, fa, closed in s.items:
+            pp = [s.cam.p(q) for q in pts]
+            if any(p is None for p in pp): continue
+            out.append((sum(p[2] for p in pp) / len(pp), pp, stroke, a, lw, fill, fa, closed))
+        out.sort(key=lambda o: -o[0])
+        for z, pp, stroke, a, lw, fill, fa, closed in out:
+            fog = clamp(1.3 - z / fog_far, 0.3, 1.0)
+            c.new_path(); c.move_to(pp[0][0], pp[0][1])
+            for q in pp[1:]: c.line_to(q[0], q[1])
+            if closed:
+                c.close_path()
+                if fill is not None and fa > 0: c.set_source_rgba(*fill, fa * a); c.fill_preserve()
+            c.set_source_rgba(*stroke, a * fog); c.set_line_width(clamp(lw * 160 / z, 0.8, 9)); c.stroke()
+
+BW, DECK_Y, TOP_Y = 9.0, 19.5, 42.0     # model units = feet / 10 (2,800 ft main span = 280); deck width exaggerated
+DECKF = (0.13, 0.29, 0.50)              # road surface fill (lighter than the navy faces so the ribbon reads)
+OM = 2 * math.pi / 2.6                  # schematic twist cycle
+D1940, D1950 = 8 / 39 * BW, 33 / 39 * BW  # girder/truss depth in proportion to the deck width
+CUT3 = (-30, 30)                        # the ~600 ft piece that fell (centre of the 2,800 ft main span)
+
+def ycable(x):
+    ax = abs(x)
+    if ax <= 140: return TOP_Y - (TOP_Y - DECK_Y - 2.0) * (1 - (x / 140) ** 2)
+    return DECK_Y + 0.5 + (TOP_Y - DECK_Y - 0.5) * ((250 - ax) / 110) ** 1.5
+
+def deck_pose(x, t, tw, bo):
+    u = (x + 140) / 280
+    if 0 <= u <= 1:
+        return tw * math.sin(2 * math.pi * u) * math.cos(OM * t), bo * math.sin(3 * math.pi * u) * math.sin(4.5 * t)
+    return 0.0, -bo * 0.3 * math.sin(math.pi * (250 - abs(x)) / 110) * math.sin(4.5 * t)
+
+def dpt(x, s, th, yo, down=0.0):
+    """point on the deck: s = -1..1 across the width, down = distance below the road along the deck's own 'down'"""
+    return (x, DECK_Y + yo + s * BW / 2 * math.sin(th) - down * math.cos(th), s * BW / 2 * math.cos(th) + down * math.sin(th))
+
+def water3d(c, cam, t, a=1.0):
+    for zz in range(-260, 261, 26):
+        pts = [cam.p((x, 0.25 * math.sin(x * 0.08 + zz * 0.3 + t * 2), zz)) for x in range(-420, 421, 30)]
+        pts = [p for p in pts if p]
+        if len(pts) < 2: continue
+        fog = clamp(1.2 - sum(p[2] for p in pts) / len(pts) / 700, 0.08, 0.6)
+        c.set_source_rgba(*DIM, fog * a); c.set_line_width(1.6); c.move_to(pts[0][0], pts[0][1])
+        for p in pts[1:]: c.line_to(p[0], p[1])
+        c.stroke()
+
+def bridge3d(dl, t, tw=0.0, bo=0.0, depth=D1940, truss=False, rgb=INK, a=1.0, tbr=None, cars=False, x0=-250, x1=250):
+    """the whole bridge in 3D. tbr: time the centre piece breaks (falls afterwards)."""
+    broken = tbr is not None and t >= tbr
+    step = 5
+    for xa in range(x0, x1, step):
+        xb = xa + step; xm = (xa + xb) / 2
+        if broken and CUT3[0] < xm < CUT3[1]:
+            u = t - tbr; k = int((xm - CUT3[0]) / 20); g = 22 * (1 + 0.12 * k)
+            drop = 0.5 * g * u * u; phi = (0.35 + 0.25 * k) * u * (1 if k % 2 else -1); pitch = (k - 1) * 0.25 * u
+            tha, yoa = deck_pose(xa, tbr, tw, bo); thb, yob = deck_pose(xb, tbr, tw, bo)
+            cxk = CUT3[0] + 20 * k + 10
+            def tf(p):
+                x, y, z = p[0] - cxk, p[1] - DECK_Y, p[2]
+                y, z = y * math.cos(phi) - z * math.sin(phi), y * math.sin(phi) + z * math.cos(phi)
+                x, y = x * math.cos(pitch) - y * math.sin(pitch), x * math.sin(pitch) + y * math.cos(pitch)
+                return (x + cxk, y + DECK_Y - drop, z)
+            corners = [tf(dpt(xa, -1, tha, yoa)), tf(dpt(xb, -1, thb, yob)), tf(dpt(xb, 1, thb, yob)), tf(dpt(xa, 1, tha, yoa))]
+            if max(p[1] for p in corners) < -0.5: continue
+            dl.poly(corners, ORANGE, a, 3)
+            for s in (-1, 1):
+                dl.poly([tf(dpt(xa, s, tha, yoa)), tf(dpt(xb, s, thb, yob)), tf(dpt(xb, s, thb, yob, depth)), tf(dpt(xa, s, tha, yoa, depth))], ORANGE, a, 2.4)
+            continue
+        tha, yoa = deck_pose(xa, t, tw, bo); thb, yob = deck_pose(xb, t, tw, bo)
+        top = [dpt(xa, -1, tha, yoa), dpt(xb, -1, thb, yob), dpt(xb, 1, thb, yob), dpt(xa, 1, tha, yoa)]
+        k = clamp(abs(tha) / 0.75) * (0.0 if truss else 0.85)        # stress map: twisting deck glows orange
+        mix = lambda p, q_: tuple(u + (v - u) * k for u, v in zip(p, q_))
+        dl.poly(top, mix(rgb, ORANGE), a, 2.2, mix(DECKF, (0.55, 0.27, 0.12)), 1)
+        if (xa // step) % 2 == 0:
+            dl.line(dpt(xa + 0.8, 0, tha, yoa, -0.02), dpt(xb - 0.8, 0, thb, yob, -0.02), ORANGE if not truss else CYAN, 0.7 * a, 1.6)
+        for s in (-1, 1):
+            side = [dpt(xa, s, tha, yoa), dpt(xb, s, thb, yob), dpt(xb, s, thb, yob, depth), dpt(xa, s, tha, yoa, depth)]
+            if truss:
+                dl.poly(side, rgb, a, 1.6, NAVY, 0.25)
+                dl.line(side[0], side[2], rgb, 0.8 * a, 1.4)
+            else:
+                dl.poly(side, rgb, a, 2.4)
+        dl.poly([dpt(xa, -1, tha, yoa, depth), dpt(xb, -1, thb, yob, depth), dpt(xb, 1, thb, yob, depth), dpt(xa, 1, tha, yoa, depth)], rgb, 0.6 * a, 1.6)
+    # cables + hangers
+    for s in (-1, 1):
+        zc = s * BW / 2
+        for xa in range(-250, 250, 5):
+            dl.line((xa, ycable(xa), zc), (xa + 5, ycable(xa + 5), zc), rgb, a, 3.2)
+        for x in range(-245, 246, 10):
+            if abs(abs(x) - 140) < 4: continue
+            th, yo = deck_pose(x, t, tw, bo)
+            top = (x, ycable(x), zc)
+            if broken and CUT3[0] - 4 < x < CUT3[1] + 4:
+                sw = 0.5 * math.sin(t * 5 + x)
+                dl.line(top, (x + 3 * math.sin(sw), top[1] - 5, zc + 2 * math.cos(sw)), rgb, 0.8 * a, 1.4)
+            else:
+                dl.line(top, dpt(x, s, th, yo), rgb, 0.8 * a, 1.4)
+    # towers, cross-beams, piers
+    for tx in (-140, 140):
+        for s in (-1, 1):
+            z = s * (BW / 2 + 0.4); hw = 0.9
+            for zz in (z - 0.6, z + 0.6):
+                dl.poly([(tx - hw, 0, zz), (tx + hw, 0, zz), (tx + hw, TOP_Y + 2, zz), (tx - hw, TOP_Y + 2, zz)], rgb, a, 2.4)
+            for xx in (tx - hw, tx + hw):
+                dl.poly([(xx, 0, z - 0.6), (xx, 0, z + 0.6), (xx, TOP_Y + 2, z + 0.6), (xx, TOP_Y + 2, z - 0.6)], rgb, a, 2.4)
+        for yb in (TOP_Y + 0.5, 31.0, 15.5):
+            z0, z1 = -BW / 2 - 0.4, BW / 2 + 0.4
+            for xx in (tx - 0.7, tx + 0.7):
+                dl.poly([(xx, yb, z0), (xx, yb, z1), (xx, yb + 1.3, z1), (xx, yb + 1.3, z0)], rgb, a, 2.0)
+    if cars:
+        for k in range(3):
+            xc = -230 + ((k * 160 + t * 18) % 460); s = -0.45 if k % 2 else 0.45
+            th, yo = deck_pose(xc, t, tw, bo)
+            b = [dpt(xc - 2, s - 0.18, th, yo, -0.05), dpt(xc + 2, s - 0.18, th, yo, -0.05), dpt(xc + 2, s + 0.18, th, yo, -0.05), dpt(xc - 2, s + 0.18, th, yo, -0.05)]
+            up = (0, 1.1 * math.cos(th), -1.1 * math.sin(th))
+            tp = [(p[0] + up[0], p[1] + up[1], p[2] + up[2]) for p in b]
+            for i in range(4):
+                dl.poly([b[i], b[(i + 1) % 4], tp[(i + 1) % 4], tp[i]], CYAN, a, 1.4, NAVY, 1)
+            dl.poly(tp, CYAN, a, 1.4, CYAN, 0.9)
+
+def wind3d(dl, t, n=50, a=0.5, speed=60, ylo=6, yhi=44):
+    for i in range(n):
+        f = (i * 0.618034) % 1
+        x = -230 + f * 460; y = ylo + ((i * 0.4142) % 1) * (yhi - ylo)
+        z = ((i * 0.7548 + t * speed / 160) % 1) * 160 - 80
+        dl.line((x, y, z - 7), (x, y, z), DIM, a, 1.6)
+
+def splash3d(c, cam, x, t, t0, size=1.0):
+    p = cam.p((x, 0, 0))
+    if p is None: return
+    sc = clamp(size * 260 / p[2], 0.15, 2.0)
+    u = t - t0
+    if u < 0 or u > 1.6: return
+    for i in range(26):
+        ang = -math.pi * (0.1 + 0.8 * ((i * 0.618) % 1)); v = (260 + 260 * ((i * 7) % 5) / 5) * sc
+        px = p[0] + math.cos(ang) * v * u; py = p[1] + math.sin(ang) * v * u + 700 * sc * u * u
+        if py > p[1] + 10: continue
+        c.set_source_rgba(*CYAN, clamp(1 - u / 1.6)); c.arc(px, py, (5 + i % 4 * 2) * max(sc, 0.4), 0, 2 * math.pi); c.fill()
+    for k in range(3):
+        r = (40 + 260 * u * (1 + k * 0.4)) * sc
+        c.save(); c.translate(p[0], p[1] + 4); c.scale(1, 0.2); c.new_path(); c.arc(0, 0, r, 0, 2 * math.pi); c.restore()
+        c.set_source_rgba(*CYAN, 0.7 * clamp(1 - u / 1.6)); c.set_line_width(3); c.stroke()
+
+def fall_hit(k):  # time after the break when chunk k reaches the water
+    return math.sqrt(2 * DECK_Y / (22 * (1 + 0.12 * k)))
+
+def piece3d(dl, t, kind, depth, rgb, a=1.0, x0=-14, x1=14, width=BW):
+    """an extruded deck slice for the cut-away scenes (true proportions: 39 ft deck width = `width`)"""
+    hw = width / 2
+    if kind == "girder":
+        for s in (-1, 1):
+            z = s * hw
+            for zz in (z - 0.12, z + 0.12):
+                dl.poly([(x0, 0, zz), (x1, 0, zz), (x1, -depth, zz), (x0, -depth, zz)], rgb, a, 2.4)
+            dl.poly([(x0, 0, z - 0.12), (x0, 0, z + 0.12), (x0, -depth, z + 0.12), (x0, -depth, z - 0.12)], rgb, a, 2.4, rgb, 0.9)
+        dl.poly([(x0, -0.15, -hw), (x1, -0.15, -hw), (x1, -0.15, hw), (x0, -0.15, hw)], rgb, a, 2.2)
+        dl.poly([(x0, -0.15, -hw), (x0, -0.45, -hw), (x0, -0.45, hw), (x0, -0.15, hw)], rgb, a, 2.2, rgb, 0.9)
+    else:
+        n = int((x1 - x0) / 2)
+        for s in (-1, 1):
+            z = s * hw
+            dl.line((x0, 0, z), (x1, 0, z), rgb, a, 3); dl.line((x0, -depth, z), (x1, -depth, z), rgb, a, 3)
+            for i in range(n + 1):
+                x = x0 + (x1 - x0) * i / n
+                dl.line((x, 0, z), (x, -depth, z), rgb, 0.8 * a, 1.6)
+                if i < n:
+                    xn = x0 + (x1 - x0) * (i + 1) / n
+                    dl.line((x, 0, z) if i % 2 else (x, -depth, z), (xn, -depth, z) if i % 2 else (xn, 0, z), rgb, 0.8 * a, 1.6)
+        for i in range(n + 1):
+            x = x0 + (x1 - x0) * i / n
+            dl.line((x, -depth, -hw), (x, -depth, hw), rgb, 0.5 * a, 1.4)
+        for za, zb in ((-hw, -hw * 0.55), (-hw * 0.4, -hw * 0.05), (hw * 0.05, hw * 0.4), (hw * 0.55, hw)):  # road panels between 3 grate slots
+            dl.poly([(x0, -0.15, za), (x1, -0.15, za), (x1, -0.15, zb), (x0, -0.15, zb)], rgb, a, 2.0)
+
 # ---------- scenes ----------
+def label3d(c, cam, q, s, size, rgb, a, anchor="c", dy=0):
+    p = cam.p(q)
+    if p and a > 0: text(c, s, p[0], p[1] + dy, size, MONO, True, rgb, a, anchor)
+
 def h(c, t, T):
-    DY = 930
-    tbr = P("h", 5, 0.45)                      # the centre span breaks on "apart!"
-    tw = 0.55 + 0.2 * seg(t, 0, tbr)
-    thf = math.cos(tbr * OMEGA) * tw
-    wind(c, t, 600, 1080, n=26, a=0.4)
-    water(c, t, DY + 150)
-    broke = t >= tbr
-    bridge(c, t, DY, tw if not broke else tw * 0.6, 0, snap=(430, 650) if t >= 1.45 else None,
-           cut=CUT if broke else None, fall=(tbr, thf))
-    burst(c, 540, DY - 120, t, 1.45, n=26, spread=420)   # hangers snap at 1.45 s
-    splash(c, 540, DY + 150, t, tbr + 0.42)
-    if t < 1.45:  # stress glow at the twisting quarter points
-        for x in (410, 670): glow(c, x, DY, 70 + 20 * math.sin(t * 9), ORANGE, 0.55)
+    # HOOK: driver's-eye view down the twisting road; the road ahead tears away at 1.2 s; crane up to the wreck
+    tbr = 1.2
+    cam = cam_path([(0, (48, 25, -2), (-80, 15, 0), 700), (2.2, (48, 25, -2), (-80, 13, 0), 700),
+                    (T, (-200, 75, -45), (0, 14, -28), 1000)], t)
+    water3d(c, cam, t)
+    dl = DL(cam); bridge3d(dl, t, 0.78, 0, tbr=tbr); wind3d(dl, t, 30, 0.35)
+    dl.draw(c, 700)
+    for k in range(3): splash3d(c, cam, CUT3[0] + 20 * k + 10, t, tbr + fall_hit(k))
+    if t < tbr:  # stress hot spots where the twist is worst
+        for x in (-70,):
+            p = cam.p((x, DECK_Y, 0))
+            if p: glow(c, p[0], p[1], 90 + 25 * math.sin(t * 9), ORANGE, 0.55)
+    else:
+        p = cam.p((0, DECK_Y, 0))
+        if p: glow(c, p[0], p[1], 260 * (1 - seg(t, tbr, tbr + 1.0)) + 1, ORANGE, 0.85 * (1 - seg(t, tbr, tbr + 1.0)))
+    # title = the thumbnail (visible from frame 0)
+    c.set_source_rgba(*NAVY, 0.75); c.rectangle(40, 150, W - 80, 290); c.fill()
     text(c, "Why are big bridges", W / 2, 250, 92, rgb=INK, anchor="c")
     text(c, "so THICK?", W / 2, 385, 140, rgb=ORANGE, anchor="c")
-    stamp(c, "SNAP!", 820, 560, ORANGE, seg(t, 1.45, 1.6) * (1 - seg(t, P("h", 2, 0), P("h", 2, 0.2))), 64, 0.1, SG)
-    calendar(c, 200, 600, "NOV", "7", "1940", seg(t, P("h", 2, 0), P("h", 2, 0.25)))
-    stamp(c, "BRAND NEW", 800, 600, CYAN, seg(t, P("h", 4, 0), P("h", 4, 0.3)) * (1 - seg(t, tbr, tbr + 0.2)), 46, 0.08)
-    stamp(c, "COLLAPSE!", W / 2, 640, ORANGE, seg(t, tbr + 0.1, tbr + 0.3), 80, -0.08, SG)
-    text(c, "WIND →", 90, 1230, 36, MONO, True, DIM, 0.9)
+    stamp(c, "IT'S TEARING APART!", W / 2, 560, ORANGE, seg(t, tbr + 0.05, tbr + 0.25) * (1 - seg(t, P("h", 1, 0), P("h", 1, 0.2))), 54, -0.05, SG)
+    stamp(c, "4 MONTHS OLD", W / 2, 560, CYAN, seg(t, P("h", 2, 0), P("h", 2, 0.25)), 54, -0.05)
+
+def q(c, t, T):
+    cam = cam_path([(0, (-200, 75, -45), (0, 14, -28), 1000), (T, (-150, 95, -90), (0, 12, -35), 1000)], t)
+    water3d(c, cam, t)
+    dl = DL(cam); bridge3d(dl, t, 0.35, 0, tbr=-99.0); dl.draw(c)
+    c.set_source_rgba(*NAVY, 0.75); c.rectangle(40, 180, W - 80, 220); c.fill()
+    text(c, "Why are big bridges", W / 2, 270, 80, rgb=INK, anchor="c", a=seg(t, 0, 0.2))
+    text(c, "so THICK?", W / 2, 380, 110, rgb=ORANGE, anchor="c", a=seg(t, 0, 0.2))
+    calendar(c, 210, 1180, "NOV", "7", "1940", seg(t, P("q", 2, 0), P("q", 2, 0.3)))
+    lb = seg(t, P("q", 1, 0), P("q", 1, 0.4))
+    if lb:
+        text(c, "TACOMA NARROWS BRIDGE", 340, 1170, 38, MONO, True, INK, lb)
+        text(c, "WASHINGTON, USA", 340, 1220, 34, MONO, True, DIM, lb)
 
 def s1(c, t, T):
-    DY = 960
-    water(c, t, DY + 150)
-    bo = 14 + 30 * seg(t, P("s1", 2, 0), P("s1", 2, 0.5))
-    bridge(c, t, DY, 0, bo)
-    for k in range(3):  # cars riding the waves
-        x = (180 + k * 300 + t * 110) % 920 + 80
-        yo = bounce_at(x, t, bo); y = DY + yo - 22
-        c.set_source_rgba(*CYAN, 1); rrect(c, x - 26, y - 14, 52, 22, 6); c.fill()
-        c.set_source_rgba(*NAVY, 1); c.arc(x - 14, y + 9, 6, 0, 2 * math.pi); c.arc(x + 14, y + 9, 6, 0, 2 * math.pi); c.fill()
+    cam = cam_path([(0, (-230, 70, -60), (-10, 15, -30), 1000), (T, (-190, 60, -80), (-10, 15, -35), 1000)], t)
+    water3d(c, cam, t)
+    bo = 0.6 + 1.6 * seg(t, P("s1", 2, 0), P("s1", 2, 0.5))
+    dl = DL(cam); bridge3d(dl, t, 0, bo, cars=True); dl.draw(c)
     calendar(c, 210, 380, "JUL", "1", "1940", seg(t, 0, 0.3))
     stamp(c, "OPEN!", 520, 360, CYAN, seg(t, P("s1", 0, 0.5), P("s1", 0, 0.7)), 60, -0.1, SG)
     gg = seg(t, P("s1", 1, 0.5), P("s1", 1, 0.8))
-    if gg:
-        c.save(); c.translate(W / 2, 560); c.rotate(0.06 * math.sin(t * 5))
-        text(c, "GALLOPING GERTIE", 0, 0, 74, SG, True, ORANGE, gg, "c"); c.restore()
+    if gg: text(c, "GALLOPING GERTIE", W / 2, 560, 74, SG, True, ORANGE, gg, "c")
     if t > P("s1", 2, 0):
-        for k in range(3):
-            q = (t * 1.4 + k / 3) % 1
-            arrow(c, 300 + k * 240, DY + 40 - 90 * q, 300 + k * 240, DY - 60 - 90 * q, ORANGE, 0.9 * (1 - q), 5, 18)
-    text(c, "WIND →", 90, 1230, 36, MONO, True, DIM, seg(t, P("s1", 2, 0.3), P("s1", 2, 0.6)))
-    wind(c, t, 640, 1080, n=18, a=0.35 * seg(t, P("s1", 2, 0), P("s1", 2, 0.4)))
+        for x in (-95, 0, 95):
+            th, yo = deck_pose(x, t, 0, bo); p = cam.p((x, DECK_Y + yo + 4, -BW / 2))
+            if p:
+                up = math.cos(4.5 * t) * math.sin(3 * math.pi * (x + 140) / 280)
+                arrow(c, p[0], p[1] + 30 * up, p[0], p[1] - 50 * up, ORANGE, 0.9, 5, 18)
 
 def s2(c, t, T):
-    t1 = P("s2", 1, 0)
-    if t < t1 + 0.2:  # zoom into the thin deck
-        z = seg(t, 0.2, t1 + 0.2); a = 1 - seg(t, t1, t1 + 0.2)
-        c.save(); c.translate(540, 900); s_ = 1 + 1.6 * z; c.scale(s_, s_); c.translate(-540, -900)
-        bridge(c, t, 900, 0, 6, a=a); c.restore()
-        r = 120 + 30 * math.sin(t * 6)
-        c.set_source_rgba(*ORANGE, a); c.set_line_width(6); c.arc(540, 900, r, 0, 2 * math.pi); c.stroke()
-        stamp(c, "THIS THIN?!", 540, 560, ORANGE, a * seg(t, 0.1, 0.3), 72, -0.06, SG)
-    cx, cy = 540, 820
-    sv = seg(t, t1, t1 + 0.3)
-    if sv:
-        wind(c, t, 560, 1080, n=24, obst=(cx, cy, 260, 150), a=0.3 * sv)
-        text(c, "CROSS-SECTION", W / 2, 330, 40, MONO, True, DIM, sv, "c")
-        sq = seg(t, P("s2", 3, 0), P("s2", 3, 0.6))          # truss squashed to girder
-        hp = 308 - (308 - 98) * sq
-        if sq < 1:
-            section(c, cx, cy, "truss", 308, 0, CYAN, sv * (1 - sq) * 0.9 + 0.1 * sv)
-            dim_v(c, 830, cy - 154, cy + 154, "25 FT", CYAN, seg(t, t1 + 0.4, t1 + 0.8) * (1 - sq))
-            text(c, "THE PLAN", W / 2, 1130, 52, SG, True, CYAN, sv * (1 - sq), "c")
-        if t >= P("s2", 3, 0):
-            section(c, cx, cy, "girder", hp, 0.04 * math.sin(t * 20) * (1 - sq), ORANGE, 1)
-            if sq >= 1:
-                section(c, cx, cy, "truss", 308, 0, CYAN, 0.18)
-                dim_v(c, 830, cy - 49, cy + 49, "8 FT", ORANGE, seg(t, P("s2", 4, 0), P("s2", 4, 0.3)))
-                text(c, "WHAT THEY BUILT", W / 2, 1130, 52, SG, True, ORANGE, 1, "c")
-                text(c, "SOLID STEEL PLATE", W / 2, cy + 130, 32, MONO, True, ORANGE, seg(t, P("s2", 3, 0.5), P("s2", 3, 0.8)), "c")
-        q = seg(t, P("s2", 2, 0), P("s2", 2, 0.3)) * (1 - seg(t, P("s2", 3, 0), P("s2", 3, 0.2)))
-        if q: text(c, "?", 900, 600, 200, SG, True, ORANGE, q, "c")
+    t1 = P("s2", 1, 0); tsq = P("s2", 2, 0)
+    cam = cam_path([(0, (-40, 30, -60), (-30, 18, 0), 900), (t1 - 0.01, (-30, 23, -38), (-25, 19, 0), 900), (t1, (-30, 9, -30), (-2, -2.0, 0), 1250), (T, (-27, 5, -33), (-2, -2.0, 0), 1250)], t)
+    if t < t1:
+        water3d(c, cam, t); dl = DL(cam); bridge3d(dl, t, 0, 0.3); dl.draw(c)
+        p = cam.p((-25, DECK_Y, 0))
+        if p:
+            c.set_source_rgba(*ORANGE, 1); c.set_line_width(6); c.arc(p[0], p[1], 120 + 15 * math.sin(t * 6), 0, 2 * math.pi); c.stroke()
+        stamp(c, "THIS THIN?!", W / 2, 560, ORANGE, seg(t, 0.1, 0.3), 72, -0.06, SG)
+        return
+    # cut-away slice of the deck, true proportions: 39 ft wide, 25 ft truss plan vs 8 ft solid girders
+    sc = 1.0
+    dl = DL(cam)
+    sq = seg(t, tsq, tsq + 0.7)
+    if sq < 1: piece3d(dl, t, "truss", 25 / 39 * BW, CYAN, 1 - 0.8 * sq)
+    else: piece3d(dl, t, "truss", 25 / 39 * BW, CYAN, 0.18)
+    if t >= tsq:
+        piece3d(dl, t, "girder", (25 - 17 * sq) / 39 * BW, ORANGE, 1)
+    dl.draw(c, 300)
+    text(c, "CUT-AWAY: THE DECK", W / 2, 330, 40, MONO, True, DIM, 1, "c")
+    if sq < 1:
+        text(c, "THE PLAN · 25 FT TRUSS", W / 2, 1180, 46, SG, True, CYAN, seg(t, t1 + 0.3, t1 + 0.7) * (1 - sq), "c")
+    if sq >= 1:
+        text(c, "WHAT THEY BUILT · 8 FT", W / 2, 1180, 46, SG, True, ORANGE, 1, "c")
+        text(c, "SOLID STEEL GIRDERS", W / 2, 1240, 34, MONO, True, ORANGE, seg(t, P("s2", 3, 0), P("s2", 3, 0.3)), "c")
+    # depth bars measured on the near girder end
+    for d, col, al in ((25 / 39 * BW, CYAN, seg(t, t1 + 0.3, t1 + 0.7) * (1 - sq)), (8 / 39 * BW, ORANGE, seg(t, P("s2", 3, 0), P("s2", 3, 0.3)))):
+        pa, pb = cam.p((-14, 0, -BW / 2 - 1.2)), cam.p((-14, -d, -BW / 2 - 1.2))
+        if pa and pb and al:
+            c.set_source_rgba(*col, al); c.set_line_width(4); c.move_to(pa[0], pa[1]); c.line_to(pb[0], pb[1]); c.stroke()
+            for pp in (pa, pb): c.move_to(pp[0] - 16, pp[1]); c.line_to(pp[0] + 16, pp[1]); c.stroke()
 
 def s3(c, t, T):
-    DY = 980
-    tsl = P("s3", 6, 0.55)                     # cable band slips
-    tw = 0.62 * seg(t, tsl, tsl + 1.2)
-    bo = 26 * (1 - seg(t, tsl, tsl + 0.8))
-    wv = seg(t, P("s3", 2, 0), P("s3", 2, 0.4))
-    wind(c, t, 620, 1120, n=36, a=0.15 + 0.45 * wv, speed=480 + 300 * wv)
-    water(c, t, DY + 150)
-    bridge(c, t, DY, tw, bo)
-    calendar(c, 200, 370, "NOV", "7", "1940", seg(t, 0.4, 0.7))
-    hrs = 9.4 + 0.7 * seg(t, 0.3, P("s3", 5, 0.6))
-    clock(c, 860, 360, 92, hrs, seg(t, 0, 0.3), "AFTER 10 AM" if t >= P("s3", 5, 0.4) else None)
-    stamp(c, "~40 MPH WIND", W / 2 - 20, 580, DIM, wv * (1 - seg(t, P("s3", 5, 0), P("s3", 5, 0.2))), 54, -0.05)
-    ns = seg(t, P("s3", 4, 0), P("s3", 4, 0.3)) * (1 - seg(t, P("s3", 5, 0), P("s3", 5, 0.2)))
-    if ns: text(c, "NOT EVEN A STORM", W / 2, 680, 46, MONO, True, ORANGE, ns, "c")
-    if t >= tsl - 0.3:  # the mid-span cable band
+    tsl = P("s3", 4, 0.55)
+    cam = cam_path([(0, (220, 75, -50), (0, 15, -28), 1000), (T, (180, 65, -75), (0, 15, -32), 1000)], t)
+    water3d(c, cam, t)
+    tw = 0.7 * seg(t, tsl, tsl + 1.4); bo = 1.8 * (1 - seg(t, tsl, tsl + 0.9))
+    wv = seg(t, P("s3", 1, 0), P("s3", 1, 0.4))
+    dl = DL(cam); bridge3d(dl, t, tw, bo); wind3d(dl, t, 60, 0.2 + 0.4 * wv, 50 + 50 * wv); dl.draw(c)
+    calendar(c, 200, 370, "NOV", "7", "1940", seg(t, 0, 0.3))
+    hrs = 9.5 + 0.6 * seg(t, 0.3, P("s3", 3, 0.6))
+    clock(c, 860, 360, 92, hrs, seg(t, 0, 0.3), "AFTER 10 AM" if t >= P("s3", 3, 0.3) else None)
+    stamp(c, "~40 MPH WIND", W / 2, 600, DIM, wv * (1 - seg(t, P("s3", 3, 0), P("s3", 3, 0.2))), 54, -0.05)
+    p = cam.p((0, DECK_Y + 2, -BW / 2))
+    if p and t >= tsl - 0.3:
         k = seg(t, tsl - 0.3, tsl)
-        glow(c, 540 - ZX / 2, DY - 45 - ZY / 2, 90 * k + 30 * math.sin(t * 10) * k, ORANGE, 0.9 * (1 - seg(t, tsl + 1.5, tsl + 2.5)))
-        lab = seg(t, tsl - 0.3, tsl) * (1 - seg(t, P("s3", 8, 0), P("s3", 8, 0.2)))
-        stamp(c, "CABLE BAND SLIPS", W / 2, 570, ORANGE, lab, 46, -0.05)
-    burst(c, 540 - ZX / 2, DY - 45, t, tsl, n=18, spread=300)
-    if t >= P("s3", 7, 0):
-        stamp(c, "BOUNCE → TWIST", W / 2, 570, ORANGE, seg(t, P("s3", 7, 0.3), P("s3", 7, 0.6)) * (1 - seg(t, P("s3", 8, 0), P("s3", 8, 0.2))), 50, -0.05)
-    for i, (lab, up) in enumerate((("UP", True), ("DOWN", False))):
-        v = seg(t, P("s3", 8 + i, 0), P("s3", 8 + i, 0.3))
+        glow(c, p[0], p[1], 70 * k + 25 * math.sin(t * 10) * k, ORANGE, 0.9 * (1 - seg(t, tsl + 2, tsl + 3)))
+        stamp(c, "CABLE BAND SLIPS", W / 2, 600, ORANGE, k * (1 - seg(t, P("s3", 5, 0), P("s3", 5, 0.2))), 46, -0.05)
+        if t >= P("s3", 5, 0):
+            stamp(c, "BOUNCE → TWIST", W / 2, 600, ORANGE, seg(t, P("s3", 5, 0.2), P("s3", 5, 0.5)) * (1 - seg(t, P("s3", 6, 0), P("s3", 6, 0.2))), 50, -0.05)
+    for i in range(2):
+        v = seg(t, P("s3", 6 + i, 0), P("s3", 6 + i, 0.3))
         if v:
-            x = 410 if i == 0 else 670
-            ph = math.sin(t * OMEGA) * (1 if i == 0 else -1)
-            arrow(c, x, DY - 60 * ph + (40 if ph > 0 else -40), x, DY - 60 * ph - (110 if ph > 0 else -110) * 1, ORANGE, v, 8, 26)
-            text(c, "ONE SIDE UP" if i == 0 else "OTHER SIDE DOWN", W / 2, 540 + i * 66, 50, SG, True, ORANGE if i == 0 else CYAN, v, "c")
+            x = -70 if i == 0 else 70
+            th, _ = deck_pose(x, t, tw, 0)
+            for s in (-1, 1):
+                e = dpt(x, s, th, 0); sg = 1 if s * th >= 0 else -1
+                pe = cam.p(e); pn = cam.p((e[0], e[1] + 5 * sg, e[2]))
+                if pe and pn: arrow(c, pe[0], pe[1], pn[0], pn[1], ORANGE if sg > 0 else CYAN, v, 6, 20)
+            text(c, "ONE SIDE UP" if i == 0 else "OTHER SIDE DOWN", W / 2, 560 + i * 66, 50, SG, True, ORANGE if i == 0 else CYAN, v, "c")
 
 def s4(c, t, T):
+    # the "wind test" diagram (clean v1-style 2D lab view)
     cx, cy = 540, 860
-    amp = 0.12 + 0.5 * seg(t, P("s4", 4, 0), T)
+    amp = 0.12 + 0.5 * seg(t, P("s4", 3, 0), T)
     th = amp * math.sin(t * 4.2)
+    text(c, "WIND TEST · DECK END-ON", W / 2, 470, 34, MONO, True, DIM, seg(t, 0, 0.3), "c")
     wind(c, t, 560, 1180, n=40, obst=(cx, cy, 320, 70), a=0.45)
-    for k in range(4):  # vortices shed behind the deck, alternating above/below
+    for k in range(4):
         ph = (t * 0.7 + k / 4) % 1
         x = cx + 340 + ph * 420; y = cy + (-90 if k % 2 else 90) + 20 * math.sin(t * 4.2)
         vortex(c, x, y, 50 + 40 * ph, -t * 8 * (1 if k % 2 else -1), ORANGE, 0.8 * (1 - ph) * seg(t, 0.2, 0.6))
     section(c, cx, cy, "girder", 123, th, ORANGE, 1, 600)
-    # growing twist arcs
-    if t > P("s4", 4, 0):
+    if t > P("s4", 3, 0):
         r = 330; q0 = math.pi / 2; d = th * 2.2
         c.set_source_rgba(*CYAN, 0.9); c.set_line_width(7); c.new_path()
         c.arc(cx, cy, r, q0, q0 + d) if d > 0 else c.arc_negative(cx, cy, r, q0, q0 + d); c.stroke()
-        ex, ey = cx + r * math.cos(q0 + d), cy + r * math.sin(q0 + d)
-        glow(c, ex, ey, 40, CYAN, 0.8)
-    rz = seg(t, P("s4", 1, 0), P("s4", 1, 0.3))
-    stamp(c, "RESONANCE?", W / 2, 360, INK, rz * (1 - seg(t, P("s4", 3, 0), P("s4", 3, 0.2))), 64, -0.05)
-    wr = seg(t, P("s4", 2, 0), P("s4", 2, 0.15)) * (1 - seg(t, P("s4", 3, 0), P("s4", 3, 0.2)))
+    rz = seg(t, P("s4", 0, 0.3), P("s4", 0, 0.6))
+    stamp(c, "RESONANCE?", W / 2, 360, INK, rz * (1 - seg(t, P("s4", 2, 0), P("s4", 2, 0.2))), 64, -0.05)
+    wr = seg(t, P("s4", 1, 0), P("s4", 1, 0.15)) * (1 - seg(t, P("s4", 2, 0), P("s4", 2, 0.2)))
     if wr: mark(c, W / 2, 340, False, wr, 2.2)
-    stamp(c, "FLUTTER", W / 2, 360, ORANGE, seg(t, P("s4", 3, 0), P("s4", 3, 0.25)), 80, -0.05, SG)
-    mt = seg(t, P("s4", 4, 0), P("s4", 4, 0.3))
-    if mt:  # amplitude meter
+    stamp(c, "FLUTTER", W / 2, 360, ORANGE, seg(t, P("s4", 2, 0), P("s4", 2, 0.25)), 80, -0.05, SG)
+    mt = seg(t, P("s4", 3, 0), P("s4", 3, 0.3))
+    if mt:
         x0, y0, wbar = 200, 1260, 680
         c.set_source_rgba(*DIM, mt); c.set_line_width(3); rrect(c, x0, y0, wbar, 34, 10); c.stroke()
-        f = clamp(abs(amp) / 0.62)
-        c.set_source_rgba(*ORANGE, mt); rrect(c, x0 + 4, y0 + 4, (wbar - 8) * f, 26, 8); c.fill()
+        c.set_source_rgba(*ORANGE, mt); rrect(c, x0 + 4, y0 + 4, (wbar - 8) * clamp(amp / 0.62), 26, 8); c.fill()
         text(c, "TWIST", x0 - 16, y0 + 28, 32, MONO, True, DIM, mt, "r")
-    fi = seg(t, P("s4", 6, 0), P("s4", 6, 0.3))
-    if fi:
-        text(c, "TWIST → WIND PUSH → BIGGER TWIST", W / 2, 1220, 38, MONO, True, ORANGE, fi, "c")
+    fi = seg(t, P("s4", 5, 0), P("s4", 5, 0.3))
+    if fi: text(c, "TWIST → MORE WIND PUSH → BIGGER TWIST", W / 2, 1210, 34, MONO, True, ORANGE, fi, "c")
 
 def s5(c, t, T):
-    DY = 930
-    tbr = P("s5", 1, 0.1)
-    tw = 0.7
-    thf = math.cos(tbr * OMEGA) * tw
-    broke = t >= tbr
-    wind(c, t, 620, 1080, n=24, a=0.35)
-    water(c, t, DY + 150)
-    bridge(c, t, DY, tw if not broke else 0.4 * (1 - seg(t, tbr, tbr + 3)) + 0.1, 0,
-           snap=(470, 610) if broke else None, cut=CUT if broke else None, fall=(tbr, thf))
-    splash(c, 540, DY + 150, t, tbr + 0.42)
+    tbr = P("s5", 1, 0.05)
+    cam = cam_path([(0, (-80, 5, -45), (5, 20, 0), 800), (T, (-70, 4, -55), (5, 16, 0), 800)], t)
+    water3d(c, cam, t)
+    dl = DL(cam); bridge3d(dl, t, 0.7 if t < tbr else 0.7 * (1 - seg(t, tbr, tbr + 3)), 0, tbr=tbr); dl.draw(c, 600)
+    for k in range(3): splash3d(c, cam, CUT3[0] + 20 * k + 10, t, tbr + fall_hit(k), 1.3)
     clock(c, 860, 360, 92, 11 + 2 / 60, 1, None, ORANGE)
-    stamp(c, "11:02", 260, 360, ORANGE, seg(t, 0.05, 0.25), 70, -0.06, SG)
-    dv = seg(t, tbr + 0.5, tbr + 0.8)
-    if dv:
-        c.set_source_rgba(*ORANGE, dv); c.set_line_width(3)
-        c.move_to(CUT[0], DY - 220); c.line_to(CUT[1], DY - 220); c.move_to(CUT[0], DY - 236); c.line_to(CUT[0], DY - 204)
-        c.move_to(CUT[1], DY - 236); c.line_to(CUT[1], DY - 204); c.stroke()
-        text(c, "≈600 FT", 540, DY - 250, 44, MONO, True, ORANGE, dv, "c")
-    text(c, "NO PEOPLE DIED", W / 2, 560, 52, SG, True, INK, seg(t, P("s5", 2, 0), P("s5", 2, 0.3)), "c")
+    stamp(c, "11:02 AM", 270, 360, ORANGE, seg(t, 0.05, 0.25), 66, -0.06, SG)
+    dv = seg(t, tbr + 0.6, tbr + 0.9)
+    pa, pb = cam.p((CUT3[0], DECK_Y + 6, -BW / 2)), cam.p((CUT3[1], DECK_Y + 6, -BW / 2))
+    if dv and pa and pb:
+        c.set_source_rgba(*ORANGE, dv); c.set_line_width(4); c.move_to(pa[0], pa[1]); c.line_to(pb[0], pb[1]); c.stroke()
+        for pp in (pa, pb): c.move_to(pp[0], pp[1] - 16); c.line_to(pp[0], pp[1] + 16); c.stroke()
+        text(c, "≈600 FT", (pa[0] + pb[0]) / 2, min(pa[1], pb[1]) - 24, 44, MONO, True, ORANGE, dv, "c")
+    text(c, "NO PEOPLE DIED", W / 2, 1250, 50, SG, True, INK, seg(t, P("s5", 2, 0), P("s5", 2, 0.3)), "c")
 
 def s6(c, t, T):
     tt0 = P("s6", 3, 0)
-    a1 = 1 - seg(t, tt0, tt0 + 0.3)
-    cx, cy = 540, 820
-    if a1 > 0:
-        stamp(c, "1950: THE FIX", W / 2, 320, CYAN, seg(t, 0, 0.25) * a1, 60, -0.05, SG)
+    if t < tt0 + 0.3:
+        a1 = 1 - seg(t, tt0, tt0 + 0.3)
+        cam = cam_path([(0, (-30, 9, -30), (-2, -3.0, 0), 1100), (tt0, (-26, 4, -34), (-2, -3.5, 0), 1100)], t)
+        dl = DL(cam)
+        d = (8 + 25 * seg(t, 0.2, P("s6", 0, 0.8))) / 39 * BW
+        piece3d(dl, t, "truss", d, CYAN, a1)
         gr = seg(t, P("s6", 1, 0), P("s6", 1, 0.3))
-        wind(c, t, 560, 1100, n=36, obst=(cx, cy, 260, 120), a=0.45 * a1, through=gr > 0.5)
-        hp = 98 + (406 - 98) * seg(t, 0.3, P("s6", 0, 0.8))
-        section(c, cx, cy, "girder", 98, 0, ORANGE, 0.25 * a1 * (1 - seg(t, 0.3, 0.8)))
-        section(c, cx, cy, "truss", hp, 0.02 * math.sin(t * 3), CYAN, a1)
-        dim_v(c, 830, cy - hp / 2, cy + hp / 2, "33 FT", CYAN, seg(t, P("s6", 0, 0.6), P("s6", 0, 0.9)) * a1)
+        for i in range(24):  # wind streaming THROUGH the open truss
+            z = ((i * 0.37 + t * 0.6) % 1) * 30 - 15; x = -12 + (i * 0.618 % 1) * 24; y = -0.4 - (i * 0.414 % 1) * (d - 0.4)
+            dl.line((x, y, z - 2.5), (x, y, z), DIM, 0.6 * a1, 1.6)
+        dl.draw(c, 300)
+        stamp(c, "1950: THE FIX", W / 2, 330, CYAN, seg(t, 0, 0.25) * a1, 60, -0.05, SG)
+        pa, pb = cam.p((-14, 0, -BW / 2 - 1.2)), cam.p((-14, -d, -BW / 2 - 1.2))
+        al = seg(t, P("s6", 0, 0.6), P("s6", 0, 0.9)) * a1
+        if pa and pb and al:
+            c.set_source_rgba(*CYAN, al); c.set_line_width(4); c.move_to(pa[0], pa[1]); c.line_to(pb[0], pb[1]); c.stroke()
+            text(c, "33 FT", pb[0] - 20, (pa[1] + pb[1]) / 2, 48, MONO, True, CYAN, al, "r")
         if gr:
-            for x in (-104, 0, 104):
-                glow(c, cx + x, cy - hp / 2 + 12, 40, CYAN, 0.8 * gr * a1)
-                arrow(c, cx + x, cy - hp / 2 - 90, cx + x, cy - hp / 2 + 60, CYAN, gr * a1, 5, 16)
-            text(c, "OPEN GRATES", W / 2, cy - hp / 2 - 110, 40, MONO, True, CYAN, gr * a1, "c")
+            for zz in (-0.47, 0.0, 0.47):
+                p = cam.p((0, 0.3, zz * BW / 2))
+                if p: glow(c, p[0], p[1], 40, CYAN, 0.8 * gr * a1)
+            text(c, "OPEN GRATES", W / 2, 470, 40, MONO, True, CYAN, gr * a1, "c")
         sa = seg(t, P("s6", 2, 0), P("s6", 2, 0.3)) * a1
-        if sa:  # shock absorber icon
-            x, y = W / 2, 1180; p = 10 * math.sin(t * 8)
+        if sa:
+            x, y = W / 2, 1180; pp = 10 * math.sin(t * 8)
             c.set_source_rgba(*INK, sa); c.set_line_width(5); rrect(c, x - 140, y - 22, 150, 44, 8); c.stroke()
-            c.move_to(x + 10, y); c.line_to(x + 90 + p, y); c.stroke(); c.rectangle(x + 90 + p, y - 26, 12, 52); c.fill()
+            c.move_to(x + 10, y); c.line_to(x + 90 + pp, y); c.stroke(); c.rectangle(x + 90 + pp, y - 26, 12, 52); c.fill()
             text(c, "SHOCK ABSORBERS", W / 2, y + 90, 36, MONO, True, INK, sa, "c")
     a2 = seg(t, tt0, tt0 + 0.3)
-    if a2:  # wind tunnel
-        x0, y0, x1, y1 = 120, 640, 960, 1060
+    if a2:  # wind tunnel with a 3D scale model inside
+        x0, y0, x1, y1 = 100, 600, 980, 1100
         c.set_source_rgba(*INK, a2); c.set_line_width(5); c.rectangle(x0, y0, x1 - x0, y1 - y0); c.stroke()
-        for k in range(4):  # fan
-            q = t * 14 + k * math.pi / 2
-            c.save(); c.translate(x0 + 70, (y0 + y1) / 2); c.rotate(q); c.scale(1, 0.35)
-            c.arc(80, 0, 80, 0, 2 * math.pi); c.restore(); c.set_source_rgba(*DIM, 0.8 * a2); c.fill()
-        c.set_source_rgba(*INK, a2); c.arc(x0 + 70, (y0 + y1) / 2, 18, 0, 2 * math.pi); c.fill()
         c.save(); c.rectangle(x0, y0, x1 - x0, y1 - y0); c.clip()
-        wind(c, t, y0 + 30, y1 - 30, n=30, obst=(620, 850, 150, 40), a=0.6 * a2, speed=700)
+        cam = Cam((-120 + 30 * (t - tt0) / max(T - tt0, 1), 60, -260), (0, 18, 0), 520, 560, 860)
+        dl = DL(cam); bridge3d(dl, t, 0.03, 0, D1950, True, CYAN, a2); wind3d(dl, t, 50, 0.5 * a2, 120); dl.draw(c)
         c.restore()
-        c.save(); c.translate(620, 850); c.scale(0.45, 0.45); c.translate(-540, -930)
-        bridge(c, t, 930, 0.03, 0, deck="truss", rgb=CYAN, a=a2); c.restore()
-        text(c, "SCALE MODEL", 620, 1010, 30, MONO, True, CYAN, a2, "c")
-        stamp(c, "WIND TUNNEL TEST", W / 2, 400, ORANGE, seg(t, tt0 + 0.1, tt0 + 0.35), 56, -0.05)
-        stamp(c, "REQUIRED", W / 2, 1200, CYAN, seg(t, P("s6", 4, 0.3), P("s6", 4, 0.6)), 64, -0.08, SG)
+        for k in range(4):
+            qq = t * 14 + k * math.pi / 2
+            c.save(); c.translate(x0 + 70, (y0 + y1) / 2); c.rotate(qq); c.scale(1, 0.35)
+            c.arc(80, 0, 80, 0, 2 * math.pi); c.restore(); c.set_source_rgba(*DIM, 0.8 * a2); c.fill()
+        text(c, "SCALE MODEL", 600, 1060, 30, MONO, True, CYAN, a2, "c")
+        stamp(c, "WIND TUNNEL TEST", W / 2, 420, ORANGE, seg(t, tt0 + 0.1, tt0 + 0.35), 56, -0.05)
+        stamp(c, "REQUIRED", W / 2, 1220, CYAN, seg(t, P("s6", 4, 0.3), P("s6", 4, 0.6)), 64, -0.08, SG)
 
 def s7(c, t, T):
     hd = seg(t, 0, 0.2) * (1 - seg(t, P("s7", 4, 0), P("s7", 4, 0.2)))
     text(c, "REMEMBER THAT TWIST?", W / 2, 300, 60, SG, True, ORANGE, hd, "c")
     text(c, "SAME WIND", W / 2, 380, 40, MONO, True, DIM, seg(t, P("s7", 1, 0), P("s7", 1, 0.3)) * hd, "c")
-    wind(c, t, 430, 1280, n=40, a=0.35)
-    for i, (y, kind) in enumerate(((640, "girder"), (1080, "truss"))):
-        c.save(); c.translate(540, y); c.scale(0.8, 0.8); c.translate(-540, -930)
-        if kind == "girder": bridge(c, t, 930, 0.6, 0, rgb=ORANGE)
-        else: bridge(c, t, 930, 0.0, 0, deck="truss", rgb=CYAN, a=seg(t, P("s7", 2, 0), P("s7", 2, 0.3)) if t < P("s7", 2, 0.3) else 1)
-        c.restore()
-    for lab, y, col, al in (("1940 · 8 FT SOLID", 790, ORANGE, 1), ("1950 · 33 FT OPEN", 1240, CYAN, seg(t, P("s7", 2, 0), P("s7", 2, 0.3)))):
+    orb = t * 6
+    for i, (cy, kind) in enumerate(((680, "girder"), (1110, "truss"))):
+        E = (-45 + orb, 48, -175); cam = Cam(E, (0, 18, 0), 560, W / 2, cy)
+        dl = DL(cam)
+        if kind == "girder": bridge3d(dl, t, 0.7, 0, D1940, False, ORANGE)
+        else: bridge3d(dl, t, 0.0, 0, D1950, True, CYAN, seg(t, P("s7", 2, 0), P("s7", 2, 0.3)) if t < P("s7", 2, 0.3) else 1)
+        wind3d(dl, t, 26, 0.3); dl.draw(c)
+    for lab, y, col, al in (("1940 · 8 FT SOLID", 860, ORANGE, 1), ("1950 · 33 FT OPEN", 1290, CYAN, seg(t, P("s7", 2, 0), P("s7", 2, 0.3)))):
         c.select_font_face(MONO, 0, 1); c.set_font_size(32); w = c.text_extents(lab)[4]
         c.set_source_rgba(0.02, 0.06, 0.12, 0.85 * al); rrect(c, 76, y - 32, w + 28, 46, 8); c.fill()
         text(c, lab, 90, y, 32, MONO, True, col, al)
-    mark(c, 960, 760, False, seg(t, P("s7", 3, 0), P("s7", 3, 0.2)), 0.8)
-    mark(c, 960, 1200, True, seg(t, P("s7", 3, 0), P("s7", 3, 0.2)), 0.8)
+    mark(c, 950, 850, False, seg(t, P("s7", 3, 0), P("s7", 3, 0.2)), 0.8)
+    mark(c, 950, 1280, True, seg(t, P("s7", 3, 0), P("s7", 3, 0.2)), 0.8)
     stamp(c, "BUILT LIKE THAT", W / 2, 330, ORANGE, seg(t, P("s7", 5, 0.4), P("s7", 5, 0.75)), 66, -0.08, SG)
 
 def s8(c, t, T):
@@ -642,8 +860,9 @@ def s8(c, t, T):
     c.save(); c.translate(W / 2, 300); c.rotate(-0.06)
     c.set_source_rgba(*ORANGE, fade); c.set_line_width(4); rrect(c, -260, -48, 520, 84, 10); c.stroke()
     text(c, "BUILT LIKE THAT", 0, 12, 50, SG, True, ORANGE, fade, "c"); c.restore()
-    c.save(); c.translate(540, 560); c.scale(0.6, 0.6); c.translate(-540, -930)
-    bridge(c, t, 930, 0, 16, a=fade); c.restore()
+    ang = t * 0.35
+    cam = Cam((-60 + 40 * math.sin(ang), 55, -200), (0, 20, 0), 560, W / 2, 560)
+    dl = DL(cam); bridge3d(dl, t, 0, 0.8, D1950, True, CYAN, fade); dl.draw(c)
     text(c, "?", W / 2, 960 + 10 * math.sin(t * 3), 260, SG, True, ORANGE, seg(t, 0.1, 0.5), "c")
     yn = seg(t, P("s8", 1, 0), P("s8", 1, 0.3))
     for i, (lab, col) in enumerate((("YES", CYAN), ("NO", ORANGE))):
@@ -662,32 +881,23 @@ def s8(c, t, T):
         text(c, "NEXT:", W / 2, 1300, 34, MONO, True, DIM, nx, "c")
         text(c, "THE RAILS THAT BENT IN THE SUN", W / 2, 1350, 38, MONO, True, ORANGE, nx, "c")
 
-SCENES = {"h": h, "s1": s1, "s2": s2, "s3": s3, "s4": s4, "s5": s5, "s6": s6, "s7": s7, "s8": s8}
+SCENES = {"h": h, "q": q, "s1": s1, "s2": s2, "s3": s3, "s4": s4, "s5": s5, "s6": s6, "s7": s7, "s8": s8}
 BG = make_bg()
 
-KICKS = [("h", 1.45, 1.0), ("h", ("ph", 5, 0.45), 0.6), ("h", ("ph", 5, 0.45 + 0.42 / 0.9), 1.0), ("s1", ("ph", 0, 0.6), 0.3),
-         ("s2", ("ph", 3, 0.6), 0.7), ("s3", ("ph", 6, 0.55), 0.7), ("s4", ("ph", 2, 0.0), 0.6), ("s5", ("ph", 1, 0.1), 0.6), ("s5", ("ph", 1, 0.1 + 0.42 / 2.17), 1.0),
-         ("s6", 0.05, 0.3), ("s7", ("ph", 3, 0.0), 0.3)]
-SRC = [("h", 2, "SOURCES: WSDOT · Live Science"), ("s1", 0, "SOURCES: APS News · Wikipedia"),
-       ("s2", 1, "SOURCES: APS News · Wikipedia"), ("s3", 2, "SOURCES: Live Science · Wikipedia"),
-       ("s3", 5, "SOURCES: APS News · Live Science · WSDOT"), ("s4", 1, "SOURCES: APS News · Wikipedia"),
+# KICKS drive the sound effects only (v1 style since owner feedback after ep03: no shake, flash or punch-zoom)
+KICKS = [("h", 1.2, 1.0), ("h", 1.2 + 0.94, 0.8), ("s2", ("ph", 2, 0.4), 0.5), ("s3", ("ph", 4, 0.55), 0.6),
+         ("s4", ("ph", 1, 0.0), 0.5), ("s5", ("ph", 1, 0.05), 0.7), ("s5", ("ph", 1, 0.05 + 0.94 / 2.74), 1.0), ("s7", ("ph", 3, 0.0), 0.3)]
+SRC = [("h", 2, "SOURCES: APS News · Wikipedia"), ("q", 2, "SOURCES: WSDOT · Live Science"), ("s1", 0, "SOURCES: APS News · Wikipedia"),
+       ("s2", 1, "SOURCES: APS News · Wikipedia"), ("s3", 1, "SOURCES: Live Science · Wikipedia"),
+       ("s3", 3, "SOURCES: APS News · Live Science · WSDOT"), ("s4", 0, "SOURCES: APS News · Wikipedia"),
        ("s5", 0, "SOURCES: WSDOT · APS News · Live Science"), ("s6", 0, "SOURCES: WSDOT · APS News"),
        ("s6", 3, "SOURCES: Live Science · Wikipedia")]
 
 def _kt(key, at): return P(key, at[1], at[2]) if isinstance(at, tuple) else at
 
 def camera(key, t, T):
-    sc = 1.0 + 0.05 * clamp(t / max(T, 0.1))                      # slow push-in
-    dx = 10 * math.sin(t * 0.7 + len(key)); dy = 8 * math.sin(t * 0.55 + 1.3 * len(key))
-    rot = 0.004 * math.sin(t * 0.5 + len(key)); flash = 0.0
-    for k, at, st in KICKS:
-        if k != key: continue
-        u = t - _kt(k, at)
-        if 0 <= u < 0.9:
-            d = math.exp(-u * 6)
-            sc += 0.09 * st * d; dx += 26 * st * d * math.sin(u * 75); dy += 22 * st * d * math.cos(u * 61)
-            rot += 0.02 * st * d * math.sin(u * 50); flash = max(flash, 0.55 * st * math.exp(-u * 14))
-    return sc, dx, dy, rot, flash
+    """v1 style (owner, after ep03): steady framing. Only a very slow push-in; KICKS are used for sound only."""
+    return 1.0 + 0.015 * clamp(t / max(T, 0.1)), 0.0, 0.0, 0.0, 0.0
 
 def burst(c, x, y, t, t0, n=22, spread=420, rgb=ORANGE, seed=1):
     """debris/sparks flying out from (x, y) starting at t0, with gravity"""
@@ -728,7 +938,7 @@ if __name__ == "__main__":
     mode = sys.argv[1]
     if mode == "stills":
         os.makedirs(f"{HERE}/stills", exist_ok=True)
-        picks = sys.argv[2:] or ["h:0", "h:1.5", "h:3", "h:7.3", "s1:3", "s1:5.5", "s2:0.8", "s2:3", "s2:7", "s3:3", "s3:7.5", "s3:11.5", "s4:2.6", "s4:6", "s4:9", "s5:2.5", "s5:5", "s6:2.5", "s6:5.5", "s6:9.5", "s7:2", "s7:7.5", "s8:2", "s8:6"]
+        picks = sys.argv[2:] or ["h:0", "h:0.6", "h:1.2", "h:1.6", "h:2.4", "h:5", "q:2", "s1:4", "s2:1", "s2:4", "s2:7.5", "s3:2", "s3:9.5", "s4:5", "s5:1", "s5:3.5", "s6:2", "s6:5", "s6:10", "s7:5", "s8:3"]
         for pk in picks:
             k, tt = pk.split(":"); tt = min(float(tt), SCENE_T[k] - .05)
             frame(k, tt).write_to_png(f"{HERE}/stills/{k}_{tt:05.2f}.png")
