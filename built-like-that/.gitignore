@@ -6,3 +6,4 @@ episodes/*/*.mp4
 episodes/*/*.wav
 episodes/*/voice/*.wav
 episodes/*/concat.txt
+__pycache__/
