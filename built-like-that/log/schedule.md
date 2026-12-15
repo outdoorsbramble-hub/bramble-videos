@@ -15,3 +15,5 @@ Reasons:
 ## Run log
 - 2026-12-15 ep01 plane windows: TikTok went out 06:26 by mistake (manual run, owner stopped it); YouTube +
   Instagram scheduled 19:00 (slot B). TikTok result is not comparable for slot testing.
+- Plan: today (2026-12-15) already has ep01 at 19:00, so the 12:41 run on 2026-12-15 makes ep02 and schedules
+  it for 2026-12-16 17:00 (slot A), keeping 1 post/day. Then rotate C 21:00, B 19:00, A, C, B…
