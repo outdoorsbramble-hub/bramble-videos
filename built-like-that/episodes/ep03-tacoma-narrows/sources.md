@@ -17,3 +17,4 @@ Links
 - Live Science: https://www.livescience.com/technology/engineering/science-history-the-tacoma-narrows-bridge-collapses-forcing-a-complete-rethink-in-structural-engineering-nov-7-1940
 - Wikipedia, Tacoma Narrows Bridge (1940): https://en.wikipedia.org/wiki/Tacoma_Narrows_Bridge_(1940)
 - (v2) Tacoma Narrows strait, Puget Sound, Washington: Live Science; Wikipedia. "Only four months old": opened 1 Jul 1940, fell 7 Nov 1940 (APS News; Wikipedia)
+- (v3) A car left on the bridge went into the water with the span (no person in it): WSDOT eyewitness accounts https://wsdot.wa.gov/TNBHistory/eyewitnesses.htm ; The Spokesman-Review https://www.spokesman.com/further-review/tacoma-bridge-collapse/

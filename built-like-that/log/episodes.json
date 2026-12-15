@@ -45,10 +45,10 @@
   "title": "Why are big bridges so thick?",
   "date": "2026-12-16",
   "slot": "lunch 12:30 (Wed)",
-  "length_s": 84.1,
+  "length_s": 84.8,
   "structure": "v2: 3D driver's-eye hook + tear at 1.2 s -> crane to aerial -> question + date + place -> 3D galloping deck with cars -> 3D cut-away 25 ft truss plan squashed into 8 ft girders -> 3D aerial Nov 7: wind, cable band slip, bounce->twist -> 2D wind-test diagram: resonance? WRONG, flutter -> low 3D water-level view of the 11:02 collapse + splash -> 3D cut-away 33 ft open truss with wind through grates -> wind tunnel with 3D model -> split 3D callback 1940 vs 1950 -> slogan -> yes/no",
-  "hook": "driver's-eye 3D view down the twisting road (stress-orange), road ahead tears away at 1.2 s and falls into the water, camera cranes up to the wreck",
-  "buffer_asset": "6b2155a60bd0ffefc8a38090",
+  "hook": "driver's-eye 3D view: a real abandoned car sits on the twisting orange road, slides as it tilts, the road tears at 1.2 s and the car tumbles into the water with it (splash ~2.1 s); crane up to the wreck",
+  "buffer_asset": "6b215af5324f66a45a5ee23b",
   "posts": {
    "youtube": "6b213870b7759daa2b425715",
    "tiktok": "6b213870ca9abb0f9ab8987c",
@@ -64,8 +64,9 @@
   },
   "voice": "am_michael 1.10",
   "comment_question": "yes/no (have you felt a bridge move?)",
-  "version": 2,
+  "version": 3,
   "buffer_asset_v1_replaced": "6b213862b86d25ab738eab80",
-  "style": "ep02-v1 look (steady, no shake/flash) + 3D engine"
+  "style": "ep02-v1 look (steady, no shake/flash) + 3D engine",
+  "buffer_asset_v2_replaced": "6b2155a60bd0ffefc8a38090"
  }
 ]

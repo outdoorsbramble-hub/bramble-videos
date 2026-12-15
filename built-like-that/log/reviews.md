@@ -144,3 +144,13 @@ distinct, original, sources, flags unchanged). Fixed during build: twist invisib
 camera moved to the centre looking along the span), aerial framings drifting off-frame (along-axis portrait cameras),
 split-screen overlap. Scores: hook 9, clarity 8, visuals 8, pacing 8, ending 7, accuracy 10 → PASS.
 Weak spots: aerial shots still show the bridge small; the wind-test diagram is the least 3D part; −15.7 LUFS.
+
+## ep03 v3 (2026-12-15 ~15:20, owner: "more action in the hook — someone falling or a car, something meaningful")
+- Added the real abandoned car (it did go into the Narrows with the span — WSDOT eyewitness page + Spokesman-Review): it
+  sits on the twisting road from frame 0 ("A CAR LEFT ON THE BRIDGE"), slides toward the low edge, and tumbles into the
+  water with the torn road at 1.2–2.1 s. Collapse scene repeats it: "A car left on the bridge went down too. No people died."
+- Did NOT show a person falling: nobody died; the people on the bridge crawled off. A falling figure would be false and
+  risks YouTube's shocking-content rules (hard rule: respectful, accurate). Told the owner why.
+- Car drawn at 2x scale to match the exaggerated deck width. Trimmed "And after Gertie," and tails to stay ≤ 85 s (84.8 s).
+- Gate: hook 9, clarity 8, visuals 8, pacing 8, ending 7, accuracy 10 → PASS. Lesson for future hooks: put a relatable
+  object (car, train, person-free vehicle) in the failure, close to camera — scale and stakes read instantly.

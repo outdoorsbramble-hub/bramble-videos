@@ -20,11 +20,11 @@ SG, MONO = "Space Grotesk", "JetBrains Mono"
 HERE = os.path.dirname(os.path.abspath(__file__))
 DUR = json.load(open(f"{HERE}/voice/dur.json"))
 PH = json.load(open(f"{HERE}/voice/phrases.json"))
-LEAD, TAIL = 0.15, 0.45
+LEAD, TAIL = 0.15, 0.40
 ORDER = ["h", "q", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"]
-EXTRA = {"h": 0.2, "s5": 0.3, "s8": 1.4}
+EXTRA = {"h": 0.2, "s5": 0.2, "s8": 1.1}
 SCENE_T = {k: LEAD + DUR[k] + TAIL + EXTRA.get(k, 0) for k in ORDER}
-HOT = {"ribbon", "tearing", "months", "road", "thick", "this", "twisting", "apart", "galloping", "gertie", "bounced", "thin", "25", "8", "solid", "40", "storm", "slipped", "twisting", "up", "down", "resonance", "wrong", "flutter", "harder", "itself", "600", "33", "open", "wind", "tunnel", "steady", "reason", "comments", "yes", "no", "fell", "twist"}
+HOT = {"car", "ribbon", "tearing", "months", "road", "thick", "this", "twisting", "apart", "galloping", "gertie", "bounced", "thin", "25", "8", "solid", "40", "storm", "slipped", "twisting", "up", "down", "resonance", "wrong", "flutter", "harder", "itself", "600", "33", "open", "wind", "tunnel", "steady", "reason", "comments", "yes", "no", "fell", "twist"}
 
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
 def ease(x):
@@ -498,22 +498,56 @@ def water3d(c, cam, t, a=1.0):
         for p in pts[1:]: c.line_to(p[0], p[1])
         c.stroke()
 
-def bridge3d(dl, t, tw=0.0, bo=0.0, depth=D1940, truss=False, rgb=INK, a=1.0, tbr=None, cars=False, x0=-250, x1=250):
+def chunk_tf(k, u):
+    """transform of falling deck chunk k (0..2) u seconds after the break"""
+    g = 22 * (1 + 0.12 * k); drop = 0.5 * g * u * u
+    phi = (0.35 + 0.25 * k) * u * (1 if k % 2 else -1); pitch = (k - 1) * 0.25 * u; cxk = CUT3[0] + 20 * k + 10
+    def tf(p):
+        x, y, z = p[0] - cxk, p[1] - DECK_Y, p[2]
+        y, z = y * math.cos(phi) - z * math.sin(phi), y * math.sin(phi) + z * math.cos(phi)
+        x, y = x * math.cos(pitch) - y * math.sin(pitch), x * math.sin(pitch) + y * math.cos(pitch)
+        return (x + cxk, y + DECK_Y - drop, z)
+    return tf
+
+CAR_X = 22.0  # the car left on the bridge (a real one went into the water with the span; no one was in it but a dog)
+
+def car3d(dl, t, tw, bo, tbr=None, a=1.0):
+    """the abandoned car: slides toward the low side as the road tilts, then goes down with its chunk of road"""
+    def pose_at(tt):
+        th, yo = deck_pose(CAR_X, tt, tw, bo)
+        sl = clamp(0.25 - 0.55 * math.sin(th) * clamp(tt / 1.2), -0.72, 0.72)
+        return th, yo, sl
+    broken = tbr is not None and t >= tbr
+    th, yo, sl = pose_at(tbr if broken else t)
+    def box(x0, x1, s0, s1, h0, h1):
+        b = [dpt(x0, s0, th, yo, -h0), dpt(x1, s0, th, yo, -h0), dpt(x1, s1, th, yo, -h0), dpt(x0, s1, th, yo, -h0)]
+        tp = [dpt(x0, s0, th, yo, -h1), dpt(x1, s0, th, yo, -h1), dpt(x1, s1, th, yo, -h1), dpt(x0, s1, th, yo, -h1)]
+        return b, tp
+    parts = [box(CAR_X - 4.0, CAR_X + 4.0, sl - 0.3, sl + 0.3, 0.05, 1.6), box(CAR_X - 2.2, CAR_X + 1.6, sl - 0.26, sl + 0.26, 1.6, 2.8)]  # car x2, like the deck width
+    if broken:
+        u = t - tbr; k = int((CAR_X - CUT3[0]) / 20); tf = chunk_tf(k, u)
+        c0 = tf(dpt(CAR_X, sl, th, yo, -1.4)); spin = 2.2 * u
+        def tf2(p):
+            q = tf(p); x, y, z = q[0] - c0[0], q[1] - c0[1], q[2] - c0[2]
+            y, z = y * math.cos(spin) - z * math.sin(spin), y * math.sin(spin) + z * math.cos(spin)
+            return (x + c0[0], y + c0[1] - 3 * u * u, z + c0[2])
+        parts = [([tf2(p) for p in b], [tf2(p) for p in tp]) for b, tp in parts]
+        if max(p[1] for b, tp in parts for p in b + tp) < -0.5: return
+    for b, tp in parts:
+        for i in range(4):
+            dl.poly([b[i], b[(i + 1) % 4], tp[(i + 1) % 4], tp[i]], CYAN, a, 3.0, (0.10, 0.20, 0.30), 1)
+        dl.poly(tp, CYAN, a, 3.0, (0.16, 0.34, 0.46), 1)
+
+def bridge3d(dl, t, tw=0.0, bo=0.0, depth=D1940, truss=False, rgb=INK, a=1.0, tbr=None, cars=False, x0=-250, x1=250, car=False):
     """the whole bridge in 3D. tbr: time the centre piece breaks (falls afterwards)."""
     broken = tbr is not None and t >= tbr
     step = 5
     for xa in range(x0, x1, step):
         xb = xa + step; xm = (xa + xb) / 2
         if broken and CUT3[0] < xm < CUT3[1]:
-            u = t - tbr; k = int((xm - CUT3[0]) / 20); g = 22 * (1 + 0.12 * k)
-            drop = 0.5 * g * u * u; phi = (0.35 + 0.25 * k) * u * (1 if k % 2 else -1); pitch = (k - 1) * 0.25 * u
+            u = t - tbr; k = int((xm - CUT3[0]) / 20)
             tha, yoa = deck_pose(xa, tbr, tw, bo); thb, yob = deck_pose(xb, tbr, tw, bo)
-            cxk = CUT3[0] + 20 * k + 10
-            def tf(p):
-                x, y, z = p[0] - cxk, p[1] - DECK_Y, p[2]
-                y, z = y * math.cos(phi) - z * math.sin(phi), y * math.sin(phi) + z * math.cos(phi)
-                x, y = x * math.cos(pitch) - y * math.sin(pitch), x * math.sin(pitch) + y * math.cos(pitch)
-                return (x + cxk, y + DECK_Y - drop, z)
+            tf = chunk_tf(k, u)
             corners = [tf(dpt(xa, -1, tha, yoa)), tf(dpt(xb, -1, thb, yob)), tf(dpt(xb, 1, thb, yob)), tf(dpt(xa, 1, tha, yoa))]
             if max(p[1] for p in corners) < -0.5: continue
             dl.poly(corners, ORANGE, a, 3)
@@ -561,6 +595,7 @@ def bridge3d(dl, t, tw=0.0, bo=0.0, depth=D1940, truss=False, rgb=INK, a=1.0, tb
             z0, z1 = -BW / 2 - 0.4, BW / 2 + 0.4
             for xx in (tx - 0.7, tx + 0.7):
                 dl.poly([(xx, yb, z0), (xx, yb, z1), (xx, yb + 1.3, z1), (xx, yb + 1.3, z0)], rgb, a, 2.0)
+    if car: car3d(dl, t, tw, bo, tbr, a)
     if cars:
         for k in range(3):
             xc = -230 + ((k * 160 + t * 18) % 460); s = -0.45 if k % 2 else 0.45
@@ -634,12 +669,19 @@ def label3d(c, cam, q, s, size, rgb, a, anchor="c", dy=0):
 def h(c, t, T):
     # HOOK: driver's-eye view down the twisting road; the road ahead tears away at 1.2 s; crane up to the wreck
     tbr = 1.2
-    cam = cam_path([(0, (48, 25, -2), (-80, 15, 0), 700), (2.2, (48, 25, -2), (-80, 13, 0), 700),
+    cam = cam_path([(0, (38, 23, 1), (-50, 16, 0), 900), (2.2, (38, 23, 1), (-50, 14, 0), 900),
                     (T, (-200, 75, -45), (0, 14, -28), 1000)], t)
     water3d(c, cam, t)
-    dl = DL(cam); bridge3d(dl, t, 0.78, 0, tbr=tbr); wind3d(dl, t, 30, 0.35)
+    dl = DL(cam); bridge3d(dl, t, 0.78, 0, tbr=tbr, car=True); wind3d(dl, t, 30, 0.35)
     dl.draw(c, 700)
     for k in range(3): splash3d(c, cam, CUT3[0] + 20 * k + 10, t, tbr + fall_hit(k))
+    splash3d(c, cam, CAR_X, t, tbr + fall_hit(2) - 0.05, 1.8)
+    if t < tbr + 0.1:  # point out the car left on the road
+        p = cam.p((CAR_X, DECK_Y + 2.5, 0))
+        if p:
+            al = seg(t, 0.15, 0.35)
+            arrow(c, p[0] + 170, p[1] - 170, p[0] + 40, p[1] - 40, CYAN, al, 6, 22)
+            text(c, "A CAR LEFT ON THE BRIDGE", min(p[0] + 150, 680), p[1] - 190, 38, MONO, True, CYAN, al, "c")
     if t < tbr:  # stress hot spots where the twist is worst
         for x in (-70,):
             p = cam.p((x, DECK_Y, 0))
@@ -778,7 +820,7 @@ def s5(c, t, T):
     tbr = P("s5", 1, 0.05)
     cam = cam_path([(0, (-80, 5, -45), (5, 20, 0), 800), (T, (-70, 4, -55), (5, 16, 0), 800)], t)
     water3d(c, cam, t)
-    dl = DL(cam); bridge3d(dl, t, 0.7 if t < tbr else 0.7 * (1 - seg(t, tbr, tbr + 3)), 0, tbr=tbr); dl.draw(c, 600)
+    dl = DL(cam); bridge3d(dl, t, 0.7 if t < tbr else 0.7 * (1 - seg(t, tbr, tbr + 3)), 0, tbr=tbr, car=True); dl.draw(c, 600)
     for k in range(3): splash3d(c, cam, CUT3[0] + 20 * k + 10, t, tbr + fall_hit(k), 1.3)
     clock(c, 860, 360, 92, 11 + 2 / 60, 1, None, ORANGE)
     stamp(c, "11:02 AM", 270, 360, ORANGE, seg(t, 0.05, 0.25), 66, -0.06, SG)
@@ -788,7 +830,8 @@ def s5(c, t, T):
         c.set_source_rgba(*ORANGE, dv); c.set_line_width(4); c.move_to(pa[0], pa[1]); c.line_to(pb[0], pb[1]); c.stroke()
         for pp in (pa, pb): c.move_to(pp[0], pp[1] - 16); c.line_to(pp[0], pp[1] + 16); c.stroke()
         text(c, "≈600 FT", (pa[0] + pb[0]) / 2, min(pa[1], pb[1]) - 24, 44, MONO, True, ORANGE, dv, "c")
-    text(c, "NO PEOPLE DIED", W / 2, 1250, 50, SG, True, INK, seg(t, P("s5", 2, 0), P("s5", 2, 0.3)), "c")
+    text(c, "A CAR LEFT ON IT WENT DOWN TOO", W / 2, 1190, 40, MONO, True, CYAN, seg(t, P("s5", 2, 0), P("s5", 2, 0.3)) * (1 - seg(t, P("s5", 3, 0), P("s5", 3, 0.2))), "c")
+    text(c, "NO PEOPLE DIED", W / 2, 1250, 50, SG, True, INK, seg(t, P("s5", 3, 0), P("s5", 3, 0.3)), "c")
 
 def s6(c, t, T):
     tt0 = P("s6", 3, 0)
@@ -834,7 +877,7 @@ def s6(c, t, T):
             c.arc(80, 0, 80, 0, 2 * math.pi); c.restore(); c.set_source_rgba(*DIM, 0.8 * a2); c.fill()
         text(c, "SCALE MODEL", 600, 1060, 30, MONO, True, CYAN, a2, "c")
         stamp(c, "WIND TUNNEL TEST", W / 2, 420, ORANGE, seg(t, tt0 + 0.1, tt0 + 0.35), 56, -0.05)
-        stamp(c, "REQUIRED", W / 2, 1220, CYAN, seg(t, P("s6", 4, 0.3), P("s6", 4, 0.6)), 64, -0.08, SG)
+        stamp(c, "REQUIRED", W / 2, 1220, CYAN, seg(t, P("s6", 3, 0.5), P("s6", 3, 0.8)), 64, -0.08, SG)
 
 def s7(c, t, T):
     hd = seg(t, 0, 0.2) * (1 - seg(t, P("s7", 4, 0), P("s7", 4, 0.2)))

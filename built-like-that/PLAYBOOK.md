@@ -84,6 +84,9 @@ Reference: `episodes/ep02-manhole-covers/v1/render.py` (the v1 look). From ep04 
 - ep03 was remade (v2) in this style on owner request. Owner also wants MORE 3D ANIMATION and a bigger hook: use the 3D engine
   (perspective camera moving smoothly through a 3D model of the thing) for most scenes; open inside the failure from a
   close, dramatic camera (ep03 v2: driver's-eye view of the road tearing away at 1.2 s), question after the shock.
+- Put something relatable IN the failure, close to camera (owner after ep03: "something meaningful at the start, so a viewer
+  thinks: oh god, that's what happens if it's not built like that") — e.g. ep03 v3's real abandoned car tumbling in. Only
+  show what really happened (sourced); never invent victims or show people falling/hurt (accuracy + shock-content rules).
 
 ## The hook is everything (owner priority)
 The first 3 seconds must make a viewer think "wait — WHY?". Pick topics and framings with a genuinely dramatic,
