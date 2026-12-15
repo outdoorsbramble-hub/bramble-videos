@@ -1,5 +1,39 @@
 [
- {"ep": 1, "slug": "ep01-plane-windows", "title": "Why are plane windows round?", "date": "2026-12-15",
-  "slot": "B 19:00 (TikTok 06:26 accidental)", "buffer_asset": "6b20dd86d6931892e1e2ffee",
-  "posts": {"youtube": "6b20dddfb81aed2a3461b50e", "instagram": "6b20dddfb81aed2a3461b50f", "tiktok": "6b20dd92dc6fd2a39f40781a"}}
+ {
+  "ep": 1,
+  "slug": "ep01-plane-windows",
+  "title": "Why are plane windows round?",
+  "date": "2026-12-15",
+  "slot": "B 19:00 (TikTok 06:26 accidental)",
+  "buffer_asset": "6b20dd86d6931892e1e2ffee",
+  "posts": {
+   "youtube": "6b20dddfb81aed2a3461b50e",
+   "instagram": "6b20dddfb81aed2a3461b50f",
+   "tiktok": "6b20dd92dc6fd2a39f40781a"
+  }
+ },
+ {
+  "ep": 2,
+  "slug": "ep02-manhole-covers",
+  "title": "Why are manhole covers round?",
+  "date": "2026-12-15",
+  "slot": "lunch 12:30 (Tue)",
+  "length_s": 73.97,
+  "structure": "title card (square lid already falling) -> street-section blast cold open -> lab TEST 01 square FAIL / TEST 02 round PASS -> 3 bonus reasons -> plot twist Reuleaux triangle -> verdict -> slogan -> question",
+  "hook": "cable fire blasts a 300 lb lid into the air; square lid slips through its own diagonal",
+  "buffer_asset": "6b210d8f659acb5ec1dc36b3",
+  "posts": {
+   "youtube": "6b210d9c8c694ca81273d0a6",
+   "tiktok": "6b210d9d8c694ca81273d260",
+   "instagram": "6b210d9d86ed1d82475bbe79"
+  },
+  "gate": {
+   "hook": 7,
+   "clarity": 9,
+   "visuals": 8,
+   "pacing": 7,
+   "ending": 8,
+   "accuracy": 10
+  }
+ }
 ]

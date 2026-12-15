@@ -25,3 +25,25 @@ Task runs 09:41 and 12:41 UK; each run fills the earliest open slot ≥2 h away.
 Expected fill: 09:41 today → ep02 today 12:30; 12:41 today → ep03 Wed 12:30 (today's evening already has ep01);
 Wed 09:41 → ep04 Wed 17:00; Wed 12:41 → ep05 Thu 12:30; …
 (the earlier note giving ep02 Wed 17:00 is superseded).
+
+## 2026-12-15 09:41 run — ep02 manhole covers → Tue 15 Dec 12:30 (lunch slot)
+- Slot check: Buffer had only ep01 (YT + IG 19:00 today; TikTok already sent 06:26). Earliest open slot ≥2 h away =
+  today 12:30 lunch → filled with ep02. Today is now 2 posts (12:30 + 19:00, 6.5 h apart). Next open: Wed 16 Dec
+  12:30 (12:41 run today) then Wed 17:00 (Wed 09:41 run).
+- Frequency/timing decision: keep 2/day, lunch 12:30 + rotating evening. Reason: zero data so far (see below);
+  changing the plan before the first 48 h numbers would be guessing. First review point: Thu 17 Dec (48 h after
+  ep01/ep02); first frequency verdict after ≥5 days of 2/day vs per-post 48 h views + avg view %.
+
+### Analytics snapshot 2026-12-15 09:45 UTC
+| ep | platform | slot | went out | views | likes | comments | shares | subs/followers | note |
+|---|---|---|---|---|---|---|---|---|---|
+| 01 | TikTok | 06:26 (accidental) | Tue | 0 | 0 | 0 | 0 | – | Buffer metrics not refreshed since send (3 h old) |
+| 01 | YouTube | 19:00 | not yet | – | – | – | – | – | scheduled |
+| 01 | Instagram | 19:00 | not yet | – | – | – | – | – | scheduled |
+YouTube channel (Windsor, account 203257, last 7 days): 0 views, 0 engaged views, 0 subs gained (channel launches today).
+
+### Monetisation progress (2026-12-15)
+- YouTube YPP: 0 / 1,000 subs; 0 / 10M qualified (engaged) Shorts views in 90 days. Early tier: 0/500 subs, 0/3M views,
+  public uploads in 90 days: 0/3 (will be 2 by tonight). NOTE: from 1 Feb 2027 new applicants need 20M/90 days.
+- TikTok Creator Rewards: followers ? / 10,000 (not exposed by Buffer); 30-day views 0 / 100,000. All videos ≥ 62 s ✓.
+- Instagram: followers ? (not exposed by Buffer). Track from post reach once posts exist.

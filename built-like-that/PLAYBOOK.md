@@ -23,7 +23,8 @@ clearly different from the last, with a real narrative (YouTube's inauthentic-co
 
 ## Episode format (current default)
 Length **62–85 s** (owner wants over a minute; TikTok Creator Rewards only pays for videos over 60 s). 1080x1920, 30 fps. Scenes, in order:
-1. **Title card (2–3 s)** — first frame IS the thumbnail: big question ("Why are plane windows round?", key word
+1. **Title card (2–3 s)** — first frame IS the thumbnail, and it MOVES from frame 0 (since ep02: the wrong design
+   is already failing while the voice asks the question): big question ("Why are plane windows round?", key word
    orange), a wrong-vs-right drawing (✗ / ✓) and the stamp "WHY IS IT BUILT LIKE THAT?". Everything visible at
    frame 0. Voice says ONLY the question — nothing more, go straight into the hook.
 2. **Cold-open failure** — show the design BREAKING: a real failure from history (respectful, schematic, never
@@ -88,7 +89,11 @@ hot spots, dashed animated flow lines. Captions: 70 px Space Grotesk bold on dar
 orange. Keep important content between y 150 and 1500 and x 60–1000 (Shorts UI covers the rest).
 
 ## Voice
-Kokoro local voice `am_michael`, speed 1.08 (`engine/make_voice.py lines.json am_michael 1.08`).
+Kokoro local voice `am_michael`, speed 1.08 (`cd voice && python3 ../../../engine/make_voice.py lines.json am_michael 1.08 [keys]`).
+Since ep02 each line is voiced phrase by phrase (split at , . ? ! : ;) and `phrases.json` holds exact start/end per
+phrase; `lines.json` entries are a string or {"cap": caption text, "say": spoken text} with the same phrase count.
+Key animation beats to phrases with `P(key, phrase_index, fraction)` in render.py. Mix ends with loudnorm −14 LUFS
+(`ffmpeg ... -af "loudnorm=I=-14:TP=-1.5:LRA=11"`).
 **Write every year and number as words in the voice text** ("nineteen fifty-four"); captions/screen keep digits.
 Keep a `spoken` override when they differ (episode 1: lines.json holds caption text, the year was voiced from
 a respelled copy).
@@ -104,7 +109,8 @@ a respelled copy).
    log/schedule.md and note what worked in reviews.md.
 3. Pick the next topic (the one promised by the last episode's NEXT teaser). Research with web search; every fact
    from ≥2 sources found this run; list them in `episodes/<slug>/sources.md` and in the description.
-4. Copy `engine/render_template.py` + `mix.py` into `episodes/epNN-<slug>/`, rewrite the scenes for the topic,
+4. Copy `engine/render_template.py` (now the ep02 file: phrase-timed captions, stamp/mark/lid helpers) + `mix.py`
+   (event SFX helper `add`) into `episodes/epNN-<slug>/`, rewrite the scenes for the topic,
    write `voice/lines.json` (captions) and spoken text, generate voice.
 5. Draw key frames at full size (busiest moments), view a contact sheet, fix layout faults BEFORE the full render.
 6. Render, mix, assemble (`render.py video`, `mix.py`, concat, mux). Then run the **Quality gate** above.

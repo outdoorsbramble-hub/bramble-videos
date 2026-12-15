@@ -1,0 +1,8 @@
+# rendered media stays out of git (videos/ is only a temporary Buffer host)
+episodes/*/scenes/
+episodes/*/stills/
+episodes/*/gate/
+episodes/*/*.mp4
+episodes/*/*.wav
+episodes/*/voice/*.wav
+episodes/*/concat.txt
