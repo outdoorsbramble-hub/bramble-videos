@@ -1,20 +1,13 @@
 {
- "i": "Why are manhole covers round?",
- "h": {
-  "cap": "Under city streets, burning cables can blast a 300-pound iron lid into the air. And when it comes down, its shape decides what happens next.",
-  "say": "Under city streets, burning cables can blast a three hundred pound iron lid into the air. And when it comes down, its shape decides what happens next."
- },
- "s1": {
-  "cap": "Test one: a square lid. Its diagonal is 41% longer than its sides. Turn it the wrong way, and it slips through its own hole, straight down the shaft.",
-  "say": "Test one: a square lid. Its diagonal is forty-one percent longer than its sides. Turn it the wrong way, and it slips through its own hole, straight down the shaft."
- },
- "s2": "Test two: a circle. It's the same width in every direction. The hole sits on a lip, slightly smaller than the lid. So however it lands, it can never fall in.",
- "s3": "Round has more tricks. A heavy lid can be rolled, not lifted. There are no corners to line up. And a round shaft is the best shape against the earth pressing in.",
- "s4": {
-  "cap": "But here's the twist. A circle isn't the only shape that works. This curved triangle is the same width every way, too. It's called a Reuleaux triangle.",
-  "say": "But here's the twist. A circle isn't the only shape that works. This curved triangle is the same width every way, too. It's called a Roo-low triangle."
- },
- "s5": "So why not use triangles? Round is simply easier to make, and easy to roll away.",
- "s6": "That boring iron circle under your feet? It's built like that for a reason.",
- "s7": "Square, round or triangle: what's on your street? Tell me in the comments."
+ "h": {"cap": "Why are manhole covers round? Watch this square one! 300 pounds of iron, turned the wrong way, and it drops straight down the hole!",
+       "say": "Why are manhole covers round? Watch this square one! Three hundred pounds of iron, turned the wrong way, and it drops straight down the hole!"},
+ "s1": {"cap": "Wait, how? A square's diagonal is 41% longer than its sides. So tip it on edge, and it slips right through its own hole!",
+        "say": "Wait, how? A square's diagonal is forty-one percent longer than its sides. So tip it on edge, and it slips right through its own hole!"},
+ "s2": "And these lids really do fly! Under city streets, burning cables can blast one right into the air. So when it comes crashing back down...",
+ "s3": "Make it a circle! It's the same width in every direction. It sits on a lip, just smaller than the lid. Spin it, flip it, drop it: it can never fall in!",
+ "s4": "Bonus! You can roll a round lid instead of lifting it. There are no corners to line up. And a round shaft is the best shape against the earth pressing in.",
+ "s5": {"cap": "Plot twist! A circle isn't the only shape that works. This curved triangle is the same width every way too! It's a Reuleaux triangle. But circles are easier to make.",
+        "say": "Plot twist! A circle isn't the only shape that works. This curved triangle is the same width every way too! It's a Roo-low triangle. But circles are easier to make."},
+ "s6": "So remember that crash? That plain iron circle is what stops it. It's built like that for a reason!",
+ "s7": "Square, round or triangle: what's on your street? Tell me in the comments!"
 }

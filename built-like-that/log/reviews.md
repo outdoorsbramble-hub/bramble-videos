@@ -56,3 +56,19 @@ Changes (in PLAYBOOK "Owner feedback 2026-12-15"):
 - Engine v3 (engine/render_template.py): camera push-in/drift on every scene, KICKS punch-zoom + shake + flash on impacts,
   burst() debris particles, SRC on-screen source tags at the bottom.
 Check at 48 h: ep03+ average view % and first-3-s retention vs ep01/ep02.
+
+## ep02 REMADE before going live (2026-12-15 ~10:10, owner asked "do you want to edit and change ep2" → yes)
+v1 kept in episodes/ep02-manhole-covers/v1/ for comparison. v2 swapped into the same three scheduled Buffer posts
+(asset 6b2111986fcaee55c61bc87a), still 12:30.
+- Hook: square 300 lb lid tips and CRASHES down the shaft at 1.45 s while the question is on screen (kick + flash +
+  debris + thud), then rewinds and the narrated replay crashes again. The blast moved to the middle as "these lids
+  really do fly... so when it comes crashing back down" → round lid CLANGs down and stays. Callback at the end:
+  "Remember that crash? That plain iron circle is what stops it."
+- Voice am_fenrir 1.12, excited script; 65.8 s (above 62 s); constant camera motion, 7 impact kicks with SFX; source tags.
+Gate (final file, 0.5 s frames to 5 s then 3 s): frame 0 = question + lid tipping into shaft; crash by 1.5 s ✓;
+no dead stretch; text clear of captions/UI; facts unchanged from v1 sources (all two-source) ✓; monetisation ✓.
+Scores: hook 8, clarity 8, visuals 8, pacing 8, ending 8, accuracy 10 → PASS.
+Fixed in gate: crash came at ~6.5 s in the first v2 cut → added the 1.5 s crash + replay; stray arc line in plot twist.
+Unheard: the new voice (can't listen here) and the "Roo-low" respelling.
+Post text: owner said the caption was too long → TikTok/IG now title + hashtags only; YouTube description = title, the
+comment question, sources (hard rule), hashtags.

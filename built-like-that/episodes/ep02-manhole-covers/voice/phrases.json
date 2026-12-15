@@ -1,205 +1,208 @@
 {
- "i": [
-  [
-   0.0,
-   1.711,
-   "Why are manhole covers round?"
-  ]
- ],
  "h": [
   [
    0.0,
-   1.077,
-   "Under city streets,"
+   1.411,
+   "Why are manhole covers round?"
   ],
   [
-   1.237,
-   5.168,
-   "burning cables can blast a 300-pound iron lid into the air."
+   1.711,
+   2.713,
+   "Watch this square one!"
   ],
   [
-   5.468,
-   6.622,
-   "And when it comes down,"
+   3.013,
+   4.219,
+   "300 pounds of iron,"
   ],
   [
-   6.782,
-   8.754,
-   "its shape decides what happens next."
+   4.379,
+   5.256,
+   "turned the wrong way,"
+  ],
+  [
+   5.416,
+   6.758,
+   "and it drops straight down the hole!"
   ]
  ],
  "s1": [
   [
    0.0,
-   0.72,
-   "Test one:"
+   0.432,
+   "Wait,"
   ],
   [
-   0.94,
-   1.795,
-   "a square lid."
+   0.592,
+   0.972,
+   "how?"
   ],
   [
-   2.095,
-   5.531,
-   "Its diagonal is 41% longer than its sides."
+   1.272,
+   4.638,
+   "A square's diagonal is 41% longer than its sides."
   ],
   [
-   5.831,
-   6.869,
-   "Turn it the wrong way,"
+   4.938,
+   5.865,
+   "So tip it on edge,"
   ],
   [
-   7.029,
-   8.523,
-   "and it slips through its own hole,"
-  ],
-  [
-   8.683,
-   9.906,
-   "straight down the shaft."
+   6.025,
+   7.551,
+   "and it slips right through its own hole!"
   ]
  ],
  "s2": [
   [
    0.0,
-   0.72,
-   "Test two:"
+   1.35,
+   "And these lids really do fly!"
   ],
   [
-   0.94,
-   1.63,
-   "a circle."
+   1.65,
+   2.651,
+   "Under city streets,"
   ],
   [
-   1.93,
-   3.918,
-   "It's the same width in every direction."
+   2.811,
+   5.137,
+   "burning cables can blast one right into the air."
   ],
   [
-   4.218,
-   5.527,
-   "The hole sits on a lip,"
-  ],
-  [
-   5.687,
-   7.223,
-   "slightly smaller than the lid."
-  ],
-  [
-   7.523,
-   8.699,
-   "So however it lands,"
-  ],
-  [
-   8.859,
-   10.098,
-   "it can never fall in."
+   5.437,
+   7.122,
+   "So when it comes crashing back down..."
   ]
  ],
  "s3": [
   [
    0.0,
-   1.255,
-   "Round has more tricks."
+   0.797,
+   "Make it a circle!"
   ],
   [
-   1.555,
-   3.083,
-   "A heavy lid can be rolled,"
+   1.097,
+   2.9,
+   "It's the same width in every direction."
   ],
   [
-   3.243,
-   4.061,
-   "not lifted."
+   3.2,
+   4.009,
+   "It sits on a lip,"
   ],
   [
-   4.361,
-   6.024,
-   "There are no corners to line up."
+   4.169,
+   5.222,
+   "just smaller than the lid."
   ],
   [
-   6.325,
-   9.752,
-   "And a round shaft is the best shape against the earth pressing in."
+   5.522,
+   6.07,
+   "Spin it,"
+  ],
+  [
+   6.23,
+   6.739,
+   "flip it,"
+  ],
+  [
+   6.899,
+   7.444,
+   "drop it:"
+  ],
+  [
+   7.664,
+   8.655,
+   "it can never fall in!"
   ]
  ],
  "s4": [
   [
    0.0,
-   1.1,
-   "But here's the twist."
+   0.494,
+   "Bonus!"
   ],
   [
-   1.4,
-   3.629,
-   "A circle isn't the only shape that works."
+   0.794,
+   2.909,
+   "You can roll a round lid instead of lifting it."
   ],
   [
-   3.929,
-   6.741,
-   "This curved triangle is the same width every way,"
+   3.209,
+   4.625,
+   "There are no corners to line up."
   ],
   [
-   6.901,
-   7.357,
-   "too."
-  ],
-  [
-   7.657,
-   9.389,
-   "It's called a Reuleaux triangle."
+   4.925,
+   7.849,
+   "And a round shaft is the best shape against the earth pressing in."
   ]
  ],
  "s5": [
   [
    0.0,
-   1.526,
-   "So why not use triangles?"
+   0.666,
+   "Plot twist!"
   ],
   [
-   1.826,
-   3.542,
-   "Round is simply easier to make,"
+   0.966,
+   2.992,
+   "A circle isn't the only shape that works."
   ],
   [
-   3.702,
-   5.041,
-   "and easy to roll away."
+   3.292,
+   6.036,
+   "This curved triangle is the same width every way too!"
+  ],
+  [
+   6.336,
+   7.547,
+   "It's a Reuleaux triangle."
+  ],
+  [
+   7.847,
+   9.226,
+   "But circles are easier to make."
   ]
  ],
  "s6": [
   [
    0.0,
-   2.213,
-   "That boring iron circle under your feet?"
+   1.044,
+   "So remember that crash?"
   ],
   [
-   2.513,
-   4.158,
-   "It's built like that for a reason."
+   1.344,
+   3.248,
+   "That plain iron circle is what stops it."
+  ],
+  [
+   3.548,
+   4.982,
+   "It's built like that for a reason!"
   ]
  ],
  "s7": [
   [
    0.0,
-   0.545,
+   0.456,
    "Square,"
   ],
   [
-   0.705,
-   1.871,
+   0.616,
+   1.548,
    "round or triangle:"
   ],
   [
-   2.091,
-   3.154,
+   1.768,
+   2.598,
    "what's on your street?"
   ],
   [
-   3.454,
-   4.612,
-   "Tell me in the comments."
+   2.898,
+   3.879,
+   "Tell me in the comments!"
   ]
  ]
 }

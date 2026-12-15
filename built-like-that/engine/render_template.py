@@ -1,4 +1,4 @@
-"""Built Like That - Ep 2: Why are manhole covers round?  Blueprint style, 1080x1920 @30.
+"""Built Like That - Ep 2 (v2, owner feedback): Why are manhole covers round?  Blueprint style, 1080x1920 @30.
 Structure (different from ep01's history story): title card with the square lid already falling ->
 street-section cold open (cable fire blasts the lid into the air) -> lab tests 01 square FAIL / 02 round PASS ->
 3 quick bonus reasons -> twist (Reuleaux triangle rolling between calipers) -> verdict -> slogan -> question.
@@ -20,11 +20,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DUR = json.load(open(f"{HERE}/voice/dur.json"))
 PH = json.load(open(f"{HERE}/voice/phrases.json"))
 LEAD, TAIL = 0.25, 0.65
-ORDER = ["i", "h", "s1", "s2", "s3", "s4", "s5", "s6", "s7"]
-EXTRA = {"i": 0.35, "h": 0.5, "s7": 1.6}
+ORDER = ["h", "s1", "s2", "s3", "s4", "s5", "s6", "s7"]
+EXTRA = {"h": 0.5, "s2": 0.3, "s7": 1.8}
 SCENE_T = {k: LEAD + DUR[k] + TAIL + EXTRA.get(k, 0) for k in ORDER}
-HOT = {"round", "blast", "300-pound", "square", "diagonal", "41%", "down", "shaft", "circle", "same", "never",
-       "lip", "rolled", "twist", "reuleaux", "reason", "comments", "triangle", "triangles", "corners", "earth"}
+HOT = {"round", "square", "300", "drops", "hole", "diagonal", "41%", "fly", "blast", "crashing", "circle", "same", "never",
+       "lip", "roll", "twist", "reuleaux", "reason", "comments", "triangle", "corners", "earth", "crash", "stops", "bonus"}
 
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
 def ease(x):
@@ -206,171 +206,229 @@ def caption(c, key, t):
                 c.set_source_rgb(*(ORANGE if hot else INK)); c.move_to(x, y); c.show_text(w); x += ww + sp
             return
 
-# ---------- scenes ----------
-def intro(c, t, T):
-    for ln, y, col, sz in (("Why are", 300, INK, 116), ("manhole covers", 430, INK, 116), ("round?", 590, ORANGE, 150)):
-        text(c, ln, W / 2, y, sz, rgb=col, anchor="c")
-    # left: square lid already tipping into its own hole (frame 0 = thumbnail)
-    lx, rx, cy, hs = 285, 795, 930, 150
-    shaft_hole(c, "sq", lx, cy, hs)
-    k = seg(t, 0.2, 1.3)
-    fl = 0.62 + 0.38 * k; dr = seg(t, 0.9, 2.2) * 0.8
-    glow(c, lx, cy, 150, ORANGE, 0.45 + 0.3 * k)
-    lid_square(c, lx, cy, hs * 1.06, -math.pi / 4, fl, dr, INK)
-    c.set_dash([14, 10]); c.set_source_rgba(*ORANGE, 0.9); c.set_line_width(3)
-    c.move_to(lx - hs, cy + hs); c.line_to(lx + hs, cy - hs); c.stroke(); c.set_dash([])
-    # right: round lid sitting safely
-    shaft_hole(c, "ci", rx, cy, hs)
-    lid_round(c, rx, cy, hs * 1.08, 0, 0, CYAN)
-    mark(c, lx, 1170, False); mark(c, rx, 1170, True)
-    c.save(); c.translate(W / 2, 1300); c.rotate(-0.04)
-    c.set_source_rgba(*NAVY, 0.9); rrect(c, -340, -46, 680, 74, 10); c.fill()
-    c.set_source_rgb(*ORANGE); c.set_line_width(4); rrect(c, -340, -46, 680, 74, 10); c.stroke()
-    text(c, "WHY IS IT BUILT LIKE THAT?", 0, 6, 38, MONO, True, ORANGE, 1, "c"); c.restore()
+# ---------- scenes (ep02 v2: crash first, then "THAT's why") ----------
+def lid3d(c, cx, cy, L, tilt, spin=0.0, rgb=INK, a=1.0, shape="sq", thick=18, roll=0.0):
+    """pseudo-3D lid: square (or round) plate of side L tilted by `tilt` rad about the screen x axis, seen from slightly
+    above. tilt 0 = lying flat, pi/2 = standing on edge."""
+    def proj(x, z):
+        x2 = x * math.cos(spin) - z * math.sin(spin); z2 = x * math.sin(spin) + z * math.cos(spin)
+        yv = z2 * math.sin(tilt); zd = z2 * math.cos(tilt)
+        px, py = x2 + zd * 0.25, -yv - zd * 0.34
+        return cx + px * math.cos(roll) - py * math.sin(roll), cy + px * math.sin(roll) + py * math.cos(roll)
+    if shape == "sq":
+        pts = [proj(-L / 2, -L / 2), proj(L / 2, -L / 2), proj(L / 2, L / 2), proj(-L / 2, L / 2)]
+    else:
+        pts = [proj(L / 2 * math.cos(q), L / 2 * math.sin(q)) for q in [k * math.pi / 24 for k in range(48)]]
+    for off, col, al in ((thick, DIM, 0.6), (0, rgb, 1.0)):
+        poly(c, [(x, y + off) for x, y in pts]); c.set_source_rgba(*NAVY, a); c.fill_preserve()
+        c.set_source_rgba(*col, a * al); c.set_line_width(5); c.stroke()
+    if shape == "sq":  # tread lines
+        for k in (-1, 0, 1):
+            p1 = proj(-L * 0.36, k * L / 6); p2 = proj(L * 0.36, k * L / 6)
+            c.move_to(*p1); c.line_to(*p2)
+        c.set_source_rgba(*rgb, 0.35 * a); c.set_line_width(3); c.stroke()
 
-def hook(c, t, T):
-    gy, sx0, sx1, sb = 880, 400, 680, 1310           # ground line, shaft walls, shaft bottom
-    tb = P("h", 1, 0.42)                                # the word "blast"
-    shake = (10 * math.sin(t * 70) * (1 - seg(t, tb, tb + 0.6))) if t > tb else 0
-    c.save(); c.translate(shake, 0)
-    # earth hatch + road
-    c.set_source_rgba(*DIM, 0.12)
-    c.rectangle(60, gy, sx0 - 60, sb - gy); c.rectangle(sx1, gy, W - 60 - sx1, sb - gy); c.fill()
+def opening3d(c, cx, cy, L, shape="sq"):
+    if shape == "sq":
+        pts = [(cx - L / 2 - L * 0.125, cy - L * 0.17), (cx + L / 2 - L * 0.125, cy - L * 0.17),
+               (cx + L / 2 + L * 0.125, cy + L * 0.17), (cx - L / 2 + L * 0.125, cy + L * 0.17)]
+    else:
+        pts = [(cx + L / 2 * math.cos(q) + 0.25 * L / 2 * math.sin(q), cy + 0.34 * L / 2 * math.sin(q)) for q in [k * math.pi / 24 for k in range(48)]]
+    poly(c, pts); c.set_source_rgb(0, 0, 0); c.fill_preserve(); c.set_source_rgba(*INK, 1); c.set_line_width(5); c.stroke()
+
+def h(c, t, T):
+    # title, visible at frame 0
+    text(c, "Why are manhole", W / 2, 250, 96, rgb=INK, anchor="c")
+    text(c, "covers round?", W / 2, 370, 120, rgb=ORANGE, anchor="c")
+    gy, x0, x1, bot = 760, 360, 720, 1330
+    # earth + cut-away shaft
+    c.set_source_rgba(*DIM, 0.12); c.rectangle(70, gy, x0 - 70, bot - gy); c.rectangle(x1, gy, W - 70 - x1, bot - gy); c.fill()
     c.set_source_rgba(*DIM, 0.25); c.set_line_width(2)
-    for x in range(60, W - 60, 36):
-        if sx0 - 30 < x < sx1: continue
-        c.move_to(x, gy + 20); c.line_to(x + 28, gy + 48)
+    for y in range(gy + 30, bot, 40):
+        c.move_to(90, y); c.line_to(120, y + 22); c.move_to(W - 130, y); c.line_to(W - 100, y + 22)
     c.stroke()
+    c.set_source_rgb(*DARK); c.rectangle(x0, gy, x1 - x0, bot - gy); c.fill()
+    c.set_source_rgba(*INK, 1); c.set_line_width(6)
+    c.move_to(70, gy); c.line_to(x0, gy); c.line_to(x0, bot); c.line_to(x1, bot); c.line_to(x1, gy); c.line_to(W - 70, gy); c.stroke()
+    for k in range(1, 9):  # depth rungs
+        y = gy + k * 62; c.set_source_rgba(*DIM, 0.3); c.set_line_width(3); c.move_to(x0 + 20, y); c.line_to(x0 + 70, y); c.stroke()
+    text(c, "SHAFT", x1 + 24, gy + 300, 26, MONO, True, DIM, 1)
+    # the lid: crashes once by 1.5 s (shock), rewinds, then the narrated replay crashes again
+    tt = P("h", 3, 0); tf = P("h", 4, 0.1); hit = P("h", 4, 0.78)
+    hitA = 1.45; rw0 = P("h", 1, 0); rw1 = rw0 + 0.45
+    if t < hitA:
+        turn = seg(t, 0.15, 0.6); fall = clamp((t - 0.6) / (hitA - 0.6)) ** 2; crashed = False
+    elif t < rw0:
+        crashed = True; u = t - hitA
+    elif t < rw1:  # rewind: lid flies back up to the rim
+        r = seg(t, rw0, rw1); turn = 1 - r; fall = 1 - r; crashed = False
+    else:
+        turn = seg(t, tt, P("h", 3, 1.0)); fall = clamp((t - tf) / (hit - tf)) ** 2; crashed = t >= hit; u = t - hit
+    if not crashed:
+        wob = 0.18 * math.sin(t * 9) * (1 - turn)
+        tilt = 0.35 + wob + 1.15 * turn
+        y = gy - 30 + (bot - 200 - (gy - 30)) * fall; x = W / 2 + 70 * (1 - turn)
+        glow(c, x, gy, 120 + 30 * math.sin(t * 8), ORANGE, 0.45)
+        lid3d(c, x, y, 330, tilt, 0.25 * turn, roll=(-0.42 + 0.06 * math.sin(t * 9)) * (1 - turn))
+        if fall > 0.05 and not (rw0 <= t < rw1):
+            for j in range(5):
+                c.set_source_rgba(*ORANGE, 0.7); c.set_line_width(4)
+                c.move_to(x - 120 + j * 60, y - 190); c.line_to(x - 120 + j * 60, y - 190 - 160 * fall); c.stroke()
+    else:
+        c.save(); c.translate(W / 2, bot - 14); c.rotate(0.12)
+        c.set_source_rgb(*NAVY); c.rectangle(-170, -14, 340, 24); c.fill()
+        c.set_source_rgb(*INK); c.set_line_width(5); c.rectangle(-170, -14, 340, 24); c.stroke(); c.restore()
+        glow(c, W / 2, bot - 20, 260 * (1 - seg(u, 0, 1.2)) + 1, ORANGE, 0.9 * (1 - seg(u, 0, 1.2)))
+        for k in range(7):  # dust clouds
+            q = k / 6 * math.pi; r = 60 + 150 * seg(u, 0, 1.0)
+            c.set_source_rgba(*DIM, 0.2 * (1 - seg(u, 0.3, 1.4))); c.arc(W / 2 + r * math.cos(q) * 0.9, bot - 30 - r * math.sin(q) * 0.5, 40, 0, 2 * math.pi); c.fill()
+        stamp(c, "CRASH!", W / 2, 1060, ORANGE, seg(u, 0, 0.2), 96, -0.1, SG)
+    if rw0 <= t < hit:
+        text(c, "◀◀ REPLAY" if t < rw1 else "REPLAY", W - 90, 570, 36, MONO, True, CYAN, 0.6 + 0.4 * math.sin(t * 6), "r")
+    burst(c, W / 2, bot - 20, t, hitA, n=30, spread=520)
+    burst(c, W / 2, bot - 20, t, hit, n=30, spread=520)
+    lb = seg(t, P("h", 2, 0), P("h", 2, 0.4))
+    if lb:
+        stamp(c, "300 LB IRON", 250, 560, ORANGE, lb, 40, -0.08)
+    if t < 0.6 or (rw1 <= t < tt):  # danger arrows on the teetering lid
+        al = 0.5 + 0.5 * math.sin(t * 10)
+        arrow(c, 860, 600, 760, 690, ORANGE, al, 6, 22); text(c, "!", 890, 600, 90, SG, True, ORANGE, al, "c")
+
+def s1(c, t, T):
+    cx, cy, hs = W / 2, 780, 190; L = hs * 1.08
+    stamp(c, "WAIT, HOW?", W / 2, 300, ORANGE, seg(t, 0.0, 0.25), 70, -0.06, SG)
+    shaft_hole(c, "sq", cx, cy, hs)
+    rot = (-math.pi / 4) * seg(t, P("s1", 3, 0), P("s1", 3, 0.6))
+    fl = seg(t, P("s1", 3, 0.5), P("s1", 4, 0.3))
+    dr = seg(t, P("s1", 4, 0.4), P("s1", 4, 0.95))
+    dg = seg(t, P("s1", 2, 0.1), P("s1", 2, 0.4))
+    see = 1 - 0.65 * dg * (1 - seg(t, P("s1", 3, 0), P("s1", 3, 0.2)))
+    if dr < 1:
+        glow(c, cx, cy, 120 + 160 * dr, ORANGE, 0.7 * dr)
+        lid_square(c, cx, cy + 30 * math.sin(t * 6) * (1 - seg(t, 0, 0.8)) * 0, L * (1 + 0.06 * fl), rot, fl, dr, INK, seg(t, 0, 0.3) * see)
+    if dg:
+        c.move_to(cx - hs, cy + hs); c.line_to(cx + hs, cy - hs); c.set_dash([18, 10], -t * 40); reveal(c, dg, ORANGE, 1, 6); c.set_dash([])
+        text(c, "DIAGONAL 1.41×", cx + hs, cy - hs - 36, 44, MONO, True, ORANGE, dg, "r")
+        c.set_source_rgba(*CYAN, dg); c.set_line_width(5)
+        c.move_to(cx - hs, cy + hs + 44); c.line_to(cx + hs, cy + hs + 44); c.stroke()
+        text(c, "SIDE 1×", cx, cy + hs + 100, 44, MONO, True, CYAN, dg, "c")
+        # the side length swung onto the diagonal: shows it fits
+        sw = seg(t, P("s1", 2, 0.55), P("s1", 2, 0.95)) * (1 - seg(t, P("s1", 3, 0), P("s1", 3, 0.3)))
+        if sw:
+            q = -math.pi / 4 * sw; ln = 2 * hs * 1.08
+            c.set_source_rgba(*CYAN, sw); c.set_line_width(8); c.set_line_cap(cairo.LINE_CAP_ROUND)
+            c.move_to(cx - ln / 2 * math.cos(q), cy - ln / 2 * math.sin(q)); c.line_to(cx + ln / 2 * math.cos(q), cy + ln / 2 * math.sin(q)); c.stroke()
+            c.set_line_cap(cairo.LINE_CAP_BUTT)
+    if fl > 0.6 and dr < 0.4:
+        text(c, "IT FITS!", cx, cy - hs - 110, 70, SG, True, ORANGE, seg(t, P("s1", 4, 0.0), P("s1", 4, 0.3)), "c")
+    burst(c, cx, cy, t, P("s1", 4, 0.95), n=18, spread=300, rgb=DIM)
+
+def s2(c, t, T):
+    gy, sx0, sx1, sb = 880, 400, 680, 1310
+    tb = P("s2", 0, 0.55)
+    c.set_source_rgba(*DIM, 0.12); c.rectangle(60, gy, sx0 - 60, sb - gy); c.rectangle(sx1, gy, W - 60 - sx1, sb - gy); c.fill()
     c.set_source_rgba(*INK, 1); c.set_line_width(6); c.move_to(60, gy); c.line_to(sx0 - 20, gy); c.move_to(sx1 + 20, gy); c.line_to(W - 60, gy); c.stroke()
-    text(c, "STREET", 80, gy - 20, 26, MONO, True, DIM)
-    # shaft
+    text(c, "CITY STREET", 80, gy - 20, 26, MONO, True, DIM)
     c.set_source_rgb(*DARK); c.rectangle(sx0, gy, sx1 - sx0, sb - gy); c.fill()
     c.set_source_rgba(*INK, 0.9); c.set_line_width(5)
     c.move_to(sx0, gy); c.line_to(sx0, sb); c.move_to(sx1, gy); c.line_to(sx1, sb); c.stroke()
-    # cable duct through the shaft bottom
-    heat = seg(t, 0.0, tb)
     for j, yy in enumerate((1230, 1255, 1280)):
-        c.set_source_rgba(*(ORANGE if j == 1 else DIM), 0.9); c.set_line_width(9)
-        c.move_to(100, yy); c.line_to(W - 100, yy); c.stroke()
+        c.set_source_rgba(*(ORANGE if j == 1 else DIM), 0.9); c.set_line_width(9); c.move_to(100, yy); c.line_to(W - 100, yy); c.stroke()
     fl = 0.75 + 0.25 * math.sin(t * 23) * math.sin(t * 7)
-    glow(c, 540, 1255, 60 + 90 * heat * fl, ORANGE, 0.5 + 0.45 * heat)
-    text(c, "BURNING CABLE INSULATION", W / 2, 1335, 26, MONO, True, ORANGE, seg(t, 0.2, 0.6), "c")
-    # gas puffs rising
+    glow(c, 540, 1255, 110 * fl, ORANGE, 0.85)
+    text(c, "BURNING CABLES", W / 2, 1335, 28, MONO, True, ORANGE, seg(t, P("s2", 2, 0), P("s2", 2, 0.2)), "c")
     for k in range(9):
-        ph = (t * 0.55 + k / 9) % 1
-        if t > tb + 0.3: break
+        ph = (t * 0.9 + k / 9) % 1
         py = 1230 - ph * (1230 - gy - 30); px = 540 + 60 * math.sin(k * 2.3 + t * 2)
         c.set_source_rgba(*DIM, 0.35 * (1 - ph)); c.arc(px, py, 18 + 30 * ph, 0, 2 * math.pi); c.fill()
-    # the lid
     if t < tb:
-        jig = 3 * heat * math.sin(t * 40)
+        jig = 8 * seg(t, 0, tb) * math.sin(t * 50)
         c.set_source_rgb(*NAVY); c.rectangle(sx0 - 22, gy - 26 + jig, sx1 - sx0 + 44, 26); c.fill()
         c.set_source_rgb(*INK); c.set_line_width(5); c.rectangle(sx0 - 22, gy - 26 + jig, sx1 - sx0 + 44, 26); c.stroke()
     else:
-        up = seg(t, tb, tb + 0.55); fall = seg(t, P("h", 2, 0.0), P("h", 3, 0.5))
-        y = gy - 13 - 620 * up + 470 * fall; x = 540 + 80 * up - 60 * fall
-        ang = (t - tb) * 4.2 if fall < 1 else (P("h", 3, 0.5) - tb) * 4.2
+        up = seg(t, tb, tb + 0.5); fall = clamp((t - P("s2", 3, 0.2)) / (T - P("s2", 3, 0.2))) ** 1.6
+        y = gy - 13 - 640 * up + 560 * fall; x = 540 + 90 * up - 90 * fall
+        ang = (t - tb) * 5.0
         c.save(); c.translate(x, y); c.rotate(ang)
         c.set_source_rgb(*NAVY); c.rectangle(-150, -13, 300, 26); c.fill()
         c.set_source_rgb(*INK); c.set_line_width(5); c.rectangle(-150, -13, 300, 26); c.stroke(); c.restore()
-        if fall > 0 and fall < 1:
+        if fall > 0:
             for j in range(4):
-                c.set_source_rgba(*DIM, 0.6); c.set_line_width(3); c.move_to(x - 90 + j * 60, y - 70); c.line_to(x - 90 + j * 60, y - 150); c.stroke()
-        # blast flash + flames
-        fb = 1 - seg(t, tb, tb + 0.9)
-        glow(c, 540, gy - 20, 380 * (0.4 + fb), ORANGE, 0.9 * fb)
-        for k in range(9):
-            a = -math.pi / 2 + (k - 4) * 0.16; L = 300 * fb * (0.6 + 0.4 * ((k * 37) % 5) / 5)
+                c.set_source_rgba(*DIM, 0.6); c.set_line_width(3); c.move_to(x - 90 + j * 60, y - 70); c.line_to(x - 90 + j * 60, y - 70 - 200 * fall); c.stroke()
+        fb = 1 - seg(t, tb, tb + 1.0)
+        glow(c, 540, gy - 20, 420 * (0.4 + fb), ORANGE, 0.95 * fb)
+        for k in range(11):
+            a = -math.pi / 2 + (k - 5) * 0.15; L = 340 * fb * (0.6 + 0.4 * ((k * 37) % 5) / 5)
             arrow(c, 540 + 40 * math.cos(a), gy - 20 + 40 * math.sin(a), 540 + L * math.cos(a), gy - 20 + L * math.sin(a), ORANGE, fb, 6, 0.1)
-        lab = seg(t, tb + 0.3, tb + 0.7) * (1 - seg(t, P("h", 2, 0), P("h", 2, 0.4)))
-        text(c, "UP TO 300 LB", 100, 520, 64, MONO, True, ORANGE, lab)
-        text(c, "OF CAST IRON", 100, 575, 34, MONO, True, DIM, lab)
-        q = seg(t, P("h", 3, 0.5), P("h", 3, 0.9))
-        if q:
-            text(c, "?", W / 2 + 230, 700, 220, SG, True, ORANGE, q, "c")
-    c.restore()
+        stamp(c, "BOOM!", 260, 520, ORANGE, seg(t, tb, tb + 0.2) * (1 - seg(t, P("s2", 1, 0.5), P("s2", 2, 0))), 90, -0.12, SG)
+        q = seg(t, P("s2", 3, 0.3), P("s2", 3, 0.8))
+        if q: text(c, "?", W - 170, 640, 220, SG, True, ORANGE, q, "c")
+    burst(c, 540, gy - 10, t, tb, n=28, spread=560)
 
-def s1(c, t, T):
-    cx, cy, hs = W / 2, 760, 190; L = hs * 1.08
-    text(c, "TEST 01", 90, 250, 34, MONO, True, DIM, seg(t, 0, 0.3))
-    text(c, "SQUARE LID", 90, 320, 64, SG, True, INK, seg(t, P("s1", 1, 0), P("s1", 1, 0.5)))
-    shaft_hole(c, "sq", cx, cy, hs)
-    rot = (-math.pi / 4) * seg(t, P("s1", 3, 0), P("s1", 3, 1))
-    fl = seg(t, P("s1", 4, 0), P("s1", 4, 0.7))
-    dr = seg(t, P("s1", 5, 0), P("s1", 5, 0.9))
-    lift = 1 + 0.05 * seg(t, P("s1", 3, 0), P("s1", 3, 0.3))
-    if dr < 1:
-        glow(c, cx, cy, 120 + 120 * dr, ORANGE, 0.6 * dr)
-        lid_square(c, cx, cy, L * lift, rot, fl, dr, INK, seg(t, 0.1, 0.6) * (1 - 0.7 * seg(t, P("s1", 2, 0), P("s1", 2, 0.2)) * (1 - seg(t, P("s1", 3, 0), P("s1", 3, 0.3)))))
-    # diagonal vs side
-    dg = seg(t, P("s1", 2, 0.1), P("s1", 2, 0.5)) * (1 - seg(t, P("s1", 5, 0.5), P("s1", 5, 1)) * 0.6)
-    if dg:
-        c.move_to(cx - hs, cy + hs); c.line_to(cx + hs, cy - hs); c.set_dash([18, 10]); reveal(c, dg, ORANGE, 1, 5); c.set_dash([])
-        text(c, "DIAGONAL  1.41×", cx + 30, cy - hs - 40, 36, MONO, True, ORANGE, dg)
-        c.set_source_rgba(*CYAN, dg); c.set_line_width(4)
-        c.move_to(cx - hs, cy + hs + 40); c.line_to(cx + hs, cy + hs + 40); c.stroke()
-        for x in (cx - hs, cx + hs): c.move_to(x, cy + hs + 28); c.line_to(x, cy + hs + 52)
-        c.stroke()
-        text(c, "SIDE  1×", cx, cy + hs + 90, 36, MONO, True, CYAN, dg, "c")
-    if fl > 0.6 and dr < 0.3:
-        text(c, "FITS!", cx - hs - 10, cy - hs - 40, 44, MONO, True, ORANGE, seg(t, P("s1", 4, 0.6), P("s1", 4, 0.9)), "r")
-    if dr > 0:
-        for j in range(4):
-            yy = cy + 40 + ((t * 300 + j * 40) % 160)
-            c.set_source_rgba(*ORANGE, 0.8 * (1 - dr * 0.5)); c.set_line_width(5); c.move_to(cx + hs + 50, yy); c.line_to(cx + hs + 50, yy + 26); c.stroke()
-    stamp(c, "FAIL", cx, 1180, ORANGE, seg(t, P("s1", 5, 0.6), P("s1", 5, 1.0) + 0.15), 80, -0.12)
-
-def s2(c, t, T):
+def s3(c, t, T):
     cx, cy, Rh = W / 2, 640, 170; Rl = Rh * 1.1
-    text(c, "TEST 02", 90, 250, 34, MONO, True, DIM, seg(t, 0, 0.3))
-    text(c, "ROUND LID", 90, 320, 64, SG, True, CYAN, seg(t, P("s2", 1, 0), P("s2", 1, 0.5)))
+    land = 0.45
     shaft_hole(c, "ci", cx, cy, Rh)
-    flipping = seg(t, P("s2", 5, 0), P("s2", 5, 0.4))
-    # caliper: two parallel lines rotating round the lid, gap always the same
-    cal = seg(t, P("s2", 2, 0), P("s2", 2, 0.25)) * (1 - seg(t, P("s2", 3, 0.6), P("s2", 4, 0)))
-    if not flipping:
-        lid_round(c, cx, cy, Rl, 0, 0, CYAN, seg(t, 0.1, 0.5))
+    flipping = P("s3", 4, 0) <= t < P("s3", 6, 0)
+    dropping = P("s3", 6, 0) <= t < P("s3", 7, 0)
+    if t < land:  # comes crashing back down from above (bigger = closer to camera)
+        sc = 1 + 1.4 * (1 - t / land) ** 2
+        lid_round(c, cx, cy, Rl * sc, 0, 0, CYAN, 1)
+    elif dropping:
+        u = clamp((t - P("s3", 6, 0)) / (P("s3", 6, 1) - P("s3", 6, 0)))
+        lid_round(c, cx, cy, Rl * (1 + 0.6 * (1 - u) ** 2), 0, 0, CYAN, 1)
+    elif not flipping:
+        spin = seg(t, P("s3", 4, 0), P("s3", 4, 1)) * 0
+        lid_round(c, cx, cy, Rl, 0, 0, CYAN, 1)
+    if t >= land:
+        stamp(c, "CLANG!", W / 2, 300, CYAN, seg(t, land, land + 0.15) * (1 - seg(t, P("s3", 1, 0), P("s3", 1, 0.2))), 80, -0.08, SG)
+    burst(c, cx, cy + Rl * 0.6, t, land, n=16, spread=300, rgb=CYAN, seed=3)
+    cal = seg(t, P("s3", 1, 0), P("s3", 1, 0.2)) * (1 - seg(t, P("s3", 2, 0.6), P("s3", 3, 0)))
     if cal:
-        th = (t - P("s2", 2, 0)) * 1.6
+        th = (t - P("s3", 1, 0)) * 2.0
         ux, uy = math.cos(th), math.sin(th); px, py = -uy, ux
         for s in (-1, 1):
             bx, by = cx + s * Rl * ux, cy + s * Rl * uy
             c.set_source_rgba(*ORANGE, cal); c.set_line_width(5)
             c.move_to(bx - 230 * px, by - 230 * py); c.line_to(bx + 230 * px, by + 230 * py); c.stroke()
         arrow(c, cx, cy, cx + Rl * ux, cy + Rl * uy, ORANGE, cal, 3, 14); arrow(c, cx, cy, cx - Rl * ux, cy - Rl * uy, ORANGE, cal, 3, 14)
-        text(c, "WIDTH = SAME", W / 2, 920, 40, MONO, True, ORANGE, cal, "c")
-    # section view: the lip
-    lp = seg(t, P("s2", 3, 0), P("s2", 3, 0.5)) * (1 - seg(t, P("s2", 5, 0), P("s2", 5, 0.3)))
+        text(c, "SAME WIDTH, EVERY WAY", W / 2, 920, 40, MONO, True, ORANGE, cal, "c")
+    lp = seg(t, P("s3", 2, 0), P("s3", 2, 0.4)) * (1 - seg(t, P("s3", 4, 0), P("s3", 4, 0.3)))
     if lp:
         gy, x0, x1 = 1040, 360, 720
         c.set_source_rgba(*DIM, 0.12 * lp); c.rectangle(90, gy, x0 - 90, 260); c.rectangle(x1, gy, W - 90 - x1, 260); c.fill()
         c.set_source_rgba(*INK, lp); c.set_line_width(5)
         c.move_to(90, gy); c.line_to(x0 - 30, gy); c.line_to(x0 - 30, gy + 26); c.line_to(x0, gy + 26); c.line_to(x0, gy + 260)
         c.move_to(W - 90, gy); c.line_to(x1 + 30, gy); c.line_to(x1 + 30, gy + 26); c.line_to(x1, gy + 26); c.line_to(x1, gy + 260); c.stroke()
-        c.set_source_rgba(*CYAN, lp); c.rectangle(x0 - 26, gy, x1 - x0 + 52, 24); c.fill()
-        ll = seg(t, P("s2", 3, 0.5), P("s2", 3, 0.9)) * lp
-        for x in (x0 - 15, x1 + 15):
-            glow(c, x, gy + 26, 40, ORANGE, 0.8 * ll)
-        text(c, "LIP", x0 - 30, gy + 110, 34, MONO, True, ORANGE, ll, "r")
-        sm = seg(t, P("s2", 4, 0), P("s2", 4, 0.5)) * lp
-        text(c, "HOLE SLIGHTLY SMALLER THAN LID", W / 2, gy - 70, 30, MONO, True, DIM, sm, "c")
-        text(c, "SECTION", 100, gy - 20, 24, MONO, False, DIM, lp)
-    # flip test: however it tips, the lid is wider than the hole
+        drop = seg(t, P("s3", 2, 0), P("s3", 2, 0.5))
+        c.set_source_rgba(*CYAN, lp); c.rectangle(x0 - 26, gy - 80 * (1 - drop), x1 - x0 + 52, 24); c.fill()
+        ll = seg(t, P("s3", 2, 0.5), P("s3", 2, 0.9)) * lp
+        for x in (x0 - 15, x1 + 15): glow(c, x, gy + 26, 45, ORANGE, 0.9 * ll)
+        text(c, "LIP", x0 - 40, gy + 110, 40, MONO, True, ORANGE, ll, "r")
+        text(c, "HOLE JUST SMALLER THAN LID", W / 2, gy - 110, 32, MONO, True, DIM, seg(t, P("s3", 3, 0), P("s3", 3, 0.4)) * lp, "c")
     if flipping:
-        k = (t - P("s2", 5, 0)) * 1.3
-        ang = k * 1.9; fl = 0.6 + 0.35 * math.sin(k * 3.1)
-        lid_round(c, cx, cy, Rl, ang, fl, CYAN, 1, fill=False)
-        for s in (-1, 1):
-            ex, ey = cx + s * Rl * math.cos(ang), cy + s * Rl * math.sin(ang)
-            glow(c, ex, ey, 45, ORANGE, 0.9); c.set_source_rgb(*ORANGE); c.arc(ex, ey, 9, 0, 2 * math.pi); c.fill()
-        text(c, "STUCK ON THE RIM", W / 2, 920, 40, MONO, True, ORANGE, flipping, "c")
-    stamp(c, "PASS", cx, 1160, CYAN, seg(t, P("s2", 6, 0.3), P("s2", 6, 0.9)), 80, -0.12)
+        k = (t - P("s3", 4, 0))
+        if t < P("s3", 5, 0):  # spin it
+            lid_round(c, cx, cy, Rl, 0, 0, CYAN, 1)
+            for j in range(3):
+                q = k * 7 + j * 2.09
+                arrow(c, cx + (Rl + 40) * math.cos(q), cy + (Rl + 40) * math.sin(q), cx + (Rl + 40) * math.cos(q + 0.5), cy + (Rl + 40) * math.sin(q + 0.5), ORANGE, 1, 6, 20)
+        else:  # flip it: however it tips, wider than the hole
+            ang = k * 2.6; fl = 0.6 + 0.35 * math.sin(k * 5)
+            lid_round(c, cx, cy, Rl, ang, fl, CYAN, 1, fill=False)
+            for s in (-1, 1):
+                ex, ey = cx + s * Rl * math.cos(ang), cy + s * Rl * math.sin(ang)
+                glow(c, ex, ey, 45, ORANGE, 0.9); c.set_source_rgb(*ORANGE); c.arc(ex, ey, 9, 0, 2 * math.pi); c.fill()
+            text(c, "STUCK ON THE RIM", W / 2, 920, 40, MONO, True, ORANGE, 1, "c")
+    for lab, i in (("SPIN IT", 4), ("FLIP IT", 5), ("DROP IT", 6)):
+        on = seg(t, P("s3", i, 0), P("s3", i, 0) + 0.12)
+        if on: text(c, lab, 120 + (i - 4) * 300, 1140, 44, SG, True, INK if t < P("s3", i + 1, 0) else DIM, on, "l")
+    stamp(c, "CAN'T FALL IN", W / 2, 1270, CYAN, seg(t, P("s3", 7, 0.1), P("s3", 7, 0.5)), 64, -0.08)
 
-def s3(c, t, T):
+def s4(c, t, T):
     hdr = seg(t, 0, 0.4)
-    text(c, "BONUS", 90, 250, 34, MONO, True, DIM, hdr)
-    text(c, "3 MORE REASONS", 90, 320, 64, SG, True, INK, hdr)
-    beats = [(P("s3", 0, 0.35), P("s3", 3, 0)), (P("s3", 3, 0), P("s3", 4, 0)), (P("s3", 4, 0), T + 1)]
+    stamp(c, "BONUS!", 250, 290, ORANGE, seg(t, 0, 0.2), 64, -0.08, SG)
+    beats = [(P("s4", 0, 0.6), P("s4", 2, 0)), (P("s4", 2, 0), P("s4", 3, 0)), (P("s4", 3, 0), T + 1)]
     for i, (a, b) in enumerate(beats):  # progress pips
         on = t >= a
         c.set_source_rgba(*(ORANGE if a <= t < b else DIM), 1 if on else 0.35)
@@ -422,19 +480,19 @@ def s3(c, t, T):
         text(c, "PRESSURE SPREAD EVENLY", W / 2, 1120, 38, MONO, True, CYAN, seg(t, a + 1.2, a + 1.6), "c")
         text(c, "THE SHAFT · FROM ABOVE", W / 2, 410, 26, MONO, False, DIM, v, "c")
 
-def s4(c, t, T):
-    tw = seg(t, 0.0, 0.35) * (1 - seg(t, P("s4", 1, 0), P("s4", 1, 0.3)))
+def s5(c, t, T):
+    tw = seg(t, 0.0, 0.2) * (1 - seg(t, P("s5", 1, 0), P("s5", 1, 0.3)))
     if tw:
-        text(c, "PLOT", W / 2, 640, 130, SG, True, INK, tw, "c")
-        text(c, "TWIST", W / 2, 800, 190, SG, True, ORANGE, tw, "c")
+        c.save(); c.translate(W / 2, 720); c.rotate(0.08 * math.sin(t * 12)); c.scale(1 + 0.08 * math.sin(t * 9), 1 + 0.08 * math.sin(t * 9))
+        text(c, "PLOT", 0, -80, 130, SG, True, INK, tw, "c"); text(c, "TWIST!", 0, 90, 190, SG, True, ORANGE, tw, "c"); c.restore()
     cx, cy, s = W / 2, 760, 380
-    ci = seg(t, P("s4", 1, 0.1), P("s4", 1, 0.4)) * (1 - seg(t, P("s4", 2, 0), P("s4", 2, 0.3)))
+    ci = seg(t, P("s5", 1, 0.1), P("s5", 1, 0.4)) * (1 - seg(t, P("s5", 2, 0), P("s5", 2, 0.3)))
     if ci:
-        c.arc(cx, cy, s / 2, 0, 2 * math.pi); reveal(c, ci, CYAN, ci, 6)
+        c.new_path(); c.arc(cx, cy, s / 2, 0, 2 * math.pi); reveal(c, ci, CYAN, ci, 6)
         text(c, "ONLY THIS?", W / 2, cy + s / 2 + 90, 44, MONO, True, DIM, ci, "c")
-    bld = seg(t, P("s4", 2, 0), P("s4", 2, 0.45))
+    bld = seg(t, P("s5", 2, 0), P("s5", 2, 0.45))
     if bld:
-        roll = t - P("s4", 2, 0.45) if t > P("s4", 2, 0.45) else 0
+        roll = t - P("s5", 2, 0.45) if t > P("s5", 2, 0.45) else 0
         rot = roll * 0.9
         pts, V = reuleaux_pts(0, 0, s, rot)
         ys = [p[1] for p in pts]; top, bot = min(ys), max(ys)
@@ -449,7 +507,7 @@ def s4(c, t, T):
         if bld < 1:  # compass construction marks
             for vx, vy in V:
                 c.set_source_rgba(*DIM, 0.8); c.arc(vx + cx, vy + dy, 8, 0, 2 * math.pi); c.fill()
-        cal = seg(t, P("s4", 2, 0.45), P("s4", 2, 0.7))
+        cal = seg(t, P("s5", 2, 0.45), P("s5", 2, 0.7))
         if cal:
             for yy in (y1, y1 + s):
                 c.set_source_rgba(*CYAN, cal); c.set_line_width(5); c.move_to(110, yy); c.line_to(W - 110, yy); c.stroke()
@@ -458,47 +516,35 @@ def s4(c, t, T):
                 p = sel(P2, key=lambda q: q[1]); glow(c, p[0], p[1], 40, CYAN, 0.9 * cal)
             x = 150; arrow(c, x, cy, x, y1 + 6, CYAN, cal, 4, 16); arrow(c, x, cy, x, y1 + s - 6, CYAN, cal, 4, 16)
             text(c, "SAME WIDTH", W - 120, y1 - 26, 36, MONO, True, CYAN, cal, "r")
-    nm = seg(t, P("s4", 4, 0.2), P("s4", 4, 0.7))
+    nm = seg(t, P("s5", 3, 0.1), P("s5", 3, 0.5)) * (1 - seg(t, P("s5", 4, 0), P("s5", 4, 0.2)))
     stamp(c, "REULEAUX TRIANGLE", W / 2, 1240, ORANGE, nm, 50, -0.06)
-
-def s5(c, t, T):
-    xs = (200, 540, 880); cy = 760; R = 120
-    labels = (("FALLS IN", False), ("CAN'T FALL", True), ("CAN'T FALL", True))
-    for i, x in enumerate(xs):
-        v = seg(t, 0.1 + i * 0.25, 0.5 + i * 0.25)
-        hl = seg(t, P("s5", 1, 0), P("s5", 1, 0.4))
-        dimf = 1 - 0.6 * hl if i != 1 else 1
-        col = INK if i == 0 else CYAN
-        c.new_path()
-        if i == 0: c.rectangle(x - R * 0.88, cy - R * 0.88, 2 * R * 0.88, 2 * R * 0.88)
-        elif i == 1: c.arc(x, cy, R, 0, 2 * math.pi)
-        else: poly(c, reuleaux_pts(x, cy + 8, R * 1.95, 0)[0])
-        c.set_source_rgba(*NAVY, v); c.fill_preserve(); c.set_source_rgba(*col, v * dimf); c.set_line_width(6); c.stroke()
-        mark(c, x, cy + 210, labels[i][1], v * dimf, 0.75)
-        text(c, labels[i][0], x, cy + 300, 28, MONO, True, CYAN if labels[i][1] else ORANGE, v * dimf, "c")
-    hl = seg(t, P("s5", 1, 0), P("s5", 1, 0.4))
-    if hl:
-        c.set_source_rgba(*ORANGE, hl); c.set_line_width(5); rrect(c, 540 - 170, cy - 180, 340, 540, 24); c.stroke()
-        text(c, "EASIER TO MAKE", W / 2, 420, 54, SG, True, INK, seg(t, P("s5", 1, 0.3), P("s5", 1, 0.7)), "c")
-        text(c, "EASY TO ROLL", W / 2, 490, 54, SG, True, INK, seg(t, P("s5", 2, 0.2), P("s5", 2, 0.6)), "c")
-    text(c, "WHY NOT TRIANGLES?", W / 2, 420, 50, SG, True, ORANGE, seg(t, 0.1, 0.4) * (1 - hl), "c")
+    em = seg(t, P("s5", 4, 0), P("s5", 4, 0.3))
+    if em:
+        c.set_source_rgba(*NAVY, 0.85 * em); c.rectangle(60, 1150, W - 120, 180); c.fill()
+        c.new_path(); c.arc(240, 1240, 60, 0, 2 * math.pi); c.set_source_rgba(*CYAN, em); c.set_line_width(6); c.stroke()
+        mark(c, 240, 1240, True, em, 0.6)
+        text(c, "CIRCLES: EASIER TO MAKE", 340, 1256, 44, SG, True, INK, em)
 
 def s6(c, t, T):
-    fade = seg(t, 0, 0.4); z = 1.25 - 0.25 * seg(t, 0, T)
-    c.save(); c.translate(W / 2, 760); c.scale(z, z)
-    # paving slabs, top view
-    c.set_source_rgba(*DIM, 0.25 * fade); c.set_line_width(2)
-    for k in range(-3, 4):
-        c.move_to(k * 160, -420); c.line_to(k * 160, 420); c.move_to(-480, k * 140); c.line_to(480, k * 140)
-    c.stroke()
-    c.set_source_rgba(*NAVY, fade); c.arc(0, 0, 230, 0, 2 * math.pi); c.fill()
-    lid_round(c, 0, 0, 220, 0, 0, CYAN, fade)
-    for k in range(16):
-        q = k * math.pi / 8
-        c.set_source_rgba(*CYAN, 0.35 * fade); c.set_line_width(3); c.move_to(100 * math.cos(q), 100 * math.sin(q)); c.line_to(158 * math.cos(q), 158 * math.sin(q)); c.stroke()
-    c.restore()
-    st = seg(t, P("s6", 1, 0.45), P("s6", 1, 0.85))
-    stamp(c, "BUILT LIKE THAT", W / 2, 1210, ORANGE, st, 62, -0.08, SG)
+    # callback: the crash we opened with vs the round lid that stops it
+    lx, rx, cy, hs = 285, 795, 760, 150
+    shaft_hole(c, "sq", lx, cy, hs); shaft_hole(c, "ci", rx, cy, hs)
+    ta = P("s6", 0, 0.1); tb = P("s6", 0, 0.85)
+    k = seg(t, ta, ta + 0.4); dr = seg(t, ta + 0.4, tb)
+    if dr < 1: lid_square(c, lx, cy, hs * 1.06, -math.pi / 4 * k, k, dr, INK)
+    glow(c, lx, cy, 160, ORANGE, 0.8 * seg(t, tb - 0.2, tb) * (1 - seg(t, tb + 0.4, tb + 1.4)))
+    burst(c, lx, cy, t, tb, n=16, spread=260)
+    tl = P("s6", 1, 0.0); land = tl + 0.4
+    if t < tl: pass
+    elif t < land:
+        lid_round(c, rx, cy, hs * 1.08 * (1 + 1.2 * (1 - (t - tl) / 0.4) ** 2), 0, 0, CYAN, 1)
+    else:
+        lid_round(c, rx, cy, hs * 1.08, 0, 0, CYAN, 1)
+        glow(c, rx, cy + hs, 120 * (1 - seg(t, land, land + 0.8)) + 1, CYAN, 0.8)
+    mark(c, lx, 1000, False, seg(t, tb, tb + 0.2)); mark(c, rx, 1000, True, seg(t, land, land + 0.2))
+    text(c, "REMEMBER THIS?", W / 2, 400, 64, SG, True, ORANGE, seg(t, 0, 0.2) * (1 - seg(t, tl, tl + 0.3)), "c")
+    text(c, "THIS STOPS IT.", W / 2, 400, 64, SG, True, CYAN, seg(t, land, land + 0.2), "c")
+    stamp(c, "BUILT LIKE THAT", W / 2, 1210, ORANGE, seg(t, P("s6", 2, 0.4), P("s6", 2, 0.75)), 66, -0.08, SG)
 
 def s7(c, t, T):
     fade = seg(t, 0, .4)
@@ -526,18 +572,20 @@ def s7(c, t, T):
         text(c, "NEXT:", W / 2, 1250, 34, MONO, True, DIM, nx, "c")
         text(c, "THE BRIDGE THAT TWISTED ITSELF APART", W / 2, 1300, 34, MONO, True, ORANGE, nx, "c")
 
-SCENES = {"i": intro, "h": hook, "s1": s1, "s2": s2, "s3": s3, "s4": s4, "s5": s5, "s6": s6, "s7": s7}
+SCENES = {"h": h, "s1": s1, "s2": s2, "s3": s3, "s4": s4, "s5": s5, "s6": s6, "s7": s7}
 BG = make_bg()
 
 # ---------- camera, impacts, sources (engine v3, owner feedback 2026-12-15: more animation, more shock) ----------
 # KICKS: (scene key, scene time or ("ph", phrase index, fraction), strength 0..1) -> punch-zoom + shake + flash.
 # Put one on EVERY failure/impact beat. Every scene also gets a slow push-in and drift so nothing is ever static.
-KICKS = [("h", ("ph", 1, 0.42), 1.0), ("s1", ("ph", 5, 0.95), 0.7), ("s1", ("ph", 5, 0.6), 0.4), ("s2", ("ph", 6, 0.3), 0.35)]
+KICKS = [("h", 1.45, 1.0), ("h", ("ph", 4, 0.78), 1.0), ("s1", ("ph", 4, 0.95), 0.6), ("s2", ("ph", 0, 0.55), 1.0), ("s3", 0.45, 0.6),
+         ("s3", ("ph", 7, 0.0), 0.3), ("s6", ("ph", 0, 0.85), 0.6), ("s6", ("ph", 1, 0.21), 0.4)]
 # SRC: on-screen source tag at the bottom while a fact is spoken: (scene key, phrase index, "SOURCE: ...").
 # Short publisher names only; full links go in the YouTube description. Shown from that phrase to the next tag/scene end.
-SRC = [("h", 1, "SOURCES: HowStuffWorks · THE CITY (NYC)"), ("s1", 2, "SOURCES: Live Science · Mental Floss"),
-       ("s2", 3, "SOURCES: Mental Floss · Science News"), ("s3", 1, "SOURCES: Wikipedia · Mental Floss"),
-       ("s4", 2, "SOURCES: Science News · Wikipedia"), ("s5", 1, "SOURCES: Live Science · Mental Floss")]
+SRC = [("h", 2, "SOURCES: Wikipedia · HowStuffWorks"), ("h", 4, "SOURCES: Live Science · Mental Floss"),
+       ("s1", 2, "SOURCES: Live Science · Science News"), ("s2", 1, "SOURCES: HowStuffWorks · THE CITY (NYC)"),
+       ("s3", 1, "SOURCES: Science News · Mental Floss"), ("s4", 1, "SOURCES: Wikipedia · Mental Floss"),
+       ("s5", 1, "SOURCES: Science News · Wikipedia"), ("s5", 4, "SOURCES: Live Science · Mental Floss")]
 
 def _kt(key, at): return P(key, at[1], at[2]) if isinstance(at, tuple) else at
 

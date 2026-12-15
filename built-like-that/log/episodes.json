@@ -18,22 +18,25 @@
   "title": "Why are manhole covers round?",
   "date": "2026-12-15",
   "slot": "lunch 12:30 (Tue)",
-  "length_s": 73.97,
-  "structure": "title card (square lid already falling) -> street-section blast cold open -> lab TEST 01 square FAIL / TEST 02 round PASS -> 3 bonus reasons -> plot twist Reuleaux triangle -> verdict -> slogan -> question",
-  "hook": "cable fire blasts a 300 lb lid into the air; square lid slips through its own diagonal",
-  "buffer_asset": "6b210d8f659acb5ec1dc36b3",
+  "length_s": 65.8,
+  "structure": "v2: crash at 1.5 s under the question -> rewind/replay narrated -> WAIT, HOW? diagonal -> lids really fly (blast) -> round lid CLANG lands, same width, lip, spin/flip/drop -> bonus x3 -> plot twist Reuleaux + circles easier to make -> callback 'remember that crash? this stops it' -> slogan -> question",
+  "hook": "square 300 lb lid crashes down the shaft at 1.5 s (the exact failure roundness prevents)",
+  "buffer_asset": "6b2111986fcaee55c61bc87a",
   "posts": {
    "youtube": "6b210d9c8c694ca81273d0a6",
    "tiktok": "6b210d9d8c694ca81273d260",
    "instagram": "6b210d9d86ed1d82475bbe79"
   },
   "gate": {
-   "hook": 7,
-   "clarity": 9,
+   "hook": 8,
+   "clarity": 8,
    "visuals": 8,
-   "pacing": 7,
+   "pacing": 8,
    "ending": 8,
    "accuracy": 10
-  }
+  },
+  "version": 2,
+  "buffer_asset_v1_replaced": "6b210d8f659acb5ec1dc36b3",
+  "voice": "am_fenrir 1.12"
  }
 ]
