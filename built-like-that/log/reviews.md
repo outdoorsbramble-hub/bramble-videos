@@ -41,3 +41,18 @@ Defaults changed this episode: (a) caption/voice timing engine (phrase-level), (
 normalised to −14 LUFS (ep01 mix was ~−21 dB mean, quiet on phones), (c) viewer question made easier to answer.
 Expected: better retention in the first seconds and more comments. Check at 48 h vs ep01.
 Voice risk: "Reuleaux" voiced as "Roo-low" respelling; couldn't listen in this environment.
+
+## Owner feedback on ep02 (2026-12-15, live) → new defaults from ep03
+Owner: "the guy needs to be more enthusiastic; more animation; more of a hook to start; I want to be shocked as to why
+it is built like that to prevent what you just showed me"; also "references for the facts at the bottom of the videos".
+ep02 stays as scheduled. My honest read: he's right. ep02's cold open (cable fire blast) was dramatic but NOT what the
+round shape prevents, so the "why" never landed as a shock; the title card ate the first 3 s; most scenes were labels
+fading in over still drawings; am_michael is flat.
+Changes (in PLAYBOOK "Owner feedback 2026-12-15"):
+- Hook = the exact failure the design prevents, from frame 0, and called back at the payoff.
+- Voice am_michael 1.08 → am_fenrir 1.12 + excited-friend script style. Chosen by measured pitch variation on an excited
+  test line (semitone SD: bm_fable 5.7, am_fenrir 5.5, am_puck 5.2, am_michael 4.4, am_adam 2.1). Sample of 4 options sent
+  to the owner; switch if he prefers another.
+- Engine v3 (engine/render_template.py): camera push-in/drift on every scene, KICKS punch-zoom + shake + flash on impacts,
+  burst() debris particles, SRC on-screen source tags at the bottom.
+Check at 48 h: ep03+ average view % and first-3-s retention vs ep01/ep02.

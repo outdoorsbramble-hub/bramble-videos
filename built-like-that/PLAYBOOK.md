@@ -56,6 +56,21 @@ pacing, length, structure, music, captions), but:
 - the hard rules (accuracy, respect, no copyrighted material, slots, Buffer channels) never change.
 When you change a default, update this playbook so the next run builds on it.
 
+## Owner feedback 2026-12-15 (after ep02) — these override the defaults below
+1. **Shock, then "THAT's why."** Open INSIDE the disaster that this exact design prevents, from frame 0: the thing
+   breaking, falling, collapsing, big and violent (schematic, no people). The rest of the video must pay it off: "this
+   shape exists to stop THAT." The hook failure and the design must be the SAME story (ep02 opened on a cable-fire blast,
+   which roundness does not prevent; the lid crashing down the shaft was the real failure and should have opened).
+   Bring the failure back at the payoff ("Remember that? Here's what stops it.") so the viewer is shocked by the why.
+2. **Enthusiastic narrator.** Voice default is now `am_fenrir` speed 1.12 (Kokoro; highest pitch variation of the US
+   voices tested 2026-12-15; am_michael was flat). Write like an excited friend: short punchy lines, "!" where it
+   earns it, direct address ("Look at this!", "Watch what happens."), one "wait, what?" turn per episode. No lecturing.
+3. **More animation.** Nothing static, ever: engine v3 applies a slow push-in + drift to every scene and a punch-zoom,
+   shake and flash on every impact (`KICKS` in render.py); use `burst()` debris on failures. Every scene needs a moving
+   main object, not just fading labels. Aim for a new visual event at least every 1.5 s.
+4. **Sources on screen.** While a fact is spoken, show a source tag bottom-left (`SRC` in render.py, y≈1530, short
+   publisher names, e.g. "SOURCES: Science News · Wikipedia"). Full links stay in the YouTube description.
+
 ## The hook is everything (owner priority)
 The first 3 seconds must make a viewer think "wait — WHY?". Pick topics and framings with a genuinely dramatic,
 visual hook: something real breaking, collapsing, exploding, sinking or failing (historic disasters shown
@@ -89,7 +104,8 @@ hot spots, dashed animated flow lines. Captions: 70 px Space Grotesk bold on dar
 orange. Keep important content between y 150 and 1500 and x 60–1000 (Shorts UI covers the rest).
 
 ## Voice
-Kokoro local voice `am_michael`, speed 1.08 (`cd voice && python3 ../../../engine/make_voice.py lines.json am_michael 1.08 [keys]`).
+Kokoro local voice `am_fenrir`, speed 1.12 since 2026-12-15 (was am_michael 1.08 for ep01–02; owner wanted more
+enthusiasm). `cd voice && python3 ../../../engine/make_voice.py lines.json am_fenrir 1.12 [keys]`.
 Since ep02 each line is voiced phrase by phrase (split at , . ? ! : ;) and `phrases.json` holds exact start/end per
 phrase; `lines.json` entries are a string or {"cap": caption text, "say": spoken text} with the same phrase count.
 Key animation beats to phrases with `P(key, phrase_index, fraction)` in render.py. Mix ends with loudnorm −14 LUFS

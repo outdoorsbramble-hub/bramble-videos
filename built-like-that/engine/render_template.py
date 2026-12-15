@@ -529,11 +529,64 @@ def s7(c, t, T):
 SCENES = {"i": intro, "h": hook, "s1": s1, "s2": s2, "s3": s3, "s4": s4, "s5": s5, "s6": s6, "s7": s7}
 BG = make_bg()
 
+# ---------- camera, impacts, sources (engine v3, owner feedback 2026-12-15: more animation, more shock) ----------
+# KICKS: (scene key, scene time or ("ph", phrase index, fraction), strength 0..1) -> punch-zoom + shake + flash.
+# Put one on EVERY failure/impact beat. Every scene also gets a slow push-in and drift so nothing is ever static.
+KICKS = [("h", ("ph", 1, 0.42), 1.0), ("s1", ("ph", 5, 0.95), 0.7), ("s1", ("ph", 5, 0.6), 0.4), ("s2", ("ph", 6, 0.3), 0.35)]
+# SRC: on-screen source tag at the bottom while a fact is spoken: (scene key, phrase index, "SOURCE: ...").
+# Short publisher names only; full links go in the YouTube description. Shown from that phrase to the next tag/scene end.
+SRC = [("h", 1, "SOURCES: HowStuffWorks · THE CITY (NYC)"), ("s1", 2, "SOURCES: Live Science · Mental Floss"),
+       ("s2", 3, "SOURCES: Mental Floss · Science News"), ("s3", 1, "SOURCES: Wikipedia · Mental Floss"),
+       ("s4", 2, "SOURCES: Science News · Wikipedia"), ("s5", 1, "SOURCES: Live Science · Mental Floss")]
+
+def _kt(key, at): return P(key, at[1], at[2]) if isinstance(at, tuple) else at
+
+def camera(key, t, T):
+    sc = 1.0 + 0.05 * clamp(t / max(T, 0.1))                      # slow push-in
+    dx = 10 * math.sin(t * 0.7 + len(key)); dy = 8 * math.sin(t * 0.55 + 1.3 * len(key))
+    rot = 0.004 * math.sin(t * 0.5 + len(key)); flash = 0.0
+    for k, at, st in KICKS:
+        if k != key: continue
+        u = t - _kt(k, at)
+        if 0 <= u < 0.9:
+            d = math.exp(-u * 6)
+            sc += 0.09 * st * d; dx += 26 * st * d * math.sin(u * 75); dy += 22 * st * d * math.cos(u * 61)
+            rot += 0.02 * st * d * math.sin(u * 50); flash = max(flash, 0.55 * st * math.exp(-u * 14))
+    return sc, dx, dy, rot, flash
+
+def burst(c, x, y, t, t0, n=22, spread=420, rgb=ORANGE, seed=1):
+    """debris/sparks flying out from (x, y) starting at t0, with gravity"""
+    u = t - t0
+    if u < 0 or u > 1.6: return
+    for i in range(n):
+        a = (i * 2.399 + seed) % (2 * math.pi); v = spread * (0.45 + 0.55 * ((i * 7 + seed) % 11) / 10)
+        px = x + math.cos(a) * v * u; py = y + math.sin(a) * v * u * 0.8 + 600 * u * u
+        sz = 5 + (i % 4) * 3; al = clamp(1 - u / 1.6)
+        c.save(); c.translate(px, py); c.rotate(u * (5 + i % 5)); c.set_source_rgba(*rgb, al)
+        c.rectangle(-sz / 2, -sz / 2, sz, sz); c.fill(); c.restore()
+
+def source_tag(c, key, t):
+    tags = [(i, s) for k, i, s in SRC if k == key]
+    for j, (i, s) in enumerate(tags):
+        a = P(key, i, 0); b = P(key, tags[j + 1][0], 0) if j + 1 < len(tags) else SCENE_T[key]
+        if a <= t < b:
+            al = seg(t, a, a + 0.25) * (1 - seg(t, b - 0.25, b))
+            c.select_font_face(MONO, 0, 1); c.set_font_size(28); w = c.text_extents(s)[4]
+            x, y = 72, 1530  # bottom-left, above the Shorts title/description overlay
+            c.set_source_rgba(0.02, 0.06, 0.12, 0.8 * al); rrect(c, x - 14, y - 33, w + 28, 46, 8); c.fill()
+            c.set_source_rgba(*DIM, al); c.move_to(x, y); c.show_text(s)
+
 def frame(key, t):
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
+    c.set_source_rgb(*NAVY); c.paint()
+    sc, dx, dy, rot, flash = camera(key, t, SCENE_T[key])
+    c.save(); c.translate(W / 2 + dx, H / 2 + dy); c.rotate(rot); c.scale(sc, sc); c.translate(-W / 2, -H / 2)
     c.set_source_surface(BG); c.paint()
     SCENES[key](c, t, SCENE_T[key])
+    c.restore()
+    if flash > 0: c.set_source_rgba(1, 0.85, 0.7, flash); c.paint()
     caption(c, key, t)
+    source_tag(c, key, t)
     return s
 
 if __name__ == "__main__":
