@@ -70,5 +70,33 @@
   "buffer_asset_v2_replaced": "6b2155a60bd0ffefc8a38090",
   "buffer_asset_v3_replaced": "6b215af5324f66a45a5ee23b",
   "buffer_asset_v4_replaced": "6b218467d3084a4e546e7fb1"
+ },
+ {
+  "ep": 4,
+  "slug": "ep04-sun-kinks",
+  "title": "Why do train tracks have gaps?",
+  "date": "2026-12-16",
+  "slot": "evening A 17:00 (Wed)",
+  "length_s": 82.0,
+  "structure": "rail-level hook: welded rail already bending in the heat, freight train charging at it, derails at 1.3 s -> aerial wreck + question (OLD: GAPS / NEW: NONE?) -> heat-vision rail + thermometer, 1 km = +12 mm/°C aerial, AIR 30 vs RAIL 50 -> old jointed line close-up, train clicking over joints, gaps close in heat -> top-down: no gap, rail snakes into a SUN KINK -> IT'S REAL date card (Kensington MD 2002, no train shown) -> NO GAPS welded rail, weld sparks, stretch + clamp, relaxed at 27°C -> cold pulls / hot pushes, sleepers+stones glow, white-paint trolley -> road bridge finger joint sliding with temperature, cars keep left -> callback wreck ✗ then healthy white rail + train ✓ slogan -> clickety-clack yes/no",
+  "hook": "freight train vs heat-buckled rail, derailment at 1.3 s (schematic, no people)",
+  "buffer_asset": "6b2264ff99f5d5783ecf986b",
+  "posts": {
+   "youtube": "6b22650e15afc7cfb0acef04",
+   "tiktok": "6b22650eb300b6f9282a0f6a",
+   "instagram": "6b22650e0a8d40d498cf3fc1"
+  },
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  },
+  "voice": "am_michael 1.10",
+  "comment_question": "yes/no (ever heard the clickety-clack?)",
+  "style": "LOW-POLY 3D, new dry-farmland world (Fields kit), freight train + railway kit, thermometer HUD device",
+  "version": 1
  }
 ]

@@ -73,3 +73,33 @@ YouTube channel (Windsor 203257, last 7 days incl. today, cache 3 h old): 0 view
   20M/90 d — applying before then is only realistic if a Short breaks out; don't plan around it.
 - TikTok Creator Rewards: followers ?/10,000 (Buffer doesn't expose), 30-day views 0/100,000. All videos > 60 s ✓ (ep03 78 s).
 - Instagram: no metrics yet.
+
+## 2026-12-16 09:41 run — ep04 train-track gaps (sun kinks) → Wed 16 Dec 17:00 (evening slot A)
+- Slot check (Buffer list_posts 09:42 UK): scheduled = ep03 YT/TikTok/IG Wed 12:30; nothing else. Earliest open slot ≥2 h away and
+  <30 h = today's evening slot. Rotation (17/19/21) says Wed = 17:00 (Tue was 19:00). 12:30 → 17:00 = 4.5 h apart ✓. Filled with ep04.
+- Next open slots: Thu 17 Dec 12:30 (today's 12:41 run makes ep05 for it), then Thu 21:00 (evening rotation: Tue 19:00, Wed 17:00, Thu 21:00,
+  Fri 19:00, …) for the Thu 09:41 run.
+- Timing/frequency: UNCHANGED (2/day, lunch 12:30 + rotating evening). Reason: the only real numbers are Instagram, one post per slot,
+  and they are confounded (ep02 lunch had the stronger hook AND was shorter). YouTube/TikTok aren't distributing yet (see below), so they
+  say nothing about slots. Tentative signal to watch: IG lunch 12:30 (ep02) 572 views vs IG evening 19:00 (ep01) 114. If ep03 (lunch)
+  and ep04 (17:00) repeat that gap on IG at 48 h, test moving the evening slot earlier rather than later. First frequency verdict: Sun 20 Dec.
+
+### Analytics snapshot 2026-12-16 09:45 UK (Buffer metrics refreshed 15 Dec 23:30 for IG/TikTok, 16 Dec 02:50 for YouTube)
+| ep | platform | slot | age | views | reach | likes | comments | shares | avg watch | note |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 01 | Instagram | Tue 19:00 | 4.5 h* | 114 | 106 | 0 | 0 | 0 | 8.1 s of 77 s (10.5 %) | *metrics at 23:26 |
+| 02 | Instagram | Tue 12:30 | 11 h* | 572 | 513 | 9 | 0 | 0 | 21.5 s of 66 s (33 %) | 185 watch-min; best so far |
+| 01 | YouTube | Tue 19:00 | 8 h | 1 | – | 0 | 0 | – | – | |
+| 02 | YouTube | Tue 12:30 | 14 h | 2 | – | 0 | 0 | – | – | |
+| 01 | TikTok | Tue 06:26 (accidental) | 17 h | 0 | 0 | 0 | 0 | 0 | 2.6 s | watch-time >0 with 0 views: TikTok reporting oddity |
+| 02 | TikTok | Tue 12:30 | 11 h | 0 | 0 | 0 | 0 | 0 | – | 0 after 11 h = not being shown at all |
+YouTube channel (Windsor 203257, Data API): 1 subscriber, 2 public videos, 3 lifetime views. Per-video YouTube Analytics rows are empty
+(normal ~48 h lag), so engaged views / avg view % are not available yet.
+Read: Instagram is the only platform distributing. YouTube's 3 views and TikTok's 0 look like new-account sandboxing (or, for TikTok, posts
+held/under review), not a verdict on the videos. Owner should glance at the TikTok app once to confirm the posts are public (flagged in summary).
+
+### Monetisation progress (2026-12-16 09:45)
+- YouTube YPP: 1 / 1,000 subs; engaged Shorts views (90 d) ≈ 0–3 / 10M (Analytics lag). Early tier 1/500 subs, public uploads 2/3 → 3/3 at
+  12:30 today (ep03), 4 after ep04. From 1 Feb 2027 new applicants need 20M/90 d.
+- TikTok Creator Rewards: followers ?/10,000 (Buffer doesn't expose), 30-day views 0 / 100,000. All videos > 60 s ✓ (ep04 82 s).
+- Instagram: 686 views across 2 reels, 9 likes, followers not exposed. No UK Reels payout; audience building only.

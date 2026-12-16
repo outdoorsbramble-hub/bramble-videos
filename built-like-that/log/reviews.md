@@ -193,3 +193,49 @@ Also fair: big chunky polys, flat-looking water, "nothing going on". Fixes:
 Gate v5: hook 9, clarity 8, visuals 8, pacing 8, ending 7, accuracy 10 → PASS. Swapped into the three Wed 12:30 posts.
 Lesson: render cost is wasted if QA is coarse — check motion densely BEFORE the full render, not after the owner sees it.
 - Owner (2026-12-15 ~19:35): "we're looking better" — approved ep03 v5 to go out as scheduled (Wed 16 Dec 12:30, all three platforms).
+
+## Account analysis 2026-12-16 09:45 (before ep04)
+First real numbers (detail table in schedule.md). Instagram: ep02 572 views / 21.5 s avg watch (33 %) / 9 likes vs ep01 114 views /
+8.1 s (10.5 %) / 0 likes. YouTube: 3 views total, 1 sub. TikTok: 0 views on both.
+Lessons:
+1. **Frame-0 failure + short open wins on IG.** ep02 (failure moving at frame 0, crash by 1.5 s, 66 s) held viewers 2.7x longer and got 5x the
+   views of ep01 (slow history open, 77 s). Slot is confounded (lunch vs evening) but hook and length point the same way. → APPLIED: ep04 opens
+   on a rail already bending at frame 0 with the train in shot; it derails at 1.3 s; nothing is explained before the shock.
+2. **Viewers leave around 20 s**, i.e. right after the hook payoff and first explanation. → APPLIED: a new "turn" every 8–12 s (gaps → no gap →
+   "It's real" → "But modern track has no gaps!" → "So why doesn't it buckle?" → bridges) and a new visual event every ~1.5–3 s (thermometer
+   moving, stamps, clacks, sparks, paint trolley). Also: aim for 65–75 s (ep04 still came out 82 s — see review).
+3. **YouTube and TikTok aren't distributing yet** (3 YT views, 0 TikTok) — too little to judge content or slots there; don't change course on
+   those zeros. Keep a steady 2/day so the new channels get a consistent signal; re-check TikTok post status (owner).
+
+## ep04 Why do train tracks have gaps? (2026-12-16, for Wed 17:00)
+Promised by ep03's teaser ("the rails that bent in the sun"). Topic reframed from "bridge gaps in the road" to "train tracks have gaps?" —
+everybody knows the clickety-clack, and the twist (modern track has NO gaps, so how?) is a built-in second hook. Bridges kept as the payoff.
+Hook score before writing: 8/10 (a train vs a visibly bending rail is instantly readable; schematic freight train, no people, no real crash
+depicted). Real case (Kensington MD, 29 Jul 2002) shown only as a date card over buckled track — no train, no casualty numbers.
+Quality gate (final file; 0.5 s frames to 5 s, then every 3 s; plus the dense 0.5 s motion sheets of the whole video, all viewed):
+- Thumbnail frame 0: "Why do train tracks have GAPS?" + rail visibly bent with orange heat glow + train headlights coming. Works.
+- Drama by 1.5 s: yes — loco hits the buckle at 1.3 s, tilts off the rails, dust + ballast, cars follow ONE derail curve (no clipping).
+- Dead stretches: fixed in round 1 — top-down sun-kink shot was static for ~3.5 s (buckle now creeps from the first word + camera push-in);
+  s3 date-card shot drift strengthened. Nothing static > 3 s now.
+- Motion bugs found + fixed before publishing: rails rendered near-black (metalness w/o env map) so "white rails" didn't read; sparks too big;
+  wheel-over-joint close-up had the loco looming into frame (cut 0.45 s earlier); s6 camera sat inside the parapet / in the car lane (cars drove
+  through the lens) → moved outside and above; s3 telegraph pole sweeping across the text (camera moved to the other side); CLICK/CLACK pops
+  overlapped (now placed by index); stamps cross-fading on top of each other in s4.
+- Readability: all text inside x 60–1000, y 150–1500; captions y≈1440, sources y≈1530 (as before).
+- Facts: every spoken/on-screen fact checked against sources.md (≥2 sources each, fetched this run). Left out: casualty counts (sources
+  differ: NTSB 95, AP 97), "nobody died" (not stated explicitly by either source), rail lengths (sources differ 39 ft vs 60 ft).
+  Accuracy 10. Visual exaggerations (joint gap size, deck movement, buckle amplitude) carry no numeric claim.
+- Monetisation checklist: 82.0 s ✓ (62–85); clearly distinct from ep01–03 (new dry farmland world instead of sea, train instead of
+  car/bridge, rail-level hook, top-down shot, thermometer HUD device, no calendar/clock timeline) ✓; original script + sources on screen and
+  in description ✓; no logos/liveries/copyrighted material (generic red loco, plain containers) ✓; flags YT false / TikTok true / IG unset ✓.
+- Audio: synthesised SFX (horn, brake screech, crash, clacks, weld fizz, clamp clank); two-pass loudnorm, −15.7 LUFS integrated. Unheard by me.
+Scores: hook 8, clarity 8, visuals 7, pacing 7, ending 7, accuracy 10 → PASS (1 fix round + 1 small re-render of s3).
+Would I stop scrolling? Yes for the first 2 s (train + bent rail + question). Honest weak spots: 82 s is longer than the 65–75 s I'm now
+aiming for (the welded-rail section has three ideas — weld, stretch, 27 °C — one could go); big flat yellow ground in close shots; the
+train/loco is chunky next to the finer world kit; voice still unheard.
+Defaults changed: (a) target length 65–75 s inside the 62–85 hard range (IG retention: viewers drop ~20 s; ep02 66 s did best) — PLAYBOOK;
+(b) "a turn every 8–12 s" rule added to the hook section. Check at 48 h: ep04 IG avg watch % vs ep02 (33 %) and ep01 (10.5 %).
+Engine improvements: render.js writes timing.json (frame-rounded scene lengths + CONFIG.sfx cues); new engine/lowpoly/mix_lowpoly.py
+(synth SFX library: horn, screech, crash, thud, clack, creak, fizz, clank) and engine/lowpoly/assemble.py (concat + two-pass loudnorm,
+faststart) — a low-poly episode no longer needs a copied 2D render.py/mix.py; world.js gains Fields (patchwork farmland + hedgerow trees)
+and Dust (puffs); gate.py dense no longer crashes on the last frame.

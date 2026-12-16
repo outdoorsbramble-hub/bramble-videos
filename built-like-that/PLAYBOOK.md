@@ -22,7 +22,8 @@ Audience goal: monetisation via YouTube Partner Program, so every episode must b
 clearly different from the last, with a real narrative (YouTube's inauthentic-content rules).
 
 ## Episode format (current default)
-Length **62–85 s** (owner wants over a minute; TikTok Creator Rewards only pays for videos over 60 s). 1080x1920, 30 fps. Scenes, in order:
+Length **62–85 s** hard range (owner wants over a minute; TikTok Creator Rewards only pays for videos over 60 s). **Target 65–75 s** (since ep04:
+IG data — ep02 66 s held 33 % avg watch, ep01 77 s held 10.5 %; viewers drop around 20 s, so cut a whole idea rather than pad). 1080x1920, 30 fps. Scenes, in order:
 1. **Title card (2–3 s)** — first frame IS the thumbnail, and it MOVES from frame 0 (since ep02: the wrong design
    is already failing while the voice asks the question): big question ("Why are plane windows round?", key word
    orange), a wrong-vs-right drawing (✗ / ✓) and the stamp "WHY IS IT BUILT LIKE THAT?". Everything visible at
@@ -102,6 +103,12 @@ more free rein to make a proper animation. We don't have to stick to the bluepri
 - Hook recipe (ep03 test): frame 0 = chase cam behind the hero object inside the failure (already twisting/cracking),
   failure lands at ~1.2 s, camera follows the object down, splash/impact by ~2.3 s, then crane up to reveal the whole
   wreck while the question stays on screen. Only show what really happened (sourced); no people hurt or falling.
+- Pipeline since ep04 (no 2D render.py needed): `node render.js <ep>/lowpoly stills|video ...` also writes `<ep>/timing.json` (scene
+  lengths + `CONFIG.sfx(L)` cues: [scene, t, kind, gain]); then in the episode folder `python3 ../../engine/lowpoly/mix_lowpoly.py`
+  (kinds: thud, crash, horn, screech, clack, creak, fizz, clank) and `python3 ../../engine/lowpoly/assemble.py` (concat + two-pass loudnorm
+  → final.mp4). World kit also has `Fields` (patchwork farmland + hedgerow trees, for land episodes) and `Dust` (puffs). ep04 scene.js has a
+  reusable railway kit (instanced rails/sleepers following a buckle, freight train whose cars all follow one derail curve).
+  Rendering: ~0.3 s/frame; run two `render.js video` processes on half the scenes each (~7 min for 82 s).
 - STANDING RULE (owner): while analysing the videos and analytics, I may completely change the animation style, voice,
   structure or anything else whenever the data or my own honest review says it isn't working — learn from every video.
   Change on purpose, log why in reviews.md, and check the change against later numbers.
@@ -126,6 +133,8 @@ schematically and respectfully), or a striking "what would happen if" that looks
 a hook. Before writing, score the hook 1–10 for drama and curiosity; under 7 → find a stronger angle or a
 different topic (except the topic promised by the last NEXT teaser — then find its most dramatic angle).
 The title card question + the first broken-design frame must work as the thumbnail on their own.
+Re-hook rule (since ep04, from IG retention): a new turn every 8–12 s ("But wait…", "It's real.", "So why doesn't it…?") and a new
+visual event every 1.5–3 s; the first 20 s decide most of the watch time.
 
 ## Quality gate — a proper think before every upload (owner priority)
 Never schedule a video that has not passed this, and write the result in log/reviews.md:
