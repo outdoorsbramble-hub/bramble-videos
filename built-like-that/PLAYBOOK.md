@@ -38,7 +38,7 @@ its bridge section was a tangent). Working guide from IG data: most stories fit 
 5. **History/proof** — who found out, how, the fix (stamps like "1954", "FLEET GROUNDED").
 6. **Comparison** — wrong vs right side by side.
 7. **Slogan** — "...It's built like that for a reason." + BUILT LIKE THAT stamp.
-8. **Viewer question** — since ep03 prefer a one-word answer (yes/no or pick-one, buttons on screen); ask something people can answer in the comments ("Can you think of something else
+8. **Viewer question** — since ep03 prefer a one-word answer (buttons on screen); since ep05 TEST a pick-one *debate* question many people get wrong (ep05: "Steam or smoke?") because yes/no got 0 comments on ep03/ep04 — compare comments per 1k views; ask something people can answer in the comments ("Can you think of something else
    with rounded corners for the same reason? Tell me in the comments."), big "?" + COMMENT BELOW, then
    "NEXT: <next episode's question>" (must match the next topic in TOPICS.md).
 
@@ -111,6 +111,12 @@ more free rein to make a proper animation. We don't have to stick to the bluepri
   → final.mp4). World kit also has `Fields` (patchwork farmland + hedgerow trees, for land episodes) and `Dust` (puffs). ep04 scene.js has a
   reusable railway kit (instanced rails/sleepers following a buckle, freight train whose cars all follow one derail curve).
   Rendering: ~0.3 s/frame; run two `render.js video` processes on half the scenes each (~7 min for 82 s).
+  ep05 added: Fields options `pal` (custom field colours), `verge: null`, `flatR` (flat site disc); SFX kinds `wind`, `rumble`; ep05 scene.js =
+  reusable instanced-panel shell kit (cooling towers; adapt for chimneys/silos/domes: wobble, stress glow, rip, sink-into-dust collapse), wind
+  streaks that flow around obstacles and never pass the lens, storm->calm sky switch, `wallSection` cut-away outline. ~0.7 s/frame with
+  10k instanced panels (13 min for 78 s on 2 processes).
+  Collapse lesson (ep05 motion check): panels tumbling independently read as a hovering cloud — collapse structures as coherent bodies that
+  sink/lean, with the break front bursting outward and pieces vanishing into dust at ground level.
 - STANDING RULE (owner): while analysing the videos and analytics, I may completely change the animation style, voice,
   structure or anything else whenever the data or my own honest review says it isn't working — learn from every video.
   Change on purpose, log why in reviews.md, and check the change against later numbers.

@@ -98,5 +98,33 @@
   "comment_question": "yes/no (ever heard the clickety-clack?)",
   "style": "LOW-POLY 3D, new dry-farmland world (Fields kit), freight train + railway kit, thermometer HUD device",
   "version": 1
+ },
+ {
+  "ep": 5,
+  "slug": "ep05-cooling-towers",
+  "title": "Why are cooling towers this shape?",
+  "date": "2026-12-17",
+  "slot": "lunch 12:30 (Thu)",
+  "length_s": 78.5,
+  "structure": "canyon hook between front-row towers: back-row tower glows, windward face rips open 1.3 s, upper shell sinks into dust -> crane to aerial + question -> down-the-row domino of 3 collapses with TOWERS STANDING 8->5 counter + date card -> x-ray cut-away 5-inch wall, 115 m dimension -> orbit with hoops + pinched-waist profile (THIN BUT STIFF) -> WAIT: twisting straight rods become a hyperboloid -> top-down plan: wind squeezes through front row, whirlpools hit back row, 3 back-row towers fall -> gust chart HUD (1-min average vs gusts) -> slipform rebuild + extra-concrete cut-away -> callback X / calm evening all eight steaming check, slogan -> STEAM/SMOKE pick-one",
+  "hook": "back-row cooling tower in an 85 mph gale tears open at 1.3 s and sinks into its own dust (schematic, no people)",
+  "buffer_asset": "6b2291311caf2cada263b5fb",
+  "posts": {
+   "youtube": "6b2291408408ded525b60136",
+   "tiktok": "6b22914014a35227cc71d8a1",
+   "instagram": "6b22914114a35227cc71d8a2"
+  },
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 8,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  },
+  "voice": "am_michael 1.08",
+  "comment_question": "pick-one debate (steam or smoke?)",
+  "style": "LOW-POLY 3D, grey November industrial world (Fields pal + flat site), instanced cooling-tower kit, storm->calm sky",
+  "version": 1
  }
 ]

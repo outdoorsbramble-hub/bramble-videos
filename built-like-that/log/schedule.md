@@ -103,3 +103,31 @@ held/under review), not a verdict on the videos. Owner should glance at the TikT
   12:30 today (ep03), 4 after ep04. From 1 Feb 2027 new applicants need 20M/90 d.
 - TikTok Creator Rewards: followers ?/10,000 (Buffer doesn't expose), 30-day views 0 / 100,000. All videos > 60 s ✓ (ep04 82 s).
 - Instagram: 686 views across 2 reels, 9 likes, followers not exposed. No UK Reels payout; audience building only.
+
+## 2026-12-16 12:41 run — ep05 cooling towers (Ferrybridge 1965) → Thu 17 Dec 12:30 (lunch slot)
+- Slot check (Buffer list_posts 12:42 UK): scheduled = ep04 YT/TikTok/IG Wed 17:00; sent = ep03 Wed 12:30 (all three). Today already has
+  2 posts (12:30 + 17:00) → earliest open slot ≥2 h away and <30 h = Thu 17 Dec 12:30 lunch (23.8 h away). Filled with ep05.
+  Thu evening slot per rotation = 21:00 (Tue 19:00, Wed 17:00, Thu 21:00) for the Thu 09:41 run; 12:30 → 21:00 = 8.5 h ✓.
+- Timing/frequency: UNCHANGED (2/day, lunch 12:30 + rotating evening). Reason: no new data since 09:45 — Buffer has not refreshed IG/TikTok
+  metrics since 15 Dec 23:30 and YouTube Analytics (Windsor, 203257) still returns no per-video rows (normal ~48 h lag). The only signal is
+  still one IG pair (lunch ep02 572 views vs evening ep01 114), confounded by hook and length. Thu 17 Dec 12:41 run = first 48 h read on
+  ep02/ep01; first frequency verdict Sun 20 Dec as planned.
+
+### Analytics snapshot 2026-12-16 12:45 UK (same Buffer metric refresh as 09:45 — nothing new)
+| ep | platform | slot | age | views | likes | comments | shares | avg watch | note |
+|---|---|---|---|---|---|---|---|---|---|
+| 01 | Instagram | Tue 19:00 | 17.7 h | 114* | 0 | 0 | 0 | 8.1 s (10.5 %) | *metrics frozen at 15 Dec 23:26 |
+| 02 | Instagram | Tue 12:30 | 24 h | 572* | 9 | 0 | 0 | 21.5 s (33 %) | *frozen at 15 Dec 23:26 |
+| 01 | YouTube | Tue 19:00 | 17.7 h | 1 | 0 | 0 | – | – | refreshed 16 Dec 02:50 |
+| 02 | YouTube | Tue 12:30 | 24 h | 2 | 0 | 0 | – | – | refreshed 16 Dec 02:50 |
+| 03 | all three | Wed 12:30 | 12 min | – | – | – | – | – | sent 12:31–12:33, no metrics yet |
+| 01/02 | TikTok | – | – | 0 | 0 | 0 | 0 | – | still 0 (refreshed 15 Dec 23:32) |
+Windsor YouTube (203257, last 7 days incl. today): no rows (Analytics lag).
+
+### Monetisation progress (2026-12-16 12:45)
+- YouTube YPP: 1 / 1,000 subs; engaged Shorts views (90 d) ≈ 3 / 10M (Analytics lag). Early tier: 1/500 subs; public uploads 3/3 ✓ (ep01, ep02,
+  ep03 live) → condition met today; 4 after ep04 tonight. New applicants from 1 Feb 2027 need 20M/90 d.
+- TikTok Creator Rewards: followers ?/10,000 (not exposed), 30-day views 0 / 100,000 — TikTok still shows zero distribution. All videos > 60 s ✓ (ep05 78.5 s).
+- Instagram: 686 views across 2 reels (stale), 9 likes. No UK Reels payout; audience building only.
+- Scheduled ep05 for Thu 17 Dec 12:30 UK (Buffer asset 6b2291311caf2cada263b5fb; posts YT 6b2291408408ded525b60136, TikTok 6b22914014a35227cc71d8a1,
+  IG 6b22914114a35227cc71d8a2). Next open slot: Thu 21:00 (Thu 09:41 run → ep06 skyscraper damper).

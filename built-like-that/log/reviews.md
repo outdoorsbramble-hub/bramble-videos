@@ -245,3 +245,50 @@ and Dust (puffs); gate.py dense no longer crashes on the last frame.
 post it as it is. → ep04 goes out unchanged at 17:00 (82 s). I had already cut a 69 s version (bridge section + weld/sleeper lines removed);
 discarded on his word. Standing change in PLAYBOOK: length is set by the story (no fixed cap, ≥ 62 s floor for TikTok), never padded, tangents cut.
 Lesson for me: ep04's bridge joint was a tangent from the rail story — one clear story per episode.
+
+## Account analysis 2026-12-16 12:45 (before ep05)
+No new numbers since 09:45: Buffer hasn't refreshed IG/TikTok metrics since 15 Dec 23:30, YouTube Analytics (Windsor 203257) still has no
+per-video rows, ep03 went out 12 minutes before this run. What we have: IG ep02 572 views / 33 % avg watch vs ep01 114 / 10.5 %; YouTube 3 views;
+TikTok 0 on every post; 0 comments anywhere (incl. yes/no questions). Lessons (data + my own review of ep03/ep04):
+1. **One story, no tangents, ~75 s.** Owner called ep04 (82 s, bridge-joint tangent) "a little long"; ep02 (66 s, one idea) held viewers 3x
+   longer on IG. → APPLIED: ep05 is one story (Ferrybridge) from hook to payoff; every scene answers "why the shape / why did it fall";
+   no side topics (draft lines on draught/steam physics and the inventors were cut). 78.5 s.
+2. **Re-hook with a new device every 8–12 s** (IG viewers drop ~20 s). → APPLIED: towers-standing counter 8→5 (~14 s), "5 INCHES" x-ray (~20 s),
+   "THE CURVE!" hoops (~28 s), "WAIT… straight lines" twisting-rods demo (~34 s), plan-view whirlpools (~44 s), gust chart (~51 s), rebuild (~56 s).
+3. **Yes/no questions produced 0 comments so far** (ep03/ep04; tiny samples). → TEST: ep05 asks a pick-one *debate* question that many people
+   get wrong ("Steam or smoke: what comes out of the top?"), with buttons on screen. Check comments/1k views vs ep03/ep04.
+
+## ep05 Why are cooling towers this shape? (2026-12-16, for Thu 17 Dec 12:30)
+Promised by ep04's teaser ("the towers the wind knocked down"). Hook score before writing: 8/10 (a 115 m tower tearing open and sinking into
+its own dust is instantly readable; the "why this SHAPE?" question has a real twist: the curve is what lets a 5-inch wall stand, and
+Ferrybridge shows the wind decides how thin is too thin). Real event shown schematically; no people shown; no casualty claims.
+Structure (distinct from ep03/ep04): gap-between-towers "canyon" hook → crane to aerial → down-the-row domino of three collapses with a
+TOWERS STANDING counter (new device; no date-card-only beat) → x-ray cut-away of the 5-inch wall → orbit with drawn hoops + waist profile →
+twisting-rods "straight lines" studio demo → top-down plan view with whirlpools (first plan view in the low-poly era) → live gust chart HUD →
+slipform rebuild + extra-concrete cut-away → callback ✗ / calm evening ✓ → STEAM/SMOKE pick-one. New world: grey November Yorkshire site
+(muted fields, concrete apron, power-station hall, chimneys, pylons), storm sky that clears to an evening sky after the fix.
+Quality gate (final file: 0.5 s frames to 5 s then every 3 s; dense 0.5 s sheets of the whole video; 0.1 s stills through the hook collapse):
+- Thumbnail frame 0: "Why are cooling towers this SHAPE?" + the back-row tower glowing orange, framed between two front-row towers. Works.
+- Drama by 1.5 s: yes — windward face rips open at 1.3–1.6 s, upper shell sinks and leans from ~1.6 s, dust surges by 2.5 s.
+- Motion check: v1 collapse (every panel tumbling on its own) read as a hovering cloud of tiles for ~1 s → rewrote the collapse (face rips
+  in, upper shell sinks as one body, lower shell bursts outward ahead of it, panels vanish into dust/heap at ground level). Wind streaks are
+  deflected around every standing shell (never through) and hidden within 40 m of the lens. No vehicles. Nothing clips visibly.
+- Fixed in round 1 (re-rendered s1, s4–s7): date card and counter cross-faded on top of each other; "WAIT…" overlapped the STRAIGHT LINES stamp;
+  "ALL 3: BACK ROW" covered a ✗; the gust chart sat empty for 3 s (trace now draws from 0.2 s, spikes turn orange on "Not the gusts!");
+  extra-concrete close-up was an unreadable grey wall (camera pulled back, section outlined in green).
+- Readability: all text inside x 60–1000, y 150–1500; captions y≈1440, source tags y≈1530.
+- Facts: every spoken/on-screen fact checked against sources.md (≥2 sources each, fetched this run; Hansard 1965 gives the 5-inch wall).
+  Left out: 44 m/s at the top (conflicts with 85 mph), 0.6 Hz, "one layer of steel" (single source), casualties, inventors. The straight-line
+  demo says "this curve" (Ferrybridge's towers were cone-toroids per IASS 2024, not exact hyperboloids). Accuracy 10.
+- Monetisation checklist: 78.5 s ✓ (> 62); clearly distinct from ep02–ep04 in structure, devices, world and camera grammar ✓; original
+  researched script, sources on screen + in description ✓; no logos/stock/music (synth SFX + pad) ✓; flags YT false / TikTok true / IG unset ✓.
+- Audio: new synthesised `wind` gusts and `rumble` collapse roar; two-pass loudnorm. Unheard by me (can't listen here).
+Scores: hook 8, clarity 8, visuals 8, pacing 7, ending 7, accuracy 10 → PASS (1 fix round).
+Would I stop scrolling? Yes — a cooling tower tearing open under "this SHAPE?" is a strong pattern break and the thumbnail reads at a glance.
+Honest weak spots: the collapse is stylised (tiles, not slabs); s2's x-ray shot is clever but abstract (a thin line + arrows); s3 opens with
+~2.5 s of plain orbit before the hoops draw; the s9 end card is long (8.7 s) for a pick-one question; 78.5 s is still above the ~70 s I'd like.
+Defaults changed: (a) comment question = pick-one debate (test vs yes/no); (b) storm→calm sky switch as an emotional "after the fix" beat.
+Expected: more comments than ep03/ep04 at 48 h; ep05 IG avg watch % ≥ ep02's 33 % if the one-story rule works.
+Engine improvements: world.js Fields gains `pal`, `verge`, `flatR` (custom palettes + a flat site disc, reusable for any industrial site);
+mix_lowpoly.py gains `wind` and `rumble` SFX; ep05 scene.js has a reusable cooling-tower kit (instanced shell panels that wobble, glow,
+rip, sink and settle — the same pattern fits chimneys, silos, domes), wind streaks that flow around obstacles, and a cut-away `wallSection` helper.
