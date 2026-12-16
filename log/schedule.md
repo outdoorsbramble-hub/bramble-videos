@@ -16,7 +16,7 @@ Each run fills the earliest open slot ≥ 2 h away. Times in UK (UTC in brackets
 ## Plan
 One post per day (Windsor plan limit, owner 2026-12-15). Week 1 alternates the evening slot to find the best one:
 - Tue 2026-12-15 — 19:30 UK (19:30Z): UK evening + US lunchtime/afternoon. ✅ ep02 thin ice https://www.youtube.com/watch?v=I5p16W3qyp4 (private, publish_at 19:30Z)
-- Wed 2026-12-16 — 00:30 UK Thu (00:30Z): US evening prime time (7:30 pm ET), weekday Shorts peak. ✅ ep03 eating snow https://www.youtube.com/watch?v=xegWrPVkOZc (private, publish_at 2026-12-17T00:30Z)
+- Wed 2026-12-16 — 00:30 UK Thu (00:30Z): US evening prime time (7:30 pm ET), weekday Shorts peak. ✅ ep03 eating snow https://www.youtube.com/watch?v=xegWrPVkOZc (made public immediately ~11:30 UK at the owner's request, so the slot-B test did not run today)
 - Thu 2026-12-17 — 19:30 UK.  Fri 2026-12-18 — 00:30 UK Sat (Friday US evening, often the strongest window).
 - Sat/Sun — 19:00 UK (2 pm ET, inside the weekend 12–6 pm ET window).
 At the end of the week compare first-48-hour engaged views and average view % per slot and pick the winner.
@@ -25,3 +25,4 @@ At the end of the week compare first-48-hour engaged views and average view % pe
 - 2026-12-14: schedule created; ep01 already live (published 22:50 UK Mon).
 - 2026-12-15 10:23 run: filled Tue 19:30 UK slot (slot A, first of the week-1 A/B alternation; no analytics yet to override the plan).
 - 2026-12-16 10:23 run: filled Wed slot B (00:30 UK Thu = 7:30 pm ET Wed), second leg of the week-1 A/B alternation; Windsor still returns no rows, so no data to override the plan.
+- 2026-12-16 ~11:30 UK: owner asked for ep03 to go live now (one upload a day, waiting until 00:30 puts the channel hours behind). Switched xegWrPVkOZc to public. Note for analysis: ep03 is a late-morning UK / early-morning US publish, not slot B.

@@ -66,8 +66,8 @@
     "video_id": "xegWrPVkOZc",
     "url": "https://www.youtube.com/watch?v=xegWrPVkOZc",
     "date": "2026-12-16",
-    "publish_at": "2026-12-17T00:30:00Z",
-    "slot": "B: US evening prime time 7:30 pm ET Wed / 00:30 UK Thu",
+    "publish_at": null,
+    "slot": "published immediately (owner request); slot-B test not run today",
     "length_s": 54.3,
     "facts": [
       "melting eaten snow costs body heat/energy; lots of snow lowers body temperature, hypothermia risk",
@@ -85,6 +85,7 @@
       "https://sectionhiker.com/how-long-should-you-boil-snowmelt-in-winter/"
     ],
     "experiment": "1) first myth-vs-fact format; 2) shorter (54 s vs 60-66 s)",
-    "notes": "Custom thumbnail refused again (channel not verified). New location: forest winter camp (tent, fire, grate, pot). raw.githubusercontent branch URL returned a cached 404 right after push, so the upload used the commit-SHA raw URL."
+    "notes": "Custom thumbnail refused again (channel not verified). New location: forest winter camp (tent, fire, grate, pot). raw.githubusercontent branch URL returned a cached 404 right after push, so the upload used the commit-SHA raw URL.",
+    "published": "2026-12-16 ~11:30 UK, made public immediately at the owner's request (was scheduled 00:30 UK Thu)"
   }
 ]
