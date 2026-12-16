@@ -257,3 +257,72 @@ export class Debris {   // chunks of concrete + steel thrown from a break, with 
     for (; s < this.spray.length; s++) this.spray[s].visible = false;
   }
 }
+
+// ---------- added ep04 (2026-12-16): dry-land kit for non-sea episodes ----------
+export class Fields {
+  // patchwork farmland ground (wheat gold / pasture greens / ploughed brown) with hedgerow trees along field edges.
+  // Flat at y = 0 near the action (|z| < flat), gently rolling further out. Vertex-coloured, fine facets.
+  constructor(scene, { size = 2400, segs = 160, cell = 90, flat = 30, seed = 11, hedgeTrees = 900 } = {}) {
+    const R = rng(seed), g = new THREE.PlaneGeometry(size, size, segs, segs); g.rotateX(-Math.PI / 2);
+    const p = g.attributes.position.array;
+    const roll = (x, z) => clamp((Math.abs(z) - flat) / 120) * (3 * Math.sin(x * 0.012 + z * 0.02) + 2 * Math.sin(z * 0.035 - x * 0.02));
+    for (let i = 0; i < p.length; i += 3) p[i + 1] = roll(p[i], p[i + 2]) + (Math.abs(p[i + 2]) > flat ? (R() - 0.5) * 0.4 : 0);
+    const ng = g.toNonIndexed(); const q = ng.attributes.position.array; const cols = new Float32Array(q.length);
+    const pal = [0xd9b65a, 0xcfa94b, 0x7fa64e, 0x96b85c, 0x6b8f43, 0x9c7a52, 0xe0c46e].map((c) => new THREE.Color(c)); const tmp = new THREE.Color();
+    const cellOf = (x, z) => { const cx = Math.floor((x + 7) / cell), cz = Math.floor((z + 13) / (cell * 0.7)); return Math.abs((cx * 7349 + cz * 1931 + seed * 31) % pal.length); };
+    for (let f = 0; f < q.length; f += 9) {
+      const x = (q[f] + q[f + 3] + q[f + 6]) / 3, z = (q[f + 2] + q[f + 5] + q[f + 8]) / 3;
+      tmp.copy(pal[cellOf(x, z)]); if (Math.abs(z) < 4.5) tmp.set(0x8a8570);         // track-side verge
+      tmp.offsetHSL(0, 0, (R() - 0.5) * 0.05);
+      for (let k = 0; k < 3; k++) { cols[f + 3 * k] = tmp.r; cols[f + 3 * k + 1] = tmp.g; cols[f + 3 * k + 2] = tmp.b; }
+    }
+    ng.setAttribute('color', new THREE.BufferAttribute(cols, 3)); ng.computeVertexNormals();
+    this.mesh = new THREE.Mesh(ng, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 1 }));
+    this.mesh.receiveShadow = true; scene.add(this.mesh); this.roll = roll;
+    // hedgerow trees (round low-poly crowns) along field boundaries, kept clear of the track corridor
+    const crown = new THREE.IcosahedronGeometry(2.6, 1); crown.translate(0, 4.6, 0);
+    const trunk = new THREE.CylinderGeometry(0.3, 0.4, 3, 6); trunk.translate(0, 1.5, 0);
+    this.crowns = new THREE.InstancedMesh(crown, mat(0x4d7a3a), hedgeTrees); this.trunks = new THREE.InstancedMesh(trunk, mat(0x5a4030), hedgeTrees);
+    [this.crowns, this.trunks].forEach((m) => { m.castShadow = true; scene.add(m); });
+    this.trees = [];
+    for (let i = 0; i < hedgeTrees; i++) {
+      const alongX = R() > 0.5; let x, z;
+      if (alongX) { x = (R() - 0.5) * size * 0.8; z = (Math.round((R() - 0.5) * size * 0.8 / (cell * 0.7)) * cell * 0.7) - 13; }
+      else { z = (R() - 0.5) * size * 0.8; x = Math.round((R() - 0.5) * size * 0.8 / cell) * cell - 7; }
+      if (Math.abs(z) < 16) continue;
+      this.trees.push({ x, z, y: roll(x, z) - 0.3, s: 0.7 + R() * 0.7, ph: R() * 6 });
+    }
+    this.crowns.count = this.trunks.count = this.trees.length; this.update(0, 0);
+  }
+  update(t, wind = 0.3) {
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s = new THREE.Vector3();
+    this.trees.forEach((tr, i) => {
+      e.set(0.04 * wind * Math.sin(t * 1.8 + tr.ph), tr.ph, 0.04 * wind * Math.sin(t * 1.3 + tr.ph)); q.setFromEuler(e);
+      s.set(tr.s, tr.s * (0.9 + 0.2 * Math.sin(tr.ph)), tr.s); m.compose(v3(tr.x, tr.y, tr.z), q, s); this.crowns.setMatrixAt(i, m); this.trunks.setMatrixAt(i, m);
+    });
+    this.crowns.instanceMatrix.needsUpdate = this.trunks.instanceMatrix.needsUpdate = true;
+  }
+}
+export class Dust {   // soft puffs that swell and fade (derailments, brakes, ballast kicked up)
+  constructor(scene, n = 80, color = 0xcbb58e) {
+    this.p = []; const g = new THREE.IcosahedronGeometry(1, 1);
+    for (let i = 0; i < n; i++) { const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color, flatShading: true, transparent: true, opacity: 0.7, roughness: 1, depthWrite: false })); m.visible = false; scene.add(m); this.p.push(m); }
+    this.src = [];
+  }
+  reset() { this.src = []; }
+  // emitter: position fn(t) -> Vector3 or fixed Vector3, active between t0 and t1, `rate` puffs per second
+  emit(pos, t0, t1, rate = 20, size = 1) { this.src.push({ pos, t0, t1, rate, size }); }
+  update(t) {
+    let k = 0;
+    for (const s of this.src) {
+      const n = Math.ceil((s.t1 - s.t0) * s.rate);
+      for (let i = 0; i < n && k < this.p.length; i++) {
+        const tb = s.t0 + i / s.rate, u = t - tb; if (u < 0 || u > 2.4) continue;
+        const m = this.p[k++]; const o = typeof s.pos === 'function' ? s.pos(tb) : s.pos; const a = i * 2.399;
+        m.visible = true; m.position.set(o.x + Math.cos(a) * 1.6 * u, o.y + 0.6 + 1.3 * u, o.z + Math.sin(a) * 1.6 * u);
+        m.scale.setScalar(s.size * (0.5 + 1.4 * u)); m.material.opacity = 0.45 * (1 - u / 2.4);
+      }
+    }
+    for (; k < this.p.length; k++) this.p[k].visible = false;
+  }
+}

@@ -45,7 +45,7 @@ if __name__ == "__main__":
         tmp = os.path.join(outdir, "_d"); os.makedirs(tmp, exist_ok=True)
         dur = float(json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", src]))["format"]["duration"])
         fs = []
-        for i in range(int(dur / 0.5) + 1):
+        for i in range(int((dur - 0.05) / 0.5) + 1):   # (ep04) never ask for a frame at/after the end
             t = i * 0.5; f = f"{tmp}/{t:07.1f}.png"
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", src, "-frames:v", "1", "-vf", "scale=216:384", f], check=True); fs.append((f, t))
         for n in range(0, len(fs), 48):

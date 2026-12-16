@@ -1,0 +1,21 @@
+{
+ "h": "Watch that rail! It's bending in the heat. And the train can't stop!",
+ "q": "So why did old train tracks have gaps? And why don't new ones?",
+ "s1": {
+  "cap": "Steel grows when it's hot: 1 kilometre of rail, 12 millimetres per degree. And in the sun, rails get up to 20 degrees hotter than the air!",
+  "say": "Steel grows when it's hot: one kilometre of rail, twelve millimetres per degree. And in the sun, rails get up to twenty degrees hotter than the air!"
+ },
+ "s2": "Old track left a small gap between rails. That's the clickety-clack! On hot days, the gaps close. With no gap, the steel has nowhere to go, so it shoves sideways: a sun kink!",
+ "s3": {
+  "cap": "It's real. July 2002, near Washington: on a scorching day, buckled track derailed a passenger train at 60 miles an hour.",
+  "say": "It's real. July two thousand two, near Washington: on a scorching day, buckled track derailed a passenger train at sixty miles an hour."
+ },
+ "s4": {
+  "cap": "But modern track has no gaps! It's welded into one long piece. So why doesn't it buckle? Engineers stretch it, then clamp it down. In Britain, it's set to be relaxed at 27 degrees.",
+  "say": "But modern track has no gaps! It's welded into one long piece. So why doesn't it buckle? Engineers stretch it, then clamp it down. In Britain, it's set to be relaxed at twenty-seven degrees."
+ },
+ "s5": "Colder, it pulls. Hotter, it pushes. Heavy sleepers and stones hold it in line. And some rails get painted white: five to ten degrees cooler!",
+ "s6": "Bridges grow too, and you can't pin them down. So they keep the gap! Those metal teeth in the road let the deck slide in and out.",
+ "s7": "Remember that bent rail? Every gap, every stretch, every white rail is there to stop it. It's built like that for a reason.",
+ "s8": "Ever heard the clickety-clack? Yes or no, in the comments!"
+}

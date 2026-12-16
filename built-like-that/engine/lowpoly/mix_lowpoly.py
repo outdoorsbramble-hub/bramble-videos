@@ -1,0 +1,70 @@
+"""Generic mixer for low-poly episodes (added ep04). Run from the episode folder after render.js:
+    python3 ../../engine/lowpoly/mix_lowpoly.py            -> mix.wav
+Reads timing.json (written by render.js: frame-rounded scene lengths, LEAD, and SFX cues from CONFIG.sfx) and
+voice/v_<key>.wav. Before ep04 every episode copied a mix.py that imported timings from the old 2D render.py.
+SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank (all synthesised, no samples, no copyright).
+Bed: soft pulsing low chord; whoosh on every cut."""
+import json, numpy as np, soundfile as sf
+SR = 48000
+J = json.load(open("timing.json")); ORDER, LEAD, T = J["order"], J["lead"], J["T"]
+starts, t = {}, 0.0
+for k in ORDER: starts[k] = t; t += T[k]
+total = t
+out = np.zeros(int(total * SR) + 2 * SR, np.float32)
+rng = np.random.default_rng(4)
+for k in ORDER:
+    a, sr = sf.read(f"voice/v_{k}.wav", dtype="float32")
+    if a.ndim > 1: a = a.mean(1)
+    a = np.interp(np.arange(0, len(a), sr / SR), np.arange(len(a)), a).astype(np.float32)
+    a *= 0.89 / max(1e-6, np.abs(a).max())
+    i = int((starts[k] + LEAD) * SR); out[i:i + len(a)] += a
+n = len(out); tt = np.arange(n) / SR
+bed = np.zeros(n, np.float32)
+for f, g in ((110, .5), (110.4, .5), (164.8, .35), (220, .2), (277.2, .12)):
+    bed += g * np.sin(2 * np.pi * f * tt + rng.uniform(0, 6))
+bed *= 0.45 + 0.55 * np.exp(-((tt % 0.5) * 9))
+out += 0.028 * bed * np.minimum(1, tt / 0.5) * np.minimum(1, (total - tt).clip(0) / 1.5)
+for k in ORDER[1:]:
+    i = int(starts[k] * SR) - int(0.15 * SR); L = int(0.4 * SR)
+    w = np.convolve(rng.standard_normal(L).astype(np.float32), np.ones(40) / 40, "same") * np.sin(np.linspace(0, np.pi, L)) ** 2
+    out[i:i + L] += 0.1 * w / np.abs(w).max()
+
+def noise(L, k=40): return np.convolve(rng.standard_normal(L), np.ones(k) / k, "same")
+def synth(kind):
+    if kind in ("thud", "crash"):
+        L = int((1.4 if kind == "crash" else 1.0) * SR); x = np.arange(L) / SR
+        s = np.sin(2 * np.pi * (90 - 50 * x) * x) * np.exp(-x * 5)
+        nz = noise(L, 80 if kind == "thud" else 12) * np.exp(-x * (9 if kind == "thud" else 4))
+        cl = sum(np.sin(2 * np.pi * f * x) * np.exp(-x * d) for f, d in ((523, 5), (1187, 7), (1931, 9), (2711, 11)))
+        return s + 0.8 * nz / np.abs(nz).max() + (0.5 if kind == "crash" else 0.2) * cl / 4
+    if kind == "horn":   # two-tone horn, 1.1 s
+        L = int(1.1 * SR); x = np.arange(L) / SR
+        h = sum(np.sign(np.sin(2 * np.pi * f * x)) * 0.5 + np.sin(2 * np.pi * f * x) for f in (311, 370))
+        return np.convolve(h, np.ones(12) / 12, "same") * np.minimum(1, x / 0.05) * np.minimum(1, (1.1 - x) / 0.15)
+    if kind == "screech":   # brakes: band-limited squeal, 1.8 s
+        L = int(1.8 * SR); x = np.arange(L) / SR
+        sq = np.sin(2 * np.pi * (2400 + 300 * np.sin(2 * np.pi * 7 * x)) * x) * 0.5 + noise(L, 6) * 2
+        return sq * np.minimum(1, x / 0.1) * np.exp(-x * 0.8)
+    if kind == "clack":   # wheel over a rail joint
+        L = int(0.18 * SR); x = np.arange(L) / SR
+        return (np.sin(2 * np.pi * 180 * x) + 0.6 * np.sin(2 * np.pi * 760 * x) + 0.4 * noise(L, 4) * 3) * np.exp(-x * 40)
+    if kind == "creak":   # steel under compression
+        L = int(1.6 * SR); x = np.arange(L) / SR
+        return np.sin(2 * np.pi * (120 + 60 * x + 25 * np.sin(2 * np.pi * 1.3 * x)) * x) * (0.5 + 0.5 * np.sin(2 * np.pi * 11 * x)) * np.sin(np.pi * x / 1.6) ** 2
+    if kind == "fizz":   # weld sparks
+        L = int(1.5 * SR); x = np.arange(L) / SR
+        return noise(L, 3) * (0.6 + 0.4 * (rng.random(L) > 0.97)) * np.sin(np.pi * x / 1.5)
+    if kind == "clank":   # clamp going on
+        L = int(0.4 * SR); x = np.arange(L) / SR
+        return sum(np.sin(2 * np.pi * f * x) * np.exp(-x * d) for f, d in ((880, 14), (1990, 18), (3150, 22))) + 0.3 * noise(L, 3) * np.exp(-x * 30)
+    raise ValueError(kind)
+
+def add(at, sig, g):
+    sig = np.asarray(sig, np.float32); i = int(at * SR); m = min(len(sig), len(out) - i)
+    if m > 0 and i >= 0: out[i:i + m] += g * sig[:m] / max(1e-6, np.abs(sig).max())
+for k, at, kind, g in J["sfx"]:
+    add(starts[k] + at, synth(kind), 0.45 * g)
+out = out[:int(total * SR)]
+out *= 0.95 / np.abs(out).max()
+sf.write("mix.wav", out, SR)
+print(round(total, 2), "s,", len(J["sfx"]), "sfx")

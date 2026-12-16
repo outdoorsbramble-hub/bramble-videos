@@ -1,0 +1,267 @@
+{
+ "h": [
+  [
+   0.0,
+   1.004,
+   "Watch that rail!"
+  ],
+  [
+   1.304,
+   2.505,
+   "It's bending in the heat."
+  ],
+  [
+   2.805,
+   4.14,
+   "And the train can't stop!"
+  ]
+ ],
+ "q": [
+  [
+   0.0,
+   2.28,
+   "So why did old train tracks have gaps?"
+  ],
+  [
+   2.58,
+   3.728,
+   "And why don't new ones?"
+  ]
+ ],
+ "s1": [
+  [
+   0.0,
+   1.374,
+   "Steel grows when it's hot:"
+  ],
+  [
+   1.594,
+   2.949,
+   "1 kilometre of rail,"
+  ],
+  [
+   3.109,
+   4.624,
+   "12 millimetres per degree."
+  ],
+  [
+   4.924,
+   5.773,
+   "And in the sun,"
+  ],
+  [
+   5.933,
+   8.381,
+   "rails get up to 20 degrees hotter than the air!"
+  ]
+ ],
+ "s2": [
+  [
+   0.0,
+   2.383,
+   "Old track left a small gap between rails."
+  ],
+  [
+   2.683,
+   3.858,
+   "That's the clickety-clack!"
+  ],
+  [
+   4.158,
+   5.152,
+   "On hot days,"
+  ],
+  [
+   5.312,
+   6.214,
+   "the gaps close."
+  ],
+  [
+   6.514,
+   7.34,
+   "With no gap,"
+  ],
+  [
+   7.5,
+   9.117,
+   "the steel has nowhere to go,"
+  ],
+  [
+   9.277,
+   10.509,
+   "so it shoves sideways:"
+  ],
+  [
+   10.729,
+   11.554,
+   "a sun kink!"
+  ]
+ ],
+ "s3": [
+  [
+   0.0,
+   0.67,
+   "It's real."
+  ],
+  [
+   0.97,
+   2.327,
+   "July 2002,"
+  ],
+  [
+   2.487,
+   3.469,
+   "near Washington:"
+  ],
+  [
+   3.689,
+   4.712,
+   "on a scorching day,"
+  ],
+  [
+   4.872,
+   8.606,
+   "buckled track derailed a passenger train at 60 miles an hour."
+  ]
+ ],
+ "s4": [
+  [
+   0.0,
+   1.721,
+   "But modern track has no gaps!"
+  ],
+  [
+   2.021,
+   3.897,
+   "It's welded into one long piece."
+  ],
+  [
+   4.197,
+   5.551,
+   "So why doesn't it buckle?"
+  ],
+  [
+   5.851,
+   6.978,
+   "Engineers stretch it,"
+  ],
+  [
+   7.138,
+   8.281,
+   "then clamp it down."
+  ],
+  [
+   8.581,
+   9.365,
+   "In Britain,"
+  ],
+  [
+   9.525,
+   11.947,
+   "it's set to be relaxed at 27 degrees."
+  ]
+ ],
+ "s5": [
+  [
+   0.0,
+   0.533,
+   "Colder,"
+  ],
+  [
+   0.693,
+   1.39,
+   "it pulls."
+  ],
+  [
+   1.69,
+   2.206,
+   "Hotter,"
+  ],
+  [
+   2.366,
+   3.101,
+   "it pushes."
+  ],
+  [
+   3.401,
+   5.633,
+   "Heavy sleepers and stones hold it in line."
+  ],
+  [
+   5.933,
+   7.6,
+   "And some rails get painted white:"
+  ],
+  [
+   7.82,
+   9.325,
+   "five to ten degrees cooler!"
+  ]
+ ],
+ "s6": [
+  [
+   0.0,
+   1.134,
+   "Bridges grow too,"
+  ],
+  [
+   1.294,
+   2.547,
+   "and you can't pin them down."
+  ],
+  [
+   2.847,
+   3.943,
+   "So they keep the gap!"
+  ],
+  [
+   4.243,
+   7.575,
+   "Those metal teeth in the road let the deck slide in and out."
+  ]
+ ],
+ "s7": [
+  [
+   0.0,
+   1.313,
+   "Remember that bent rail?"
+  ],
+  [
+   1.613,
+   2.333,
+   "Every gap,"
+  ],
+  [
+   2.493,
+   3.325,
+   "every stretch,"
+  ],
+  [
+   3.485,
+   5.342,
+   "every white rail is there to stop it."
+  ],
+  [
+   5.642,
+   7.261,
+   "It's built like that for a reason."
+  ]
+ ],
+ "s8": [
+  [
+   0.0,
+   1.416,
+   "Ever heard the clickety-clack?"
+  ],
+  [
+   1.716,
+   2.509,
+   "Yes or no,"
+  ],
+  [
+   2.669,
+   3.539,
+   "in the comments!"
+  ]
+ ]
+}

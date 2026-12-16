@@ -15,7 +15,7 @@ await document.fonts.load('700 40px "Space Grotesk"'); await document.fonts.load
 const L = new Engine(document.getElementById('c3'), document.getElementById('c2'), { dur, ph, cfg: S.CONFIG, scale3d: scale });
 S.setup(L);
 window.BLT = {
-  T: L.T, order: S.CONFIG.order,
+  T: L.T, order: S.CONFIG.order, sfx: S.CONFIG.sfx ? S.CONFIG.sfx(L) : [], lead: L.LEAD,
   frame(key, t, fmt = 'image/jpeg') { L.frame(key, t, S.SCENES, S.SRC); return document.getElementById('c2').toDataURL(fmt, 0.92); },
 };
 window.READY = true;
