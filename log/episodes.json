@@ -56,5 +56,35 @@
     ],
     "experiment": "1) 2-line question title over a moving cold open (cracks in first second) + flash-forward/REWIND structure; 2) Biscuit is the one who spots the danger",
     "notes": "Custom thumbnail refused again: channel not verified. New location: frozen lake set."
+  },
+  {
+    "number": 3,
+    "slug": "ep03-eating-snow",
+    "title": "Eating Snow for Water? Biscuit Knew Better ❄️ #shorts",
+    "topic": "Water from snow (eating snow myth)",
+    "format": "myth vs fact (MYTH!/FACT/THE FIX stamps)",
+    "video_id": "xegWrPVkOZc",
+    "url": "https://www.youtube.com/watch?v=xegWrPVkOZc",
+    "date": "2026-12-16",
+    "publish_at": "2026-12-17T00:30:00Z",
+    "slot": "B: US evening prime time 7:30 pm ET Wed / 00:30 UK Thu",
+    "length_s": 54.3,
+    "facts": [
+      "melting eaten snow costs body heat/energy; lots of snow lowers body temperature, hypothermia risk",
+      "snow is mostly air",
+      "~12 in snow -> ~1 in water on average (NWS La Crosse, Upper Midwest; old rule 10:1)",
+      "start melting with a splash of water or the pot can burn",
+      "only clean white snow, not yellow/dark",
+      "rolling boil 1 min (3 min above ~6,500 ft / 2,000 m) kills germs"
+    ],
+    "sources": [
+      "https://health.clevelandclinic.org/can-you-eat-snow",
+      "https://healthcare.utah.edu/healthfeed/2022/03/three-winter-wilderness-survival-myths",
+      "https://weather.gov/arx/why_snowratios",
+      "https://alpine.caltech.edu/resources/guidesadvice/melting-snow",
+      "https://sectionhiker.com/how-long-should-you-boil-snowmelt-in-winter/"
+    ],
+    "experiment": "1) first myth-vs-fact format; 2) shorter (54 s vs 60-66 s)",
+    "notes": "Custom thumbnail refused again (channel not verified). New location: forest winter camp (tent, fire, grate, pot). raw.githubusercontent branch URL returned a cached 404 right after push, so the upload used the commit-SHA raw URL."
   }
 ]

@@ -4,7 +4,7 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 
 - ✅ ep01 Snow cave — forgot to mark the roof — mark the roof / vent / cold sink
 - Fire on snow — fire built straight on snow melts down and drowns — build on a platform of green logs
-- Water from snow — Bramble eats snow and gets colder — melt it in a pot, start with a splash of water
+- ✅ ep03 Water from snow (myth vs fact) — Bramble eats snow — melt it in a pot, splash of water first, boil
 - Cotton in the cold — sweaty cotton layer makes Bramble freeze — layering, wool/synthetics, vent before you sweat
 - Quinzhee (snow-pile hut) — hollows it out too soon, it slumps — wait for the snow to settle/harden (sinter)
 - ✅ ep02 Ice safety on a frozen lake — checked once at the shore, Biscuit refuses near a stream inlet — check often, avoid inlets, white ice = double
@@ -17,3 +17,6 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Fire starting with a ferro rod — wet tinder fails — birch bark / feather sticks, tinder bundle
 - Pressure ridges on lake ice (MN DNR: 'always dangerous') — Bramble climbs one for the view — go around them
 - Myth vs fact: 'rub frostbite with snow' — explain why not, without treatment instructions beyond 'get medical help'
+- Myth vs fact: 'moss only grows on the north side' — why it's unreliable for navigation, use real landmarks/compass
+- Myth vs fact: 'drink alcohol to warm up' — it makes you lose heat faster (needs a solid medical source)
+- Snow blindness — Bramble skips sunglasses on a bright snowfield — eye protection, improvised slit goggles

@@ -11,6 +11,8 @@ the owner is usually not watching. Write your reasoning into `log/analytics.md` 
 - Video hosting for Windsor: this repo. Windsor's `youtube_upload_video` needs a public URL, so push the mp4 to
   `videos/` and pass `https://raw.githubusercontent.com/outdoorsbramble-hub/bramble-videos/main/videos/<file>.mp4`.
   After the upload succeeds, `git rm` the mp4 and push again (keeps clones small). Thumbs stay in `thumbs/`.
+  If the branch URL still returns 404 right after the push (raw CDN cache), use the commit-SHA form
+  `https://raw.githubusercontent.com/outdoorsbramble-hub/bramble-videos/<sha>/videos/<file>.mp4` (ep03).
 - Custom thumbnails: YouTube refuses them until the channel is verified. Try `youtube_update_video_thumbnail`
   once per upload; if refused, note it and move on. The first frame of every Short must work as its cover.
 
@@ -71,7 +73,8 @@ description. Avoid medical treatment instructions, weapons, and anything that co
      (forest, lake ice, river, mountain, dusk, dawn, summer later in the year).
    - Edit `audio.py`: `T`, `SC`, `VO` timings, and the per-scene sfx calls (match on-screen actions).
    - **Check before rendering**: `node render.mjs stills <t1> <t2> …` at the busiest moments of every scene,
-     make a contact sheet, and LOOK at it. Fix characters blocking each other, text overlapping, dark/unreadable
+     make a contact sheet (`bash <repo>/tools/sheet.sh out.jpg <t…>`), and LOOK at it. Portrait framing: keep cameras
+     ~5–6 m from the characters at fov 40–44 and never put Biscuit between the camera and Bramble. Fix characters blocking each other, text overlapping, dark/unreadable
      shots, wrong facing. Repeat until clean.
    - Render: `node render.mjs full` (≈8–10 min; run in background and poll), `python3 audio.py`,
      `bash <repo>/tools/finish.sh $W "$W/epNN-slug.mp4"`. Check 6–8 frames of the final file.
@@ -104,7 +107,8 @@ description. Avoid medical treatment instructions, weapons, and anything that co
 - Helpers: `box, mesh, M (Lambert flat), B (basic), jitter, sstep/ease/lerp/clamp, V()`.
 - World: `world` (terrain `groundH(x,z)`, trees, mountains), snow `cave` group with `hole/rim/ramp/spoilL/spoilR/
   vent/patch/poles`, `moundH`. Snowfall `updateSnow(t, center, {wind, fall, n, box, h})`, `streaks`.
-- Characters: `man` (Bramble, `makePerson()`; `pose(p,{lL,lR,aL,aR,aLz,aRz,lean,twist,hx,hy})`, `placeMan`),
+- Characters: `man` (Bramble, `makePerson()`; `pose(p,{lL,lR,kL,kR,aL,aR,aLz,aRz,eL,eR,lean,twist,hx,hy})` — k = knees,
+  e = elbows (auto if omitted), `crouch(p)`, `reach(p,'L'|'R',worldPoint)` IK-lite, `handPos`, props go on `armX.fore`, `placeMan`),
   `dog` (Biscuit, `makeDog()`; `dogWalk`, `dogReset`, `.head/.tail/.legs`), `lensMat.opacity` = glasses fog.
   Interior set `inner` (dome, `inMan`, `inDog`, candle), diorama cut-away `dio` (`dioMan`, `dioDog`).
   `moose`/`peekHead` exist but are retired — don't use.
@@ -114,6 +118,9 @@ description. Avoid medical treatment instructions, weapons, and anything that co
   Face rig runs every frame: `faceAnim` (blinks; mouth/brows move during VO keys starting `b_`), `dogBlink`.
   Bramble's own lines: put them in `VO` as `b_*` keys — captions turn orange and his mouth animates automatically.
 - Moods: `mood('day'|'dusk'|'night'|'dawn'|'studio'|'cave'|'overcast'|'golden', focus)`. Camera: `look(pos, target, fov)`, `shake`.
+- Winter camp kit (ep03): `camp` (tent, log seat, grate at `F`, firewood), `pot` + `potState(pot, level, snow, boil, t)`,
+  `bottle` (left hand) + `pour`, `snowball` (right hand), `bowl`, `fireFx(t,u,on,capped)`, `breath(p,t)`, studio `slices`/`plinth`.
+  Transitions per scene: `TRANS = { scene: 'flash'|'whip'|'dip'|'none' }`.
 - Each frame: `hideAll()` then `S[scene](u, t)` (u = seconds into scene, t = global), then `OV[scene](u)`,
   captions from `VO` automatically (`HIL` words in yellow), white flash at scene starts.
 - Overlay helpers: `txt(text,x,y,size,fill,opts)`, `chip(text,x,y,size,bg,fg,{scale,rot})`, `pop(dt)`, `proj(vec3)`.

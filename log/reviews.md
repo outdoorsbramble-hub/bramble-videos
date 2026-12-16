@@ -3,16 +3,18 @@ After every upload: an honest critique of the episode, analytics vs prediction o
 improvements to make. At least one engine improvement per run when practical.
 
 ## Engine improvement backlog (top = next)
-1. Two-part arms/legs (elbows/knees) + eased poses; still the biggest "stiff" tell (walks, turning on the spot).
-2. Hands that actually hold props (simple IK-lite: aim the arm at a world point) — auger, leash, mug.
-3. Turn-around with a step shuffle instead of spinning in place (stop scene).
-4. Stream/shore banks: smoother carve (the low-poly "teeth" along the stream are still visible in wides).
-5. Transitions: vary beyond the white flash (whip pan, match cut, iris). REWIND lines used once in ep02.
-6. Detail: footprints that persist on snow/ice, breath puffs in the cold, ice-pick props.
-7. New locations: river bank, forest clearing, summer meadow for later in the year.
-Done: faces blink + Bramble's mouth/brows move on his lines + hat-bobble follow-through (ep02);
-frozen-lake location with stream inlet, open water, phong ice, spreading cracks, leash, auger, campfire (ep02);
-2-line hook with motion in the first second (ep02).
+1. Biscuit rig: two-part legs + a jaw/ear rig (he still walks on stiff block legs; sniffing/drinking only tilts the head).
+2. Staging check helper: a "who blocks whom" pass (project both characters' boxes, warn on overlap) — the first stills
+   this run had the dog filling the frame in 5 of 9 shots; portrait framing needs cameras ~5–6 m back at fov 40–44.
+3. Smoother stream/shore banks on the lake set (low-poly "teeth" in wides).
+4. Footprints that persist on snow, ice-pick props, a second location kit for river bank / summer meadow.
+5. Hand poses: mitt that opens/closes around a prop; reach() is IK-lite (elbow bends, no wrist).
+Done: faces blink + mouth/brows on Bramble's lines + hat-bobble (ep02); frozen-lake set (ep02); 2-line hook with
+motion in the first second (ep02); **elbows + knees + level feet** — two-part limbs, auto knee bend on the trailing
+leg, crouch/sit poses (ep03); **reach() IK-lite** so mitts land on props (snow to mouth, bottle over pot, scooping)
+(ep03); **per-scene transitions** (`TRANS`: flash / whip pan with motion smear / dip to black) (ep03);
+winter-camp kit: tent, fire grate, pot with fill/snow heap/boil bubbles, bottle + pour stream, bowl, log seat (ep03);
+`tools/sheet.sh` contact-sheet helper (ep03).
 
 ## ep01 — Snow cave (2026-12-14) — format: facts → goes wrong → fix
 Prediction: decent retention for a brand-new channel thanks to the moose drama; hook is a bit slow.
@@ -42,4 +44,28 @@ Lighting: good arc — overcast for danger, golden relief, dusk campfire ending;
 Sound: lake-ice "pew" crack sounds are distinctive; stream babble at the inlet; -14.7 LUFS (ok).
 Changes next: hands-on-props (backlog 2), smoother stream banks (4), keep testing the flash-forward hook only if
 ep02's 0–3 s retention beats ep01.
+Analytics: (fill in once data arrives)
+
+## ep03 — Eating snow for water (2026-12-16, publishes 00:30 UK Thu / 7:30 pm ET) — format: myth vs fact
+Prediction: hook should hold at least as well as ep02 (question title + "MYTH OR FACT?" chip + Bramble already moving);
+the MYTH! stamp at 8.3 s is a mid-video re-hook. Risk: the 10 s "cold" fact scene is one static shot (shivering) —
+the likeliest retention dip. 54 s total, shortest so far.
+Hook: readable cover (title, both characters, tent colour pop); the snowball reaching his mouth happens ~3 s in,
+which is a bit late — the "bite" should be inside the first 1.5 s next time.
+Story/pacing: clear myth → 2 facts → fix → how-to steps → payoff; Biscuit has three jobs (doubts, fetches the pot,
+sniffs the yellow snow — the comedy beat) and is named in the title, on screen at 0.6 s and twice in VO.
+Facts: six, each from a page read this run (Cleveland Clinic, Univ. of Utah Health, NWS La Crosse, Caltech Alpine
+Club, SectionHiker/CDC). Snow ratio phrased "on average" because NWS calls 12:1 an Upper-Midwest average.
+Captions/overlays: readable; stamps give the format a clear identity. The yellow patch is half-hidden behind Biscuit
+in the "Not that snow" shot, so the joke reads mostly through the NOPE! stamp.
+Camera: first contact sheet was far too tight (dog filling frame); pulled every camera back. Final framing is
+clean except the end shot where Biscuit drinking is only half in frame at the right edge.
+Animation: knees/elbows are a visible step up — the crouch, sitting on the log and the bottle pour finally look
+like poses rather than rotated blocks. Biscuit still stiff (block legs). The cold scene shiver is subtle.
+Lighting: day → overcast (cold) → studio → golden fire → dusk is a good arc; fire under the pot is capped so the
+flames no longer poke through the pot.
+Sound: chewing crunch, stamp thud, teeth chatter, pour, bubbling boil and dog lapping all match the picture;
+-14.2 LUFS.
+Changes next: Biscuit leg/jaw rig (backlog 1); add movement to long fact scenes (cut to a second angle every ~4 s);
+get the first action into the first second.
 Analytics: (fill in once data arrives)
