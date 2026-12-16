@@ -22,8 +22,10 @@ Audience goal: monetisation via YouTube Partner Program, so every episode must b
 clearly different from the last, with a real narrative (YouTube's inauthentic-content rules).
 
 ## Episode format (current default)
-Length **62–85 s** hard range (owner wants over a minute; TikTok Creator Rewards only pays for videos over 60 s). **Target 65–75 s** (since ep04:
-IG data — ep02 66 s held 33 % avg watch, ep01 77 s held 10.5 %; viewers drop around 20 s, so cut a whole idea rather than pad). 1080x1920, 30 fps. Scenes, in order:
+Length: **as long as the story needs, and no longer** (owner, 2026-12-16 after ep04: "I like the video, I just feel it's a little long —
+you can make these as long as you want or feel necessary"). No fixed upper cap (Shorts allow up to 3 min); the only floor is **> 60 s
+(keep ≥ 62 s)** for TikTok Creator Rewards. Never pad, and cut whole tangents rather than squeezing lines (ep04 at 82 s felt a little long;
+its bridge section was a tangent). Working guide from IG data: most stories fit 65–75 s (ep02 66 s held 33 % avg watch, ep01 77 s 10.5 %). 1080x1920, 30 fps. Scenes, in order:
 1. **Title card (2–3 s)** — first frame IS the thumbnail, and it MOVES from frame 0 (since ep02: the wrong design
    is already failing while the voice asks the question): big question ("Why are plane windows round?", key word
    orange), a wrong-vs-right drawing (✗ / ✓) and the stamp "WHY IS IT BUILT LIKE THAT?". Everything visible at

@@ -239,3 +239,9 @@ Engine improvements: render.js writes timing.json (frame-rounded scene lengths +
 (synth SFX library: horn, screech, crash, thud, clack, creak, fizz, clank) and engine/lowpoly/assemble.py (concat + two-pass loudnorm,
 faststart) — a low-poly episode no longer needs a copied 2D render.py/mix.py; world.js gains Fields (patchwork farmland + hedgerow trees)
 and Dust (puffs); gate.py dense no longer crashes on the last frame.
+
+## Owner feedback on ep04 (2026-12-16 ~10:30, live)
+"I like the video, I just feel it's a little long — you can make these as long as you want or feel necessary." Then: no need to change it,
+post it as it is. → ep04 goes out unchanged at 17:00 (82 s). I had already cut a 69 s version (bridge section + weld/sleeper lines removed);
+discarded on his word. Standing change in PLAYBOOK: length is set by the story (no fixed cap, ≥ 62 s floor for TikTok), never padded, tangents cut.
+Lesson for me: ep04's bridge joint was a tangent from the rail story — one clear story per episode.
