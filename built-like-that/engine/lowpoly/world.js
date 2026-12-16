@@ -262,17 +262,19 @@ export class Debris {   // chunks of concrete + steel thrown from a break, with 
 export class Fields {
   // patchwork farmland ground (wheat gold / pasture greens / ploughed brown) with hedgerow trees along field edges.
   // Flat at y = 0 near the action (|z| < flat), gently rolling further out. Vertex-coloured, fine facets.
-  constructor(scene, { size = 2400, segs = 160, cell = 90, flat = 30, seed = 11, hedgeTrees = 900 } = {}) {
+  constructor(scene, { size = 2400, segs = 160, cell = 90, flat = 30, seed = 11, hedgeTrees = 900, pal = null, verge = 0x8a8570, flatR = 0 } = {}) {
+    // (ep05) pal: custom field colours; verge: null = no track-side strip; flatR > 0: flat disc of that radius round the origin
+    // (a power station site) instead of the flat |z| < flat strip, with no hedge trees inside it.
     const R = rng(seed), g = new THREE.PlaneGeometry(size, size, segs, segs); g.rotateX(-Math.PI / 2);
     const p = g.attributes.position.array;
-    const roll = (x, z) => clamp((Math.abs(z) - flat) / 120) * (3 * Math.sin(x * 0.012 + z * 0.02) + 2 * Math.sin(z * 0.035 - x * 0.02));
-    for (let i = 0; i < p.length; i += 3) p[i + 1] = roll(p[i], p[i + 2]) + (Math.abs(p[i + 2]) > flat ? (R() - 0.5) * 0.4 : 0);
+    const roll = (x, z) => (flatR > 0 ? clamp((Math.hypot(x, z) - flatR) / 150) : clamp((Math.abs(z) - flat) / 120)) * (3 * Math.sin(x * 0.012 + z * 0.02) + 2 * Math.sin(z * 0.035 - x * 0.02));
+    for (let i = 0; i < p.length; i += 3) p[i + 1] = roll(p[i], p[i + 2]) + ((flatR > 0 ? Math.hypot(p[i], p[i + 2]) > flatR : Math.abs(p[i + 2]) > flat) ? (R() - 0.5) * 0.4 : 0);
     const ng = g.toNonIndexed(); const q = ng.attributes.position.array; const cols = new Float32Array(q.length);
-    const pal = [0xd9b65a, 0xcfa94b, 0x7fa64e, 0x96b85c, 0x6b8f43, 0x9c7a52, 0xe0c46e].map((c) => new THREE.Color(c)); const tmp = new THREE.Color();
+    pal = (pal || [0xd9b65a, 0xcfa94b, 0x7fa64e, 0x96b85c, 0x6b8f43, 0x9c7a52, 0xe0c46e]).map((c) => new THREE.Color(c)); const tmp = new THREE.Color();
     const cellOf = (x, z) => { const cx = Math.floor((x + 7) / cell), cz = Math.floor((z + 13) / (cell * 0.7)); return Math.abs((cx * 7349 + cz * 1931 + seed * 31) % pal.length); };
     for (let f = 0; f < q.length; f += 9) {
       const x = (q[f] + q[f + 3] + q[f + 6]) / 3, z = (q[f + 2] + q[f + 5] + q[f + 8]) / 3;
-      tmp.copy(pal[cellOf(x, z)]); if (Math.abs(z) < 4.5) tmp.set(0x8a8570);         // track-side verge
+      tmp.copy(pal[cellOf(x, z)]); if (verge !== null && flatR <= 0 && Math.abs(z) < 4.5) tmp.set(verge);         // track-side verge
       tmp.offsetHSL(0, 0, (R() - 0.5) * 0.05);
       for (let k = 0; k < 3; k++) { cols[f + 3 * k] = tmp.r; cols[f + 3 * k + 1] = tmp.g; cols[f + 3 * k + 2] = tmp.b; }
     }
@@ -289,7 +291,7 @@ export class Fields {
       const alongX = R() > 0.5; let x, z;
       if (alongX) { x = (R() - 0.5) * size * 0.8; z = (Math.round((R() - 0.5) * size * 0.8 / (cell * 0.7)) * cell * 0.7) - 13; }
       else { z = (R() - 0.5) * size * 0.8; x = Math.round((R() - 0.5) * size * 0.8 / cell) * cell - 7; }
-      if (Math.abs(z) < 16) continue;
+      if (flatR > 0 ? Math.hypot(x, z) < flatR * 0.95 : Math.abs(z) < 16) continue;
       this.trees.push({ x, z, y: roll(x, z) - 0.3, s: 0.7 + R() * 0.7, ph: R() * 6 });
     }
     this.crowns.count = this.trunks.count = this.trees.length; this.update(0, 0);

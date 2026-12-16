@@ -1,0 +1,15 @@
+{
+ "h": "Watch that tower! The wind is ripping it open!",
+ "q": "So why are cooling towers this weird shape? And how did the wind win?",
+ "s1": {"cap": "Ferrybridge, England. November 1965. An 85 mile an hour gale. One tower falls. Then another. Then a third!",
+        "say": "Ferrybridge, England. November nineteen sixty-five. An eighty-five mile an hour gale. One tower falls. Then another. Then a third!"},
+ "s2": {"cap": "Here's the crazy part: the walls were just 5 inches thick. On towers 115 metres tall!",
+        "say": "Here's the crazy part: the walls were just five inches thick. On towers a hundred and fifteen metres tall!"},
+ "s3": "So how does a wall that thin stand at all? The curve! It bends two ways at once: round, and pinched at the waist. That makes a thin shell stiff.",
+ "s4": "And wait: this curve is made of straight lines! Twist a ring of straight sticks, and you get this exact shape.",
+ "s5": "So why did Ferrybridge fall? The towers stood close together. The wind squeezed between the front row, and swirled into the back row. All three that fell were back-row towers.",
+ "s6": "And the design used the average wind over a whole minute. Not the gusts!",
+ "s7": "The fix? The fallen three were rebuilt stronger. The other five got extra concrete, all the way up.",
+ "s8": "Remember this? The curve lets a thin wall stand. But the wind decides how thin is too thin. It's built like that for a reason.",
+ "s9": "Steam or smoke: what comes out of the top? Comment below! Next: the giant ball hanging inside a skyscraper."
+}

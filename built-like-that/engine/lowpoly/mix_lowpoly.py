@@ -2,7 +2,8 @@
     python3 ../../engine/lowpoly/mix_lowpoly.py            -> mix.wav
 Reads timing.json (written by render.js: frame-rounded scene lengths, LEAD, and SFX cues from CONFIG.sfx) and
 voice/v_<key>.wav. Before ep04 every episode copied a mix.py that imported timings from the old 2D render.py.
-SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank (all synthesised, no samples, no copyright).
+SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble (all synthesised, no samples, no copyright).
+(ep05) wind = 2.6 s gust swell of band-limited noise; rumble = 3.5 s low collapse roar with crackle.
 Bed: soft pulsing low chord; whoosh on every cut."""
 import json, numpy as np, soundfile as sf
 SR = 48000
@@ -57,6 +58,15 @@ def synth(kind):
     if kind == "clank":   # clamp going on
         L = int(0.4 * SR); x = np.arange(L) / SR
         return sum(np.sin(2 * np.pi * f * x) * np.exp(-x * d) for f, d in ((880, 14), (1990, 18), (3150, 22))) + 0.3 * noise(L, 3) * np.exp(-x * 30)
+    if kind == "wind":   # (ep05) a gust: low-passed noise swelling and dying, with a whistle on top
+        L = int(2.6 * SR); x = np.arange(L) / SR
+        env = np.sin(np.pi * x / 2.6) ** 1.5
+        return (noise(L, 60) * 3 + 0.15 * np.sin(2 * np.pi * (620 + 90 * np.sin(2 * np.pi * 0.7 * x)) * x)) * env
+    if kind == "rumble":   # (ep05) a structure coming down: deep roar + crackle of breaking concrete
+        L = int(3.5 * SR); x = np.arange(L) / SR
+        roar = noise(L, 300) * 6 + np.sin(2 * np.pi * (48 - 8 * x) * x) * 0.6
+        crk = noise(L, 3) * (rng.random(L) > 0.985) * 3
+        return (roar + crk) * np.minimum(1, x / 0.08) * np.exp(-x * 0.7)
     raise ValueError(kind)
 
 def add(at, sig, g):
