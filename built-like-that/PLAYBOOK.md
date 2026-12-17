@@ -134,6 +134,15 @@ with these simple mistakes … put proper effort in … smaller polys, smoother 
   of swaying pines, distant snowy mountains, drifting clouds, boats with wakes, gull flocks, flags, lamps/railings, debris
   and spray. Every shot needs background life plus a moving hero object. 3D renders at full resolution (scale 1.0).
 
+## Topic + honesty rules added 2026-12-17 (ep06, from IG data)
+- Prefer questions people ALREADY ask (famous curiosities: manhole covers was the only breakout, 1,131 IG views vs ~110–180 for questions I had to
+  set up). Put the subject of the question on screen from frame 0.
+- When a topic has no real failure (e.g. dampers are about comfort), don't invent one: use the most dramatic REAL moment (ep06: the ball
+  swinging a metre in a typhoon) and keep accuracy 10.
+- Whenever animation exaggerates motion or size (sway, bending, swing period), show a small "SWAY EXAGGERATED"-style tag (ep06 `exag()`).
+- ep06 kits for reuse: tower with stacked bending sections + x-ray section, `camRoom` (camera inside a moving object, rolls with it), interior
+  shell fade-out, dusk city (instanced lit buildings, river, hills), HUD helpers (spirit level, energy bars, swing arrow). SFX `rain`, `whoosh`.
+
 ## The hook is everything (owner priority)
 The first 3 seconds must make a viewer think "wait — WHY?". Pick topics and framings with a genuinely dramatic,
 visual hook: something real breaking, collapsing, exploding, sinking or failing (historic disasters shown

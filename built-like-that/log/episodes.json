@@ -78,7 +78,7 @@
   "date": "2026-12-16",
   "slot": "evening A 17:00 (Wed)",
   "length_s": 82.0,
-  "structure": "rail-level hook: welded rail already bending in the heat, freight train charging at it, derails at 1.3 s -> aerial wreck + question (OLD: GAPS / NEW: NONE?) -> heat-vision rail + thermometer, 1 km = +12 mm/°C aerial, AIR 30 vs RAIL 50 -> old jointed line close-up, train clicking over joints, gaps close in heat -> top-down: no gap, rail snakes into a SUN KINK -> IT'S REAL date card (Kensington MD 2002, no train shown) -> NO GAPS welded rail, weld sparks, stretch + clamp, relaxed at 27°C -> cold pulls / hot pushes, sleepers+stones glow, white-paint trolley -> road bridge finger joint sliding with temperature, cars keep left -> callback wreck ✗ then healthy white rail + train ✓ slogan -> clickety-clack yes/no",
+  "structure": "rail-level hook: welded rail already bending in the heat, freight train charging at it, derails at 1.3 s -> aerial wreck + question (OLD: GAPS / NEW: NONE?) -> heat-vision rail + thermometer, 1 km = +12 mm/\u00b0C aerial, AIR 30 vs RAIL 50 -> old jointed line close-up, train clicking over joints, gaps close in heat -> top-down: no gap, rail snakes into a SUN KINK -> IT'S REAL date card (Kensington MD 2002, no train shown) -> NO GAPS welded rail, weld sparks, stretch + clamp, relaxed at 27\u00b0C -> cold pulls / hot pushes, sleepers+stones glow, white-paint trolley -> road bridge finger joint sliding with temperature, cars keep left -> callback wreck \u2717 then healthy white rail + train \u2713 slogan -> clickety-clack yes/no",
   "hook": "freight train vs heat-buckled rail, derailment at 1.3 s (schematic, no people)",
   "buffer_asset": "6b2264ff99f5d5783ecf986b",
   "posts": {
@@ -125,6 +125,34 @@
   "voice": "am_michael 1.08",
   "comment_question": "pick-one debate (steam or smoke?)",
   "style": "LOW-POLY 3D, grey November industrial world (Fields pal + flat site), instanced cooling-tower kit, storm->calm sky",
+  "version": 1
+ },
+ {
+  "ep": 6,
+  "slug": "ep06-tuned-mass-damper",
+  "title": "Why is there a giant ball inside this skyscraper?",
+  "date": "2026-12-17",
+  "slot": "evening C 21:00 (Thu)",
+  "length_s": 72.7,
+  "structure": "INTERIOR hook in the damper hall (gold ball swinging past the railing, room rolling with the tower, rain on glass) -> wall fade + pull-out to the whole tower in the typhoon, top as x-ray glass -> Taipei / Aug 2015 / Typhoon Soudelor / 100+ mph cards -> back inside: 1 METRE measuring bar -> telephoto elevation: wind pushes, top leans, springs back (bent centreline) -> 0->508 m counter -> spirit-level TOP FLOORS bubble -> SEASICK -> x-ray: 41 plates stack with counter, 660 TONNES, pendulum -> WAIT: TOWER vs BALL opposite arrows -> side-by-side NO BALL / WITH BALL with energy bars, up to 40% less -> REMEMBER THIS? callback -> storm clears to dusk, slogan -> TERRIFYING/AWESOME pick-one",
+  "hook": "660-tonne gold damper ball swinging inside Taipei 101 in Typhoon Soudelor, room rolling, city tilting behind the glass (motion, no collapse)",
+  "buffer_asset": "6b23b6532e31024141713ef7",
+  "posts": {
+   "youtube": "6b23b66185b585f30fe757af",
+   "tiktok": "6b23b66285b585f30fe757c5",
+   "instagram": "6b23b662e686150189d56786"
+  },
+  "gate": {
+   "hook": 7,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 8,
+   "ending": 7,
+   "accuracy": 10
+  },
+  "voice": "am_michael 1.08",
+  "comment_question": "pick-one opinion (top floor in a typhoon: terrifying or awesome?)",
+  "style": "LOW-POLY 3D, dusk storm city kit + stacked-section tower with bending sway, first interior set",
   "version": 1
  }
 ]

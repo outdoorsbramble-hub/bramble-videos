@@ -159,3 +159,5 @@ IG distributes the same files → account-level problem (posts held/private, acc
   views ≈ 0 / 3M. From 1 Feb 2027 new applicants need 20M / 90 d.
 - TikTok Creator Rewards: followers ? / 10,000 (not exposed), 30-day views 0 / 100,000. Every video > 60 s ✓ (ep06 72.7 s). Blocked by distribution, not content.
 - Instagram: 1,552 views across 4 reels (1,131 from ep02), 19 likes. No UK Reels payout; audience building only.
+- Scheduled ep06 for Thu 17 Dec 21:00 UK (Buffer asset 6b23b6532e31024141713ef7; posts YT 6b23b66185b585f30fe757af, TikTok 6b23b66285b585f30fe757c5,
+  IG 6b23b662e686150189d56786). First 21:00 sample for the evening rotation. Next open slot: Fri 18 Dec 12:30 (today's 12:41 run → ep07 train wheels).
