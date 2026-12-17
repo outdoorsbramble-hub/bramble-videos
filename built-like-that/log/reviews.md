@@ -352,3 +352,9 @@ Engine improvements: mix_lowpoly.py gains `rain` (hiss + drop ticks bed) and `wh
 frustum sections that bend with sway(y) = S·(y/H)², per-section x-ray), interior-camera helper `camRoom` (camera in a moving object's local
 frame, rolls with it), shell fade-out for leaving an interior, a city kit (instanced lit buildings + river + hills), and HUD helpers
 (spirit level, energy bars, swing-direction arrow).
+
+## Owner feedback on ep06 (2026-12-17 ~10:20, live)
+"It's just a little bit quiet when nothing's happening" — wants a soundtrack that suits each video; explicitly NOT a remake of ep06 (usage is
+running low this week). Cause: the old music bed was a near-silent drone (gain 0.028). Fix: new engine/lowpoly/music.py — synthesised scene-aware
+soundtrack with moods, ducked under the voice (ep06 offline test: gaps now ~6 dB under speech instead of near silence). Default from ep07 on;
+mood chosen per episode. Check later: IG average watch % vs ep02–ep06 (the bed should help the quiet stretches hold viewers).

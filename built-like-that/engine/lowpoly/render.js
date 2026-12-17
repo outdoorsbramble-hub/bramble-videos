@@ -25,8 +25,8 @@ srv.listen(0, async () => {
   const T = await p.evaluate(() => window.BLT.T), order = await p.evaluate(() => window.BLT.order);
   const epDir = path.join(ROOT, ep, '..');
   // (ep04) timing.json = exact scene lengths (frame-rounded) + scene-relative SFX cues, so mix_lowpoly.py needs no 2D render.py
-  const sfx = await p.evaluate(() => window.BLT.sfx), lead = await p.evaluate(() => window.BLT.lead);
-  fs.writeFileSync(path.join(epDir, 'timing.json'), JSON.stringify({ order, lead, fps: FPS, T: Object.fromEntries(order.map((k) => [k, Math.round(T[k] * FPS) / FPS])), sfx }, null, 1));
+  const sfx = await p.evaluate(() => window.BLT.sfx), lead = await p.evaluate(() => window.BLT.lead), music = await p.evaluate(() => window.BLT.music);
+  fs.writeFileSync(path.join(epDir, 'timing.json'), JSON.stringify({ order, lead, fps: FPS, T: Object.fromEntries(order.map((k) => [k, Math.round(T[k] * FPS) / FPS])), sfx, music }, null, 1));
   if (mode === 'stills') {
     fs.mkdirSync(path.join(epDir, 'stills'), { recursive: true });
     for (const kt of rest) {

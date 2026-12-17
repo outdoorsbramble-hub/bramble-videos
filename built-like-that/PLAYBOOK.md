@@ -134,6 +134,14 @@ with these simple mistakes … put proper effort in … smaller polys, smoother 
   of swaying pines, distant snowy mountains, drifting clouds, boats with wakes, gull flocks, flags, lamps/railings, debris
   and spray. Every shot needs background life plus a moving hero object. 3D renders at full resolution (scale 1.0).
 
+## Soundtrack (owner, 2026-12-17 after ep06: "a little bit quiet when nothing's happening") — STANDING DEFAULT
+Every episode gets a music bed from `engine/lowpoly/music.py` (wired into mix_lowpoly.py automatically): fully synthesised in numpy (no
+samples, no stock/copyrighted music), chord loop + pad, pulse bass, pluck arpeggio, soft drums, hook hit, riser + hit into the slogan.
+Layers follow the scenes (hook = tension, middle = groove, slogan = lift, end card = light) and it is sidechain-ducked ~10 dB under the
+narration so it swells in the gaps. Pick a mood per episode in scene.js: `CONFIG.music = { mood: 'tension' | 'wonder' | 'storm' | 'bright' }`
+(disasters/storms → storm or tension; clever-design reveals → wonder or bright). Gate check: listen-proxy by level — gaps should sit about
+5–8 dB under speech (ep06 test: speech −19.3 dB, gaps −25.5 dB RMS). Owner asked not to remake ep06 for this (usage), so it starts with ep07.
+
 ## Topic + honesty rules added 2026-12-17 (ep06, from IG data)
 - Prefer questions people ALREADY ask (famous curiosities: manhole covers was the only breakout, 1,131 IG views vs ~110–180 for questions I had to
   set up). Put the subject of the question on screen from frame 0.

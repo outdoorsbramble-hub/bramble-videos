@@ -5,7 +5,7 @@ voice/v_<key>.wav. Before ep04 every episode copied a mix.py that imported timin
 SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh (all synthesised, no samples, no copyright).
 (ep05) wind = 2.6 s gust swell of band-limited noise; rumble = 3.5 s low collapse roar with crackle.
 (ep06) rain = 6 s bed of hiss with random drop ticks on glass; whoosh = 0.9 s rising swish for fast camera moves.
-Bed: soft pulsing low chord; whoosh on every cut."""
+Music: engine/lowpoly/music.py (mood from CONFIG.music, default tension), ducked under the voice; whoosh on every cut."""
 import json, numpy as np, soundfile as sf
 SR = 48000
 J = json.load(open("timing.json")); ORDER, LEAD, T = J["order"], J["lead"], J["T"]
@@ -21,11 +21,12 @@ for k in ORDER:
     a *= 0.89 / max(1e-6, np.abs(a).max())
     i = int((starts[k] + LEAD) * SR); out[i:i + len(a)] += a
 n = len(out); tt = np.arange(n) / SR
-bed = np.zeros(n, np.float32)
-for f, g in ((110, .5), (110.4, .5), (164.8, .35), (220, .2), (277.2, .12)):
-    bed += g * np.sin(2 * np.pi * f * tt + rng.uniform(0, 6))
-bed *= 0.45 + 0.55 * np.exp(-((tt % 0.5) * 9))
-out += 0.028 * bed * np.minimum(1, tt / 0.5) * np.minimum(1, (total - tt).clip(0) / 1.5)
+# (2026-12-17) soundtrack: synthesised music bed that follows the scenes and ducks under the voice (engine/lowpoly/music.py).
+# Replaces the old 0.028-gain drone, which the owner found too quiet in the gaps ("a little bit quiet when nothing's happening").
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from music import make_music
+mood = (J.get("music") or {}).get("mood", "tension")
+out[:int(total * SR)] += 0.55 * make_music(total, starts, ORDER, out.copy(), mood)
 for k in ORDER[1:]:
     i = int(starts[k] * SR) - int(0.15 * SR); L = int(0.4 * SR)
     w = np.convolve(rng.standard_normal(L).astype(np.float32), np.ones(40) / 40, "same") * np.sin(np.linspace(0, np.pi, L)) ** 2
