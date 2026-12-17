@@ -27,6 +27,29 @@ until a late slot "makes us hours behind". He then left the call to me. Decision
 - The week-1 A/B slot test is dropped: ep02 = 19:30 UK Tue, ep03 = ~11:30 UK Wed, ep04 onward = on upload. Compare
   first-48-hour engaged views by publish hour once Windsor returns data.
 
+## Plan revision (2026-12-17): scheduled US-evening slot, one per day
+New data overrides the 12-17 "publish on upload" plan:
+- **61 % of all views are from the United States** (59/96, ep01; no other country above YouTube's threshold).
+- ep01, published 22:50 UK = 5:50 pm ET (US evening), took all 96 of its views on publish day.
+- Studies (sources above): Shorts peak weekday evenings 6–9 pm US Eastern (23:00–02:00 UK).
+- An 11:30 UK publish = 6:30 am ET, when most of our audience is asleep.
+- The daily run (and so the one upload per day on Windsor) still happens at 10:23 UK. Scheduling the publish for
+  the evening does not cost an upload slot, and the channel still gets exactly one new Short per day. The
+  owner's worry ("hours behind") is about a fixed offset, not fewer posts, so the run keeps making one per day.
+- **Daily slot from 12-17: 23:00 UK (18:00 ET / 15:00 PT), Mon–Thu**; Fri 22:00 UK (5 pm ET, inside Friday's
+  4–7 pm ET window); Sat/Sun 20:00 UK (3 pm ET, inside the weekend 12–6 pm ET window). Upload private with
+  `publish_at` at the slot.
+- Test: compare first-48-hour engaged views of these evening publishes with ep03 (late-morning UK publish).
+  If an earlier evening slot looks no worse, move earlier (closer to the owner's "don't wait" preference).
+
+| date | slot UK | slot UTC | why | episode |
+|---|---|---|---|---|
+| Thu 2026-12-17 | 23:00 | 23:00Z | US weekday evening (6 pm ET), 61 % US audience | ep04 |
+| Fri 2026-12-18 | 22:00 | 22:00Z | Friday 4–7 pm ET window (5 pm ET) | |
+| Sat 2026-12-19 | 20:00 | 20:00Z | weekend 12–6 pm ET window (3 pm ET) | |
+| Sun 2026-12-20 | 20:00 | 20:00Z | weekend 12–6 pm ET window (3 pm ET) | |
+| Mon 2026-12-21 | 23:00 | 23:00Z | US weekday evening (6 pm ET) | |
+
 ## Run log
 - 2026-12-14: schedule created; ep01 already live (published 22:50 UK Mon).
 - 2026-12-15 10:23 run: filled Tue 19:30 UK slot (slot A, first of the week-1 A/B alternation; no analytics yet to override the plan).

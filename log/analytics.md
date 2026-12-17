@@ -38,3 +38,29 @@ Newest entries at the bottom. Each run: results table, takeaways, the 1–2 chan
   2. **Shorter: 54 s** (ep01 66 s, ep02 60 s), to see whether completion rate rises.
   Kept: question title over motion in the first second (Bramble scooping snow), Biscuit named on screen at 0.6 s,
   same voices. New location (forest camp with tent) so the episode is clearly different, not a variable we test.
+
+## 2026-12-17 — ep04 run (10:23 UK)
+First real data (Windsor, 12-14 → 12-17; YouTube lags 1–3 days, so ep02/ep03 have no rows yet).
+| video | views | engaged | avg view % | avg dur | likes | subs | notes |
+|---|---|---|---|---|---|---|---|
+| ep01 snow cave (26pJnFRGImY, 66 s) | 96 | 47 | 44.5 % | 35.7 s | 3 | 0 | all 96 views dated 12-14 (publish day, 22:50 UK = 5:50 pm ET) |
+| ep02 thin ice (I5p16W3qyp4) | — | — | — | — | — | — | no rows yet |
+| ep03 eating snow (xegWrPVkOZc) | — | — | — | — | — | — | no rows yet |
+- **Audience**: United States = 59 of the 96 views (61 %); every other country is below YouTube's reporting
+  threshold. So US time zones matter most → this confirms the US-evening hypothesis in the schedule.
+- **ep01 retention curve** (ratio × 66 s mapped onto ep01's scenes):
+  - 0–4.6 s: ≥ 1.0 (rewatches) — the hook works.
+  - **4.6–9.2 s: 1.02 → 0.57. Biggest drop: ~45 % of viewers leave right after the hook ends (5.4 s)**, as the
+    video switches into the first fact lecture ("fresh snow is up to 95 % air…", trek scene).
+  - 22–27 s (dig → science explainer): 0.51 → 0.40, a second smaller leak during back-to-back facts.
+  - 39 s → 62 s: flat at 0.34 → 0.32. Once "But Bramble forgot one rule…" sets up the drama, nobody leaves.
+  - Lesson: viewers stay for open questions/tension and leave during plain fact delivery. Every fact needs a
+    question in front of it, and the first one must arrive before ~5 s.
+- No comments yet. Engaged views ≈ 49 % of views.
+- Can't conclude yet: hook style comparisons (ep02 flash-forward, ep03 myth stamp) or slot timing — no rows.
+- **Changes tested in ep04 (max two):**
+  1. **Format: "Would you survive?" quick-fire quiz** (first time): 3 A/B choices, each with a 1-second "PICK ONE"
+     countdown, then the reveal + the why. Every fact sits behind a question (direct answer to the 5–9 s leak).
+  2. **Open loop from second 1**: "3 choices" promised in the hook + 3 progress pips on screen the whole time,
+     first question on screen at 8.4 s (b-line at 5.7 s keeps the drama going between hook and question).
+  Length came out at 59 s (format-driven, not a variable I'm testing). New setting: dusk-to-night forest.

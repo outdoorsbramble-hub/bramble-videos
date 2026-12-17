@@ -83,8 +83,8 @@ description. Avoid medical treatment instructions, weapons, and anything that co
    check the raw URL returns 200, then Windsor `youtube_upload_video`: account 203015, `privacy_status` "private"
    with `publish_at` = the slot time (ISO 8601 with offset, e.g. 2026-12-16T00:30:00+00:00) so YouTube publishes
    it exactly at the slot; if the slot is less than 15 minutes away, use `privacy_status` public and no publish_at.
-   **Since 2026-12-17 the plan is "publish on upload"** (see log/schedule.md): the slot is always under 15 minutes
-   away, so upload with `privacy_status` public and no publish_at.
+   **Since the 2026-12-17 revision** (log/schedule.md): US audience (61 %) → the daily slot is a US-evening time
+   (Mon–Thu 23:00 UK, Fri 22:00, Sat/Sun 20:00), uploaded private with `publish_at`, still one Short per day.
    `made_for_kids` false, `category_id` "27" (Education), title ≤ 70 chars + " #shorts", description =
    2-line story hook + "What you'll learn" bullet facts + "Sources:" URLs + safety line + 5–7 hashtags, 8–12 tags.
    Then try the thumbnail once. Then `git rm` the mp4, commit, push.
@@ -123,6 +123,11 @@ description. Avoid medical treatment instructions, weapons, and anything that co
 - Winter camp kit (ep03): `camp` (tent, log seat, grate at `F`, firewood), `pot` + `potState(pot, level, snow, boil, t)`,
   `bottle` (left hand) + `pour`, `snowball` (right hand), `bowl`, `fireFx(t,u,on,capped)`, `breath(p,t)`, studio `slices`/`plinth`.
   Transitions per scene: `TRANS = { scene: 'flash'|'whip'|'dip'|'none' }`.
+- Dusk forest kit (ep04): `forest` group (dense pines around `P`, big pine `BIG` with a low branch, fallen log `LOGP`),
+  `forestBase(mood, focus)`, moods `sunset`/`blue`/`moon` (moonlit night that still reads), `headlamp(0..1)` (spotlight +
+  beam on Bramble's hat), `whistle` (right mitt), `mapM` (folded map), `cloth` (bright orange marker), `torches` (searchers'
+  beams). Biscuit rig: two-part legs (`leg.lower`), `dogFace(d, jaw 0..1, ears -1..1)` (howl/pant/ears flat/perked),
+  `sitDog`, `lieDog`. Quiz overlays: `ask()` A/B cards, `countdown()`, `reveal()` ✓/✗, `pips()` progress, `searchMap()`.
 - Each frame: `hideAll()` then `S[scene](u, t)` (u = seconds into scene, t = global), then `OV[scene](u)`,
   captions from `VO` automatically (`HIL` words in yellow), white flash at scene starts.
 - Overlay helpers: `txt(text,x,y,size,fill,opts)`, `chip(text,x,y,size,bg,fg,{scale,rot})`, `pop(dt)`, `proj(vec3)`.
@@ -149,8 +154,8 @@ recorded. **One post per day** (the owner's Windsor plan allows one upload a day
      engaged_views`, grouped by date) and `average_view_percentage`, grouped by the slot it was published in
      (morning / afternoon / evening / late, weekday vs weekend, in the audience's time zone).
   3. Spread test slots across different blocks during the first week so there is something to compare.
-- **Current rule (2026-12-17, owner steer)**: don't hold finished episodes back; publish on upload. Choose the
-  posting time by when the daily run happens, not by delaying the upload.
+- **Current rule (2026-12-17 revision)**: ep01 data shows 61 % US viewers, so publish in the US evening via
+  `publish_at` (see the table in log/schedule.md). One Short per day either way; revisit with 48-hour data.
 - **How many per day**: exactly 1 (Windsor limit). To learn the best time, alternate the daily slot between
   evening windows in week 1 (UK evening ~19:30 vs US evening ~00:30 UK) and compare, then settle on the winner
   and keep testing nearby times occasionally.

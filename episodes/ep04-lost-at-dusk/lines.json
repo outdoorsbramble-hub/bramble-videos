@@ -1,0 +1,11 @@
+{
+ "hook": "Bramble and Biscuit are lost, and the sun is going down. Three choices. Would you survive?",
+ "q1": "Choice one. Hurry on to find the trail, or stop right here?",
+ "a1": "Stop. Forest rangers say panic is your greatest enemy. So: Stop. Think. Observe. Plan.",
+ "q2": "Choice two. It's getting dark. Keep searching, or stay put?",
+ "a2": "Stay put, especially at nightfall. Rescuers say if you keep moving, they may have to search the same ground two or three times.",
+ "q3": "Choice three. How do you call for help? Shout, or blow a whistle?",
+ "a3": "The whistle. It carries much further than your voice, for far less effort. Three quick blasts means you need help.",
+ "a3b": "Anything done three times is a call for help. And hang something bright in the trees.",
+ "end": "Before any hike, tell someone where you're going and when you'll be back. How many did you get right?"
+}
