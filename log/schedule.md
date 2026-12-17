@@ -13,16 +13,23 @@ Each run fills the earliest open slot ≥ 2 h away. Times in UK (UTC in brackets
   slot B = US evening prime time 00:30 UK (7:30 pm ET). Weekend: both slots inside the US weekend afternoon window.
   Compare first-48-hour engaged views and average view % per slot at the end of the week.
 
-## Plan
-One post per day (Windsor plan limit, owner 2026-12-15). Week 1 alternates the evening slot to find the best one:
-- Tue 2026-12-15 — 19:30 UK (19:30Z): UK evening + US lunchtime/afternoon. ✅ ep02 thin ice https://www.youtube.com/watch?v=I5p16W3qyp4 (private, publish_at 19:30Z)
-- Wed 2026-12-16 — 00:30 UK Thu (00:30Z): US evening prime time (7:30 pm ET), weekday Shorts peak. ✅ ep03 eating snow https://www.youtube.com/watch?v=xegWrPVkOZc (made public immediately ~11:30 UK at the owner's request, so the slot-B test did not run today)
-- Thu 2026-12-17 — 19:30 UK.  Fri 2026-12-18 — 00:30 UK Sat (Friday US evening, often the strongest window).
-- Sat/Sun — 19:00 UK (2 pm ET, inside the weekend 12–6 pm ET window).
-At the end of the week compare first-48-hour engaged views and average view % per slot and pick the winner.
+## Plan (from 2026-12-17): publish on upload
+Owner, 2026-12-16: the Windsor plan allows one upload a day (resets 08:00 UK), and holding a finished episode
+until a late slot "makes us hours behind". He then left the call to me. Decision:
+- **Every episode goes public the moment it is uploaded.** The slot for each day is "on upload" (always under
+  15 minutes away), so runs upload with `privacy_status` public and no `publish_at`.
+- Why this is acceptable: the timing studies say slot choice is only a few-percent nudge and content matters far
+  more; a new channel gains more from getting each Short in front of the algorithm sooner than from waiting 13 h.
+- Cost: with the run at 10:23 UK, episodes land around 11:00–11:45 UK = 6–6:45 am US Eastern, outside the evening
+  peak. Proposed fix (needs the owner's OK, because changing the scheduled task's time was blocked from inside a
+  run): move the daily run to ~21:07 UK so "publish on upload" lands ~22:00–22:45 UK = 5–5:45 pm ET, both
+  immediate and in the evening window. Until then, keep the 10:23 run and publish on upload.
+- The week-1 A/B slot test is dropped: ep02 = 19:30 UK Tue, ep03 = ~11:30 UK Wed, ep04 onward = on upload. Compare
+  first-48-hour engaged views by publish hour once Windsor returns data.
 
 ## Run log
 - 2026-12-14: schedule created; ep01 already live (published 22:50 UK Mon).
 - 2026-12-15 10:23 run: filled Tue 19:30 UK slot (slot A, first of the week-1 A/B alternation; no analytics yet to override the plan).
 - 2026-12-16 10:23 run: filled Wed slot B (00:30 UK Thu = 7:30 pm ET Wed), second leg of the week-1 A/B alternation; Windsor still returns no rows, so no data to override the plan.
 - 2026-12-16 ~11:30 UK: owner asked for ep03 to go live now (one upload a day, waiting until 00:30 puts the channel hours behind). Switched xegWrPVkOZc to public. Note for analysis: ep03 is a late-morning UK / early-morning US publish, not slot B.
+- 2026-12-17: new plan — publish on upload (owner's steer, my call on the details); week-1 A/B test dropped. Asked owner to approve moving the run to ~21:07 UK.

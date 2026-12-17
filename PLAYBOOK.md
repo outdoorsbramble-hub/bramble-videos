@@ -83,6 +83,8 @@ description. Avoid medical treatment instructions, weapons, and anything that co
    check the raw URL returns 200, then Windsor `youtube_upload_video`: account 203015, `privacy_status` "private"
    with `publish_at` = the slot time (ISO 8601 with offset, e.g. 2026-12-16T00:30:00+00:00) so YouTube publishes
    it exactly at the slot; if the slot is less than 15 minutes away, use `privacy_status` public and no publish_at.
+   **Since 2026-12-17 the plan is "publish on upload"** (see log/schedule.md): the slot is always under 15 minutes
+   away, so upload with `privacy_status` public and no publish_at.
    `made_for_kids` false, `category_id` "27" (Education), title ≤ 70 chars + " #shorts", description =
    2-line story hook + "What you'll learn" bullet facts + "Sources:" URLs + safety line + 5–7 hashtags, 8–12 tags.
    Then try the thumbnail once. Then `git rm` the mp4, commit, push.
@@ -147,6 +149,8 @@ recorded. **One post per day** (the owner's Windsor plan allows one upload a day
      engaged_views`, grouped by date) and `average_view_percentage`, grouped by the slot it was published in
      (morning / afternoon / evening / late, weekday vs weekend, in the audience's time zone).
   3. Spread test slots across different blocks during the first week so there is something to compare.
+- **Current rule (2026-12-17, owner steer)**: don't hold finished episodes back; publish on upload. Choose the
+  posting time by when the daily run happens, not by delaying the upload.
 - **How many per day**: exactly 1 (Windsor limit). To learn the best time, alternate the daily slot between
   evening windows in week 1 (UK evening ~19:30 vs US evening ~00:30 UK) and compare, then settle on the winner
   and keep testing nearby times occasionally.
