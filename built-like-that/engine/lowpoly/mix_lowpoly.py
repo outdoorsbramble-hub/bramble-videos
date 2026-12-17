@@ -2,8 +2,9 @@
     python3 ../../engine/lowpoly/mix_lowpoly.py            -> mix.wav
 Reads timing.json (written by render.js: frame-rounded scene lengths, LEAD, and SFX cues from CONFIG.sfx) and
 voice/v_<key>.wav. Before ep04 every episode copied a mix.py that imported timings from the old 2D render.py.
-SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble (all synthesised, no samples, no copyright).
+SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh (all synthesised, no samples, no copyright).
 (ep05) wind = 2.6 s gust swell of band-limited noise; rumble = 3.5 s low collapse roar with crackle.
+(ep06) rain = 6 s bed of hiss with random drop ticks on glass; whoosh = 0.9 s rising swish for fast camera moves.
 Bed: soft pulsing low chord; whoosh on every cut."""
 import json, numpy as np, soundfile as sf
 SR = 48000
@@ -67,6 +68,15 @@ def synth(kind):
         roar = noise(L, 300) * 6 + np.sin(2 * np.pi * (48 - 8 * x) * x) * 0.6
         crk = noise(L, 3) * (rng.random(L) > 0.985) * 3
         return (roar + crk) * np.minimum(1, x / 0.08) * np.exp(-x * 0.7)
+    if kind == "rain":   # (ep06) rain on glass: soft hiss (high-passed noise) + random drop ticks, fades in/out over 6 s
+        L = int(6.0 * SR); x = np.arange(L) / SR
+        w = rng.standard_normal(L); hiss = w - np.convolve(w, np.ones(8) / 8, "same")
+        ticks = np.convolve((rng.random(L) > 0.9993) * rng.standard_normal(L), np.exp(-np.arange(200) / 25), "same")
+        return (0.5 * hiss + 2.5 * ticks) * np.minimum(1, x / 0.6) * np.minimum(1, (6.0 - x) / 1.0)
+    if kind == "whoosh":   # (ep06) fast camera move: band-passed noise sweeping up then fading
+        L = int(0.9 * SR); x = np.arange(L) / SR
+        n1 = noise(L, 6) - noise(L, 60)
+        return n1 * np.sin(np.pi * x / 0.9) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 3 * x))
     raise ValueError(kind)
 
 def add(at, sig, g):

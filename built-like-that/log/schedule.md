@@ -131,3 +131,31 @@ Windsor YouTube (203257, last 7 days incl. today): no rows (Analytics lag).
 - Instagram: 686 views across 2 reels (stale), 9 likes. No UK Reels payout; audience building only.
 - Scheduled ep05 for Thu 17 Dec 12:30 UK (Buffer asset 6b2291311caf2cada263b5fb; posts YT 6b2291408408ded525b60136, TikTok 6b22914014a35227cc71d8a1,
   IG 6b22914114a35227cc71d8a2). Next open slot: Thu 21:00 (Thu 09:41 run → ep06 skyscraper damper).
+
+## 2026-12-17 09:41 run — ep06 skyscraper ball (Taipei 101 damper) → Thu 17 Dec 21:00 (evening slot C)
+- Slot check (Buffer list_posts 09:45 UK): scheduled = ep05 YT/TikTok/IG Thu 12:30; nothing else. Earliest open slot ≥2 h away and <30 h = today's
+  evening slot; rotation (Tue 19:00, Wed 17:00, Thu 21:00) says 21:00 — first 21:00 test. 12:30 → 21:00 = 8.5 h ✓; before 23:00 ✓.
+  Next open: Fri 18 Dec 12:30 (today's 12:41 run → ep07 train wheels), then Fri 19:00 (Fri 09:41 run).
+- Timing/frequency: UNCHANGED (2/day, lunch 12:30 + rotating 17/19/21 evening). Reason: per-slot IG numbers so far are lunch ep02 1,131 / ep03 177 vs
+  evening ep01 114 / ep04 130 — lunch looks better only because of ep02 (one breakout, different topic + style + length), and ages differ (6–35 h).
+  YouTube/TikTok give no slot signal (≈0 distribution). Two posts on the same day did not stop ep02 breaking out on Tue, so no evidence 2/day hurts.
+  Keep the rotation so each evening slot gets ≥5 samples; frequency verdict still Sun 20 Dec (needs 48 h reads of ep03–ep06).
+
+### Analytics snapshot 2026-12-17 09:45 UK (Buffer: IG refreshed 16 Dec 23:26, TikTok 22:33, YouTube 17 Dec 05:44; Windsor YouTube Analytics: no per-video rows yet)
+| ep | platform | slot | age at refresh | views | reach | likes | comments | shares | saves | avg watch | avg % |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 01 | Instagram | Tue 19:00 | 28 h | 114 | 106 | 0 | 0 | 0 | 0 | 8.1 s | 10.5 % |
+| 02 | Instagram | Tue 12:30 | 35 h | **1,131** | 1,041 | 18 | 0 | 1 | 2 | 21.2 s | 32 % |
+| 03 | Instagram | Wed 12:30 | 11 h | 177 | 166 | 1 | 0 | 0 | 0 | 17.7 s | 21 % |
+| 04 | Instagram | Wed 17:00 | 6.4 h | 130 | 122 | 0 | 0 | 0 | 0 | 15.1 s | 18 % |
+| 01–04 | YouTube | – | 11–35 h | 1 / 1 / 1 / 0 | – | 0 | 0 | – | – | – | – |
+| 01–04 | TikTok | – | – | 0 each | 0 | 0 | 0 | 0 | – | – | – |
+Same-age IG comparison at ~11 h: ep02 572 vs ep03 177 (3.2x lower). ep02 doubled again between 11 h and 35 h; ep01 did not grow at all.
+YouTube channel (Windsor Data API): 1 subscriber, 4 public videos, 2 lifetime views counted. TikTok: zero views on every post after 3 days while
+IG distributes the same files → account-level problem (posts held/private, account restricted, or not yet surfaced) — flagged to owner again.
+
+### Monetisation progress (2026-12-17 09:45)
+- YouTube YPP: 1 / 1,000 subs; engaged Shorts views (90 d) ≈ 3–4 / 10M (Analytics rows still empty). Early tier: 1/500 subs, public uploads 4/3 ✓,
+  views ≈ 0 / 3M. From 1 Feb 2027 new applicants need 20M / 90 d.
+- TikTok Creator Rewards: followers ? / 10,000 (not exposed), 30-day views 0 / 100,000. Every video > 60 s ✓ (ep06 72.7 s). Blocked by distribution, not content.
+- Instagram: 1,552 views across 4 reels (1,131 from ep02), 19 likes. No UK Reels payout; audience building only.

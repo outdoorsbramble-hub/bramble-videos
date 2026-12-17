@@ -1,0 +1,17 @@
+{
+ "h": {"cap": "Look at it swing! A 660-tonne steel ball, inside a skyscraper!",
+       "say": "Look at it swing! A six hundred and sixty tonne steel ball, inside a skyscraper!"},
+ "q": "So why is there a giant ball up here?",
+ "s1": {"cap": "Taipei, August 2015. Typhoon Soudelor. Winds over 100 miles an hour. And that ball swung a full metre!",
+        "say": "Taipei, August twenty fifteen. Typhoon Soudelor. Winds over a hundred miles an hour. And that ball swung a full metre!"},
+ "s2": "Here's the thing: tall, skinny towers sway. The wind pushes, the top leans, it springs back. Over and over.",
+ "s3": {"cap": "Taipei 101 is 508 metres tall. Up near the top, that rocking can make people seasick.",
+        "say": "Taipei one oh one is five hundred and eight metres tall. Up near the top, that rocking can make people seasick."},
+ "s4": {"cap": "So, about 90 floors up, they hung this: 41 steel plates, 660 tonnes, a giant pendulum.",
+        "say": "So, about ninety floors up, they hung this: forty-one steel plates, six hundred and sixty tonnes, a giant pendulum."},
+ "s5": "But wait, how does a ball stop a tower? It swings in time with the tower. When the tower leans one way, the ball swings the other!",
+ "s6": {"cap": "It fights every sway and soaks up the energy. That cuts the movement by up to 40 percent.",
+        "say": "It fights every sway and soaks up the energy. That cuts the movement by up to forty percent."},
+ "s7": "Remember that typhoon? That metre of swing was the ball doing its job. The tower bends, the ball fights back. It's built like that for a reason.",
+ "s8": "Top floor in a typhoon: terrifying, or awesome? Comment below! Next: why train wheels are secretly cones."
+}

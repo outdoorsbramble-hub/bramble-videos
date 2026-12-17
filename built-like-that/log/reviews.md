@@ -292,3 +292,63 @@ Expected: more comments than ep03/ep04 at 48 h; ep05 IG avg watch % ≥ ep02's 3
 Engine improvements: world.js Fields gains `pal`, `verge`, `flatR` (custom palettes + a flat site disc, reusable for any industrial site);
 mix_lowpoly.py gains `wind` and `rumble` SFX; ep05 scene.js has a reusable cooling-tower kit (instanced shell panels that wobble, glow,
 rip, sink and settle — the same pattern fits chimneys, silos, domes), wind streaks that flow around obstacles, and a cut-away `wallSection` helper.
+
+## Account analysis 2026-12-17 09:45 (before ep06) — first ages past 24 h (table in schedule.md)
+IG: ep02 1,131 views / 32 % avg watch / 18 likes / 1 share / 2 saves (35 h, still growing ~2x since 11 h); ep01 114 / 10.5 % (28 h, flat);
+ep03 177 / 21 % (11 h); ep04 130 / 18 % (6 h). Same age (~11 h): ep02 572 vs ep03 177. YouTube ~1 view per Short. TikTok 0 on every post.
+0 comments anywhere. Avg watch seconds on IG fall with every low-poly episode: 21.2 s (ep02) → 17.7 s (ep03) → 15.1 s (ep04).
+Lessons:
+1. **The question itself must be a famous curiosity.** ep02's "why are manhole covers round?" is a question people already wonder about; it is
+   the only breakout. "Why are big bridges so thick?" / "why do train tracks have gaps?" are questions I had to explain first. Style (2D vs
+   low-poly) and length (66 s vs 82–85 s) are confounded with this, so it's one lesson, not proof. → APPLIED: ep06 is the well-known "why is
+   there a giant ball inside this skyscraper?" — viewers have seen the ball, few know why; the ball (the subject) is on screen from frame 0.
+2. **Shorter and the payoff object early.** Watch seconds fall as videos got longer and the subject appeared later (ep04: the gaps never show
+   in the hook). → APPLIED: ep06 is 72.7 s (shortest low-poly so far) and the ball is the hook shot itself; the "why it sways" explanation
+   starts at 14 s, the "opposite swing" trick lands at ~46 s, with a new device every ~3 s.
+3. **TikTok isn't distributing at all** (0 views on 4 sent posts over 3 days) while IG shows the same files — not a content problem; I can't
+   fix it from Buffer. Flag to owner again (check the posts are public, account is Personal and not restricted). YouTube still ~1 view each:
+   no feed testing yet; don't change course on those zeros.
+Plan if lesson 1 fails: if ep05/ep06 (both familiar-ish questions, ≤ 79 s) also sit < 200 IG views at 11 h, test one episode in the 2D
+blueprint style (ep02's look, the owner's original favourite) to separate style from topic.
+
+## ep06 Why is there a giant ball inside this skyscraper? (2026-12-17, for Thu 21:00)
+Promised by ep05's teaser ("the giant ball hanging inside a skyscraper"). Hook score before writing: 7/10 — no collapse exists for this
+topic (a damper is about comfort, not collapse; claiming otherwise would fail accuracy), so the drama is the real Aug 2015 typhoon: a
+660-tonne gold ball swinging a full metre inside a skyscraper while the city tilts behind rain-streaked glass. Strong, famous image; less
+violent than ep03–05. Twist built in: "how does a ball stop a tower? It swings the OTHER way".
+Structure (deliberately unlike ep03–ep05, which all opened outdoors on a collapse and craned up): INTERIOR hook (first indoor scene on the
+channel; the hall is parented to the swaying tower so the camera rolls with the building) → wall fade + pull-out to the whole tower in the
+typhoon with the top turned to x-ray glass → Taipei / Aug 2015 / Soudelor date cards over the storm city → back inside: 1-METRE measuring
+bar → telephoto side elevation with the bent centreline (push / lean / spring back) → 0→508 m counter → spirit-level "TOP FLOORS" bubble →
+SEASICK → x-ray: 41 plates stack up with a counter, cables, 660 TONNES → WAIT: tower vs ball opposite arrows → side-by-side NO BALL / WITH BALL
+in the same gusts with energy bars → callback REMEMBER THIS? → storm clears to dusk, slogan → TERRIFYING / AWESOME pick-one.
+New world: dusk storm city (instanced lit buildings, river, dark green basin hills, racing clouds, wind streaks), Taipei-101-style stacked tower.
+Quality gate (final file: 0.5 s frames to 5 s then every 3 s; dense 0.5 s sheets of the whole video, all viewed; stills before the render):
+- Thumbnail frame 0: "Why is there a giant BALL inside this skyscraper?" over the gold ball, cables, railing and windows. Reads at a glance.
+- Drama by 1.5 s: the ball is swinging from frame 0 (yellow swing arrow), room rolling, rain on the glass; "660 TONNES" lands at 2.2 s. It is
+  motion, not destruction — honest hook 7.
+- Fixed before the full render (stills): ball hidden behind the gallery slab (raised to eye level), camera too far, flat grey floor (tiled),
+  measuring bar off-screen, pull-out flying through mullions (walls now fade out), x-ray too faint. Fixed after the dense check (re-rendered
+  s3, s4): s4 opened with ~2.5 s of an empty bumper ring (plates now stack from "90 floors up"), the "~90 FLOORS UP" tag overlapped the plate
+  counter, s3's height-ruler arrow floated off the tower and the counter lagged the voice. No vehicles; nothing passes through anything; no
+  objects past the lens (wind streaks hidden within 120 m).
+- Readability: text inside x 60–1000, y 150–1500; captions y≈1440, sources y≈1530; "SWAY EXAGGERATED" tag on every shot where the building's
+  motion is shown bigger than life (interior roll included).
+- Facts: every spoken/on-screen fact checked against sources.md (≥2 sources each, fetched this run). Left out: "world's biggest damper"
+  (now "formerly"), cable count (single source), "most it has ever moved", "the tower would fall without it" (sources say comfort, not collapse).
+  Accuracy 10.
+- Monetisation checklist: 72.7 s ✓ (> 62, no padding); clearly distinct from ep03–ep05 (interior hook, city at dusk, no collapse, new HUD devices,
+  side-by-side comparison) ✓; original researched script, sources on screen + in description ✓; no logos/stock/music, building shown generically
+  and schematically ✓; flags YT false / TikTok true / IG unset ✓.
+- Audio: new synthesised `rain` bed and `whoosh` (camera moves) + wind/creak/clank; two-pass loudnorm. Unheard by me.
+Scores: hook 7, clarity 8, visuals 7, pacing 8, ending 7, accuracy 10 → PASS (1 fix round + 2 scene re-renders).
+Would I stop scrolling? Probably — a giant gold ball swinging inside a skyscraper in a storm is a known "wait, what?" image, and the title asks
+exactly what people wonder. Honest weak spots: the hook is motion, not a crash; the x-ray shots are muddy (window texture over the ball); the
+bumper posts read a bit like a stand the ball sits on; the end card tower is busy behind the buttons.
+Defaults changed: (a) topic rule — prefer questions people already ask (famous curiosity) over questions I have to set up; (b) a "SWAY/SIZE
+EXAGGERATED" tag whenever motion is exaggerated (accuracy safeguard for schematic animation). Expected: IG avg watch ≥ 20 s and more views at
+11 h than ep03/ep04; comments from the opinion-style pick-one (vs ep05's knowledge pick-one).
+Engine improvements: mix_lowpoly.py gains `rain` (hiss + drop ticks bed) and `whoosh` SFX; ep06 scene.js adds a reusable tower kit (stacked
+frustum sections that bend with sway(y) = S·(y/H)², per-section x-ray), interior-camera helper `camRoom` (camera in a moving object's local
+frame, rolls with it), shell fade-out for leaving an interior, a city kit (instanced lit buildings + river + hills), and HUD helpers
+(spirit level, energy bars, swing-direction arrow).
