@@ -102,3 +102,5 @@ at 8.4 s; no lecture between hook and question). Risk: 59 s is long, and the 1-s
   after the drama tease at 44 s. ep02/ep03: no rows yet. 61 % of views from the US.
 - **Next**: compare ep04's 5–10 s retention vs ep01 when it lands (~12-19/20); try a shorter quiz (2 choices, ~40 s)
   if the countdowns show dips; fix seated pose (backlog #1).
+
+**Owner feedback on ep04 (2026-12-17):** "It was a good video." Only change: no voiced lines for Bramble; the narrator is enough. Applied to the playbook from ep05 on (no re-make of ep04).

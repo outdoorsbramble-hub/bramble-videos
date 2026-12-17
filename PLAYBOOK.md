@@ -23,7 +23,9 @@ the owner is usually not watching. Write your reasoning into `log/analytics.md` 
   viewers get to know him (a "BISCUIT" name chip the first time he appears is a good way). Give him a role
   when it fits the story; it doesn't have to be every time.
 - **No moose / Gerald.** Dropped by the owner. No other recurring animal antagonists.
-- Narrator voice: Kokoro `am_michael` speed 1.08. Bramble's own lines: `bm_george` speed 1.15.
+- Narrator voice only: Kokoro `am_michael` speed 1.08. **Bramble does not speak** (owner, 2026-12-17, after ep04):
+  no `bm_george` lines, no `b_*` VO keys, no `l2.json`. His reactions come through acting, the narrator, or a short
+  on-screen text chip (e.g. a "*glasses fog*" or "?!" chip), never a voiced line.
 - Never depict or name real people, other creators or their channels (e.g. no "Outdoor Boys"). All visuals,
   music and sound are generated in code; no copyrighted material.
 
@@ -63,9 +65,9 @@ description. Avoid medical treatment instructions, weapons, and anything that co
    source can't be verified. Every episode must be clearly different (topic, setting, story) — YouTube
    demonetises mass-produced, repetitive, template-looking content.
 4. **Pick the topic** from `TOPICS.md` (or a better idea from comments/analytics). Research it with web search;
-   collect 3–5 facts with source URLs. Write the script: `lines.json` (narrator) + `l2.json` (Bramble lines).
+   collect 3–5 facts with source URLs. Write the script: `lines.json` (narrator only — Bramble has no voiced lines).
 5. **Build** in a work folder: `W=$(bash tools/new_episode.sh epNN-slug)`; `cd $W`.
-   - Voice: `python3 voice.py lines.json am_michael 1.08` then `python3 voice.py l2.json bm_george 1.15`
+   - Voice: `python3 voice.py lines.json am_michael 1.08` (narrator only)
      (writes `v_<key>.wav` and `dur.json`). Lay out scene times from `dur.json` so no lines overlap.
    - Edit `main.js` (see "Engine map" below): `SCENES`, `VO`, the scene functions `S.<name>`, overlays
      `OV.<name>`, `HIL` caption highlight words, and `OV.hook` title. Reuse props/characters; add new low-poly
@@ -88,7 +90,7 @@ description. Avoid medical treatment instructions, weapons, and anything that co
    `made_for_kids` false, `category_id` "27" (Education), title ≤ 70 chars + " #shorts", description =
    2-line story hook + "What you'll learn" bullet facts + "Sources:" URLs + safety line + 5–7 hashtags, 8–12 tags.
    Then try the thumbnail once. Then `git rm` the mp4, commit, push.
-7. **Record**: copy the episode's `main.js`, `audio.py`, `lines.json`, `l2.json` into `episodes/epNN-slug/`;
+7. **Record**: copy the episode's `main.js`, `audio.py`, `lines.json` into `episodes/epNN-slug/`;
    append to `log/episodes.json` (number, slug, title, topic, video_id, url, date, length_s, facts, sources,
    experiment); mark the topic used in `TOPICS.md`; add any new topic ideas. Commit + push.
 8. **Post-upload review (every upload, even before any views come in)**: pick the episode apart honestly and
@@ -118,7 +120,7 @@ description. Avoid medical treatment instructions, weapons, and anything that co
   `updateWater(t)` (flow + ripples), `showCracks(x,z,r)`, `auger`, `drillHole`, `setLeash(person, dog, sag)`,
   `fire`/`flames` campfire, `mugO` (mug in Bramble's hand), `slabClear/slabWhite/water` for studio comparisons.
   Face rig runs every frame: `faceAnim` (blinks; mouth/brows move during VO keys starting `b_`), `dogBlink`.
-  Bramble's own lines: put them in `VO` as `b_*` keys — captions turn orange and his mouth animates automatically.
+  (Legacy: `b_*` VO keys = Bramble speaking, orange captions + mouth anim. Not used since 2026-12-17: narrator only.)
 - Moods: `mood('day'|'dusk'|'night'|'dawn'|'studio'|'cave'|'overcast'|'golden', focus)`. Camera: `look(pos, target, fov)`, `shake`.
 - Winter camp kit (ep03): `camp` (tent, log seat, grate at `F`, firewood), `pot` + `potState(pot, level, snow, boil, t)`,
   `bottle` (left hand) + `pour`, `snowball` (right hand), `bowl`, `fireFx(t,u,on,capped)`, `breath(p,t)`, studio `slices`/`plinth`.
