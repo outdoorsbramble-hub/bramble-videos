@@ -8,7 +8,7 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Cotton in the cold — sweaty cotton layer makes Bramble freeze — layering, wool/synthetics, vent before you sweat
 - Quinzhee (snow-pile hut) — hollows it out too soon, it slumps — wait for the snow to settle/harden (sinter)
 - ✅ ep02 Ice safety on a frozen lake — checked once at the shore, Biscuit refuses near a stream inlet — check often, avoid inlets, white ice = double
-- Whiteout / getting lost — Bramble wanders off the trail — STOP: stay put, mark the route, use landmarks
+- ✅ ep04 Lost at dusk (Would you survive? quiz) — hurries on / keeps searching / shouts — STOP, stay put at nightfall, 3 whistle blasts, bright marker
 - Tracking animals in snow — misreads which way the tracks go — read toe direction and gait
 - Tarp shelter in wind — tarp pitched facing the wind flaps all night — low end into the wind, taut ridgeline
 - Keeping boots and feet warm — sleeps with wet boots outside, they freeze — boots in a bag inside the sleeping bag
@@ -20,3 +20,6 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Myth vs fact: 'moss only grows on the north side' — why it's unreliable for navigation, use real landmarks/compass
 - Myth vs fact: 'drink alcohol to warm up' — it makes you lose heat faster (needs a solid medical source)
 - Snow blindness — Bramble skips sunglasses on a bright snowfield — eye protection, improvised slit goggles
+
+- Would-you-survive quiz ideas: thin ice fell-through (no rescue instructions, just 'call for help, spread weight' only with a solid source), whiteout on a ridge, storm while canoeing, campfire left overnight
+- Night navigation: Bramble's phone dies — why a headlamp + spare batteries and a paper map matter

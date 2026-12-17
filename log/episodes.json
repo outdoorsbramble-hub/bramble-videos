@@ -1,91 +1,117 @@
 [
-  {
-    "number": 1,
-    "slug": "ep01-snow-cave",
-    "title": "Sleeping in a Snow Cave… Then a Moose Walked on the Roof 🫎 #shorts",
-    "topic": "Snow cave",
-    "video_id": "26pJnFRGImY",
-    "url": "https://www.youtube.com/watch?v=26pJnFRGImY",
-    "date": "2026-12-14",
-    "length_s": 66,
-    "facts": [
-      "fresh snow 90-95% trapped air",
-      "at least ~5 ft of snow",
-      "walls/roof 1 ft thick",
-      "door low: cold sink",
-      "air vent for CO2",
-      "~0C inside at -40 outside",
-      "mark the roof"
-    ],
-    "sources": [
-      "https://en.wikipedia.org/wiki/Snow_cave",
-      "https://www.post-journal.com/life/nature/2015/03/climb-under-a-blanket-of-snow-to-keep-warm/",
-      "https://thenextsummit.org/how-to-dig-a-snow-cave/",
-      "https://www.gi.alaska.edu/alaska-science-forum/staying-warm-cool-school"
-    ],
-    "experiment": "baseline episode; included a moose (Gerald) — owner has since dropped the moose",
-    "notes": "Custom thumbnail refused: channel not verified.",
-    "format": "facts → goes wrong → fix"
-  },
-  {
-    "number": 2,
-    "slug": "ep02-thin-ice",
-    "title": "Biscuit Refused to Cross the Ice… He Was Right 🧊 #shorts",
-    "topic": "Ice safety on a frozen lake",
-    "format": "facts → goes wrong → fix (flash-forward cold open; Biscuit spots the mistake)",
-    "video_id": "I5p16W3qyp4",
-    "url": "https://www.youtube.com/watch?v=I5p16W3qyp4",
-    "date": "2026-12-15",
-    "publish_at": "2026-12-15T19:30:00Z",
-    "slot": "A: UK evening 19:30 / US lunchtime (Tue)",
-    "length_s": 59.8,
-    "facts": [
-      "no such thing as 100% safe ice",
-      "4 in new clear ice to walk; 5-7 in snowmobile",
-      "white ice ~half as strong: double guidelines",
-      "ice can be 2 ft thick in one place and 1 in a few yards away",
-      "flowing water (streams, bridges, culverts) unsafe",
-      "leash dogs near ice; if a pet falls through call for help, don't go in"
-    ],
-    "sources": [
-      "https://www.dnr.state.mn.us/safety/ice/",
-      "https://dnr.state.mn.us/safety/ice/thickness.html",
-      "https://dnr.state.mn.us/safety/ice/ice-formations-conditions.html",
-      "https://edmonton.ca/activities_parks_recreation/parks_rivervalley/dog-ice-safety",
-      "https://www.foxweather.com/learn/7-tips-for-ice-safety"
-    ],
-    "experiment": "1) 2-line question title over a moving cold open (cracks in first second) + flash-forward/REWIND structure; 2) Biscuit is the one who spots the danger",
-    "notes": "Custom thumbnail refused again: channel not verified. New location: frozen lake set."
-  },
-  {
-    "number": 3,
-    "slug": "ep03-eating-snow",
-    "title": "Eating Snow for Water? Biscuit Knew Better ❄️ #shorts",
-    "topic": "Water from snow (eating snow myth)",
-    "format": "myth vs fact (MYTH!/FACT/THE FIX stamps)",
-    "video_id": "xegWrPVkOZc",
-    "url": "https://www.youtube.com/watch?v=xegWrPVkOZc",
-    "date": "2026-12-16",
-    "publish_at": null,
-    "slot": "published immediately (owner request); slot-B test not run today",
-    "length_s": 54.3,
-    "facts": [
-      "melting eaten snow costs body heat/energy; lots of snow lowers body temperature, hypothermia risk",
-      "snow is mostly air",
-      "~12 in snow -> ~1 in water on average (NWS La Crosse, Upper Midwest; old rule 10:1)",
-      "start melting with a splash of water or the pot can burn",
-      "only clean white snow, not yellow/dark",
-      "rolling boil 1 min (3 min above ~6,500 ft / 2,000 m) kills germs"
-    ],
-    "sources": [
-      "https://health.clevelandclinic.org/can-you-eat-snow",
-      "https://healthcare.utah.edu/healthfeed/2022/03/three-winter-wilderness-survival-myths",
-      "https://weather.gov/arx/why_snowratios",
-      "https://alpine.caltech.edu/resources/guidesadvice/melting-snow",
-      "https://sectionhiker.com/how-long-should-you-boil-snowmelt-in-winter/"
-    ],
-    "experiment": "1) first myth-vs-fact format; 2) shorter (54 s vs 60-66 s)",
-    "notes": "Custom thumbnail refused again (channel not verified). New location: forest winter camp (tent, fire, grate, pot). raw.githubusercontent branch URL returned a cached 404 right after push, so the upload used the commit-SHA raw URL.",
-    "published": "2026-12-16 ~11:30 UK, made public immediately at the owner's request (was scheduled 00:30 UK Thu)"
-  }
+ {
+  "number": 1,
+  "slug": "ep01-snow-cave",
+  "title": "Sleeping in a Snow Cave… Then a Moose Walked on the Roof 🫎 #shorts",
+  "topic": "Snow cave",
+  "video_id": "26pJnFRGImY",
+  "url": "https://www.youtube.com/watch?v=26pJnFRGImY",
+  "date": "2026-12-14",
+  "length_s": 66,
+  "facts": [
+   "fresh snow 90-95% trapped air",
+   "at least ~5 ft of snow",
+   "walls/roof 1 ft thick",
+   "door low: cold sink",
+   "air vent for CO2",
+   "~0C inside at -40 outside",
+   "mark the roof"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Snow_cave",
+   "https://www.post-journal.com/life/nature/2015/03/climb-under-a-blanket-of-snow-to-keep-warm/",
+   "https://thenextsummit.org/how-to-dig-a-snow-cave/",
+   "https://www.gi.alaska.edu/alaska-science-forum/staying-warm-cool-school"
+  ],
+  "experiment": "baseline episode; included a moose (Gerald) — owner has since dropped the moose",
+  "notes": "Custom thumbnail refused: channel not verified.",
+  "format": "facts → goes wrong → fix"
+ },
+ {
+  "number": 2,
+  "slug": "ep02-thin-ice",
+  "title": "Biscuit Refused to Cross the Ice… He Was Right 🧊 #shorts",
+  "topic": "Ice safety on a frozen lake",
+  "format": "facts → goes wrong → fix (flash-forward cold open; Biscuit spots the mistake)",
+  "video_id": "I5p16W3qyp4",
+  "url": "https://www.youtube.com/watch?v=I5p16W3qyp4",
+  "date": "2026-12-15",
+  "publish_at": "2026-12-15T19:30:00Z",
+  "slot": "A: UK evening 19:30 / US lunchtime (Tue)",
+  "length_s": 59.8,
+  "facts": [
+   "no such thing as 100% safe ice",
+   "4 in new clear ice to walk; 5-7 in snowmobile",
+   "white ice ~half as strong: double guidelines",
+   "ice can be 2 ft thick in one place and 1 in a few yards away",
+   "flowing water (streams, bridges, culverts) unsafe",
+   "leash dogs near ice; if a pet falls through call for help, don't go in"
+  ],
+  "sources": [
+   "https://www.dnr.state.mn.us/safety/ice/",
+   "https://dnr.state.mn.us/safety/ice/thickness.html",
+   "https://dnr.state.mn.us/safety/ice/ice-formations-conditions.html",
+   "https://edmonton.ca/activities_parks_recreation/parks_rivervalley/dog-ice-safety",
+   "https://www.foxweather.com/learn/7-tips-for-ice-safety"
+  ],
+  "experiment": "1) 2-line question title over a moving cold open (cracks in first second) + flash-forward/REWIND structure; 2) Biscuit is the one who spots the danger",
+  "notes": "Custom thumbnail refused again: channel not verified. New location: frozen lake set."
+ },
+ {
+  "number": 3,
+  "slug": "ep03-eating-snow",
+  "title": "Eating Snow for Water? Biscuit Knew Better ❄️ #shorts",
+  "topic": "Water from snow (eating snow myth)",
+  "format": "myth vs fact (MYTH!/FACT/THE FIX stamps)",
+  "video_id": "xegWrPVkOZc",
+  "url": "https://www.youtube.com/watch?v=xegWrPVkOZc",
+  "date": "2026-12-16",
+  "publish_at": null,
+  "slot": "published immediately (owner request); slot-B test not run today",
+  "length_s": 54.3,
+  "facts": [
+   "melting eaten snow costs body heat/energy; lots of snow lowers body temperature, hypothermia risk",
+   "snow is mostly air",
+   "~12 in snow -> ~1 in water on average (NWS La Crosse, Upper Midwest; old rule 10:1)",
+   "start melting with a splash of water or the pot can burn",
+   "only clean white snow, not yellow/dark",
+   "rolling boil 1 min (3 min above ~6,500 ft / 2,000 m) kills germs"
+  ],
+  "sources": [
+   "https://health.clevelandclinic.org/can-you-eat-snow",
+   "https://healthcare.utah.edu/healthfeed/2022/03/three-winter-wilderness-survival-myths",
+   "https://weather.gov/arx/why_snowratios",
+   "https://alpine.caltech.edu/resources/guidesadvice/melting-snow",
+   "https://sectionhiker.com/how-long-should-you-boil-snowmelt-in-winter/"
+  ],
+  "experiment": "1) first myth-vs-fact format; 2) shorter (54 s vs 60-66 s)",
+  "notes": "Custom thumbnail refused again (channel not verified). New location: forest winter camp (tent, fire, grate, pot). raw.githubusercontent branch URL returned a cached 404 right after push, so the upload used the commit-SHA raw URL.",
+  "published": "2026-12-16 ~11:30 UK, made public immediately at the owner's request (was scheduled 00:30 UK Thu)"
+ },
+ {
+  "number": 4,
+  "slug": "ep04-lost-at-dusk",
+  "title": "Lost in the Woods at Sunset… Would You Survive? 🌲 #shorts",
+  "format": "would you survive? (3 A/B choices, countdown, reveal + why)",
+  "topic": "Lost in the woods at dusk: STOP, stay put, whistle signals",
+  "video_id": "bl18yfuJskM",
+  "url": "https://www.youtube.com/watch?v=bl18yfuJskM",
+  "date": "2026-12-17",
+  "publish_at": "2026-12-17T23:00:00Z (18:00 ET Thu)",
+  "length_s": 59.0,
+  "facts": [
+   "STOP = Stop, Think, Observe, Plan; panic is your greatest enemy (USFS)",
+   "stay put at nightfall / if unsure of route (USFS)",
+   "moving makes searchers cover areas 2-3 times (SAR via CBC)",
+   "whistle carries further than voice for less effort; 3 quick blasts = need help (Utah Be Ready)",
+   "anything repeated 3 times = call for help; hang bright items in trees (Utah Be Ready)",
+   "tell someone where you're going and when you'll be back (USFS)"
+  ],
+  "sources": [
+   "https://www.fs.usda.gov/visit/know-before-you-go/if-you-get-lost",
+   "https://beready.utah.gov/?p=4067",
+   "https://www.cbc.ca/news/canada/british-columbia/search-and-rescue-teach-kids-what-to-do-lost-in-woods-1.5257078"
+  ],
+  "experiment": "1) quiz format 'Would you survive?' (every fact behind a question, answers the ep01 5-9 s drop); 2) open loop from second 1: '3 choices' + on-screen progress pips; first scheduled US-evening publish (23:00 UK)"
+ }
 ]

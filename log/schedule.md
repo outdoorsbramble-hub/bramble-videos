@@ -44,7 +44,7 @@ New data overrides the 12-17 "publish on upload" plan:
 
 | date | slot UK | slot UTC | why | episode |
 |---|---|---|---|---|
-| Thu 2026-12-17 | 23:00 | 23:00Z | US weekday evening (6 pm ET), 61 % US audience | ep04 |
+| Thu 2026-12-17 | 23:00 | 23:00Z | US weekday evening (6 pm ET), 61 % US audience | ✅ ep04 https://youtu.be/bl18yfuJskM |
 | Fri 2026-12-18 | 22:00 | 22:00Z | Friday 4–7 pm ET window (5 pm ET) | |
 | Sat 2026-12-19 | 20:00 | 20:00Z | weekend 12–6 pm ET window (3 pm ET) | |
 | Sun 2026-12-20 | 20:00 | 20:00Z | weekend 12–6 pm ET window (3 pm ET) | |
@@ -56,3 +56,4 @@ New data overrides the 12-17 "publish on upload" plan:
 - 2026-12-16 10:23 run: filled Wed slot B (00:30 UK Thu = 7:30 pm ET Wed), second leg of the week-1 A/B alternation; Windsor still returns no rows, so no data to override the plan.
 - 2026-12-16 ~11:30 UK: owner asked for ep03 to go live now (one upload a day, waiting until 00:30 puts the channel hours behind). Switched xegWrPVkOZc to public. Note for analysis: ep03 is a late-morning UK / early-morning US publish, not slot B.
 - 2026-12-17: new plan — publish on upload (owner's steer, my call on the details); week-1 A/B test dropped. Asked owner to approve moving the run to ~21:07 UK.
+- 2026-12-17 10:23 run: revised plan (61 % US audience → US-evening `publish_at` slots); ep04 uploaded ~11:40 UK as private, scheduled 23:00 UK (bl18yfuJskM). Custom thumbnail refused (channel not verified).
