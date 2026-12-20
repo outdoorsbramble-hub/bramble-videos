@@ -78,7 +78,7 @@
   "date": "2026-12-16",
   "slot": "evening A 17:00 (Wed)",
   "length_s": 82.0,
-  "structure": "rail-level hook: welded rail already bending in the heat, freight train charging at it, derails at 1.3 s -> aerial wreck + question (OLD: GAPS / NEW: NONE?) -> heat-vision rail + thermometer, 1 km = +12 mm/\u00b0C aerial, AIR 30 vs RAIL 50 -> old jointed line close-up, train clicking over joints, gaps close in heat -> top-down: no gap, rail snakes into a SUN KINK -> IT'S REAL date card (Kensington MD 2002, no train shown) -> NO GAPS welded rail, weld sparks, stretch + clamp, relaxed at 27\u00b0C -> cold pulls / hot pushes, sleepers+stones glow, white-paint trolley -> road bridge finger joint sliding with temperature, cars keep left -> callback wreck \u2717 then healthy white rail + train \u2713 slogan -> clickety-clack yes/no",
+  "structure": "rail-level hook: welded rail already bending in the heat, freight train charging at it, derails at 1.3 s -> aerial wreck + question (OLD: GAPS / NEW: NONE?) -> heat-vision rail + thermometer, 1 km = +12 mm/°C aerial, AIR 30 vs RAIL 50 -> old jointed line close-up, train clicking over joints, gaps close in heat -> top-down: no gap, rail snakes into a SUN KINK -> IT'S REAL date card (Kensington MD 2002, no train shown) -> NO GAPS welded rail, weld sparks, stretch + clamp, relaxed at 27°C -> cold pulls / hot pushes, sleepers+stones glow, white-paint trolley -> road bridge finger joint sliding with temperature, cars keep left -> callback wreck ✗ then healthy white rail + train ✓ slogan -> clickety-clack yes/no",
   "hook": "freight train vs heat-buckled rail, derailment at 1.3 s (schematic, no people)",
   "buffer_asset": "6b2264ff99f5d5783ecf986b",
   "posts": {
@@ -153,6 +153,34 @@
   "voice": "am_michael 1.08",
   "comment_question": "pick-one opinion (top floor in a typhoon: terrifying or awesome?)",
   "style": "LOW-POLY 3D, dusk storm city kit + stacked-section tower with bending sway, first interior set",
+  "version": 1
+ },
+ {
+  "ep": 7,
+  "slug": "ep07-coned-wheels",
+  "title": "Why are train wheels cones?",
+  "date": "2026-12-20",
+  "slot": "evening 19:00 (Sun)",
+  "length_s": 77.4,
+  "structure": "UNDERGROUND hook: flat-wheeled metro grinding round a tunnel bend toward camera, sparks at the outer flange from frame 0 -> macro under the bogie: flange on the rail, GRIND/SLIP/SCREAM, WHY? -> bright test-lab studio: one solid axle (axle glows, synced markers) -> top-down test curve: outer rail longer (traced arcs) -> chase: flat wheelset crabs, skids, sparks -> end-on: wheels MORPH flat->cone + 2D wheel cut-through, about 1 in 20 -> 2D cut-through of both wheels on their rails: axle drifts out, contact slides, axle tilts, FAT=BIG / THIN=SMALL circles -> one-turn circles inset -> chase: it steers itself -> top-down trace: back to the middle -> flange gap close-up -> IT'S REAL: BART tunnel, noise meter, 2016 slight taper, could be up to 50% quieter -> BUT WAIT: hunting (snaking trace, flange slams, CAN DERAIL) -> callback REMEMBER THIS? flat X vs cones tick, slogan -> end card: train's tail lights vanish round the bend, local-experience question",
+  "hook": "metro with flat wheels grinding round a tight tunnel bend at the camera, spark fountain at the outer flange from frame 0 (tagged EFFECT EXAGGERATED)",
+  "buffer_asset": "6b27d6ea437a3cfb8ff8d8fc",
+  "posts": {
+   "youtube": "6b27d6f9c7a6e541bd3a1505",
+   "tiktok": "6b27d6f9544619e1600d9ee2",
+   "instagram": "6b27d6fa8853afb10b33e388"
+  },
+  "gate": {
+   "hook": 7,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  },
+  "voice": "am_michael 1.08",
+  "comment_question": "local experience (which train screeches worst near you?)",
+  "style": "LOW-POLY 3D, first underground set (dark curved tunnel, lamp pools, spark light) + bright grid-floor test-lab studio for the explanation; 2D cut-through diagrams; music mood tension",
   "version": 1
  }
 ]

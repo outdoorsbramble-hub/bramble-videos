@@ -231,6 +231,14 @@ a respelled copy).
    captions, sound) and make at least one concrete engine/template improvement when practical. Commit and push.
 9. Send the owner a short summary (SendUserMessage): title, link, go-live time, honest review, analytics takeaway.
 
+## Timing update 2026-12-20 (data): evening slot now alternates 17:00 / 19:00 only — 21:00 dropped (IG evening posts 117–147 views vs lunch
+293–1,219; the one 21:00 sample was the weakest low-poly episode on YouTube; 21:00 leaves no room before the 23:00 cut-off). Keep 2/day; if
+output has to fall to 1/day, keep the 12:30 lunch slot. Comment question default from ep07: test a local-experience question (0 comments so far
+on yes/no, pick-one and opinion questions).
+ep07 kits for reuse (episodes/ep07-coned-wheels/lowpoly/scene.js): curved tunnel + metro train on a curve, lathe wheelsets with live taper morph,
+world-space Sparks, grid-floor test-lab studio (straight + curved track), trace() path overlay, 2D cut-through diagrams, noise meter.
+SFX added: `squeal`, `grind`, `roll`.
+
 ## Timing and frequency (owner decision 2026-12-15: 2 a day, lunchtime + evening)
 Two slots per day (Europe/London): **lunch 12:30** and **evening**, at least 4 hours apart. The task runs
 twice a day (09:41 and 12:41 UK); each run makes ONE episode for the earliest open slot that is at least

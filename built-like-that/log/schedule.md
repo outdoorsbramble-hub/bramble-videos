@@ -161,3 +161,37 @@ IG distributes the same files → account-level problem (posts held/private, acc
 - Instagram: 1,552 views across 4 reels (1,131 from ep02), 19 likes. No UK Reels payout; audience building only.
 - Scheduled ep06 for Thu 17 Dec 21:00 UK (Buffer asset 6b23b6532e31024141713ef7; posts YT 6b23b66185b585f30fe757af, TikTok 6b23b66285b585f30fe757c5,
   IG 6b23b662e686150189d56786). First 21:00 sample for the evening rotation. Next open slot: Fri 18 Dec 12:30 (today's 12:41 run → ep07 train wheels).
+
+## 2026-12-20 12:41 run — ep07 coned wheels → Sun 20 Dec 19:00 (evening slot)
+- GAP: no Built Like That run produced anything between Thu 17 Dec 09:41 and this run (no commits, nothing in Buffer for Fri 18 – Sun 20). Not a
+  decision; the scheduled runs did not complete (owner had said usage was running low that week). Last post went out Thu 21:00; 3 days empty.
+- Slot check (Buffer list_posts 12:43 UK): nothing scheduled on any of the three channels. Today's 12:30 lunch has passed; earliest open slot
+  ≥2 h away and <30 h = today's evening slot. Filled with ep07 at 19:00 (6.3 h away; before 23:00 ✓).
+- TIMING DECISION (changed): drop 21:00 from the evening rotation; evening now alternates 17:00 / 19:00. Reasons: (1) every evening post has
+  under-performed every lunch post on Instagram (lunch 1,136 / 293 / 1,219 views vs evening 117 / 133 / 147); (2) the only 21:00 sample (ep06) was
+  the weakest low-poly episode on YouTube too (261 views, 44 % avg viewed vs 54–60 % for ep03/ep04); (3) 21:00 sits 2 h from the 23:00 cut-off, so
+  a slipped run has no room. 17:00 produced the YouTube best (ep04, 1,233). 19:00 has only one sample (ep01, 2D style, not comparable), so this
+  run tests 19:00 with a low-poly episode. Confounds noted: hook type and topic differ per post; one sample per slot is not proof.
+- FREQUENCY: keep 2/day as the ceiling (lunch 12:30 + evening 17:00/19:00). Verdict due today: the two best YouTube results (ep04 Wed, ep05 Thu)
+  both went out on two-post days, so there is no sign that the second post eats the first; per-post views rose as the week went on. Lunch is
+  the stronger slot on IG, so if quality or usage forces a cut, go to ONE post at 12:30, not one evening post.
+- TikTok: still 0 views on all 6 posts after 3–5 days while IG/YouTube distribute the same files → account-level block. Needs the owner.
+
+### Analytics snapshot 2026-12-20 12:45 UK (YouTube: Windsor 203257 Analytics + Data API, today; IG/TikTok: Buffer, refreshed 19 Dec 23:27 / 19:37)
+| ep | style | slot | YT views | YT engaged | YT avg viewed | YT likes | YT subs | IG views | IG avg watch | IG likes | TikTok |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 01 plane windows | 2D | Tue 19:00 | 31 | 9 | (n=9) | 3 | 0 | 117 | 8.5 s (11 %) | 0 | 0 |
+| 02 manhole covers | 2D | Tue 12:30 | 3 | 1 | – | 0 | 0 | 1,136 | 21.2 s (32 %) | 18 | 0 |
+| 03 bridge (Tacoma) | low-poly | Wed 12:30 | 324 | 199 | 50 s / 54 % | 8 | 1 | 293 | 30.6 s (36 %) | 3 | 0 |
+| 04 rail gaps | low-poly | Wed 17:00 | 1,233 | 772 | 54 s / 60 % | 37 | 1 | 133 | 15.9 s (19 %) | 1 | 0 |
+| 05 cooling towers | low-poly | Thu 12:30 | 1,291 | (lag) | (lag) | 24 | ? | 1,219 | 25.2 s (32 %) | 18 | 0 |
+| 06 skyscraper ball | low-poly | Thu 21:00 | 261 | 150 | 37 s / 44 % | 7 | 0 | 147 | 20.2 s (28 %) | 3 | 0 |
+Comments: 0 on every post, every platform. YouTube channel: 4 subscribers, 3,142 lifetime views.
+
+### Monetisation progress (2026-12-20)
+- YouTube YPP: 4 / 1,000 subs; ~3,100 views in 90 days, of which ~1,130 confirmed engaged (ep05 engaged not reported yet) / 10M. Early tier:
+  4/500 subs, ~3k / 3M views, public uploads 6/3 ✓. From 1 Feb 2027 new applicants need 20M / 90 d.
+- TikTok Creator Rewards: followers ? / 10,000, 30-day views 0 / 100,000 (distribution blocked at account level). All videos > 60 s ✓ (ep07 77 s).
+- Instagram: 3,045 views across 6 reels, 43 likes, 4 saves. No UK Reels payout; audience building only.
+- Scheduled ep07 for Sun 20 Dec 19:00 UK (Buffer asset 6b27d6ea437a3cfb8ff8d8fc; posts YT 6b27d6f9c7a6e541bd3a1505, TikTok 6b27d6f9544619e1600d9ee2,
+  IG 6b27d6fa8853afb10b33e388). First low-poly 19:00 sample. Next open slots: Mon 21 Dec 12:30 (Mon 09:41 run → ep08 tyres), then Mon 17:00.

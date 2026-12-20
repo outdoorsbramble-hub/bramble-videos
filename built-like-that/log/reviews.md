@@ -358,3 +358,54 @@ frame, rolls with it), shell fade-out for leaving an interior, a city kit (insta
 running low this week). Cause: the old music bed was a near-silent drone (gain 0.028). Fix: new engine/lowpoly/music.py — synthesised scene-aware
 soundtrack with moods, ducked under the voice (ep06 offline test: gaps now ~6 dB under speech instead of near silence). Default from ep07 on;
 mood chosen per episode. Check later: IG average watch % vs ep02–ep06 (the bed should help the quiet stretches hold viewers).
+
+## Account analysis 2026-12-20 12:45 (before ep07) — first read with YouTube distributing (table in schedule.md)
+Big change since the last read: YouTube started showing the low-poly Shorts (ep03 324, ep04 1,233, ep05 1,291, ep06 261 views) while the two 2D
+episodes sit at 3 and 31. IG ep05 became a second breakout (1,219 views, 25 s avg). TikTok is still 0 on every post. Comments 0 everywhere.
+Lessons:
+1. **Real structural failure in the hook holds YouTube viewers best.** Avg viewed: ep04 (rail buckles, train derails) 60 %, ep03 (bridge tears)
+   54 %, ep06 (ball swinging, no failure) 44 %. ep04/ep05 (both "something real breaks") are the two 1k+ videos. → APPLIED: ep07 opens inside the
+   failure the design prevents (flat wheels grinding the rail, sparks from frame 0), adds a second real event (BART squeal, 2016 fix) and a
+   "dark side" twist that ends on a real risk (hunting can derail). No invented crash: honest grind + tagged EFFECT EXAGGERATED.
+2. **Lunch beats evening on Instagram, every time** (1,136 / 293 / 1,219 vs 117 / 133 / 147). YouTube is mixed (17:00 ep04 is a top result).
+   → APPLIED to timing: 21:00 dropped from the rotation (see schedule.md); if output must drop to one a day, keep 12:30.
+3. **Zero comments across yes/no, pick-one debate and opinion questions** (6 episodes, ~6k views). → APPLIED: new question type — local
+   experience ("Which train screeches worst near you?"), easy to answer with a place name and nothing to get "wrong". Check comments per 1k views.
+Also confirmed: the low-poly 3D style is what YouTube distributes; 77–85 s lengths held 54–60 % on YouTube, so length is not the problem there.
+
+## ep07 Why are train wheels cones? (2026-12-20, for Sun 19:00)
+Promised by ep06's teaser ("why train wheels are secretly cones"). Hook score before writing: 7/10 — no famous collapse belongs to this design,
+so the drama is the failure it prevents, shown honestly: a flat-wheeled metro screaming round a tight tunnel bend at the camera with a spark
+fountain at the outer flange, then "It's real" (BART's cylindrical wheels squealed; 2016 taper) and a twist (too fast, cones "hunt" and can derail).
+Structure (deliberately unlike ep04–ep06, which were all outdoor daylight/dusk worlds with one continuous set): first UNDERGROUND set (dark curved
+tunnel, lamp pools, orange spark light) → macro under the bogie → hard switch to a bright grid-floor test-lab studio for the mechanism →
+2D cut-through diagrams (one wheel morphing flat→cone; both wheels on their rails with sliding contacts and a tilting axle) → top-down path traces
+(self-centring in cyan, hunting in red) → back to the tunnel for BART and the callback. No collapse, no exterior, no city.
+Quality gate (final file: 0.5 s frames to 5 s then every 3 s; dense 0.5 s sheets of the whole video, all viewed; three rounds of stills first):
+- Thumbnail frame 0: "Why are train wheels CONES?" over the dark train face; headlights, glowing rail and sparks at the wheel below. Reads at a glance.
+- Drama by 1.5 s: sparks and squeal from frame 0, train advancing on the camera; FLAT WHEELS arrow at 0.3 s. Grind, not a crash — honest hook 7.
+- Fixed before the full render (stills): car body clipping the wheels (raised 0.4 m), tunnel panels mis-rotated, floor sector broken, tunnel too
+  bright, sparks invisible at hook distance and absent at frame 0 (bigger, outward spray, negative birth times allowed), end card camera inside
+  the train, end-on wheelset wider than the frame, unreadable slope guide (replaced by a 2D wheel cut-through), label overlaps in s7.
+- Fixed after the dense check (re-rendered s5, s8, s7): s5 was ~6 s of a near-static end-on shot where the drift didn't read → new 2D cut-through of
+  both wheels (contact points slide, axle tilts, BIG/SMALL radius lines); hunting swing too subtle → yaw and trace exaggerated (tagged);
+  "UP TO 50% QUIETER" overstated BART's "could cut noise by as much as 50%" → "COULD BE UP TO 50% QUIETER".
+- Motion check: train drives forward on the curve, wheels turning; sparks fall clear and never pass the lens; nothing passes through anything except
+  a ~1 cm flange/rail overlap at peak hunting yaw (exaggerated, sub-frame). Weak spots: macro-shot sparks read like a noisy patch; the flange-gap
+  close-up (s6 end) is murky; the top-down curve overview is static for ~1.5 s before its labels arrive.
+- Readability: all text inside x 60–1000, y 150–1500; captions y≈1440; sources y≈1530.
+- Facts: every on-screen/spoken fact checked against sources.md (≥2 sources each, fetched this run). Left out (single source): Klingel 1883,
+  Shinkansen, Queensland Railways, who invented coning. Accuracy 10.
+- Monetisation checklist: 77.4 s ✓; clearly distinct from ep04–ep06 (underground + studio, diagrams, no collapse) ✓; original researched script,
+  sources on screen + in description ✓; generic train (no BART livery/logo), synthesised music/SFX, no stock ✓; flags YT false / TikTok true / IG unset ✓.
+- Audio: music mood tension; new synthesised `squeal`, `grind`, `roll` SFX; speech −20.3 dB vs gaps −25.4 dB RMS (5.1 dB, inside the 5–8 dB target).
+Scores: hook 7, clarity 8, visuals 7, pacing 7, ending 7, accuracy 10 → PASS (1 fix round after the full render).
+Would I stop scrolling? Probably: a train screaming at you in a tunnel with sparks, under "train wheels are CONES?", is a surprising claim most
+people have never heard. It is not a collapse, so I expect it below ep04/ep05 on YouTube and around ep03.
+Defaults changed: (a) evening rotation 17:00/19:00 only (21:00 dropped; schedule.md); (b) new comment-question type: local experience;
+(c) mixed-set structure (dark story set + bright explainer studio + 2D cut-through diagrams) as an option for mechanism topics.
+Expected: YouTube avg viewed ≥ 50 %; ≥1 comment (first ever) from the local question; IG ~150–300 (evening slot).
+Engine improvements: mix_lowpoly.py gains `squeal` (stick-slip flange squeal), `grind` (steel-on-steel hiss + crackle) and `roll` (tunnel rumble +
+wheel beats). ep07 scene.js adds reusable kits: curved tunnel (instanced horseshoe ring panels, lamps, trays, walkway, per-piece rail-head heat
+tint), generic metro train that follows a curve, lathe wheelsets with live taper morph + `wheelsetPose` (drift, roll, spin), deterministic
+world-space `Sparks`, grid-floor studio with straight + curved test track, `trace()` path overlay, `wheelPair()` cut-through, noise `meter()`.

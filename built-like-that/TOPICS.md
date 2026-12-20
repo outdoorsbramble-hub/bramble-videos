@@ -9,8 +9,8 @@ joints/sun-kinked rails, Ferrybridge towers, then the rest. Add new high-drama i
 - [x] ep04 Why do train tracks have gaps? (sun kinks, welded + stressed rail at 27°C, white paint, bridge finger joints) — scheduled 2026-12-16 17:00
 - [x] ep05 Why are cooling towers this shape? (Ferrybridge 1965: 3 of 8 blown down; curve lets a 5-inch shell stand) — scheduled 2026-12-17 12:30
 - [x] ep06 Why is there a giant ball inside this skyscraper? (Taipei 101 damper, Typhoon Soudelor 2015: swung 1 m; swings opposite the tower, up to 40% less movement) — scheduled 2026-12-17 21:00
-- [ ] ep07 Why do train wheels have a slope? (coned wheels steer round bends; flat wheels grind and derail) — PROMISED by ep06 teaser "NEXT: why train wheels are secretly cones"
-- [ ] ep08 Why do tyres have grooves? (aquaplaning)
+- [x] ep07 Why are train wheels cones? (solid axle, outer rail longer, 1 in 20 cone steers + self-centres; BART cylindrical wheels squeal -> tapered 2016; hunting) — scheduled 2026-12-20 19:00
+- [ ] ep08 Why do tyres have grooves? (aquaplaning) — PROMISED by ep07 teaser "NEXT: why tyres have grooves"
 - [ ] ep09 Why are pencils hexagonal? (round ones roll off the desk)
 - [ ] ep10 Why is concrete full of steel bars? (concrete cracks under tension)
 - [ ] ep11 Why do railway tracks sit on stones? (ballast: drainage and spreading load)
