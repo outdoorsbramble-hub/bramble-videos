@@ -1,0 +1,15 @@
+{
+ "h": "Why are train wheels cones?",
+ "s1": "Watch flat wheels take a bend. They grind, they slip, they scream!",
+ "s2": "The problem? Both wheels sit on one solid axle, so they have to turn together.",
+ "s3": "But round a bend, the outer rail is longer. So one wheel skids, and the flange grinds into the rail.",
+ "s4": {"cap": "The fix? Cones! Each wheel slopes, about 1 in 20.",
+        "say": "The fix? Cones! Each wheel slopes, about one in twenty."},
+ "s5": "On a bend, the axle drifts outward. The outer wheel rolls on its fat part, the inner wheel on its thin part. Bigger circle, further per turn. It steers itself!",
+ "s6": "On the straight, it rolls back to the middle on its own. So the flanges touch the rail far less.",
+ "s7": {"cap": "It's real! San Francisco's BART trains ran on cylinder wheels. On sharp curves, they squealed. In 2016, BART began reshaping them with a slight taper, to cut the noise by up to half.",
+        "say": "It's real! San Francisco's BART trains ran on cylinder wheels. On sharp curves, they squealed. In twenty sixteen, BART began reshaping them with a slight taper, to cut the noise by up to half."},
+ "s8": "But wait: cones have a dark side. Too fast, and the axle swings side to side. It's called hunting, and at its worst, it can derail a train.",
+ "s9": "Remember those sparks? Flat wheels fight the bend. Cones steer through it. It's built like that for a reason.",
+ "s10": "Which train screeches worst where you live? Tell me in the comments! Next: why tyres have grooves."
+}

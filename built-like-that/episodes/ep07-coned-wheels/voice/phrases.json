@@ -1,0 +1,264 @@
+{
+ "h": [
+  [
+   0.0,
+   1.51,
+   "Why are train wheels cones?"
+  ]
+ ],
+ "s1": [
+  [
+   0.0,
+   1.69,
+   "Watch flat wheels take a bend."
+  ],
+  [
+   1.99,
+   2.793,
+   "They grind,"
+  ],
+  [
+   2.953,
+   3.593,
+   "they slip,"
+  ],
+  [
+   3.753,
+   4.556,
+   "they scream!"
+  ]
+ ],
+ "s2": [
+  [
+   0.0,
+   0.827,
+   "The problem?"
+  ],
+  [
+   1.127,
+   3.148,
+   "Both wheels sit on one solid axle,"
+  ],
+  [
+   3.308,
+   4.705,
+   "so they have to turn together."
+  ]
+ ],
+ "s3": [
+  [
+   0.0,
+   0.987,
+   "But round a bend,"
+  ],
+  [
+   1.147,
+   2.523,
+   "the outer rail is longer."
+  ],
+  [
+   2.823,
+   4.038,
+   "So one wheel skids,"
+  ],
+  [
+   4.198,
+   6.051,
+   "and the flange grinds into the rail."
+  ]
+ ],
+ "s4": [
+  [
+   0.0,
+   0.686,
+   "The fix?"
+  ],
+  [
+   0.986,
+   1.607,
+   "Cones!"
+  ],
+  [
+   1.907,
+   2.976,
+   "Each wheel slopes,"
+  ],
+  [
+   3.136,
+   4.409,
+   "about 1 in 20."
+  ]
+ ],
+ "s5": [
+  [
+   0.0,
+   0.74,
+   "On a bend,"
+  ],
+  [
+   0.9,
+   2.327,
+   "the axle drifts outward."
+  ],
+  [
+   2.627,
+   4.524,
+   "The outer wheel rolls on its fat part,"
+  ],
+  [
+   4.684,
+   6.358,
+   "the inner wheel on its thin part."
+  ],
+  [
+   6.658,
+   7.536,
+   "Bigger circle,"
+  ],
+  [
+   7.696,
+   8.762,
+   "further per turn."
+  ],
+  [
+   9.062,
+   10.111,
+   "It steers itself!"
+  ]
+ ],
+ "s6": [
+  [
+   0.0,
+   0.806,
+   "On the straight,"
+  ],
+  [
+   0.966,
+   2.835,
+   "it rolls back to the middle on its own."
+  ],
+  [
+   3.135,
+   5.357,
+   "So the flanges touch the rail far less."
+  ]
+ ],
+ "s7": [
+  [
+   0.0,
+   0.697,
+   "It's real!"
+  ],
+  [
+   0.997,
+   4.25,
+   "San Francisco's BART trains ran on cylinder wheels."
+  ],
+  [
+   4.55,
+   5.569,
+   "On sharp curves,"
+  ],
+  [
+   5.729,
+   6.553,
+   "they squealed."
+  ],
+  [
+   6.853,
+   7.936,
+   "In 2016,"
+  ],
+  [
+   8.096,
+   10.677,
+   "BART began reshaping them with a slight taper,"
+  ],
+  [
+   10.837,
+   12.598,
+   "to cut the noise by up to half."
+  ]
+ ],
+ "s8": [
+  [
+   0.0,
+   0.733,
+   "But wait:"
+  ],
+  [
+   0.953,
+   2.288,
+   "cones have a dark side."
+  ],
+  [
+   2.588,
+   3.333,
+   "Too fast,"
+  ],
+  [
+   3.493,
+   5.351,
+   "and the axle swings side to side."
+  ],
+  [
+   5.651,
+   6.719,
+   "It's called hunting,"
+  ],
+  [
+   6.879,
+   7.894,
+   "and at its worst,"
+  ],
+  [
+   8.054,
+   9.398,
+   "it can derail a train."
+  ]
+ ],
+ "s9": [
+  [
+   0.0,
+   1.242,
+   "Remember those sparks?"
+  ],
+  [
+   1.542,
+   3.028,
+   "Flat wheels fight the bend."
+  ],
+  [
+   3.328,
+   4.409,
+   "Cones steer through it."
+  ],
+  [
+   4.709,
+   6.354,
+   "It's built like that for a reason."
+  ]
+ ],
+ "s10": [
+  [
+   0.0,
+   1.875,
+   "Which train screeches worst where you live?"
+  ],
+  [
+   2.175,
+   3.309,
+   "Tell me in the comments!"
+  ],
+  [
+   3.609,
+   4.208,
+   "Next:"
+  ],
+  [
+   4.428,
+   5.813,
+   "why tyres have grooves."
+  ]
+ ]
+}

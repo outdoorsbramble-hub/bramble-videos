@@ -78,6 +78,25 @@ def synth(kind):
         L = int(0.9 * SR); x = np.arange(L) / SR
         n1 = noise(L, 6) - noise(L, 60)
         return n1 * np.sin(np.pi * x / 0.9) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 3 * x))
+    if kind == "squeal":   # (ep07) wheel-flange squeal on a tight bend: stick-slip tones that wander and stutter, 2.6 s
+        L = int(2.6 * SR); x = np.arange(L) / SR
+        f0 = 3100 + 180 * np.sin(2 * np.pi * 0.9 * x) + 60 * np.sin(2 * np.pi * 13 * x)
+        ph = 2 * np.pi * np.cumsum(f0) / SR
+        tone = np.sin(ph) + 0.45 * np.sin(2 * ph + 0.3) + 0.2 * np.sin(3.02 * ph)
+        stut = 0.65 + 0.35 * np.sign(np.sin(2 * np.pi * 23 * x + 2 * np.sin(2 * np.pi * 1.7 * x)))
+        return tone * np.convolve(stut, np.ones(200) / 200, "same") * np.minimum(1, x / 0.06) * np.minimum(1, (2.6 - x) / 0.5)
+    if kind == "grind":   # (ep07) steel grinding on steel: harsh band noise with crackle, 2.4 s
+        L = int(2.4 * SR); x = np.arange(L) / SR
+        hiss = noise(L, 3) - noise(L, 18)
+        crk = (rng.random(L) > 0.992) * rng.standard_normal(L) * 4
+        return (hiss * (0.7 + 0.3 * np.sin(2 * np.pi * 9 * x)) + np.convolve(crk, np.exp(-np.arange(120) / 20), "same")) * np.minimum(1, x / 0.05) * np.minimum(1, (2.4 - x) / 0.4)
+    if kind == "roll":   # (ep07) a metro rolling through a tunnel: low rumble + steady wheel beats, 4 s
+        L = int(4.0 * SR); x = np.arange(L) / SR
+        rum = noise(L, 400) * 8 + 0.4 * np.sin(2 * np.pi * 52 * x)
+        beats = np.zeros(L); bt = 0.11
+        while bt < 4.0: beats[int(bt * SR):int(bt * SR) + 1] = 1; bt += 0.55 if int(bt / 0.55) % 2 else 0.18
+        thump = np.convolve(beats, np.sin(2 * np.pi * 95 * np.arange(int(0.08 * SR)) / SR) * np.exp(-np.arange(int(0.08 * SR)) / SR * 40), "same")
+        return (rum + 0.8 * thump) * np.minimum(1, x / 0.3) * np.minimum(1, (4.0 - x) / 0.8)
     raise ValueError(kind)
 
 def add(at, sig, g):
