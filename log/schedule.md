@@ -45,10 +45,30 @@ New data overrides the 12-17 "publish on upload" plan:
 | date | slot UK | slot UTC | why | episode |
 |---|---|---|---|---|
 | Thu 2026-12-17 | 23:00 | 23:00Z | US weekday evening (6 pm ET), 61 % US audience | ✅ ep04 https://youtu.be/bl18yfuJskM |
-| Fri 2026-12-18 | 22:00 | 22:00Z | Friday 4–7 pm ET window (5 pm ET) | |
-| Sat 2026-12-19 | 20:00 | 20:00Z | weekend 12–6 pm ET window (3 pm ET) | |
+| Fri 2026-12-18 | 22:00 | 22:00Z | Friday 4–7 pm ET window (5 pm ET) | ✗ missed (no run recorded) |
+| Sat 2026-12-19 | 20:00 | 20:00Z | weekend 12–6 pm ET window (3 pm ET) | ✗ missed (no run recorded) |
 | Sun 2026-12-20 | 20:00 | 20:00Z | weekend 12–6 pm ET window (3 pm ET) | |
-| Mon 2026-12-21 | 23:00 | 23:00Z | US weekday evening (6 pm ET) | |
+
+## Plan 2026-12-21 → 12-27 (written 2026-12-20): weekday A/B on the evening time, weekends unchanged
+New data (log/analytics.md 12-20): US 66 %, **Germany 20 %, UK 10 %** of views. A 23:00 UK slot is midnight in Germany,
+so a third of the audience is asleep at publish. Studies still put the Shorts peak in the evening (6–9 pm ET weekdays,
+12–6 pm ET weekends; sources above). Test, one Short per day as before, uploaded private with `publish_at`:
+- **Slot A = 21:00 UK** (4 pm ET / 1 pm PT / 22:00 CET): end of the US afternoon, still evening in Europe.
+- **Slot B = 23:00 UK** (6 pm ET / midnight CET): US prime time, the 12-17 rule.
+- Weekends stay 20:00 UK (3 pm ET, inside the weekend 12–6 pm ET window; 21:00 CET). Friday 22:00 UK (5 pm ET).
+- Compare first-48-hour views / engaged views of A vs B days at the end of the week (only 2 + 2 data points and the
+  channel is still growing day to day, so treat it as a hint; keep the better one and re-test later).
+- Christmas Eve/Day: same rule; note them as unusual days in the comparison.
+
+| date | slot UK | slot UTC | why | episode |
+|---|---|---|---|---|
+| Mon 2026-12-21 | 21:00 | 21:00Z | slot A: 4 pm ET + 22:00 CET (US 66 % + Germany 20 %) | |
+| Tue 2026-12-22 | 23:00 | 23:00Z | slot B: 6 pm ET US prime time | |
+| Wed 2026-12-23 | 21:00 | 21:00Z | slot A | |
+| Thu 2026-12-24 | 23:00 | 23:00Z | slot B (Christmas Eve, unusual day) | |
+| Fri 2026-12-25 | 22:00 | 22:00Z | Friday 4–7 pm ET window (Christmas Day, unusual day) | |
+| Sat 2026-12-26 | 20:00 | 20:00Z | weekend 12–6 pm ET window (3 pm ET), 21:00 CET | |
+| Sun 2026-12-27 | 20:00 | 20:00Z | weekend 12–6 pm ET window (3 pm ET), 21:00 CET | |
 
 ## Run log
 - 2026-12-14: schedule created; ep01 already live (published 22:50 UK Mon).

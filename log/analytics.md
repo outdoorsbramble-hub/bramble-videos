@@ -64,3 +64,29 @@ First real data (Windsor, 12-14 → 12-17; YouTube lags 1–3 days, so ep02/ep03
   2. **Open loop from second 1**: "3 choices" promised in the hook + 3 progress pips on screen the whole time,
      first question on screen at 8.4 s (b-line at 5.7 s keeps the drama going between hook and question).
   Length came out at 59 s (format-driven, not a variable I'm testing). New setting: dusk-to-night forest.
+
+## 2026-12-20 — ep05 run (10:23 UK)
+No runs are recorded for 12-18 and 12-19 (no commits, no Windsor uploads), so the Fri and Sat slots were missed.
+Windsor data 12-14 → 12-17 (YouTube still lags ~3 days; nothing after 12-17 yet):
+| video | publish (UK) | views | engaged | avg view % | avg dur | likes | day-1 views |
+|---|---|---|---|---|---|---|---|
+| ep01 snow cave (66 s, facts→wrong→fix) | Mon 22:50 | 169 | 73 | 40.8 % | 31.2 s | 4 | 96 |
+| ep02 thin ice (60 s, facts→wrong→fix) | Tue 19:30 | 447 | 273 | 49.6 % | 34.5 s | 5 | 416 |
+| ep03 eating snow (54 s, myth vs fact) | Wed ~11:30 | 1013 | 499 | **54.2 %** | 32.7 s | 8 | 847 |
+| ep04 lost at dusk (59 s, quiz) | Thu 23:00 | 25* | 9 | 90 %* | — | 0 | *only ~9 h of data |
+- **Best so far: ep03, the myth-vs-fact format**: most views, highest average view % and like rate. Its retention curve
+  (54 s) stays ≥ 1.0 for the first ~5.5 s (hook holds, rewatches), then slides smoothly 0.98 → 0.40 by 38 s (70 %) and
+  stays flat to the end; no single cliff like ep01's 5–9 s drop. The leak is gradual through the explainer middle.
+- Views per episode rose every day (96 → 416 → 847 on day 1), so channel growth and format/topic are mixed up with
+  publish time; ep03's late-morning publish doing best does not prove mornings are better. ep04 (first 23:00 UK publish)
+  has too little data. Can't conclude anything on timing yet.
+- **Audience (all videos): US 756 views (66 %), Germany 229 (20 %), UK 112 (10 %)**, Poland/Romania 21 each. Europe is
+  now ~a third of views, which matters for slot choice (23:00 UK = midnight in Germany).
+- No comments yet.
+- **Changes tested in ep05 (max two):**
+  1. **Repeat the winning format (myth vs fact) on a new topic** (moss-on-the-north-side navigation myth), to see if
+     ep03's 54 % holds or was topic luck.
+  2. **Shorter: 40 s** (ep03 54 s). ep03's curve loses viewers steadily through the middle, so a tighter middle
+     (one fact per beat, a visual for each) should lift average view % and completion.
+  Kept: question title + verdict stamp, Biscuit named on screen in the first second, Biscuit given a job (sniffs every
+  side of the tree). New setting: overcast daytime pine forest → golden light at the fix (no dusk, no snowfall).
