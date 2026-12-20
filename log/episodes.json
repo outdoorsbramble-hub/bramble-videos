@@ -113,5 +113,30 @@
    "https://www.cbc.ca/news/canada/british-columbia/search-and-rescue-teach-kids-what-to-do-lost-in-woods-1.5257078"
   ],
   "experiment": "1) quiz format 'Would you survive?' (every fact behind a question, answers the ep01 5-9 s drop); 2) open loop from second 1: '3 choices' + on-screen progress pips; first scheduled US-evening publish (23:00 UK)"
+ },
+ {
+  "number": 5,
+  "slug": "ep05-moss-myth",
+  "title": "Moss Only Grows North? Biscuit Checked Every Side 🧭 #shorts",
+  "format": "myth vs fact (MYTH! stamp, plan-view diagram, globe flip, 'A HINT, NOT A COMPASS' stamp)",
+  "topic": "Navigation myth: moss only grows on the north side of trees",
+  "video_id": "1U0F3U8StI0",
+  "url": "https://www.youtube.com/watch?v=1U0F3U8StI0",
+  "date": "2026-12-20",
+  "publish_at": "2026-12-20T20:00:00Z (15:00 ET Sun, 21:00 CET)",
+  "length_s": 40.3,
+  "facts": [
+   "moss grows where it's damp and shady; it can grow on any side (Will County Forest Preserve, Woodland Trust)",
+   "moss has no true roots/vascular system, so it dries out fast; cracks and rock shade create moss spots in all directions (PopSci, Woodland Trust)",
+   "northern hemisphere: shadier north side usually has more; southern hemisphere: the south side (Will County, PopSci)",
+   "know how to use a map, compass or GPS before going out; bring a physical map as backup; spare phone battery (NPS Ten Essentials)"
+  ],
+  "sources": [
+   "https://www.reconnectwithnature.org/news-events/the-buzz/myth-buster-moss-doesnt-grow-north-side/",
+   "https://www.popsci.com/can-i-use-moss-to-navigate/",
+   "https://woodlandtrust.org.uk/blog/2020/01/moss-and-trees",
+   "https://www.nps.gov/articles/10essentials.htm"
+  ],
+  "experiment": "1) repeat the best format so far (myth vs fact, ep03 54 % avg view) on a new topic; 2) shorter: 40 s vs ep03's 54 s. First weekend 20:00 UK publish."
  }
 ]

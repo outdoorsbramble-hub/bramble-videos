@@ -13,7 +13,8 @@ const mode = process.argv[2];
 const dec = d => Buffer.from(d.split(',')[1], 'base64');
 if (mode === 'stills') {
   fs.mkdirSync('stills', { recursive: true });
-  for (const t of process.argv.slice(3).map(Number)) { const t0 = Date.now(); const d = await page.evaluate(t => window.renderAt(t), t); fs.writeFileSync(`stills/s_${t}.jpg`, dec(d)); console.log(t, Date.now() - t0, 'ms'); }
+  for (const t of process.argv.slice(3).map(Number)) { const t0 = Date.now(); const d = await page.evaluate(t => window.renderAt(t), t); fs.writeFileSync(`stills/s_${t}.jpg`, dec(d));
+    const warn = await page.evaluate(() => window.staging ? window.staging() : []); console.log(t, Date.now() - t0, 'ms', warn.length ? 'STAGING: ' + warn.join('; ') : ''); }
 } else {
   const { SCENES } = await page.evaluate(() => window.TIMELINE);
   const only = process.argv.slice(3); fs.mkdirSync('parts', { recursive: true });

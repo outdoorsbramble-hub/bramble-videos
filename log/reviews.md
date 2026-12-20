@@ -4,13 +4,19 @@ improvements to make. At least one engine improvement per run when practical.
 
 ## Engine improvement backlog (top = next)
 1. Seated poses read as standing from the front (thighs foreshortened): add a hip drop + shorter shin tuck, or film seats 3/4 side-on.
-2. Staging check helper: a "who blocks whom" pass (project both characters' boxes, warn on overlap) — the first stills
-   this run had the dog filling the frame in 5 of 9 shots; portrait framing needs cameras ~5–6 m back at fov 40–44.
+2. Orbit/fly-through cameras need a collision check against props (ep05 roots orbit grazed the boulder: grey fills the bottom third for ~1 s).
 3. Smoother stream/shore banks on the lake set (low-poly "teeth" in wides).
 4. Footprints that persist on snow, ice-pick props, a second location kit for river bank / summer meadow.
 5. Hand poses: mitt that opens/closes around a prop; reach() is IK-lite (elbow bends, no wrist).
 6. Breath puffs look like a white smear on the beard in close-ups: use a few small fading particles drifting forward.
-7. Staging helper (still open, #2 above) bit again in ep04: Bramble's back to camera in the first "bright" pass.
+7. Moss patches are still chunky "leaves" up close: a fuzzier moss (many tiny flat quads or a noise texture) would read better.
+8. Staging helper flags framing; add a "facing" check (Bramble's back to camera in ep05's Biscuit lap went unflagged).
+Done: **Staging check (ep05)**: `window.staging()` projects Bramble's and Biscuit's visible meshes to screen boxes and
+`render.mjs stills` prints warnings (Biscuit covering Bramble, anyone off screen or filling > 80 % of the frame). It caught
+the too-close hook camera and the off-screen Bramble on the first pass. **Moss + compass kit (ep05)**: `mossKit` (moss on
+the big pine, densest on the shady side, split boulder with moss in its crack), baseplate `compass` with a needle that
+always points north + `holdCompass()`, `holdMap()`, `mossBase()` (sun forced from -z so the +z face is the shady one),
+trunk plan-view diagram `trunkMap()`, `globe()` hemisphere diagram, `blob()`/`sunIcon()`/`panelBg()` overlay helpers.
 Done: **Biscuit rig (ep04)**: two-part legs that fold at knee/hock while trotting, hinged jaw with tongue (howl, pant),
 ears that perk/flatten (`dogFace`), better sit + new `lieDog`; dusk-forest kit, headlamp spotlight + beam, moonlit `moon`
 mood, quiz overlay kit (A/B cards, countdown, ✓/✗ reveal, progress pips, top-down search map).
@@ -104,3 +110,30 @@ at 8.4 s; no lecture between hook and question). Risk: 59 s is long, and the 1-s
   if the countdowns show dips; fix seated pose (backlog #1).
 
 **Owner feedback on ep04 (2026-12-17):** "It was a good video." Only change: no voiced lines for Bramble; the narrator is enough. Applied to the playbook from ep05 on (no re-make of ep04).
+
+## ep05 — Moss myth (2026-12-20, publishes 20:00 UK Sun) — format: myth vs fact (repeat of ep03's winner), 40 s
+Prediction: avg view % ≥ ep03's 54 % thanks to the shorter middle; completion clearly higher. Risk: a navigation myth is
+less "winter survival" than the channel so far, and there's no danger/drama, only curiosity.
+- **Hook**: question title over a mossy trunk with Bramble's hand on the moss and Biscuit named at 0.5 s; "NORTH!" chip as
+  he points. Clear and on-topic; less visual tension than ep02/ep04 (nothing is going wrong yet). Cover frame works.
+- **Story clarity**: claim → MYTH stamp at 6.6 s → why (no roots, dries out) → where it really grows (diagram) → Biscuit
+  proves it by sniffing a lap round the tree → hemisphere flip → fix (map + compass) → walk off together. Clean.
+- **Pacing**: 40.3 s, no gap > 0.5 s between lines. roots (7.3 s) and south (7.5 s) are the densest stretches; both have
+  a moving diagram, so no static lecture, but they're where I'd expect the curve to slide.
+- **Facts**: 4 sources found this run (Will County Forest Preserve, PopSci, Woodland Trust, NPS). Kept to what they say:
+  "a hint, never a compass", "no real roots", NPS map/compass advice. Nothing risky to copy.
+- **Captions/overlays**: readable; trunk plan-view is the best explainer graphic so far (N/E/S/W + sun + shade wedge).
+  The globe's top label sits close to the panel edge. "LEARN THEM BEFORE YOU GO" chip is small (50 px).
+- **Camera**: first stills were bad (cameras inside forest trees, Bramble filling the frame, characters off the narrow
+  portrait frame). Fixed by moving the action to the open side of the set and keeping everyone within ~±1 m of the
+  camera axis. The orbit is a nice new move but passes too close to the boulder at ~14 s (backlog #2). In the Biscuit
+  lap Bramble is seen from behind.
+- **Lighting**: overcast daytime → golden for the fix/end gives a small "it's going to be fine" lift; the shady
+  north face reads slightly darker, which supports the point.
+- **Animation**: compass needle swings and settles (visible in close-up); Biscuit's trot lap reads. Bramble's arm in the
+  hook pose crosses his chest stiffly; walking with the compass held looks fine. Moss is chunky up close (backlog #7).
+- **Sound**: birds, sniffs, map rustle, compass click with needle ticks, stamp thuds, light C-major loop. -14.6 LUFS.
+- **Analytics on older episodes (to 12-17)**: ep03 1,013 views / 54.2 % (best), ep02 447 / 49.6 %, ep01 169 / 40.8 %,
+  ep04 too fresh. ep03 curve: holds ≥ 1.0 to ~5.5 s, then a smooth slide to 0.40 at 70 % with no cliff.
+- **Next**: check ep04 (quiz) and ep05 (short myth) retention when data lands (~12-23); if ep05 ≥ ep03, keep myth vs fact
+  as the base format at ~40 s and rotate the quiz in for variety. Fix the orbit collision before reusing it.

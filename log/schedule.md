@@ -47,7 +47,7 @@ New data overrides the 12-17 "publish on upload" plan:
 | Thu 2026-12-17 | 23:00 | 23:00Z | US weekday evening (6 pm ET), 61 % US audience | ✅ ep04 https://youtu.be/bl18yfuJskM |
 | Fri 2026-12-18 | 22:00 | 22:00Z | Friday 4–7 pm ET window (5 pm ET) | ✗ missed (no run recorded) |
 | Sat 2026-12-19 | 20:00 | 20:00Z | weekend 12–6 pm ET window (3 pm ET) | ✗ missed (no run recorded) |
-| Sun 2026-12-20 | 20:00 | 20:00Z | weekend 12–6 pm ET window (3 pm ET) | |
+| Sun 2026-12-20 | 20:00 | 20:00Z | weekend 12–6 pm ET window (3 pm ET) | ✅ ep05 https://youtu.be/1U0F3U8StI0 |
 
 ## Plan 2026-12-21 → 12-27 (written 2026-12-20): weekday A/B on the evening time, weekends unchanged
 New data (log/analytics.md 12-20): US 66 %, **Germany 20 %, UK 10 %** of views. A 23:00 UK slot is midnight in Germany,
@@ -77,3 +77,4 @@ so a third of the audience is asleep at publish. Studies still put the Shorts pe
 - 2026-12-16 ~11:30 UK: owner asked for ep03 to go live now (one upload a day, waiting until 00:30 puts the channel hours behind). Switched xegWrPVkOZc to public. Note for analysis: ep03 is a late-morning UK / early-morning US publish, not slot B.
 - 2026-12-17: new plan — publish on upload (owner's steer, my call on the details); week-1 A/B test dropped. Asked owner to approve moving the run to ~21:07 UK.
 - 2026-12-17 10:23 run: revised plan (61 % US audience → US-evening `publish_at` slots); ep04 uploaded ~11:40 UK as private, scheduled 23:00 UK (bl18yfuJskM). Custom thumbnail refused (channel not verified).
+- 2026-12-20 run (fired 10:23, upload at 19:41 UK): kept the Sun 20:00 UK slot (weekend 3 pm ET + 21:00 CET; 20 % of views now from Germany); ep05 uploaded private with publish_at 20:00Z (1U0F3U8StI0), 19 min ahead. Custom thumbnail refused (channel not verified). Wrote the 12-21 → 12-27 plan (weekday A/B: 21:00 vs 23:00 UK).

@@ -17,9 +17,11 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Fire starting with a ferro rod — wet tinder fails — birch bark / feather sticks, tinder bundle
 - Pressure ridges on lake ice (MN DNR: 'always dangerous') — Bramble climbs one for the view — go around them
 - Myth vs fact: 'rub frostbite with snow' — explain why not, without treatment instructions beyond 'get medical help'
-- Myth vs fact: 'moss only grows on the north side' — why it's unreliable for navigation, use real landmarks/compass
+- ✅ ep05 Myth vs fact: 'moss only grows on the north side' — why it's unreliable for navigation, use real landmarks/compass
 - Myth vs fact: 'drink alcohol to warm up' — it makes you lose heat faster (needs a solid medical source)
 - Snow blindness — Bramble skips sunglasses on a bright snowfield — eye protection, improvised slit goggles
 
 - Would-you-survive quiz ideas: thin ice fell-through (no rescue instructions, just 'call for help, spread weight' only with a solid source), whiteout on a ridge, storm while canoeing, campfire left overnight
 - Night navigation: Bramble's phone dies — why a headlamp + spare batteries and a paper map matter
+- Myth vs fact: 'follow a stream downhill to find people' — when it helps and when it leads into gorges (needs a SAR source)
+- Myth vs fact: 'the North Star is the brightest star' — how to actually find Polaris from the Big Dipper

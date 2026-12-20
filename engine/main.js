@@ -11,23 +11,19 @@ const camera = new THREE.PerspectiveCamera(50, W / H, 0.05, 700);
 
 // ---------------- timeline ----------------
 export const SCENES = [
-  ['hook', 0, 5.6], ['q1', 5.6, 12.9], ['a1', 12.9, 19.3], ['q2', 19.3, 23.8], ['a2', 23.8, 31.85],
-  ['q3', 31.85, 36.5], ['a3', 36.5, 47.9], ['bright', 47.9, 53.0], ['end', 53.0, 59.0]];
+  ['hook', 0, 6.5], ['myth', 6.5, 9.5], ['roots', 9.5, 16.8], ['biscuit', 16.8, 20.1], ['south', 20.1, 27.6],
+  ['fix', 27.6, 32.8], ['end', 32.8, 40.3]];
 const VO = {
-  hook: [0.2, 5.37, "Bramble and Biscuit are lost, and the sun is going down. Three choices. Would you survive?"],
-  b_way: [5.7, 2.6, "The trail's this way, Biscuit. I'm sure of it!"],
-  q1: [8.4, 3.49, "Choice one. Hurry on to find the trail, or stop right here?"],
-  a1: [13.0, 6.15, "Stop. Forest rangers say panic is your greatest enemy. So: Stop. Think. Observe. Plan."],
-  q2: [19.4, 3.32, "Choice two. It's getting dark. Keep searching, or stay put?"],
-  a2: [23.9, 7.82, "Stay put, especially at nightfall. Rescuers say if you keep moving, they may have to search the same ground two or three times."],
-  q3: [31.95, 3.53, "Choice three. How do you call for help? Shout, or blow a whistle?"],
-  a3: [36.6, 6.44, "The whistle. It carries much further than your voice, for far less effort. Three quick blasts means you need help."],
-  b_three: [45.6, 2.06, "Three blasts. Good boy, Biscuit!"],
-  a3b: [48.0, 4.79, "Anything done three times is a call for help. And hang something bright in the trees."],
-  end: [53.1, 5.18, "Before any hike, tell someone where you're going and when you'll be back. How many did you get right?"],
+  hook: [0.2, 6.02, "Bramble's lost, so he's following the moss. It only grows on the north side, right? Myth or fact?"],
+  myth: [6.6, 2.59, "Myth! Moss grows wherever it's damp and shady."],
+  roots: [9.6, 6.83, "It has no real roots, so it dries out fast. A rock's shadow, a crack, or dripping rain can put it on any side."],
+  biscuit: [16.9, 2.8, "Biscuit just found moss on every side of this tree."],
+  south: [20.2, 7.04, "North of the equator, the shady north side often has more. South of it, that flips. It's a hint, never a compass."],
+  fix: [27.7, 4.71, "So carry a paper map and a real compass, and learn to use them before you go."],
+  end: [32.9, 4.82, "Biscuit leads the way back to camp. Did you believe the moss myth? Tell us below."],
 };
 // transition into each scene: flash | whip | dip | none
-const TRANS = { q1: 'whip', a1: 'flash', q2: 'whip', a2: 'flash', q3: 'dip', a3: 'flash', bright: 'whip', end: 'dip' };
+const TRANS = { myth: 'flash', roots: 'whip', biscuit: 'whip', south: 'dip', fix: 'flash', end: 'whip' };
 window.TIMELINE = { SCENES, VO };
 
 // ---------------- helpers ----------------
@@ -565,7 +561,7 @@ const water = mesh(new THREE.BoxGeometry(9, 0.5, 3.2), new THREE.MeshPhongMateri
 function hideExtra() {
   lake.visible = auger.visible = fire.visible = slabClear.visible = slabWhite.visible = water.visible = false; leash.forEach(l => l.visible = false);
   mugO.visible = false; collar.visible = true; camp.visible = pot.visible = bowl.visible = bottle.visible = pour.visible = snowball.visible = false;
-  forest.visible = mapM.visible = cloth.visible = whistle.visible = false; torches.forEach(g => g.visible = false); if (typeof headlamp === 'function') headlamp(0);
+  forest.visible = mapM.visible = cloth.visible = whistle.visible = false; if (typeof mossKit !== 'undefined') mossKit.visible = compass.visible = false; torches.forEach(g => g.visible = false); if (typeof headlamp === 'function') headlamp(0);
   plinth.visible = waterSlab.visible = false; slices.forEach(m => m.visible = false); pot.scale.setScalar(1); snowball.scale.setScalar(1); man.root.scale.setScalar(1); dog.root.scale.setScalar(1); man.walkAmt = 0.15; inMan.walkAmt = 0.15; dog.root.position.y = 0;
 }
 // face rig: blinks, talking mouth when Bramble speaks, hat-bobble follow-through
@@ -717,143 +713,146 @@ function forestBase(md, focus) { mood(md, focus); world.visible = true; forest.v
 function stand(p, o = {}) { pose(p, { aL: -0.05, aR: -0.05, ...o }); }
 function lookAround(u, sp = 1) { return Math.sin(u * 1.6 * sp) * 0.7; }
 
+// ---------------- moss kit (ep05): moss on the big pine (all round, thickest on the shady north), split boulder with moss in its crack, baseplate compass ----------------
+const MOSSC = [0x4f8a2e, 0x62a038, 0x3d7226, 0x78b043];
+const mossKit = new THREE.Group(); scene.add(mossKit);
+{
+  const trunkR = y => 0.38 - 0.12 * y / 3.4;
+  // a = angle round the trunk (0 = +z = NORTH in this set, sun comes from -z); the shady north gets denser patches
+  for (let i = 0; i < 96; i++) {
+    const north = i < 46; const a = north ? (hash(i, 3) - 0.5) * 2.2 : hash(i, 5) * Math.PI * 2;   // this set's north = +z (open side, towards camera)
+    const y = 0.12 + hash(i, 9) * (north ? 2.0 : 1.7); const s = (north ? 0.075 : 0.055) + hash(i, 11) * 0.035;
+    const m = mesh(jitter(new THREE.IcosahedronGeometry(1, 0), 0.18, false), M(MOSSC[i % 4]), 0, 0, 0, false);
+    const r = trunkR(y) + 0.015; m.position.set(BIG.x + Math.sin(a) * r, y, BIG.z + Math.cos(a) * r); m.rotation.y = a; m.scale.set(s * 1.5, s * 1.5, s * 0.32);
+    mossKit.add(m);
+  }
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + 0.2; const m = mesh(jitter(new THREE.IcosahedronGeometry(0.17, 0), 0.04, false), M(MOSSC[(i + 1) % 4]), BIG.x + Math.sin(a) * 0.43, 0.03, BIG.z + Math.cos(a) * 0.43, false); m.scale.y = 0.35; mossKit.add(m); }
+}
+const ROCK = V(-0.5, 0, 1.7);   // south-east of the big pine, crack facing the sunny south
+{
+  const g = new THREE.Group(); g.position.copy(ROCK); g.rotation.y = 2.19;
+  const h1 = mesh(jitter(new THREE.IcosahedronGeometry(0.55, 1), 0.07, false), M(0x8a8f96), -0.31, 0.32, 0); h1.scale.set(0.9, 0.78, 1.1);
+  const h2 = mesh(jitter(new THREE.IcosahedronGeometry(0.5, 1), 0.07, false), M(0x7d838b), 0.31, 0.28, 0.05); h2.scale.set(0.85, 0.72, 1.05);
+  g.add(h1, h2);
+  for (let i = 0; i < 8; i++) g.add(mesh(jitter(new THREE.IcosahedronGeometry(0.09 + hash(i, 2) * 0.05, 0), 0.03, false), M(MOSSC[i % 4]), (hash(i, 4) - 0.5) * 0.08, 0.1 + i * 0.065, 0.32 + (hash(i, 6) - 0.5) * 0.35, false));  // moss packed in the crack, on the SUNNY side
+  g.add(mesh(new THREE.IcosahedronGeometry(0.2, 0), M(0xf2f7fc), -0.35, 0.7, -0.12, false));
+  mossKit.add(g);
+}
+// baseplate compass: clear plate, bezel, white dial, red north needle (stays pointing north whatever the hand does)
+const compass = new THREE.Group();
+{
+  compass.add(mesh(new THREE.BoxGeometry(0.17, 0.012, 0.26), new THREE.MeshLambertMaterial({ color: 0xbfe6f2, transparent: true, opacity: 0.8 }), 0, 0, 0.03, false));
+  compass.add(mesh(new THREE.CylinderGeometry(0.078, 0.078, 0.03, 16), M(0x1b1b1b), 0, 0.015, 0, false));
+  compass.add(mesh(new THREE.CylinderGeometry(0.064, 0.064, 0.032, 16), B(0xf6f2e6), 0, 0.017, 0, false));
+  compass.add(box(0.014, 0.014, 0.09, 0xc8312a, 0, 0.01, 0.115));
+  const nd = new THREE.Group(); nd.position.y = 0.036; nd.add(box(0.018, 0.012, 0.058, 0xe0201a, 0, 0, -0.029)); nd.add(box(0.018, 0.012, 0.058, 0x555555, 0, 0, 0.029)); compass.add(nd); compass.needle = nd;
+}
+compass.scale.setScalar(1.7); scene.add(compass);
+function mossBase(md, focus) { mood(md, focus); const sp = MOODS[md].sun[2]; sun.position.set(focus.x + sp[0], focus.y + sp[1], focus.z - Math.abs(sp[2])); world.visible = true; forest.visible = true; mossKit.visible = true; }   // sun always from the south (-z)
+// hold the compass flat-ish in the left mitt in front of the chest, tilted towards the camera; needle swings then settles on north
+function holdCompass(p, u0, local = V(-0.12, 1.28, 0.42), tilt = 0.55) {
+  compass.visible = true; const c = rl(p, local.clone()); compass.position.copy(c); compass.rotation.set(0, 0, 0); compass.rotation.y = p.root.rotation.y; compass.rotateX(tilt);
+  const sw = u0 < 0 ? 0 : Math.sin(u0 * 9) * 1.4 * Math.exp(-u0 * 2.2); compass.needle.rotation.y = Math.PI - p.root.rotation.y + sw;
+  reach(p, 'L', c.clone().add(V(0, -0.1, -0.04)));
+}
+function holdMap(p, k, local = V(0.05, 1.22, 0.5)) {
+  mapM.visible = k > 0.01; if (!mapM.visible) return; const c = rl(p, local.clone()); mapM.position.copy(c); mapM.rotation.set(0, p.root.rotation.y, 0); mapM.rotateX(0.85); mapM.scale.setScalar(k);
+  return c;
+}
+const NB = BIG.clone().add(V(0.7, 0, 0.75));   // Bramble's spot on the north (+z) side of the big pine
+const DB = BIG.clone().add(V(-0.8, 0, 1.15));   // Biscuit's spot, other side of the trunk
+const camAt = (o, x, y, z) => o.clone().add(V(x, y, z));
 S.hook = (u, t) => {
-  forestBase('sunset', P);
-  man.root.visible = true; const k = ease(u / 5.6);
-  man.root.position.set(P.x, -0.06, P.z); man.root.rotation.y = 0.25 + Math.sin(u * 1.2) * 0.35;
-  stand(man, { hy: lookAround(u + 0.6) , hx: -0.12, aR: -0.35, eR: -1.7, aRz: -0.35, lean: 0.03 });  // scratching his head
-  reach(man, 'R', hl(man, V(0.12, 0.42, 0.05)));
-  dog.root.visible = true; dogReset(dog); const dp = P.clone().add(V(1.0, 0, 0.55)); dog.root.position.set(dp.x, -0.12, dp.z); dog.root.rotation.y = -0.6; sitDog(dog);
-  dog.head.rotation.set(-0.15, Math.sin(u * 1.3 + 1) * 0.6, Math.sin(u * 2.1) * 0.2); dogFace(dog, 0, -0.4); dog.tail.rotation.z = Math.sin(t * 2) * 0.1;
-  look(P.clone().add(V(lerp(0.9, 0.6, k), lerp(1.55, 1.6, k), lerp(7.6, 6.9, k))), P.clone().add(V(0.35, 1.45, 0)), 41);
-  snowPts.visible = true; updateSnow(t, P.clone().add(V(0, 2, 1)), { wind: 0.2, fall: 0.35, n: 350, box: 12, h: 8 });
-};
-S.q1 = (u, t) => {
-  forestBase('sunset', P);
+  mossBase('overcast', BIG);
   man.root.visible = true; dog.root.visible = true; dogReset(dog);
-  // confident: points off into the trees, starts marching... then freezes when the question lands
-  const go = sstep(0.4, 2.2, u) * (1 - sstep(2.6, 3.0, u)); const dist = ease(clamp((u - 0.8) / 2.0)) * 1.1;
-  const dir = V(0.5, 0, -0.86); const mp = P.clone().add(dir.clone().multiplyScalar(dist)); man.root.position.set(mp.x, -0.06, mp.z); man.root.rotation.y = Math.atan2(dir.x, dir.z) + Math.PI * (1 - sstep(0.0, 0.6, u)) * 0.0;
-  const walking = u > 0.8 && u < 2.8;
-  if (walking) { const b = walker(man, u, 1.0); man.root.position.y += b; man.armR.rotation.set(-1.4, 0, -0.1); man.armR.fore.rotation.set(-0.1, 0, 0); }
-  else { const turn = sstep(3.0, 3.6, u); man.root.rotation.y = Math.atan2(dir.x, dir.z) + turn * 2.6; stand(man, { aR: -1.4 * (1 - turn), eR: -0.1, hx: -0.05, hy: turn * 0.25 }); }
-  const dp = P.clone().add(V(0.9, 0, 0.5)); dog.root.position.set(dp.x, -0.12, dp.z); dog.root.rotation.y = 2.6; sitDog(dog);  // Biscuit stays put, facing the other way
-  dog.head.rotation.set(-0.1, Math.sin(u * 0.9) * 0.4 - 0.3, 0.25); dogFace(dog, 0, 0.6); dog.tail.rotation.z = Math.sin(t * 4) * 0.25;
-  const k = ease(u / 7.3);
-  look(P.clone().add(V(lerp(-0.4, -0.1, k), lerp(1.6, 1.7, k), lerp(6.8, 7.4, k))), P.clone().add(V(0.35, 1.4, -0.4)), 41);
-  snowPts.visible = true; updateSnow(t, P.clone().add(V(0, 2, 1)), { wind: 0.2, fall: 0.35, n: 350, box: 12, h: 8 });
+  man.root.position.set(NB.x, -0.06, NB.z); man.root.rotation.y = -0.75;
+  const pt = sstep(2.3, 2.8, u);
+  stand(man, { hy: lerp(-0.55, 0.25, pt) + Math.sin(u * 2.4) * 0.05, hx: lerp(0.08, -0.1, pt), lean: 0.03, aR: lerp(-0.1, -1.25, pt), aRz: lerp(-0.08, -0.95, pt), eR: lerp(-0.2, -0.05, pt) });
+  const a = -0.35, mp = V(BIG.x + Math.sin(a) * 0.36 + 0.12, 1.3 + Math.sin(u * 5) * 0.03 * (1 - pt), BIG.z + Math.cos(a) * 0.36);
+  reach(man, 'L', mp);
+  dog.root.position.set(DB.x, -0.12, DB.z); dog.root.rotation.y = 0.75; sitDog(dog);
+  const tilt = sstep(3.6, 4.0, u);
+  dog.head.rotation.set(-0.3, 0.5 - tilt * 0.3, 0.35 * tilt); dogFace(dog, 0, lerp(0.4, 0.9, tilt)); dog.tail.rotation.z = Math.sin(t * 2.5) * 0.15;
+  const k = ease(u / 6.5);
+  look(camAt(BIG, lerp(-0.2, 0.0, k), lerp(1.75, 1.7, k), lerp(6.9, 6.3, k)), camAt(BIG, 0.0, 1.62, 0.6), 42);
 };
-S.a1 = (u, t) => {
-  forestBase('dusk', P);
+S.myth = (u, t) => {
+  mossBase('overcast', BIG);
   man.root.visible = true; dog.root.visible = true; dogReset(dog);
-  // sits on the log, slow breath, map out, looks around (observe), then points with a plan
-  const sit = ease(clamp(u / 0.8)); const SP = LOGP.clone().add(V(-0.05, 0, 0.42));
-  man.root.position.set(SP.x, lerp(-0.06, -0.42, sit), SP.z); man.root.rotation.y = -0.35 + 0.15;
-  const mapOn = sstep(2.6, 3.0, u), obs = sstep(4.9, 5.2, u), plan = sstep(5.6, 5.9, u);
-  pose(man, { lL: -1.45 * sit, lR: -1.4 * sit, kL: 1.45 * sit, kR: 1.5 * sit, lean: 0.1 + 0.15 * mapOn * (1 - obs), hx: 0.08 + 0.35 * mapOn * (1 - obs) - 0.05 * obs, hy: obs * (1 - plan) * Math.sin((u - 4.9) * 3) * 0.6 });
-  breath(man, t, 1.6);
-  mapM.visible = mapOn > 0.01;
-  if (mapOn > 0.01) { const c = rl(man, V(0, 1.3, 0.55)); mapM.position.copy(c); mapM.rotation.set(0, man.root.rotation.y, 0); mapM.rotateX(0.75); mapM.scale.setScalar(mapOn);
-    reach(man, 'L', c.clone().add(V(-0.2, 0, 0).applyAxisAngle(_up, man.root.rotation.y))); if (plan < 0.5) reach(man, 'R', c.clone().add(V(0.2, 0, 0).applyAxisAngle(_up, man.root.rotation.y))); }
-  else { man.armL.rotation.set(-0.5, 0, 0.1); man.armR.rotation.set(-0.5, 0, -0.1); man.armL.fore.rotation.set(-0.8, 0, 0); man.armR.fore.rotation.set(-0.8, 0, 0); }
-  if (plan >= 0.5) { man.armR.rotation.set(-1.45, 0, -0.25); man.armR.fore.rotation.set(-0.1, 0, 0); }
-  const dp = SP.clone().add(V(0.95, 0, 0.3)); dog.root.position.set(dp.x, -0.12, dp.z); dog.root.rotation.y = -0.5; sitDog(dog);
-  dog.head.rotation.set(-0.2, -0.4, 0.2 * Math.sin(u * 1.4)); dogFace(dog, 0.25 + 0.15 * Math.sin(t * 9), 0.3); dog.tail.rotation.z = Math.sin(t * 6) * 0.3;
-  const k = ease(u / 6.4);
-  look(SP.clone().add(V(lerp(-0.9, -0.6, k), lerp(1.45, 1.4, k), lerp(6.4, 5.7, k))), SP.clone().add(V(0.25, 1.2, 0)), 41);
-  snowPts.visible = true; updateSnow(t, SP.clone().add(V(0, 2, 1)), { wind: 0.2, fall: 0.35, n: 300, box: 12, h: 8 });
+  // marches off "north" (towards camera), pointing the way... then stops dead when the stamp lands
+  const go = clamp(u / 1.6); const mp = NB.clone().add(V(0.15 * go, 0, 1.6 * easeOut(go)));
+  man.root.position.set(mp.x, -0.06, mp.z); man.root.rotation.y = 0.1;
+  if (u < 1.6) { const b = walker(man, u, 1.0); man.root.position.y += b; man.armR.rotation.set(-1.5, 0, -0.3); man.armR.fore.rotation.set(-0.05, 0, 0); }
+  else { const s = sstep(1.6, 1.9, u); stand(man, { aR: lerp(-1.5, -0.1, s), aRz: -0.3 * (1 - s), hx: -0.05, hy: -s * 0.5, lean: -0.05 * s }); }
+  dog.root.position.set(DB.x, -0.12, DB.z); dog.root.rotation.y = 0.9; sitDog(dog);
+  dog.head.rotation.set(-0.1, 0.3, 0.35); dogFace(dog, 0, 0.9); dog.tail.rotation.z = Math.sin(t * 2.5) * 0.15;
+  look(camAt(BIG, 0.0, 1.6, 8.6), camAt(BIG, 0.0, 1.1, 1.8), 42);
 };
-S.q2 = (u, t) => {
-  forestBase('blue', P);
+S.roots = (u, t) => {
+  mossBase('overcast', BIG);
+  // orbit the trunk from the north round the east to the south: moss on every face, then the split rock with moss in its sunny crack
+  const th = lerp(0.2, 2.45, ease(u / 7.3));
+  look(camAt(BIG, Math.sin(th) * 4.4, 1.3 + 0.12 * Math.sin(u * 0.6), Math.cos(th) * 4.4), camAt(BIG, 0, 1.0, 0), 42);
   man.root.visible = true; dog.root.visible = true; dogReset(dog);
-  man.root.position.set(P.x - 0.3, -0.06, P.z); man.root.rotation.y = 0.3 + Math.sin(u * 0.9) * 0.9;
-  stand(man, { aR: -2.3, eR: -1.6, aRz: -0.5, hx: -0.12, hy: Math.sin(u * 2.0) * 0.3, lean: -0.03 });   // hand shading eyes, peering into the gloom
-  breath(man, t, 2.0);
-  const dp = P.clone().add(V(0.7, 0, 0.7)); dog.root.position.set(dp.x, 0, dp.z); dog.root.rotation.y = -0.4 + Math.sin(u * 0.9) * 0.5;
-  dog.head.rotation.set(0.1, Math.sin(u * 1.7) * 0.5, 0); dogFace(dog, 0, -0.6); dog.tail.rotation.set(0.3, 0, 0);
-  const k = ease(u / 4.5);
-  look(P.clone().add(V(lerp(-0.6, -0.3, k), lerp(1.5, 1.6, k), lerp(7.2, 6.5, k))), P.clone().add(V(0.0, 1.45, 0.2)), 41);
-  snowPts.visible = true; updateSnow(t, P.clone().add(V(0, 2, 1)), { wind: 0.5, fall: 0.55, n: 600, box: 12, h: 8 });
+  const mp = BIG.clone().add(V(-2.2, 0, 0.9)); man.root.position.set(mp.x, -0.06, mp.z); man.root.rotation.y = 1.1;
+  stand(man, { hx: 0.15, hy: Math.sin(u * 1.4) * 0.25, aR: -0.3, eR: -1.9, aRz: -0.3 }); reach(man, 'R', hl(man, V(0.05, 0.0, 0.3)));   // hand on chin
+  const dp = BIG.clone().add(V(-1.45, 0, 1.45)); dog.root.position.set(dp.x, 0, dp.z); dog.root.rotation.y = faceTo(dp, BIG);
+  dog.head.rotation.set(0.45 + Math.sin(u * 7) * 0.08, 0, 0); dogFace(dog, 0, 0.3); dog.tail.rotation.z = Math.sin(t * 5) * 0.3;
 };
-S.a2 = (u, t) => {
-  forestBase('blue', BIG);
+S.biscuit = (u, t) => {
+  mossBase('overcast', BIG);
   man.root.visible = true; dog.root.visible = true; dogReset(dog);
-  // settles down against the big pine; Biscuit curls up against him
-  const SP = BIG.clone().add(V(0.25, 0, 0.62)); const sit = ease(clamp(u / 1.0));
-  man.root.position.set(SP.x, lerp(-0.06, -0.5, sit), SP.z); man.root.rotation.y = 0.45;
-  pose(man, { lL: -1.45 * sit, lR: -1.35 * sit, kL: 1.3 * sit, kR: 1.5 * sit, lean: -0.08 * sit, aL: -0.45, eL: -1.0, aR: -0.55, eR: -1.1, aRz: -0.2, hx: 0.05, hy: 0.25 * Math.sin(u * 0.7) });
-  breath(man, t, 2.1); headlamp(sstep(4.5, 5.0, u));
-  const dp = SP.clone().add(V(0.72, 0, 0.18)); dog.root.position.set(dp.x, -0.18 * sstep(1.2, 2.0, u), dp.z); dog.root.rotation.y = 0.45 - 1.4;
-  if (u > 1.4) lieDog(dog); dog.head.rotation.set(0.25, -0.3, 0.1); dogFace(dog, 0, -0.2); dog.tail.rotation.set(0.9, 0.6, 0);
-  const k = ease(u / 8.0);
-  look(SP.clone().add(V(lerp(0.7, 1.0, k), lerp(1.45, 1.4, k), lerp(6.4, 5.8, k))), SP.clone().add(V(0.4, 1.3, 0)), 41);
-  snowPts.visible = true; updateSnow(t, SP.clone().add(V(0, 2, 1)), { wind: 0.4, fall: 0.5, n: 600, box: 12, h: 8 });
+  // Biscuit trots a full lap round the trunk, nose down, sniffing every side
+  const ph = 0.4 + u * 1.95, R = 0.98; const dp = V(BIG.x + Math.sin(ph) * R, 0, BIG.z + Math.cos(ph) * R);
+  dog.root.position.set(dp.x, dogTrot(dog, u, 0.8), dp.z); dog.root.rotation.y = Math.atan2(Math.cos(ph), -Math.sin(ph));
+  dog.head.rotation.set(0.5 + Math.sin(u * 12) * 0.06, -0.35, 0); dogFace(dog, 0, 0.5); dog.tail.rotation.z = Math.sin(t * 9) * 0.45;
+  const mp = BIG.clone().add(V(-1.45, 0, -0.55)); man.root.position.set(mp.x, -0.06, mp.z); man.root.rotation.y = 0.95;
+  const surprise = sstep(2.0, 2.2, u);
+  stand(man, { hy: clamp(faceTo(mp, dp) - 0.95, -0.9, 0.9) * 0.7, hx: -0.08 * surprise, aL: -0.5 * surprise, aR: -0.5 * surprise, aLz: 0.5 * surprise, aRz: -0.5 * surprise, eL: -1.2 * surprise, eR: -1.2 * surprise, lean: -0.06 * surprise });
+  const k = ease(u / 3.3);
+  look(camAt(BIG, lerp(-0.05, -0.2, k), 1.75, lerp(7.2, 6.8, k)), camAt(BIG, -0.45, 1.05, 0.4), 42);
 };
-S.q3 = (u, t) => {
-  forestBase('moon', P);
-  man.root.visible = true; dog.root.visible = true; dogReset(dog); headlamp(1);
-  man.root.position.set(P.x, -0.06, P.z); man.root.rotation.y = 0.15 + Math.sin(u * 0.8) * 0.4;
-  stand(man, { hx: -0.15, hy: Math.sin(u * 1.1) * 0.25 });
-  reach(man, 'L', hl(man, V(-0.14, 0.1, 0.3))); reach(man, 'R', hl(man, V(0.14, 0.1, 0.3)));   // hands cupped round his mouth, about to shout
-  const dp = P.clone().add(V(0.95, 0, 0.45)); dog.root.position.set(dp.x, -0.12, dp.z); dog.root.rotation.y = -0.5; sitDog(dog);
-  dog.head.rotation.set(-0.3, 0.4, 0.25); dogFace(dog, 0, 0.8); dog.tail.rotation.z = Math.sin(t * 3) * 0.2;
-  const k = ease(u / 4.65);
-  look(P.clone().add(V(lerp(0.4, 0.3, k), lerp(1.55, 1.65, k), lerp(7.2, 6.2, k))), P.clone().add(V(0.3, 1.5, 0)), 41);
-  snowPts.visible = true; updateSnow(t, P.clone().add(V(0, 2, 1)), { wind: 0.3, fall: 0.45, n: 500, box: 12, h: 8 });
+S.south = (u, t) => {
+  mossBase('overcast', BIG);
+  man.root.visible = true; dog.root.visible = true; dogReset(dog);
+  const mp = BIG.clone().add(V(0.95, 0, 0.85)); man.root.position.set(mp.x, -0.06, mp.z); man.root.rotation.y = 0.25 + Math.sin(u * 0.7) * 0.15;
+  // scratches his head, then a slow realising nod
+  const scr = 1 - sstep(4.6, 5.0, u);
+  stand(man, { hy: lerp(0.6, 0.0, sstep(4.6, 5.2, u)) + Math.sin(u * 0.9) * 0.1, hx: 0.05 - 0.1 * Math.max(0, Math.sin((u - 5.3) * 6)) * sstep(5.2, 5.5, u), aR: lerp(-0.1, -0.35, scr), eR: lerp(-0.2, -1.7, scr), aRz: lerp(-0.08, -0.35, scr), lean: 0.03 });
+  if (scr > 0.5) reach(man, 'R', hl(man, V(0.17 + Math.sin(u * 14) * 0.03, 0.42, 0.02)));
+  const dp = mp.clone().add(V(-1.3, 0, 0.3)); dog.root.position.set(dp.x, -0.12, dp.z); dog.root.rotation.y = 0.55; sitDog(dog);
+  dog.head.rotation.set(-0.35, 0.45, 0.15 * Math.sin(u * 1.3)); dogFace(dog, 0.25 + 0.12 * Math.sin(t * 9), 0.6); dog.tail.rotation.z = Math.sin(t * 4) * 0.3;
+  const k = ease(u / 7.5);
+  look(camAt(mp, lerp(0.1, -0.05, k), lerp(1.75, 1.7, k), lerp(6.8, 6.0, k)), camAt(mp, -0.45, 2.05, 0), 42);
 };
-const BLAST = [6.7, 7.1, 7.5];               // three quick blasts (seconds into a3)
-const blowing = (u) => BLAST.some(b => u > b && u < b + 0.28);
-S.a3 = (u, t) => {
-  forestBase('moon', P);
-  man.root.visible = true; dog.root.visible = true; dogReset(dog); headlamp(1);
-  man.root.position.set(P.x, -0.06, P.z); man.root.rotation.y = 0.2;
-  const up = sstep(0.2, 0.7, u) * (1 - sstep(8.2, 8.7, u)); const puff = blowing(u) ? 1 : 0;
-  stand(man, { hx: -0.08 - puff * 0.06, hy: 0.0, lean: -puff * 0.04, aL: -0.15, eL: -0.5 });
-  whistle.visible = true; const mouthP = hl(man, V(0.0, 0.1, 0.42)); const low = rl(man, V(0.3, 1.0, 0.3)); reach(man, 'R', low.lerp(mouthP, up));
-  if (u > 8.8) { man.armL.rotation.set(-0.7, 0, 0.5); man.armL.fore.rotation.set(-0.6, 0, 0); }
-  // Biscuit howls along after the blasts: head up, jaw open, three pulses
-  const dp = P.clone().add(V(1.0, 0, 0.5)); dog.root.position.set(dp.x, -0.12, dp.z); dog.root.rotation.y = -0.45; sitDog(dog);
-  const how = sstep(7.75, 8.1, u) * (1 - sstep(9.0, 9.3, u)); const pulse = how * (0.55 + 0.45 * Math.abs(Math.sin((u - 7.8) * Math.PI * 2.7)));
-  dog.head.rotation.set(-0.15 - 0.85 * how, 0.3 * (1 - how), 0.2 * (1 - how)); dogFace(dog, pulse, how > 0.1 ? -0.5 : 0.7); dog.tail.rotation.z = Math.sin(t * (u > 9.2 ? 12 : 3)) * (u > 9.2 ? 0.5 : 0.2);
-  const k = ease(u / 11.4);
-  const cam = u < 6.3 ? P.clone().add(V(lerp(0.1, 0.0, k), lerp(1.65, 1.7, k), lerp(5.6, 5.0, k))) : P.clone().add(V(0.75, 1.5, 6.8));
-  look(cam, P.clone().add(V(u < 6.3 ? 0.15 : 0.5, u < 6.3 ? 1.75 : 1.45, 0)), 41);
-  snowPts.visible = true; updateSnow(t, P.clone().add(V(0, 2, 1)), { wind: 0.3, fall: 0.45, n: 500, box: 12, h: 8 });
-};
-S.bright = (u, t) => {
-  forestBase('moon', BIG);
-  man.root.visible = true; dog.root.visible = true; dogReset(dog); headlamp(1);
-  const SP = BIG.clone().add(V(1.65, 0, 0.95)); man.root.position.set(SP.x, -0.06, SP.z); man.root.rotation.y = -0.45;
-  const BR = BIG.clone().add(V(1.0, 2.15, 0.45));   // tip of the low branch
-  const tie = sstep(0.4, 1.6, u), done = sstep(2.4, 3.0, u);
-  stand(man, { hx: -0.3 * (1 - done), lean: -0.03, hy: 0.35 * (1 - done) });
-  cloth.visible = true;
-  if (u < 2.4) { reach(man, 'L', rl(man, V(-0.35, 1.0, 0.35)).lerp(BR.clone().add(V(0.05, -0.12, 0.12)), tie)); cloth.position.copy(handPos(man, 'L')); }
-  else { reach(man, 'L', BR.clone().add(V(0.05, -0.12, 0.12)).lerp(rl(man, V(-0.35, 0.95, 0.3)), done)); cloth.position.copy(BR).add(V(0, -0.06, 0.1)); }
-  cloth.rotation.set(Math.sin(t * 3) * 0.12, 0.3, Math.sin(t * 2.3) * 0.08);
-  man.armR.rotation.set(-0.2, 0, -0.12);
-  const dp = SP.clone().add(V(0.85, 0, 0.45)); dog.root.position.set(dp.x, -0.12, dp.z); dog.root.rotation.y = -0.9; sitDog(dog);
-  dog.head.rotation.set(-0.45, -0.2, 0.15 * Math.sin(u * 2)); dogFace(dog, 0.2, 0.7); dog.tail.rotation.z = Math.sin(t * 9) * 0.4;
-  const k = ease(u / 5.1);
-  look(SP.clone().add(V(lerp(0.2, 0.0, k), lerp(1.6, 1.55, k), lerp(7.2, 6.6, k))), SP.clone().add(V(-0.5, 1.6, 0)), 42);
-  snowPts.visible = true; updateSnow(t, SP.clone().add(V(0, 2, 1)), { wind: 0.3, fall: 0.45, n: 500, box: 12, h: 8 });
+S.fix = (u, t) => {
+  mossBase('golden', BIG);
+  man.root.visible = true; dog.root.visible = true; dogReset(dog);
+  const mp = BIG.clone().add(V(1.1, 0, 1.3)); man.root.position.set(mp.x, -0.06, mp.z); man.root.rotation.y = 0.2;
+  stand(man, { hx: 0.3 * sstep(0.4, 0.9, u), hy: 0, lean: 0.04 });
+  // paper map unfolds in both hands, then drops to the right hand while the compass comes up in the left
+  const mk = ease(clamp((u - 0.15) / 0.6)); const swap = sstep(1.9, 2.3, u);
+  const c = holdMap(man, mk, V(0.05 + 0.22 * swap, lerp(1.22, 1.05, swap), lerp(0.5, 0.42, swap)));
+  if (c) { const side = V(0.2, 0, 0).applyAxisAngle(_up, man.root.rotation.y); reach(man, 'R', c.clone().add(side)); if (swap < 0.5) reach(man, 'L', c.clone().sub(side)); }
+  if (swap >= 0.5) holdCompass(man, u - 2.1, V(-0.2, 1.32, 0.55), 0.95);
+  const dp = mp.clone().add(V(-1.05, 0, 0.35)); dog.root.position.set(dp.x, -0.12, dp.z); dog.root.rotation.y = 0.6; sitDog(dog);
+  dog.head.rotation.set(-0.35, 0.65, 0.1); dogFace(dog, 0.3 + 0.15 * Math.sin(t * 9), 0.8); dog.tail.rotation.z = Math.sin(t * 8) * 0.4;
+  const k = ease(u / 5.2);
+  look(camAt(mp, lerp(0.0, -0.15, k), lerp(1.7, 1.65, k), lerp(5.6, 4.9, k)), camAt(mp, -0.25, 1.68, 0), 40);
 };
 S.end = (u, t) => {
-  forestBase('moon', BIG);
-  man.root.visible = true; dog.root.visible = true; dogReset(dog); headlamp(1);
-  const SP = BIG.clone().add(V(0.25, 0, 0.62)); man.root.position.set(SP.x, -0.5, SP.z); man.root.rotation.y = 0.45;
-  const wave = sstep(1.0, 1.4, u) * (1 - sstep(3.4, 3.8, u));
-  pose(man, { lL: -1.45, lR: -1.35, kL: 1.3, kR: 1.5, lean: -0.08, aL: -0.45, eL: -1.0, aR: lerp(-0.55, -2.7, wave), eR: lerp(-1.1, -0.3, wave), aRz: lerp(-0.2, -0.35 + Math.sin(u * 9) * 0.25 * wave, wave), hx: -0.1, hy: 0.3 });
-  cloth.visible = true; cloth.position.copy(BIG).add(V(1.0, 2.09, 0.55)); cloth.rotation.set(Math.sin(t * 3) * 0.12, 0.3, Math.sin(t * 2.3) * 0.08);
-  const dp = SP.clone().add(V(0.72, 0, 0.18)); dog.root.position.set(dp.x, -0.12, dp.z); dog.root.rotation.y = 0.2; sitDog(dog);
-  dog.head.rotation.set(-0.2, 0.25, 0); dogFace(dog, 0.3 + 0.2 * Math.sin(t * 10), 0.9); dog.tail.rotation.z = Math.sin(t * 13) * 0.55;
-  // searchers' torches sweep in through the trees, homing on the whistle
-  torches.forEach((g, i) => { g.visible = true; const a = (i ? 0.75 : -0.55) + Math.sin(t * 0.9 + i * 2) * 0.12, r = lerp(13, 9, ease(u / 6));
-    g.position.set(SP.x + Math.sin(a) * r, 1.3, SP.z - Math.cos(a) * r); g.lookAt(SP.x, 0.7 + Math.sin(t * 1.7 + i) * 0.3, SP.z); });
-  const a = lerp(0.35, 0.15, ease(u / 6));
-  look(V(SP.x + 0.4 + Math.sin(a) * 6.6, 1.6, SP.z + Math.cos(a) * 6.6), SP.clone().add(V(0.4, 1.45, -0.6)), 42);
-  if (u > 5.5) ctxFade = (u - 5.5) / 0.5;
-  snowPts.visible = true; updateSnow(t, SP.clone().add(V(0, 2, 1)), { wind: 0.3, fall: 0.4, n: 450, box: 12, h: 8 });
+  mossBase('golden', BIG);
+  man.root.visible = true; dog.root.visible = true; dogReset(dog);
+  const dir = V(0.42, 0, 0.91).normalize(), side = V(dir.z, 0, -dir.x);
+  const s0 = BIG.clone().add(V(0.9, 0, 1.6)); const walk = u * 0.95; const mp = s0.clone().add(dir.clone().multiplyScalar(walk));
+  man.root.position.set(mp.x, groundH(mp.x, mp.z) - 0.06, mp.z); man.root.rotation.y = Math.atan2(dir.x, dir.z);
+  man.root.position.y += walker(man, u, 0.9); holdCompass(man, 3, V(-0.2, 1.25, 0.5), 0.9);
+  const dp = mp.clone().add(dir.clone().multiplyScalar(1.1)).add(side.clone().multiplyScalar(1.0)); dog.root.position.set(dp.x, groundH(dp.x, dp.z) + dogTrot(dog, u), dp.z); dog.root.rotation.y = Math.atan2(dir.x, dir.z);
+  dog.head.rotation.set(-0.1, Math.sin(u * 1.5) * 0.3 - 0.2, 0); dogFace(dog, 0.35 + 0.15 * Math.sin(t * 9), 0.8); dog.tail.rotation.z = Math.sin(t * 12) * 0.5;
+  const k = ease(u / 7.5);
+  const cp = mp.clone().add(dir.clone().multiplyScalar(lerp(6.6, 7.0, k))).add(side.clone().multiplyScalar(lerp(-1.8, -1.3, k))); cp.y = lerp(1.7, 2.4, k);
+  look(cp, mp.clone().add(V(0, 1.8, 0)).add(dir.clone().multiplyScalar(0.5)).add(side.clone().multiplyScalar(0.45)), 42);
+  if (u > 6.9) ctxFade = (u - 6.9) / 0.6;
 };
 
 let ctxFade = 0;
@@ -932,8 +931,6 @@ function dial(x, y, r, k, label, a = 1) {
 }
 
 // ---------------- quiz overlays (ep04 "Would you survive?") ----------------
-const HIL = new Set(['LOST,', 'SUN', 'DOWN.', 'THREE', 'CHOICES.', 'SURVIVE?', 'STOP', 'STOP.', 'PANIC', 'GREATEST', 'ENEMY.', 'THINK.', 'OBSERVE.', 'PLAN.', 'STAY', 'PUT,', 'PUT?', 'NIGHTFALL.', 'MOVING,',
-  'SAME', 'GROUND', 'TWO', 'TIMES.', 'WHISTLE.', 'WHISTLE?', 'FURTHER', 'LESS', 'EFFORT.', 'QUICK', 'BLASTS', 'HELP.', 'BRIGHT', 'TELL', 'SOMEONE', 'BACK.', 'RIGHT?', 'BISCUIT,', 'BISCUIT!', 'BISCUIT']);
 // progress pips: which of the 3 choices we're on (filled = answered)
 function pips(done, cur, a = 1) {
   for (let i = 0; i < 3; i++) { const x = W / 2 + (i - 1) * 74, y = 1490; ctx.save(); ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2);
@@ -971,91 +968,91 @@ function reveal(u, A, B, right) {
   card('A', A, 285, 400, okA ? '#1f9a50' : '#6b6f78', { scale: (okA ? 1.08 : 0.88) * s_, rot: -0.035, alpha: okA ? 1 : 0.75, mark: u > 0.1 ? (okA ? '✓' : '✗') : null });
   card('B', B, 795, 440, !okA ? '#1f9a50' : '#6b6f78', { scale: (!okA ? 1.08 : 0.88) * s_, rot: 0.035, alpha: !okA ? 1 : 0.75, mark: u > 0.1 ? (!okA ? '✓' : '✗') : null });
 }
+// ---------------- myth-vs-fact overlays (ep05 moss) ----------------
+const HIL = new Set(["BRAMBLE'S", 'LOST,', 'MOSS.', 'MOSS', 'NORTH', 'SIDE,', 'MYTH', 'FACT?', 'MYTH!', 'DAMP', 'SHADY.', 'NO', 'REAL', 'ROOTS,', 'FAST.', "ROCK'S", 'SHADOW,', 'CRACK,', 'DRIPPING', 'RAIN', 'ANY', 'SIDE.',
+  'BISCUIT', 'EVERY', 'EQUATOR,', 'FLIPS.', 'HINT,', 'NEVER', 'COMPASS.', 'PAPER', 'MAP', 'COMPASS,', 'LEARN', 'GO.', 'CAMP.', 'BELIEVE', 'MYTH?', 'BELOW.']);
+const MOSSG = '#7fc94a';
+function blob(x, y, r, a = 1) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#3d7226'; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(x + Math.cos(i * 1.3) * r * 0.45, y + Math.sin(i * 2.1) * r * 0.35, r * (0.55 + 0.1 * (i % 2)), 0, Math.PI * 2); ctx.fill(); }
+  ctx.fillStyle = MOSSG; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(x + Math.cos(i * 1.7 + 1) * r * 0.35, y + Math.sin(i * 1.9) * r * 0.3 - 3, r * 0.38, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
+function sunIcon(x, y, r, t, a = 1) { ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(t * 0.6); ctx.strokeStyle = '#ffb21f'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+  for (let i = 0; i < 8; i++) { const an = i * Math.PI / 4; ctx.beginPath(); ctx.moveTo(Math.cos(an) * r * 1.25, Math.sin(an) * r * 1.25); ctx.lineTo(Math.cos(an) * r * 1.6, Math.sin(an) * r * 1.6); ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fillStyle = '#ffd23f'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#0b0f1a'; ctx.stroke(); ctx.restore(); }
+function panelBg(x0, y0, w, h, a) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(0,0,0,0.3)'; roundRect(x0 + 8, y0 + 10, w, h, 34); ctx.fill(); ctx.fillStyle = 'rgba(236,241,230,0.95)'; roundRect(x0, y0, w, h, 34); ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = '#0b0f1a'; ctx.stroke(); ctx.restore(); }
+// plan view of a trunk: sun from the south, shade to the north, then moss turning up on every side
+function trunkMap(u, a0) {
+  const a = u - a0; if (a < 0) return; const al = Math.min(1, a / 0.25); const cx = W / 2, cy = 520, x0 = cx - 300, y0 = 240;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(pop(a), pop(a)); ctx.translate(-cx, -cy);
+  panelBg(x0, y0, 600, 560, al);
+  ctx.save(); ctx.globalAlpha = al * 0.35; ctx.fillStyle = '#1c2a44'; ctx.beginPath(); ctx.moveTo(cx - 78, cy); ctx.lineTo(cx - 120, y0 + 60); ctx.lineTo(cx + 120, y0 + 60); ctx.lineTo(cx + 78, cy); ctx.closePath(); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.globalAlpha = al; ctx.beginPath(); ctx.arc(cx, cy, 80, 0, Math.PI * 2); ctx.fillStyle = '#8a5a3a'; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = '#0b0f1a'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, 50, 0, Math.PI * 2); ctx.strokeStyle = '#6b4329'; ctx.lineWidth = 5; ctx.stroke(); ctx.restore();
+  txt('N', cx, y0 + 40, 50, '#fff', { alpha: al, stroke: 10 }); txt('S', cx, y0 + 520, 50, '#fff', { alpha: al, stroke: 10 });
+  txt('E', x0 + 572, cy - 60, 50, '#fff', { alpha: al, stroke: 10 }); txt('W', x0 + 35, cy, 50, '#fff', { alpha: al, stroke: 10 });
+  sunIcon(cx + 190, y0 + 470, 34, u, al);
+  blob(cx, cy - 104, 40, al);                                                    // shady north: the classic spot
+  const spot = (t0, x, y, label, lx, ly, icon) => { const d = a - t0; if (d < 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(pop(d), pop(d)); ctx.translate(-x, -y); if (icon) icon(); blob(x, y, 34); ctx.restore(); txt(label, lx, ly, 34, '#0b0f1a', { stroke: 0, scale: pop(d) }); };
+  spot(0.35, cx + 110, cy - 20, "ROCK'S SHADOW", cx + 150, cy - 105, () => { ctx.fillStyle = '#8a8f96'; ctx.beginPath(); ctx.ellipse(cx + 190, cy + 10, 42, 34, 0, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#0b0f1a'; ctx.stroke(); });
+  spot(1.1, cx - 20, cy + 105, 'CRACK', cx - 120, cy + 150, null);
+  spot(1.7, cx - 110, cy + 10, 'DRIP', cx - 200, cy - 60, () => { ctx.fillStyle = '#59b8ff'; ctx.beginPath(); ctx.moveTo(cx - 160, cy - 30); ctx.quadraticCurveTo(cx - 140, cy, cx - 160, cy + 8); ctx.quadraticCurveTo(cx - 180, cy, cx - 160, cy - 30); ctx.fill(); });
+  ctx.restore();
+}
 OV.hook = (u) => {
   const p = 1 + Math.sin(u * 5) * 0.015;
-  chip('WOULD YOU SURVIVE?', W / 2, 225, 54, '#101828', '#ffd23f', { scale: pop(u), rot: -0.03 });
-  txt('LOST AT', W / 2, 360, 120, '#ffffff', { scale: p });
-  txt('SUNSET', W / 2, 495, 150, '#ff9a5a', { scale: p, stroke: 28 });
-  if (u > 0.5) { const [x, y] = proj(dog.root.position.clone().add(V(0, 1.2, 0))); chip('BISCUIT', clamp(x, 200, 880), clamp(y, 660, 1200), 52, '#14857f', '#fff', { scale: pop(u - 0.5), rot: -0.05 }); }
-  if (u > 1.0 && u < 3.4) { const [x, y] = proj(man.root.position.clone().add(V(0, 2.4, 0))); chip('BRAMBLE', clamp(x, 200, 880), clamp(y, 640, 1200), 46, '#c8312a', '#fff', { scale: pop(u - 1.0), rot: 0.04 }); }
-  if (u > 3.4) { const k = clamp((u - 3.4) / 2); ctx.save(); ctx.fillStyle = `rgba(255,150,80,${0.0})`; ctx.restore(); chip('3 CHOICES', W / 2, 630, 50, '#ffd23f', '#0b0f1a', { scale: pop(u - 3.4), rot: 0.03 }); }
-  pips(0, -1, Math.min(1, u / 0.4));
+  chip('MYTH OR FACT?', W / 2, 225, 56, '#101828', '#ffd23f', { scale: pop(u), rot: -0.03 });
+  txt('MOSS ONLY', W / 2, 365, 122, '#ffffff', { scale: p });
+  txt('GROWS NORTH?', W / 2, 500, 118, MOSSG, { scale: p, stroke: 24 });
+  if (u > 0.5) { const [x, y] = proj(dog.root.position.clone().add(V(0, 1.25, 0))); chip('BISCUIT', clamp(x, 200, 880), clamp(y, 660, 1200), 52, '#14857f', '#fff', { scale: pop(u - 0.5), rot: -0.05 }); }
+  if (u > 1.0 && u < 2.6) { const [x, y] = proj(man.root.position.clone().add(V(0, 2.35, 0))); chip('BRAMBLE', clamp(x, 200, 880), clamp(y, 640, 1200), 46, '#c8312a', '#fff', { scale: pop(u - 1.0), rot: 0.04 }); }
+  if (u > 2.7) { const [x, y] = proj(man.root.position.clone().add(V(0, 2.35, 0))); chip('"NORTH!"', clamp(x + 40, 200, 880), clamp(y, 640, 1200), 50, '#ffc58a', '#0b0f1a', { scale: pop(u - 2.7), rot: 0.05 }); }
 };
-OV.q1 = (u) => {
-  if (u > 0.3 && u < 2.7) chip('"I\'M SURE OF IT!"', W / 2, 300, 54, '#ffc58a', '#0b0f1a', { scale: pop(u - 0.3), rot: -0.04 });
-  ask(u, 2.8, 'HURRY ON', 'STOP', 1); countdown(u, 6.3, 1.0); pips(0, 0);
+OV.myth = (u) => {
+  stamp('MYTH!', W / 2, 400, 160, '#d7261e', u - 0.12, -0.12);
+  if (u > 1.0) chip('DAMP + SHADY = MOSS', W / 2, 600, 54, '#2f6f2a', '#fff', { scale: pop(u - 1.0), rot: 0.02 });
+  if (u > 1.75) { const [x, y] = proj(man.root.position.clone().add(V(0, 2.3, 0))); chip('?!', clamp(x + 50, 200, 880), clamp(y, 700, 1150), 64, '#ffd23f', '#0b0f1a', { scale: pop(u - 1.75), rot: 0.08 }); }
 };
-OV.a1 = (u) => {
-  reveal(u, 'HURRY ON', 'STOP', 'B');
-  if (u > 1.4 && u < 3.9) { stamp('PANIC = #1 ENEMY', W / 2, 300, 60, '#d7261e', u - 1.4, -0.04); chip('U.S. FOREST SERVICE', W / 2, 410, 38, '#101828', '#fff', { scale: pop(u - 1.8) }); }
-  const W4 = [['S', 'STOP', 4.0], ['T', 'THINK', 4.55], ['O', 'OBSERVE', 5.1], ['P', 'PLAN', 5.6]];
-  W4.forEach(([l, w, t0], i) => { if (u > t0) { const y = 250 + i * 112; chip(l, 150, y, 66, '#ffd23f', '#0b0f1a', { scale: pop(u - t0) }); txt(w, 215, y + 4, 66, '#ffffff', { align: 'left', scale: pop(u - t0) }); } });
-  pips(u > 0.3 ? 1 : 0, 0);
+OV.roots = (u) => {
+  if (u < 2.9) { if (u > 0.5) chip('NO REAL ROOTS', W / 2, 280, 60, '#2f6f2a', '#fff', { scale: pop(u - 0.5), rot: -0.03 });
+    if (u > 1.9) { chip('DRIES OUT FAST', W / 2, 400, 60, '#c8312a', '#fff', { scale: pop(u - 1.9), rot: 0.03 }); sunIcon(W / 2 + 290, 400, 30, u, Math.min(1, (u - 1.9) / 0.2)); } }
+  trunkMap(u, 2.95);
+  if (u > 5.55) chip('ANY SIDE!', W / 2, 870, 66, '#ffd23f', '#0b0f1a', { scale: pop(u - 5.55), rot: -0.04 });
 };
-OV.q2 = (u) => { ask(u, 0.15, 'KEEP\nSEARCHING', 'STAY PUT', 2); countdown(u, 3.5, 1.0); pips(1, 1); };
-// top-down search map: stay put (one sweep finds you) vs keep moving (they sweep again and again)
-function searchMap(u, a0) {
-  const a = u - a0; if (a < 0) return; const al = Math.min(1, a / 0.3);
-  const panel = (cx, title, moving) => {
-    const x0 = cx - 230, y0 = 480, w = 460, h = 400; ctx.save(); ctx.globalAlpha = al; ctx.fillStyle = 'rgba(232,238,228,0.93)'; roundRect(x0, y0, w, h, 30); ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = '#0b0f1a'; ctx.stroke();
-    // trees
-    for (let i = 0; i < 14; i++) { const tx = x0 + 40 + hash(i, cx) * (w - 80), ty = y0 + 90 + hash(cx, i) * (h - 130); ctx.fillStyle = '#3d7a52'; ctx.beginPath(); ctx.moveTo(tx, ty - 16); ctx.lineTo(tx + 12, ty + 10); ctx.lineTo(tx - 12, ty + 10); ctx.closePath(); ctx.fill(); }
-    const cxp = cx, cyp = y0 + 225; let px = cxp, py = cyp;
-    if (moving) { // wandering dotted path
-      const k = clamp((a - 0.4) / 4.0); ctx.setLineDash([10, 12]); ctx.lineWidth = 6; ctx.strokeStyle = '#c8312a'; ctx.beginPath(); ctx.moveTo(cxp, cyp);
-      for (let s = 0; s <= k; s += 0.02) { px = cxp + Math.sin(s * 9) * 60 + s * 150; py = cyp - Math.cos(s * 6) * 50 - s * 120 + 40 * s * s; ctx.lineTo(px, py); } ctx.stroke(); ctx.setLineDash([]); }
-    // search sweeps
-    const sweeps = moving ? 3 : 1;
-    for (let i = 0; i < sweeps; i++) { const st = 0.6 + i * 1.6, sk = clamp((a - st) / 1.1); if (sk <= 0) continue; const rr = 60 + 55 * i + sk * 30;
-      const sx = moving ? lerp(cxp, px, i / 2) : cxp, sy = moving ? lerp(cyp, py, i / 2) : cyp;
-      ctx.beginPath(); ctx.arc(sx, sy, rr, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * sk); ctx.lineWidth = 7; ctx.strokeStyle = '#2f7fc1'; ctx.stroke();
-      if (moving && sk >= 1) { ctx.font = `40px ${FONT}`; ctx.fillStyle = '#2f7fc1'; ctx.textAlign = 'center'; ctx.fillText('×' + (i + 1), sx + rr * 0.75, sy - rr * 0.75); } }
-    ctx.beginPath(); ctx.arc(px, py, 15, 0, Math.PI * 2); ctx.fillStyle = '#c8312a'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#0b0f1a'; ctx.stroke();
-    ctx.restore(); txt(title, cx, y0 + 42, 46, moving ? '#ff5a4f' : '#7dff9b', { alpha: al, stroke: 10 });
-    if (!moving && a > 2.0) txt('FOUND ✓', cx, y0 + h - 40, 50, '#1f9a50', { scale: pop(a - 2.0), stroke: 10 });
-    if (moving && a > 5.0) txt('SEARCH AGAIN…', cx, y0 + h - 40, 46, '#ff5a4f', { scale: pop(a - 5.0), stroke: 10 });
-  };
-  panel(285, 'STAY PUT', false); panel(795, 'KEEP MOVING', true);
+OV.biscuit = (u) => {
+  const [x, y] = proj(dog.root.position.clone().add(V(0, 1.2, 0))); if (u < 3.0) chip('BISCUIT', clamp(x, 200, 880), clamp(y, 560, 1200), 50, '#14857f', '#fff', { scale: pop(u - 0.1), rot: -0.04 });
+  if (u > 0.4) chip('MOSS ON EVERY SIDE', W / 2, 270, 58, '#2f6f2a', '#fff', { scale: pop(u - 0.4), rot: -0.02 });
+  ['N', 'E', 'S', 'W'].forEach((c, i) => { const t0 = 0.8 + i * 0.5; if (u > t0) { const xx = W / 2 + (i - 1.5) * 170; chip(c + ' ✓', xx, 400, 54, '#ffffff', '#1f7a3a', { scale: pop(u - t0), rot: (i % 2 ? 0.04 : -0.04) }); } });
+  if (u > 2.05) { const [mx, my] = proj(man.root.position.clone().add(V(0, 2.3, 0))); chip('?!', clamp(mx + 40, 200, 880), clamp(my, 560, 1150), 60, '#ffd23f', '#0b0f1a', { scale: pop(u - 2.05), rot: -0.08 }); }
+};
+// globe: north half -> moss on the north side, south half -> it flips
+function globe(u, a0, flipAt) {
+  const a = u - a0; if (a < 0) return; const fade = 1 - sstep(4.75, 5.05, u); if (fade <= 0) return; const al = Math.min(1, a / 0.25) * fade; const cx = W / 2, cy = 500, r = 230;
+  ctx.save(); ctx.globalAlpha = al; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = '#2f6f9e'; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = '#0b0f1a'; ctx.stroke();
+  ctx.fillStyle = '#5fae5a'; ctx.beginPath(); ctx.ellipse(cx - 90, cy - 90, 80, 60, 0.4, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.ellipse(cx + 70, cy + 110, 60, 70, -0.3, 0, Math.PI * 2); ctx.fill();
+  ctx.setLineDash([22, 14]); ctx.lineWidth = 8; ctx.strokeStyle = '#ffd23f'; ctx.beginPath(); ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+  txt('EQUATOR', cx + r - 10, cy - 34, 34, '#ffd23f', { alpha: al, align: 'right', stroke: 8 });
+  const mini = (x, y, mossUp, d) => { if (d < 0) return; const s = pop(d); ctx.save(); ctx.globalAlpha = al; ctx.translate(x, y); ctx.scale(s, s); ctx.beginPath(); ctx.arc(0, 0, 40, 0, Math.PI * 2); ctx.fillStyle = '#8a5a3a'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#0b0f1a'; ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); blob(0, mossUp ? -58 : 58, 26, al); ctx.restore(); };
+  mini(cx + 40, cy - 115, true, a - 0.3); txt('MOSS: NORTH SIDE', cx, cy - r - 40, 44, '#fff', { alpha: al * Math.min(1, Math.max(0, (a - 0.3) * 4)), stroke: 10 });
+  const f = u - flipAt; mini(cx - 40, cy + 115, false, f);
+  if (f > 0) { txt('FLIPS: SOUTH SIDE', cx, cy + r + 44, 44, MOSSG, { alpha: al, scale: pop(f), stroke: 10 }); arrow(cx + 175, cy - 60, cx + 175, cy + 70, al * Math.min(1, f / 0.2)); }
 }
-OV.a2 = (u) => {
-  reveal(u, 'KEEP\nSEARCHING', 'STAY PUT', 'B');
-  if (u > 1.5 && u < 3.6) chip('ESPECIALLY AT NIGHTFALL', W / 2, 300, 50, '#2f6f9e', '#fff', { scale: pop(u - 1.5), rot: -0.02 });
-  if (u > 3.4) chip('WHAT RESCUERS SAY', W / 2, 420, 44, '#101828', '#ffd23f', { scale: pop(u - 3.4) });
-  searchMap(u, 3.3); pips(u > 0.3 ? 2 : 1, 1);
+OV.south = (u) => {
+  globe(u, 0.25, 3.45);
+  if (u > 5.0) { stamp('A HINT,', W / 2, 330, 104, '#d7261e', u - 5.0, -0.08); stamp('NOT A COMPASS', W / 2, 480, 90, '#d7261e', u - 5.45, -0.05); }
 };
-OV.q3 = (u) => {
-  ask(u, 1.2, 'SHOUT', 'WHISTLE', 3); countdown(u, 3.65, 1.0); pips(2, 2);
-  if (u < 1.3) { const [x, y] = proj(man.root.position.clone().add(V(0.5, 2.2, 0))); chip('"HELLOOO?"', clamp(x + 60, 220, 860), clamp(y, 280, 1000), 50, '#ffc58a', '#0b0f1a', { scale: pop(u - 0.2), rot: 0.05 }); }
-};
-function rings(x, y, k, col, n = 3) { ctx.save(); for (let i = 0; i < n; i++) { const s = (k + i / n) % 1; ctx.globalAlpha = (1 - s) * 0.9; ctx.lineWidth = 9; ctx.strokeStyle = col; ctx.beginPath(); ctx.arc(x, y, 40 + s * 260, -0.9, 0.9); ctx.stroke(); } ctx.restore(); }
-OV.a3 = (u) => {
-  reveal(u, 'SHOUT', 'WHISTLE', 'B');
-  if (u > 1.6 && u < 6.3) { const k = sstep(1.8, 3.2, u); const x0 = 140, y = 330;
-    txt('VOICE', x0, y, 52, '#fff', { align: 'left' }); ctx.save(); ctx.fillStyle = '#ffc58a'; roundRect(x0 + 230, y - 24, 180 * k, 48, 20); ctx.fill(); ctx.restore();
-    txt('WHISTLE', x0, y + 90, 52, '#fff', { align: 'left' }); ctx.save(); ctx.fillStyle = '#ff7a12'; roundRect(x0 + 230, y + 66, 560 * k, 48, 20); ctx.fill(); ctx.restore();
-    if (u > 3.4) chip('CARRIES FURTHER, LESS EFFORT', W / 2, y + 200, 44, '#1f9a50', '#fff', { scale: pop(u - 3.4), rot: -0.02 }); }
-  if (u > 6.3) { chip('3 QUICK BLASTS = HELP', W / 2, 270, 56, '#ff7a12', '#fff', { scale: pop(u - 6.3), rot: -0.03 });
-    BLAST.forEach((b, i) => { if (u > b) chip('TWEET!', 260 + i * 280, 400, 50, '#fff', '#0b0f1a', { scale: pop(u - b), rot: (i - 1) * 0.08 }); });
-    const [x, y] = proj(whistle.getWorldPosition(V(0, 0, 0))); if (blowing(u)) rings(x + 30, y, (u * 3) % 1, '#ffffff'); }
-  if (u > 7.8 && u < 9.4) { const [x, y] = proj(dog.root.position.clone().add(V(0.1, 1.35, 0))); chip('AWOOO!', clamp(x + 60, 220, 880), clamp(y - 40, 500, 1150), 58, '#14857f', '#fff', { scale: pop(u - 7.8), rot: Math.sin(u * 9) * 0.06 }); }
-  pips(u > 0.3 ? 3 : 2, 2);
-};
-OV.bright = (u) => {
-  chip('BONUS', 180, 250, 52, '#ffd23f', '#0b0f1a', { scale: pop(u), rot: -0.08 });
-  if (u > 0.3) chip('3 OF ANYTHING = HELP', W / 2 + 90, 360, 50, '#101828', '#fff', { scale: pop(u - 0.3), rot: 0.02 });
-  if (u > 0.9) { ['🔥', '🔥', '🔥'].forEach((_, i) => { if (u > 0.9 + i * 0.25) chip('3', 0, 0, 1, '#000', '#000', { alpha: 0 }); }); txt('▲ ▲ ▲  FIRES', W / 2 + 40, 455, 44, '#ffb347', { scale: pop(u - 0.9) }); }
-  if (u > 2.6) { chip('HANG SOMETHING BRIGHT', W / 2, 560, 54, '#ff5a12', '#fff', { scale: pop(u - 2.6), rot: -0.03 });
-    const [x, y] = proj(cloth.getWorldPosition(V(0, 0, 0))); arrow(clamp(x + 170, 200, 900), y - 150, x + 40, y - 30, Math.min(1, (u - 2.8) / 0.2)); }
-  pips(3, -1);
+OV.fix = (u) => {
+  if (u > 0.85) chip('PAPER MAP', W / 2 - 150, 255, 60, '#e2d3a6', '#0b0f1a', { scale: pop(u - 0.85), rot: -0.04 });
+  if (u > 1.95) chip('+ REAL COMPASS', W / 2 + 120, 370, 60, '#c8312a', '#fff', { scale: pop(u - 1.95), rot: 0.03 });
+  if (u > 2.85) chip('LEARN THEM BEFORE YOU GO', W / 2, 490, 50, '#1f9a50', '#fff', { scale: pop(u - 2.85), rot: -0.02 });
+  if (u > 3.4) chip('U.S. NATIONAL PARK SERVICE', W / 2, 590, 34, '#101828', '#fff', { scale: pop(u - 3.4) });
+  if (u > 2.4) { const [x, y] = proj(compass.getWorldPosition(V(0, 0, 0))); arrow(clamp(x - 230, 120, 900), y - 160, x - 40, y - 30, Math.min(1, (u - 2.4) / 0.2)); }
 };
 OV.end = (u) => {
-  if (u < 3.4) { chip('BEFORE ANY HIKE', W / 2, 260, 50, '#101828', '#ffd23f', { scale: pop(u - 0.1) });
-    if (u > 0.9) chip('TELL SOMEONE WHERE', W / 2, 375, 54, '#2f6f9e', '#fff', { scale: pop(u - 0.9), rot: -0.03 });
-    if (u > 1.9) chip('+ WHEN YOU\'LL BE BACK', W / 2, 480, 54, '#1f9a50', '#fff', { scale: pop(u - 1.9), rot: 0.03 }); }
-  if (u > 3.4) { const s = pop(u - 3.4); txt('HOW MANY', W / 2, 290, 104, '#fff', { scale: s }); txt('DID YOU GET?', W / 2, 410, 100, '#ffd23f', { scale: s });
-    ['0/3', '1/3', '2/3', '3/3'].forEach((c, i) => { if (u > 3.7 + i * 0.15) chip(c, 195 + i * 230, 545, 56, i === 3 ? '#1f9a50' : '#2f6f9e', '#fff', { scale: pop(u - 3.7 - i * 0.15), rot: (i % 2 ? 0.05 : -0.05) }); });
-    if (u > 4.6) chip('FOLLOW BRAMBLE + BISCUIT', W / 2, 670, 44, '#c8312a', '#fff', { scale: pop(u - 4.6) }); }
-  pips(3, -1);
+  if (u < 2.1) { const [x, y] = proj(dog.root.position.clone().add(V(0, 1.2, 0))); chip('BISCUIT LEADS', clamp(x, 220, 860), clamp(y, 560, 1150), 50, '#14857f', '#fff', { scale: pop(u - 0.15), rot: -0.04 }); }
+  if (u > 2.0) { const s = pop(u - 2.0); txt('DID YOU', W / 2, 260, 106, '#fff', { scale: s }); txt('BELIEVE IT?', W / 2, 372, 106, MOSSG, { scale: s, stroke: 22 });
+    if (u > 2.5) chip('YES', W / 2 - 150, 495, 58, '#2f6f9e', '#fff', { scale: pop(u - 2.5), rot: -0.05 });
+    if (u > 2.7) chip('NO', W / 2 + 150, 495, 58, '#c8312a', '#fff', { scale: pop(u - 2.7), rot: 0.05 });
+    if (u > 3.4 && u < 5.0) chip('TELL US BELOW', W / 2, 605, 48, '#ffd23f', '#0b0f1a', { scale: pop(u - 3.4) }); }
+  if (u > 5.0) chip('FOLLOW BRAMBLE + BISCUIT', W / 2, 605, 44, '#101828', '#fff', { scale: pop(u - 5.0) });
 };
 
 // ---------------- frame ----------------
@@ -1082,13 +1079,25 @@ window.renderAt = (t) => {
   if (ctxFade > 0) { ctx.fillStyle = `rgba(0,0,0,${Math.min(1, ctxFade)})`; ctx.fillRect(0, 0, W, H); }
   return out.toDataURL('image/jpeg', 0.92);
 };
+// staging check (ep05): screen boxes of Bramble and Biscuit from their visible meshes; flags Biscuit covering Bramble, anyone off screen or filling the frame
+const _bb = new THREE.Box3(), _bt = new THREE.Box3();
+function screenBox(o) { _bb.makeEmpty(); o.updateMatrixWorld(true); o.traverseVisible(m => { if (!m.isMesh) return; if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); _bt.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld); _bb.union(_bt); });
+  const r = [1e9, 1e9, -1e9, -1e9]; for (let i = 0; i < 8; i++) { const [x, y] = proj(V(i & 1 ? _bb.max.x : _bb.min.x, i & 2 ? _bb.max.y : _bb.min.y, i & 4 ? _bb.max.z : _bb.min.z)); r[0] = Math.min(r[0], x); r[1] = Math.min(r[1], y); r[2] = Math.max(r[2], x); r[3] = Math.max(r[3], y); } return r; }
+window.staging = () => {
+  const w = []; const vis = [['Bramble', man.root], ['Biscuit', dog.root]].filter(([, o]) => o.visible);
+  const bx = Object.fromEntries(vis.map(([n, o]) => [n, screenBox(o)]));
+  if (bx.Bramble && bx.Biscuit) { const a = bx.Bramble, b = bx.Biscuit; const ix = Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])), iy = Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+    const ov = ix * iy / Math.max(1, (a[2] - a[0]) * (a[3] - a[1])); if (ov > 0.12 && camera.position.distanceTo(dog.root.position) < camera.position.distanceTo(man.root.position)) w.push(`Biscuit covers ${Math.round(ov * 100)}% of Bramble`); }
+  for (const [n, r] of Object.entries(bx)) { if (r[2] < 0 || r[0] > W || r[3] < 0 || r[1] > H) w.push(n + ' off screen'); else if (r[3] - r[1] > H * 0.8) w.push(`${n} fills ${Math.round((r[3] - r[1]) / H * 100)}% of the frame height`); }
+  return w;
+};
 window.renderThumb = () => {
   const bw = 1280, bh = 720; renderer.setSize(bw, bh, false); out.width = bw; out.height = bh; camera.aspect = bw / bh;
-  hideAll(); S.q3(2.0, 33.85); faceAnim(man, 1, 0);
-  look(P.clone().add(V(-1.3, 1.5, 4.6)), P.clone().add(V(-1.15, 1.15, 0)), 36);
+  hideAll(); S.hook(3.2, 3.2); faceAnim(man, 1, 0);
+  look(camAt(BIG, -2.2, 1.45, -4.4), camAt(BIG, -1.6, 1.1, -0.4), 40);
   renderer.render(scene, camera); ctx.drawImage(renderer.domElement, 0, 0);
   const T = (s_, x, y, size, fill, sw, rot = 0) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = `${size}px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = sw; ctx.strokeStyle = '#0b0f1a'; ctx.strokeText(s_, 0, 0); ctx.fillStyle = fill; ctx.fillText(s_, 0, 0); ctx.restore(); };
-  T('LOST?', 700, 140, 150, '#ffffff', 28, -0.04); T('3 CHOICES', 690, 310, 110, '#ffd23f', 24, -0.04);
+  T('MOSS =', 760, 150, 140, '#ffffff', 28, -0.04); T('NORTH?', 740, 310, 140, '#7fc94a', 28, -0.04);
   return out.toDataURL('image/jpeg', 0.92);
 };
 window.renderBrand = (kind) => {
