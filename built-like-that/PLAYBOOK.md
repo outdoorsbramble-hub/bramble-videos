@@ -249,7 +249,14 @@ SFX added: `squeal`, `grind`, `roll`.
   scene.js): makeTyre + setDepth (tread wear), hatchback (slick/grooved), race car, airliner, Spray, Rain, stripeTex, motorway/race/runway/lab sets,
   wedgeDiagram, footprint.
 
-## Timing and frequency (owner decision 2026-12-15: 2 a day, lunchtime + evening)
+## Timing and frequency — OWNER DECISION 2026-12-21: 3 A DAY (overrides the 2-a-day plan below)
+Owner: "upload 3 videos a day from now: one at 12:30, and the other 2 at other times." Slots (Europe/London), each ≥4 h apart, none 23:00–08:00:
+**08:30 (morning, new test slot) · 12:30 (fixed) · evening alternating 17:00 / 19:00.** The task now runs 09:41, 12:41 and 15:41:
+09:41 → today 12:30; 12:41 → today's evening slot; 15:41 → tomorrow 08:30. Frequency is fixed at 3/day by the owner; the 08:30 and evening slots may be
+moved with data (e.g. if 08:30 underperforms on YouTube after ~5 samples, try 15:30 or 21:00). Report honestly if 3/day hurts per-post views or quality.
+Owner also wants every finished episode's mp4 sent in the chat (SendUserFile) with the summary.
+
+## Timing and frequency (owner decision 2026-12-15: 2 a day, lunchtime + evening) — superseded on frequency by the section above
 Two slots per day (Europe/London): **lunch 12:30** and **evening**, at least 4 hours apart. The task runs
 twice a day (09:41 and 12:41 UK); each run makes ONE episode for the earliest open slot that is at least
 2 hours away and within the next 30 hours. If none, log one line and stop.
@@ -264,6 +271,6 @@ may keep 2/day (the task runs twice a day, so 2 is the ceiling). Same for times:
 under-performing, try a new one. Write every change + reason in log/schedule.md.
 
 ## Hard rules
-One episode per run, max two posts per day, ≥4 h apart. Account 203257 only. Accurate, sourced facts; when unsure, leave it out.
+One episode per run, max three posts per day (owner, 2026-12-21), ≥4 h apart. Account 203257 only. Accurate, sourced facts; when unsure, leave it out.
 Never depict or name real private people; historic accidents shown schematically and respectfully.
 No copyrighted characters, logos or other channels' content. Every episode clearly different.

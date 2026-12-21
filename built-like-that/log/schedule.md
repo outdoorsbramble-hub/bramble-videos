@@ -227,3 +227,9 @@ Comments: 0 everywhere. Shares: 1 (YT ep05), 1 (IG ep02). YouTube channel: 5 sub
 - Instagram: ~3,200 views across 7 reels, 43 likes, 4 saves. No UK Reels payout; audience building only.
 - Scheduled ep08 for Mon 21 Dec 12:30 UK (Buffer asset 6b28fe26beb1e5d17c2070c2; posts YT 6b28fe33d1bdf9ff23b74a4b, TikTok 6b28fe342e8f3e01e015d51d,
   IG 6b28fe3485f7f806491d9034). Next open slot: Mon 17:00 (12:41 run → ep09 power lines sag).
+
+## 2026-12-21 12:45 — OWNER DECISION: 3 posts a day
+Owner (live): "make a bit more out of my Buffer account… 3 videos a day from now: one at 12:30, the other 2 at other times." New plan: 08:30 · 12:30 · evening
+17:00/19:00 (alternating), all ≥4 h apart and inside 08:00–23:00. 08:30 is a new morning test slot (UK commute/breakfast); evening keeps the 17/19 test.
+Scheduled task changed to run 09:41, 12:41 and 15:41 (15:41 fills the next morning's 08:30). First 08:30 post: Tue 22 Dec (from today's 15:41 run).
+Watch: per-post YouTube views at 48 h and IG views on 3-post days vs the 2-post days so far; YouTube can split impressions across same-day uploads.
