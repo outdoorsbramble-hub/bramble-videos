@@ -577,15 +577,45 @@ function faceAnim(p, t, off) {
 }
 function dogBlink(d, t, off) { const ph = (t + off) % 4.3; const k = ph < 0.12 ? 0.15 : 1; d.eyes.forEach(e => e.scale.y = k); }
 
+// ---------------- life + camera (2026-12-21 owner feedback: smoother, less robotic, more dynamic camera) ----------------
+// life(): small always-on secondary motion layered on top of every pose: breathing, idle head drift, arm sway, dog breathing,
+// ear flicks and tail lift. Additive, so scene poses and reach() still decide the big shapes.
+function life(t) {
+  if (man.root.visible) { const b = Math.sin(t * 1.9); man.upper.rotation.x += 0.018 * b; man.upper.rotation.y += 0.02 * Math.sin(t * 0.37);
+    man.head.rotation.x += 0.012 * Math.sin(t * 1.9 + 0.8) + 0.02 * Math.sin(t * 0.53); man.head.rotation.y += 0.035 * Math.sin(t * 0.41 + 1) + 0.015 * Math.sin(t * 1.3);
+    man.armL.rotation.z += 0.022 * Math.sin(t * 1.9 + 0.5); man.armR.rotation.z -= 0.022 * Math.sin(t * 1.9 + 0.7); }
+  if (dog.root.visible) { dog.root.scale.y *= 1 + 0.015 * Math.sin(t * 3.1); dog.head.rotation.y += 0.05 * Math.sin(t * 0.7 + 2); dog.head.rotation.z += 0.03 * Math.sin(t * 0.9);
+    const fl = (t * 0.37) % 1; if (fl < 0.08) dog.ears[1].rotation.z -= Math.sin(fl / 0.08 * Math.PI) * 0.35; dog.tail.rotation.x += 0.08 * Math.sin(t * 2.3); }
+}
+// camLife(): a slow handheld drift on every shot so no frame is locked off. Set camStill = true in a scene to switch it off.
+let camStill = false, camShake = 1;
+function camLife(t) { if (camStill || camShake <= 0) return; const a = 0.006 * camShake;
+  camera.rotateX(a * (Math.sin(t * 0.9) + 0.5 * Math.sin(t * 2.3 + 1))); camera.rotateY(a * (Math.sin(t * 0.7 + 2) + 0.5 * Math.sin(t * 1.9))); camera.rotateZ(a * 0.5 * Math.sin(t * 0.5 + 3)); }
+// shots(): several camera set-ups inside one scene (hard cuts between them), each one moving. Entry: [t0, shot], shot =
+//   { from: [pos, target], to: [pos, target], fov, fov1, ease }  (dolly / push / crane: positions are lerped)
+//   { arc: { c, r, h, a0, a1 }, tgt, fov, ease }                 (orbit round c from angle a0 to a1, radius r, height h)
+// Mix sizes: an establishing wide that shows the landscape (pos 10-16 m out, 4-6 m up, fov 48-55), a medium on the action,
+// a low angle or a close-up for the reaction. Returns the index of the active shot (use it to time overlays).
+function shots(u, list, end) {
+  let i = 0; while (i + 1 < list.length && u >= list[i + 1][0]) i++;
+  const [t0, s_] = list[i]; const t1 = i + 1 < list.length ? list[i + 1][0] : end; const k = (s_.ease || ease)(clamp((u - t0) / Math.max(0.01, t1 - t0)));
+  let pos, tgt;
+  if (s_.arc) { const { c, r, h, a0, a1 } = s_.arc; const a = lerp(a0, a1, k); pos = c.clone().add(V(Math.sin(a) * r, h, Math.cos(a) * r)); tgt = s_.tgt; }
+  else { pos = s_.from[0].clone().lerp(s_.to ? s_.to[0] : s_.from[0], k); tgt = s_.from[1].clone().lerp(s_.to ? s_.to[1] : s_.from[1], k); }
+  look(pos, tgt, lerp(s_.fov || 42, s_.fov1 || s_.fov || 42, k)); return i;
+}
 // ---------------- scenes ----------------
 const S = {};
 const R0 = V(2.2, 0, 13.6), R0i = V(1.6, 0, 10.4), R1 = V(-1.4, 0, 1.2), DSTOP = V(-3.6, 0, -3.6), BSTOP = V(-4.5, 0, -5.3);
 const ROUTE = R1.clone().sub(R0i).normalize(), ROUTE2 = DSTOP.clone().sub(R1).normalize();
 function lakeBase(md, focus) { mood(md, focus); lake.visible = true; drillHole.position.set(R0i.x + 0.5, 0.016, R0i.z - 0.4); slush.position.copy(drillHole.position); }
 function walker(p, u, speed, phase = 5.6, carry = 0) {
-  const ph = u * phase; p.walkAmt = 1;
-  pose(p, { lL: Math.sin(ph) * 0.5 * speed, lR: -Math.sin(ph) * 0.5 * speed, aL: -0.55 - carry, aR: Math.sin(ph) * 0.4 * speed, lean: 0.12, hx: -0.05 });
-  return Math.abs(Math.sin(ph)) * 0.05 * speed;
+  // walk cycle with counter-swinging arms, hip sway, shoulder twist and a head that stays level (ep06 feedback: less robotic)
+  const ph = u * phase; p.walkAmt = 1; const s_ = Math.sin(ph), c_ = Math.cos(ph);
+  pose(p, { lL: s_ * 0.5 * speed, lR: -s_ * 0.5 * speed, aL: carry ? -0.55 - carry : -s_ * 0.4 * speed, aR: s_ * 0.4 * speed, aLz: 0.12, aRz: -0.12,
+    lean: 0.1 + 0.03 * Math.abs(c_) * speed, hx: -0.05 - 0.02 * Math.abs(c_) * speed, twist: -s_ * 0.12 * speed, hy: s_ * 0.1 * speed });
+  p.root.rotation.z = s_ * 0.035 * speed;
+  return Math.abs(s_) * 0.05 * speed;
 }
 function dogTrot(d, u, k = 1) { dogWalk(d, u * 10, 0.65 * k); d.tail.rotation.z = Math.sin(u * 11) * 0.3; return Math.abs(Math.sin(u * 10)) * 0.04 * k; }
 function dogBrace(d, u, k) {
@@ -857,7 +887,9 @@ S.branch = (u, t) => {
   const dk = clamp(u / 2.0); const dp = W0.clone().add(V(1.4, 0, -0.35)).lerp(DB2, ease(dk));
   dog.root.position.set(dp.x, dk < 1 ? dogTrot(dog, u) : 0, dp.z); dog.root.rotation.y = -Math.PI / 2 + 0.2;
   if (dk >= 1) { const b = sstep(2.0, 2.4, u); dogBrace(dog, u, b); dog.head.rotation.set(-0.45 * b, -0.25 * b, 0); dogFace(dog, 0, -0.8 * b); }
-  branchCam(u, 16.6, 16.1, 5.2);
+  shots(u, [[0, { from: [V(6.5, 5.2, 19.5), V(-1.0, 1.2, 7.5)], to: [V(5.2, 4.2, 18.0), V(-1.2, 1.3, 8.0)], fov: 50 }],
+    [1.7, { from: [V(-0.75, 2.0, 16.6), V(-0.85, 1.38, 8.65)], to: [V(-0.6, 1.8, 15.6), V(-0.9, 1.4, 8.65)], fov: 42 }],
+    [3.6, { from: [V(1.3, 0.7, 13.8), V(-0.6, 1.3, 8.8)], to: [V(1.15, 0.75, 13.3), V(-0.6, 1.35, 8.8)], fov: 44 }]], 5.2);
 };
 S.dump = (u, t) => {
   campEp('dusk', TP); driftState(1);
@@ -1100,7 +1132,6 @@ OV.hook = (u) => {
   txt('HIS FIRE IS', W / 2, 365, 120, '#ffffff', { scale: p });
   txt('SINKING?!', W / 2, 505, 136, FIRE_O, { scale: p, stroke: 26 });
   if (u > 0.5) { const [x, y] = proj(dog.root.position.clone().add(V(0, 1.25, 0))); chip('BISCUIT', clamp(x, 200, 880), clamp(y, 660, 1200), 52, '#14857f', '#fff', { scale: pop(u - 0.5), rot: -0.05 }); }
-  if (u > 2.5) headChip(man, '*GLASSES FOG*', 2.1, 44, '#ffffff', '#0b0f1a', u - 2.5, 0.05, -40);
 };
 OV.melt = (u) => { crossSection(u); };
 OV.branch = (u) => {
@@ -1127,7 +1158,6 @@ OV.fix = (u) => {
 };
 OV.end = (u) => {
   if (u > 0.3 && u < 2.0) chip('OFF THE SNOW = STAYS LIT', W / 2, 260, 50, '#1f9a50', '#fff', { scale: pop(u - 0.3), rot: -0.02 });
-  if (u > 1.1 && u < 3.4) headChip(man, '*GLASSES FOG*', 2.1, 44, '#ffffff', '#0b0f1a', u - 1.1, 0.05, -40);
   if (u > 2.6 && u < 3.8) { const [x, y] = proj(dog.root.position.clone().add(V(0, 0.95, 0))); chip('WARM SPOT', clamp(x, 220, 860), clamp(y, 640, 1200), 50, '#14857f', '#fff', { scale: pop(u - 2.6), rot: -0.04 }); }
   if (u > 3.6) { const s = pop(u - 3.6); txt('EVER BUILT A FIRE', W / 2, 265, 86, '#fff', { scale: s }); txt('ON SNOW?', W / 2, 375, 116, FIRE_O, { scale: s, stroke: 24 });
     if (u > 4.0) chip('YES', W / 2 - 150, 500, 58, '#2f6f9e', '#fff', { scale: pop(u - 4.0), rot: -0.05 });
@@ -1141,8 +1171,8 @@ let whipC;
 window.renderAt = (t) => {
   let sc_ = SCENES.find(s => t >= s[1] && t < s[2]) || SCENES[SCENES.length - 1];
   const [name, a] = sc_; const u = t - a;
-  hideAll(); ctxFade = 0; S[name](u, t);
-  faceAnim(man, t, 0.4); dogBlink(dog, t, 1.9);
+  hideAll(); ctxFade = 0; camStill = false; camShake = 1; S[name](u, t);
+  life(t); camLife(t); faceAnim(man, t, 0.4); dogBlink(dog, t, 1.9);
   renderer.render(scene, camera);
   ctx.drawImage(renderer.domElement, 0, 0);
   vignette();

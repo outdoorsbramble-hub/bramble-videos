@@ -3,6 +3,10 @@ After every upload: an honest critique of the episode, analytics vs prediction o
 improvements to make. At least one engine improvement per run when practical.
 
 ## Engine improvement backlog (top = next)
+0. **Owner, 2026-12-21**: more varied, bigger-looking outdoors. Build a new location kit each run (river valley with banks
+   and stones, frozen waterfall, ridge with a view, birch wood, lakeshore at dawn, blizzard), foreground dressing for depth.
+   Next craft steps for motion: anticipation/settle on big actions, head-leads-body turns, Biscuit trot with body bounce
+   and head bob.
 1. Seated poses read as standing from the front (thighs foreshortened): add a hip drop + shorter shin tuck, or film seats 3/4 side-on.
 2. Orbit/fly-through cameras need a collision check against props (ep05 roots orbit grazed the boulder: grey fills the bottom third for ~1 s).
 3. Smoother stream/shore banks on the lake set (low-poly "teeth" in wides).
@@ -175,3 +179,11 @@ Risk: two lessons in 37 s (fire base + snowy branch) could feel busy; the melt d
   ep04 45 / 82.9 % (17 engaged; reach collapse, not a retention problem: curve flat at 0.82 from 30 % to 80 %). ep05 not in yet.
 - **Next**: compare ep05 (forest myth) and ep06 (snow camp) first-48 h reach when the data lands (~12-23/24) to test topic family vs
   format; an insert close-up for impacts; a kneel pose.
+
+**Owner feedback on ep06 (2026-12-21):** fine to publish as is. For future episodes: smoother, less robotic animation for
+Bramble and Biscuit; a more dynamic camera (shot sizes, moves, more of the landscape); outdoors that looks different each
+time; a story that keeps people watching (Bramble goes missing, someone gets stuck) with a funny beat (e.g. the snow
+landing on Biscuit's head); no "*glasses fog*" chips. Applied the same day: playbook "Owner direction" section; engine
+`life()` secondary motion, `camLife()` handheld drift, `shots()` multi-shot cameras with an establishing wide (demo in the
+try-2 scene), new walk cycle, asterisk chips removed. Tested on stills (wide + low angle reframed after the staging check
+flagged Biscuit blocking Bramble).

@@ -17,7 +17,7 @@ the owner is usually not watching. Write your reasoning into `log/analytics.md` 
   once per upload; if refused, note it and move on. The first frame of every Short must work as its cover.
 
 ## Characters (keep consistent)
-- **Bramble**: ginger beard, round glasses that fog up when warm air hits them (running gag), red-and-black
+- **Bramble**: ginger beard, round glasses that fog up when warm air hits them (running gag, shown by acting/the lens only, never as a text chip), red-and-black
   checked jacket, teal bobble hat. Cheerful, a bit overconfident. Narration talks about him in the third person.
 - **Biscuit**: Bramble's grey-and-white husky pup with bright blue eyes. Name him at least once per episode so
   viewers get to know him (a "BISCUIT" name chip the first time he appears is a good way). Give him a role
@@ -43,6 +43,26 @@ ending (question to comment on / follow). Formats to try and compare in the anal
 Track which format each episode used (`format` in `log/episodes.json`) so the analytics can compare them.
 Safety: give conservative, correct advice; add "animated story for learning, get proper training" in the
 description. Avoid medical treatment instructions, weapons, and anything that could get someone hurt if copied.
+
+## Owner direction (2026-12-21, after ep06) — applies to every episode from ep07
+"It's informative, but I want something that keeps you watching": story first, lesson woven in.
+- **Jeopardy that pulls you through**: each episode has a small story with stakes and an open question that is only
+  resolved at the end, e.g. Bramble goes missing and Biscuit has to find him, someone (Bramble, Biscuit, a stranger hiker
+  who is clearly fictional) gets stuck, the light is going, the ice creaks, the storm is coming. The facts are what get
+  them out of it. Set the stakes in the first 2 s; pay them off in the last 5 s.
+- **One funny beat per episode**, built from the action (e.g. the snow dump lands on Biscuit's head, Bramble's hat blown
+  off, Biscuit stealing the sausage). Slapstick, never harmful.
+- **No asterisk chips** ("*glasses fog*"): act it out instead.
+- **Camera: dynamic, not flat.** At least 3 shot sizes per episode and a cut or a move every ~2–3 s: open or re-open with
+  an establishing wide that shows the landscape (`shots()`: 10–16 m out, 4–6 m up, fov 48–55), mediums on the action, a
+  low angle or close-up for reactions, arcs/push-ins on the key moments. Every shot moves (dolly, crane, arc; `camLife`
+  adds handheld drift automatically). Run the staging check on every shot.
+- **Show more outdoors, and make it look different every time**: a new or clearly re-dressed location each episode
+  (river valley, frozen waterfall, mountain ridge, birch wood, cliff ledge, lakeshore at dawn, blizzard…), different
+  time of day/weather, foreground dressing (rocks, logs, bushes) so wides have depth. Build or extend one location kit
+  per run and add it to the engine map.
+- **Smoother animation**: ease every pose change (sstep/ease, no linear snaps), let `life()` breathe, use `walker()` for
+  every walk (counter-swing, hip sway, level head), overlap actions (head turns before the body, settle after a stop).
 
 ## Each run, in order
 1. **Setup**: `bash tools/setup.sh`. Read `log/episodes.json`, the end of `log/analytics.md`, `TOPICS.md`.
@@ -135,6 +155,10 @@ description. Avoid medical treatment instructions, weapons, and anything that co
   `powderFx(at,a)`, `carry(p)` armful of wood, wet-log `raft` + `raftState(u,t0,dt)` at `F2`, `crossSection(u)` diagram,
   `headChip()` (auto-fits chip width on screen), `campEp(mood, focus)` (camp without grate/seat/yellow snow). Staging check
   also flags Bramble facing away from the camera.
+- **Life + camera (2026-12-21)**: `life(t)` adds breathing, idle head drift, arm sway, dog breathing/ear flicks every frame;
+  `camLife(t)` adds a slow handheld drift (`camStill = true` or `camShake = k` per scene); `shots(u, list, end)` = several
+  moving set-ups per scene (dolly `from/to` or `arc`), see the try-2 scene in `engine/main.js` for an example.
+  `walker()` now counter-swings the arms, sways the hips and keeps the head level.
 - Each frame: `hideAll()` then `S[scene](u, t)` (u = seconds into scene, t = global), then `OV[scene](u)`,
   captions from `VO` automatically (`HIL` words in yellow), white flash at scene starts.
 - Overlay helpers: `txt(text,x,y,size,fill,opts)`, `chip(text,x,y,size,bg,fg,{scale,rot})`, `pop(dt)`, `proj(vec3)`.
