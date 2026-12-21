@@ -426,3 +426,46 @@ Lessons:
 3. **0 comments after 7 episodes, whatever the question style** (yes/no, pick-one, opinion, local experience). Theory: a question costs effort, but an
    ACTION with a binary result the viewer produces themselves is worth reporting. → APPLIED: ep08 ends with "do the 20p test: pass or fail?" (useful, takes
    10 seconds at the car, one-word answer). If it is still 0, try a "guess the number" posed in the first 5 s and answered at the end.
+
+## ep08 Why do tyres have grooves? (2026-12-21, for Mon 12:30)
+Promised by ep07's teaser ("why tyres have grooves"). Hook score before writing: 7/10. There's no famous historic disaster for this topic, so the drama is
+the real danger every driver fears: a car aquaplaning at motorway speed in rain, wheels turned but sliding straight on, shown as a generic SIMULATION
+(no people, no crash). Twists: "race cars use slicks with NO grooves", NASA grooving runways (1960s), and the action ending (20p test).
+Structure (deliberately unlike ep05–ep07: no collapse, no interior, no tunnel): first RAINY MOTORWAY set (rain, wet asphalt, standing water, spray) →
+crane overhead path trace → road-level side dolly with a 3D water sheet → 2D wedge cross-section → footprint-from-below flow diagram over grooved-tyre
+spray jets → bright dry RACE TRACK with rain arriving → grooved RUNWAY with a jet landing roll → grooved highway with traffic and a bar chart → tyre LAB
+with live wear gauge → callback (✗ vs ✓) → 20p coin close-up. Four new sets in one episode, so the "templated" risk is low.
+Quality gate (final file: 0.5 s frames to 5 s, then every 3 s; dense 0.5 s sheets of the whole video, all viewed; 4 rounds of stills before rendering):
+- Fixed before the full render (stills): spray read as grey rocks (now fine translucent mist; hidden within 6 m of the lens); car pillar boxes stuck out as
+  spikes (removed); hook framing cut the car off; rain streaks huge in the crane shot (shorter, hidden within 3.5 m); "LIFT!" under the caption; 20p coin
+  rendered black (metal with no reflections) and camera inside the tread; dry footprint showed water; jet framed too tight; highway traffic off screen;
+  overlapping labels in the wear scene.
+- Gate round 1 (full render) FAILED on the hook: nothing went wrong until ~7 s (the slide only began on the "front wheels turn" line). Also a 5 s static
+  wheel close-up (with wheel-spin strobing), a static end card, and a garbled brand over light skies. Fixed: steering at 0.5 s, yaw visible from ~1.2 s,
+  "SLIDING!" pop at 1.2 s; slower cosmetic wheel spin in close-ups; dolly + 3D water sheet in s2; camera dolly in the slick close-up; slow arc on the end
+  card; brand on a dark pill (engine).
+- Gate round 2: the front 3/4 "wheels turned" close-up read badly once the car yawed early → replaced by the crane carrying both WHEELS TURNED and CAR
+  STRAIGHT ON. Re-rendered s1.
+- Thumbnail frame 0: "Why do tyres have GROOVES?" over a red car ploughing spray through standing water on a wet motorway. Reads at a glance.
+- Drama by 1.5 s: spray from frame 0, "SLIDING!" at 1.2 s, car visibly sideways by 2.5 s. It's a slide, not a crash: honest hook 7.
+- Motion check: car drives forward, wheels turning; spray falls clear and is hidden near the lens; nothing passes through anything; jet rolls forward on its
+  gear; no floating props between sets (each set is its own group, toggled per scene).
+- Readability: text inside x 60–1000, y 150–1500; captions y≈1440, sources y≈1530.
+- Facts: every on-screen/spoken fact checked against sources.md (≥2 sources each, fetched this run). Tags: SIMULATION, GAP EXAGGERATED, SCHEMATIC · NOT TO
+  SCALE, GROOVE SPACING SCHEMATIC, TYRE SHOWN 3x SIZE · DEPTHS TO SCALE. "Tens of litres every second" rests on Continental (up to 30 L/s) and Pirelli
+  (25–65 L/s), with on-screen qualifier "PER TYRE, AT SPEED, IN STANDING WATER". Left out (single source): braking-distance numbers and the exact 30 L/s
+  claim in the voice. Accuracy 10.
+- Monetisation checklist: 75.3 s ✓; clearly distinct from ep05–ep07 ✓; original researched script, sources on screen and in the description ✓; generic
+  car, race car, jet and coin (no logos, liveries or coin design), synthesised music and SFX, no stock ✓; flags YT false / TikTok true / IG unset ✓.
+- Audio: music mood storm; new synthesised `spray` and `road` SFX + rain/whoosh/thud/rumble; two-pass loudnorm. Unheard by me.
+Scores: hook 7, clarity 8, visuals 7, pacing 7, ending 7, accuracy 10 → PASS (2 fix rounds).
+Would I stop scrolling? Probably: a car sliding sideways through spray on a rainy motorway is a fear every driver has felt, and "why do tyres have grooves?"
+is a question people already ask. Honest weak spots: the hatchback is chunky and plain; the spray still looks like bubbles close up; the runway shot is
+small and slow for ~4 s; the 20p close-up can't really show the band hidden vs showing (the tags carry it); and a lot of the explanation is 2D panels.
+Defaults changed: (a) comment question type → action + binary result ("do the 20p test: pass or fail?"); (b) hook rule tightened: the failure must
+START by ~1 s even when the narration names it later (a 7 s wait failed the gate); (c) brand shown on a dark pill (engine, all future episodes).
+Expected: YouTube ≥ 1k views at 48 h and avg viewed ≥ 55 %; IG > 300 (lunch); the first ever comment(s).
+Engine improvements: make_voice.py no longer splits phrases on decimals or thousands (1.6, 10,000); mix_lowpoly.py gains `spray` and `road` SFX;
+lib.js brand on a pill. ep08 scene.js adds reusable kits: makeTyre (carcass + instanced tread blocks, setDepth wear), hatchback with swappable slick/grooved
+tyres, generic open-wheel race car, generic airliner, deterministic world-space Spray (jets back + sideways, lens-safe), Rain, stripeTex (mip-mapped
+grooves and kerbs without moiré), motorway / race-track / runway / tyre-lab sets, wedgeDiagram, footprint diagram.

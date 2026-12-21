@@ -239,6 +239,16 @@ ep07 kits for reuse (episodes/ep07-coned-wheels/lowpoly/scene.js): curved tunnel
 world-space Sparks, grid-floor test-lab studio (straight + curved track), trace() path overlay, 2D cut-through diagrams, noise meter.
 SFX added: `squeal`, `grind`, `roll`.
 
+## Updates 2026-12-21 (ep08)
+- Hook timing rule (gate failure on ep08 round 1): the failure must visibly START by ~1 s and be unmistakable by 2.5 s, even if the narration names it later.
+  Never let the explanatory line ("the front wheels turn") hold back the visual event.
+- Comment question default from ep09: an ACTION with a one-word result the viewer produces (ep08: "do the 20p test: pass or fail?"). 0 comments so far on
+  yes/no, pick-one, opinion and local-experience questions.
+- Close-ups of fast wheels: spin them at ~0.1x real rate (real rates strobe at 30 fps).
+- Engine: brand is drawn on a dark pill (lib.js); make_voice.py keeps decimals in one phrase; SFX `spray`, `road`. ep08 kits (episodes/ep08-tyre-grooves/lowpoly/
+  scene.js): makeTyre + setDepth (tread wear), hatchback (slick/grooved), race car, airliner, Spray, Rain, stripeTex, motorway/race/runway/lab sets,
+  wedgeDiagram, footprint.
+
 ## Timing and frequency (owner decision 2026-12-15: 2 a day, lunchtime + evening)
 Two slots per day (Europe/London): **lunch 12:30** and **evening**, at least 4 hours apart. The task runs
 twice a day (09:41 and 12:41 UK); each run makes ONE episode for the earliest open slot that is at least

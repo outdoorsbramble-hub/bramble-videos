@@ -182,5 +182,33 @@
   "comment_question": "local experience (which train screeches worst near you?)",
   "style": "LOW-POLY 3D, first underground set (dark curved tunnel, lamp pools, spark light) + bright grid-floor test-lab studio for the explanation; 2D cut-through diagrams; music mood tension",
   "version": 1
+ },
+ {
+  "ep": 8,
+  "slug": "ep08-tyre-grooves",
+  "title": "Why do tyres have grooves?",
+  "date": "2026-12-21",
+  "slot": "lunch 12:30 (Mon)",
+  "length_s": 75.3,
+  "structure": "RAINY MOTORWAY hook: chase cam behind a red hatchback on smooth tyres hitting standing water at motorway speed, spray from frame 0, wheels turn at 0.5 s, car keeps going straight and yaws (SLIDING! 1.2 s) -> crane overhead: dashed straight path, nose pointing off it, WHEELS TURNED / CAR STRAIGHT ON, WHY? -> side-on road-level dolly on the front tyre over a blue water sheet: AQUAPLANING, NO CONTACT, SURFING ON WATER -> 2D cross-section: water can't escape, wedge grows, pressure arrows, LIFT -> grooved tyres: cyan jets out the back + white sheets sideways, footprint-from-below flow diagram, TENS OF LITRES / EVERY SECOND -> RACE TRACK (dry, sunny): slick close-up, NO GROOVES AT ALL, dry footprints slick vs grooved, MORE RUBBER = MORE GRIP, rain starts, SWAP to grooved wets -> GROOVED RUNWAY: generic jet landing roll in rain, 1960s, NASA LANGLEY, grooves cut across -> grooved highway section with traffic, WET-WEATHER CRASHES bar chart ABOUT -85% -> TYRE LAB: 3x hero tyre wears 8 mm -> 1.6 mm with a live depth gauge, spray shrinks -> callback: the slide (X) vs grooved car changing lane through the same water (tick), slogan -> 20p test close-up: seven-sided coin drops into the outer groove, band hidden (tick) -> tread wears, band showing, PASS or FAIL?",
+  "hook": "smooth-tyred car aquaplaning at motorway speed in rain: spray from frame 0, sliding sideways by 1.5-2.5 s (SIMULATION)",
+  "buffer_asset": "6b28fe26beb1e5d17c2070c2",
+  "posts": {
+   "youtube": "6b28fe33d1bdf9ff23b74a4b",
+   "tiktok": "6b28fe342e8f3e01e015d51d",
+   "instagram": "6b28fe3485f7f806491d9034"
+  },
+  "gate": {
+   "hook": 7,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  },
+  "voice": "am_michael 1.08",
+  "comment_question": "action + binary result (do the 20p test: pass or fail?)",
+  "style": "LOW-POLY 3D, first rainy motorway set (wet asphalt, standing water, rain streaks, spray), race track + grooved runway + tyre lab sets; 2D wedge cross-section and footprint flow diagrams; music mood storm",
+  "version": 1
  }
 ]

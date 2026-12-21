@@ -195,3 +195,35 @@ Comments: 0 on every post, every platform. YouTube channel: 4 subscribers, 3,142
 - Instagram: 3,045 views across 6 reels, 43 likes, 4 saves. No UK Reels payout; audience building only.
 - Scheduled ep07 for Sun 20 Dec 19:00 UK (Buffer asset 6b27d6ea437a3cfb8ff8d8fc; posts YT 6b27d6f9c7a6e541bd3a1505, TikTok 6b27d6f9544619e1600d9ee2,
   IG 6b27d6fa8853afb10b33e388). First low-poly 19:00 sample. Next open slots: Mon 21 Dec 12:30 (Mon 09:41 run → ep08 tyres), then Mon 17:00.
+
+## 2026-12-21 09:41 run — ep08 tyre grooves (aquaplaning) → Mon 21 Dec 12:30 (lunch slot)
+- Slot check (Buffer list_posts 09:45 UK): nothing scheduled, sending or errored on the three channels; last post was ep07 Sun 19:00. Earliest open slot
+  ≥2 h away and <30 h = today 12:30 lunch (2 h 49 min away). Filled with ep08 (scheduled 10:23). Today's evening slot = 17:00 (alternates with Sun's 19:00),
+  for the 12:41 run → ep09 power lines. 12:30 → 17:00 = 4.5 h ✓.
+- TIMING/FREQUENCY: UNCHANGED, 2/day = lunch 12:30 + evening alternating 17:00/19:00. Reasons: (1) IG is clearly a lunchtime platform for us (lunch 293–1,219 views
+  vs evening 117–147, now 4 evening samples incl. ep07's 143); (2) YouTube, the monetisation platform, shows no slot penalty: its fastest start ever was ep07 at
+  Sun 19:00 (1,295 views in ~14.5 h), and ep04 (Wed 17:00) is a top result; (3) the 3-day gap Fri–Sun (missed runs) was followed by ep07's best start, so
+  there's no sign that posting daily is what earns views. It's the hook/topic. 2/day keeps more lottery tickets in YouTube's feed, and nothing shows the
+  second post hurting the first. Revisit Thu 24 Dec with ep08–ep12 at 48 h: if evening posts keep matching lunch on YouTube, keep 2/day. If both
+  same-day posts sit under ~300 YT views at 48 h while single-post days don't, test 1/day at 12:30.
+
+### Analytics snapshot 2026-12-21 09:45 UK (YouTube: Windsor 203257 Analytics + Data API, today; IG/TikTok: Buffer, refreshed 20 Dec 23:27 / 18:37)
+| ep | slot | YT views | YT engaged | YT avg viewed | YT likes | YT subs | IG views | IG avg watch | IG likes | TikTok |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 01 plane windows | Tue 19:00 | 31 | 11 | – | 3 | 0 | 117 | 8.5 s (11 %) | 0 | 0 |
+| 02 manhole covers | Tue 12:30 | 3 | 1 | – | 0 | 0 | 1,136 | 21.2 s (32 %) | 18 | 0 |
+| 03 bridge (Tacoma) | Wed 12:30 | 325 | 214 | 54 % (49 s) | 8 | 1 | 293 | 30.6 s (36 %) | 3 | 0 |
+| 04 rail gaps | Wed 17:00 | 1,236 | 778 | 60 % (54 s) | 37 | 1 | 133 | 15.9 s (19 %) | 1 | 0 |
+| 05 cooling towers | Thu 12:30 | 1,288 | 904 | 69.6 % (56 s) | 23 | 2 | 1,219 | 25.2 s (32 %) | 18 | 0 |
+| 06 skyscraper ball | Thu 21:00 | 255 | 165 | 45 % (37 s) | 7 | 0 | 147 | 20.2 s (28 %) | 3 | 0 |
+| 07 coned wheels | Sun 19:00 | 1,295 at ~14.5 h | (lag) | (lag) | 28 | ? | 143 at 4.4 h | 12.9 s (17 %) | 0 | 0 |
+Comments: 0 everywhere. Shares: 1 (YT ep05), 1 (IG ep02). YouTube channel: 5 subscribers, 4,421 lifetime views.
+
+### Monetisation progress (2026-12-21)
+- YouTube YPP: 5 / 1,000 subs; ~4,400 views in 90 days, ~2,070 confirmed engaged (+ ep07, not yet reported) / 10M. Early tier: 5/500 subs, ~4.4k / 3M views,
+  public uploads 7/3 ✓ (8 at 12:30). From 1 Feb 2027 new applicants need 20M / 90 d.
+- TikTok Creator Rewards: followers ? / 10,000, 30-day views 0 / 100,000. Distribution is still blocked at the account level (0 views on all 7 posts), so the owner
+  needs to check the app. All videos > 60 s ✓ (ep08 75.3 s).
+- Instagram: ~3,200 views across 7 reels, 43 likes, 4 saves. No UK Reels payout; audience building only.
+- Scheduled ep08 for Mon 21 Dec 12:30 UK (Buffer asset 6b28fe26beb1e5d17c2070c2; posts YT 6b28fe33d1bdf9ff23b74a4b, TikTok 6b28fe342e8f3e01e015d51d,
+  IG 6b28fe3485f7f806491d9034). Next open slot: Mon 17:00 (12:41 run → ep09 power lines sag).
