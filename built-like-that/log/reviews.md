@@ -469,3 +469,52 @@ Engine improvements: make_voice.py no longer splits phrases on decimals or thous
 lib.js brand on a pill. ep08 scene.js adds reusable kits: makeTyre (carcass + instanced tread blocks, setDepth wear), hatchback with swappable slick/grooved
 tyres, generic open-wheel race car, generic airliner, deterministic world-space Spray (jets back + sideways, lens-safe), Rain, stripeTex (mip-mapped
 grooves and kerbs without moiré), motorway / race-track / runway / tyre-lab sets, wedgeDiagram, footprint diagram.
+
+## Account analysis 2026-12-21 12:45 (before ep09)
+Data: YouTube Windsor 203257 (Analytics cache 3 h + Data API today), Buffer metrics (IG last refreshed 20 Dec 23:27, TikTok all 0). Table in schedule.md.
+1. **YouTube has a hard ceiling at ~1.25k views and we keep hitting it.** ep04 1,233 (5 days), ep05 1,292 (4 days), ep07 1,298 (17.5 h, +3 in the last 3 h).
+   Three different slots and days, the same number: that's the first test audience. Nothing has been pushed to a second wave, not even ep05 with our best
+   retention (69.6 % avg viewed). So retention alone isn't what's missing. The other second-wave signals are near zero: 0 comments ever, 1 share, ~2 subs per
+   1k views. → APPLIED to ep09: (a) a two-sided twist built to be shared/argued about (too tight SNAPS in the cold, too loose sags into trees → blackout);
+   (b) a loop ending: the end card returns to the hook's freezing-night pylon set, so the last frame flows into the first; (c) shorter (69.7 s vs 75–77 s).
+2. **Several real-failure beats beat one.** ep05 (three collapses + date cards) held 69.6 %; ep06 (one dramatic moment, then explanation) 45 %. → APPLIED:
+   ep09 has three separate failure beats: the snap at 0.9 s (sim), the 1998 pylon chain collapse at ~29 s, and the 2003 flash + city blackout at ~43 s.
+3. **Comments: still 0 after 8 episodes.** ep08's action question (20p test) is too new to judge. Kept the action format but made it even easier (count the wires
+   on the nearest pylon → reply with a number). If ep08 and ep09 both stay at 0, switch to a "guess the number" posed in the first 5 s and answered at the end.
+
+## ep09 Why do power lines sag? (2026-12-21, for Mon 17:00)
+Promised by ep08's teaser. Hook score before writing: 8/10. A tight line snapping on a freezing night is simulated (labelled), but the real failures carry the middle:
+the 1998 ice storm and the 2003 blackout. Structure is deliberately unlike ep06–ep08 (interior skyscraper, metro tunnel/lab, rainy motorway): a winter blue-hour
+pylon valley (new palette: navy sky with a pink horizon, snow), a grey ice-storm row, a summer-dusk corridor with a city, and a 2D design diagram. The "Goldilocks"
+two-sided story (fails both ways) is a new episode shape too.
+Quality gate (final file: 0.5 s frames to 5 s, then every 3 s; dense 0.5 s sheets of the whole video, all viewed; 3 rounds of key stills + a 0.1–0.2 s motion
+check of the snap, the snap close-up and the pylon collapse, all before rendering):
+- Fixed before the full render: snow and rain drew as a single vertical column (consecutive rngf seeds give near-identical first values → hash-based randoms);
+  the summer wires were invisible (attach points in world space added to a group already offset by 9 km → converted to group-local); the city didn't go dark
+  (window texture was also the base colour → swap to a dark-window map); the flash glow was drawn at the break even for the later ground-hit sparks; the hook
+  framing was too far (break tiny); frame 0 had no visible danger (now TOO TIGHT + red gauge from frame 0); s1's last shot looked at the gap between the halves;
+  storm fog hid the collapse (fog pushed out, camera brought low and close).
+- Gate round 1 (full render) FAILED on pacing: a near-static 5 s storm wide shot (22–27 s), a slow summer stretch (37–42 s), and the thermometer over a tag at 20 s.
+  Fixed with a tracking move along the iced row, a dolly-in on the tree span, and the thermometer moved down. Re-rendered s2–s4.
+- Thumbnail frame 0: "Why do power lines SAG?" over a low shot of pylons in snow at blue hour, a taut line, TOO TIGHT + gauge in the red. Reads at a glance.
+- Drama by 1.5 s: the line snaps at 0.9 s with sparks and a flash, and the halves are on the snow by ~2 s. Second snap (close, from below) at ~10.5 s.
+- Motion check: halves fall clear of the tower (they hang from the insulator outside the legs, then lie along the line); pylons fold along the line and come to
+  rest at ground level; no wires through anything; the sparks fall to the ground and vanish.
+- Readability: text inside x 60–1000, y 150–1500; captions y≈1440, sources y≈1530.
+- Facts: every on-screen/spoken fact checked against sources.md (≥2 sources each, fetched this run). Kept conservative: "about 1,000 steel pylons" (Wikipedia
+  ~1,000, CBC >1,000, Hydro-Québec 900 in Quebec alone), "millions", "some for weeks", "about 50 million" (SciAm 50 M, CBS >50 M, Wikipedia est. 55 M), "freezing
+  rain · day 1–5" (CBC: five days). Left out: ice thickness numbers, exact sag/tension values. Tags: SIMULATION (snap, tree contact), SCHEMATIC, ICE THICKNESS
+  EXAGGERATED, SCHEMATIC CITY, NOT TO SCALE. Accuracy 10.
+- Monetisation checklist: 69.7 s ✓; distinct from ep06–ep08 ✓; original researched script, sources on screen and in the description ✓; generic pylons/city, no
+  logos, synthesised music + SFX, no stock ✓; flags YT false / IG unset ✓ (TikTok not posted: channel disconnected in Buffer).
+- Audio: music mood tension; new synthesised `hum` (mains buzz) and `zap` (arc) SFX; speech −19.9 dB vs gaps −26.5 dB RMS (6.6 dB, inside the 5–8 target).
+Scores: hook 8, clarity 8, visuals 7, pacing 7, ending 7, accuracy 10 → PASS (2 fix rounds incl. pre-render).
+Would I stop scrolling? Yes, probably. A wire snapping with sparks under "Why do power lines SAG?" is an instant why, and it's a question people already ask.
+Honest weak spots: the rewind shot (3–4.5 s) is slow and the hero line isn't singled out; the sag change in s2 is small on screen (the gauge carries it); the
+storm wreck at the end of s3 is small; the city blackout is fast (one beat); the diagram is a 2D panel for 8 s.
+Defaults changed: (a) target length ~70 s (was 75–77) + loop ending (end card on the hook's set), to test against the YouTube 1.25k ceiling;
+(b) "two-sided failure" structure (fails if too X AND if too Y) as a new episode shape to rotate in.
+Expected: YouTube > 1.3k at 48 h (break the ceiling) with avg viewed ≥ 65 %; at least one comment; IG ~150 (evening).
+Engine improvements: mix_lowpoly.py gains `hum` and `zap`; ep09 scene.js adds reusable kits: instanced lattice pylon (makePylon, split at the waist with
+poseCollapse), live catenary wires (makeRow/updateRow with ice sleeves, group-local), snapped-line halves (halfPts), world-space Sparks with a flash PointLight,
+banded city with a light-off wave, ridges(), 2D gauge/thermometer/snow/rain (hash-based, no columns), pullArrows, glow.

@@ -263,3 +263,7 @@ Comments: still 0 everywhere. YouTube channel: 5 subscribers, 4,421 lifetime vie
 - TikTok Creator Rewards: followers ? / 10,000, 30-day views 0 / 100,000. 0 views on all 8 posts → account-level block; the owner needs to open the TikTok app
   (check account status, that it's a Personal account, and whether posts are under review). All videos > 60 s ✓ (ep09 69.6 s).
 - Instagram: ~3,200 views across 7 reels (Buffer hasn't refreshed IG since 20 Dec 23:27). No UK Reels payout; audience building only.
+- Scheduled ep09 for Mon 21 Dec 17:00 UK (Buffer asset 6b29270a03b7637a7d558dcc; posts YT 6b29271d7c33a659f7833a35, IG 6b29271dfef3598bb3e81366).
+  **TikTok NOT posted: at 13:18 Buffer list_channels showed only YouTube + Instagram; list_posts on the TikTok id 6b208a4bb77058c040c79d8e returned 403 "Actor can not
+  access the specified channels".** The TikTok channel was disconnected/removed from the Buffer org (it had 0 views on all 8 posts anyway). Owner must reconnect it
+  (ideally after checking the TikTok account itself) before TikTok can earn anything. Next open slot: today 21:00 (15:41 run → ep10 concrete).

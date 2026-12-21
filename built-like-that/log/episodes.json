@@ -210,5 +210,22 @@
   "comment_question": "action + binary result (do the 20p test: pass or fail?)",
   "style": "LOW-POLY 3D, first rainy motorway set (wet asphalt, standing water, rain streaks, spray), race track + grooved runway + tyre lab sets; 2D wedge cross-section and footprint flow diagrams; music mood storm",
   "version": 1
+ },
+ {
+  "ep": 9,
+  "slug": "ep09-power-lines-sag",
+  "title": "Why do power lines sag?",
+  "date": "2026-12-21",
+  "slot": "evening 17:00 (Mon)",
+  "length_s": 69.7,
+  "structure": "WINTER BLUE-HOUR hook: line strung TIGHT (gauge in the red, TOO TIGHT) snaps at 0.9 s with sparks + flash, halves whip down onto the snow -> REWIND: thermometer falls, METAL SHRINKS, pull arrows, gauge climbs, snaps again close-up -> SAG = ON PURPOSE: tight->droopy morph, LESS SAG = MORE PULL, cold lifts it a little, still safe -> ICE STORM set: icing close-up + icicles (ICE = WEIGHT), JANUARY 1998 / CANADA, freezing rain day counter, pylons crumple in a chain (~1,000 STEEL PYLONS DOWN, MILLIONS WITHOUT POWER, SOME FOR WEEKS) -> SUMMER DUSK set: MORE SAG?, HEAT STRETCHES, AUGUST 2003 / OHIO, current pulses, line droops into an overgrown tree: FLASH -> city lights go out in a wave (ABOUT 50 MILLION PEOPLE) -> 2D design diagram (coldest iciest night: pull safe; hottest day: clears the trees) -> callback same freezing night, droopy line holds, BUILT LIKE THAT -> end card orbit round a pylon: HOW MANY WIRES? comment the number, NEXT: concrete",
+  "hook": "a tight power line snapping in a freezing night at 0.9 s (simulation), sparks and flash, halves falling to the snow",
+  "buffer_asset": "6b29270a03b7637a7d558dcc",
+  "posts": {
+   "youtube": "6b29271d7c33a659f7833a35",
+   "instagram": "6b29271dfef3598bb3e81366",
+   "tiktok": null
+  },
+  "note": "TikTok channel no longer connected in Buffer at publish time (list_channels shows only YouTube + Instagram); not posted to TikTok."
  }
 ]

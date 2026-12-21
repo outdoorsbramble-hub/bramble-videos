@@ -249,6 +249,16 @@ SFX added: `squeal`, `grind`, `roll`.
   scene.js): makeTyre + setDepth (tread wear), hatchback (slick/grooved), race car, airliner, Spray, Rain, stripeTex, motorway/race/runway/lab sets,
   wedgeDiagram, footprint.
 
+## Updates 2026-12-21 (ep09)
+- Length default ~70 s (was 75–77) + LOOP ending: the end card returns to the hook's set so the last frame flows into the first (test vs the YouTube ~1.25k
+  first-wave ceiling hit by ep04/ep05/ep07). New episode shape to rotate in: "fails both ways" (too tight snaps / too loose sags) with 2–3 real failure beats.
+- Random overlays (snow, rain, sparks): use hash(i, k), never rngf(i + c) — consecutive seeds give near-identical first values (drew a single column of flakes).
+- Objects in a moved group (e.g. a set 9 km away): convert world points to the group's local space before building geometry.
+- Engine: SFX `hum` (mains buzz) and `zap` (arc / flashover). ep09 kits (episodes/ep09-power-lines-sag/lowpoly/scene.js): lattice pylon with collapse, catenary
+  wires with ice + icicles, snapped line, Sparks + flash light, banded city blackout, winter blue-hour / ice-storm / summer-dusk palettes, gauge + thermometer HUD.
+- TikTok: Buffer channel 6b208a4bb77058c040c79d8e was gone from the org on 21 Dec 13:18 (403). Until the owner reconnects it, post YouTube + Instagram only and
+  re-check list_channels every run.
+
 ## Timing and frequency — OWNER DECISION 2026-12-21: 3 A DAY at 12:30 · 17:00 · 21:00 (overrides the 2-a-day plan below)
 Owner: "upload 3 videos a day from now: one at 12:30, the other 2 at other times", then (rejecting 08:30 as too soon): "12:30, 5 o'clock and 9 o'clock".
 The task runs 09:41, 12:41 and 15:41: 09:41 → today 12:30; 12:41 → today 17:00; 15:41 → today 21:00. Frequency is fixed at 3/day by the owner. 17:00 and
