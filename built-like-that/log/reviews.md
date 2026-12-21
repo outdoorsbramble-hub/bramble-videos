@@ -518,3 +518,10 @@ Expected: YouTube > 1.3k at 48 h (break the ceiling) with avg viewed ≥ 65 %; a
 Engine improvements: mix_lowpoly.py gains `hum` and `zap`; ep09 scene.js adds reusable kits: instanced lattice pylon (makePylon, split at the waist with
 poseCollapse), live catenary wires (makeRow/updateRow with ice sleeves, group-local), snapped-line halves (halfPts), world-space Sparks with a flash PointLight,
 banded city with a light-off wave, ridges(), 2D gauge/thermometer/snow/rain (hash-based, no columns), pullArrows, glow.
+
+## Owner direction 2026-12-21 afternoon (after ep09): someone gets affected, from frame 0
+Owner: the videos need more life; he liked the snap and the blackout but wants the failure to affect SOMEONE, shown at the start, possibly a recurring default
+character. Decision: a recurring original low-poly character, NORM, in every episode's hook (failure hits his everyday moment by ~1 s, he reacts), never
+hurt, never placed inside real disasters (those stay schematic), and a callback where the right design protects him. Rules in PLAYBOOK.md ("OWNER DIRECTION
+2026-12-21 afternoon"). Expected: higher swipe-stop and retention (a relatable person in frame 0), more comments (people react to Norm), and a stronger
+"consistent persona" for YouTube's inauthentic-content review. Check against ep04/ep05/ep07 (~1.25k YT ceiling) from ep10 on.

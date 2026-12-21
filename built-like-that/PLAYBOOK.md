@@ -42,6 +42,26 @@ its bridge section was a tangent). Working guide from IG data: most stories fit 
    with rounded corners for the same reason? Tell me in the comments."), big "?" + COMMENT BELOW, then
    "NEXT: <next episode's question>" (must match the next topic in TOPICS.md).
 
+## OWNER DIRECTION 2026-12-21 afternoon (after ep09) — SOMEONE GETS AFFECTED, FROM FRAME 0. Overrides the hook recipes below.
+Owner: "I'm missing a bit of life in these videos… I liked the blackout and the snap, but I need that to affect someone. Start the video with that, so you
+actually see: oh wow, that affected someone. It can be a default character that gets affected every time." From ep10 on:
+- **Recurring character: NORM** (the ordinary guy things happen to; owner can rename him). One original low-poly design reused in every episode so he's
+  recognisable: chunky rounded body, orange beanie, navy jacket, big readable face (eyes, brows, mouth as simple shapes that can change: calm / shock / relief).
+  Build him once as a reusable kit (engine/lowpoly/norm.js: build, pose, walk, idle breathing + blinks, reactions: flinch, jump back, drop what he's holding,
+  look up, shrug, thumbs-up) and import it in each scene.js. Original design only: never resembles a known character or mascot.
+- **The hook is Norm's moment.** Frame 0 shows Norm in an everyday moment right next to the thing (making tea by the window under the power line, walking over
+  the manhole, driving the hatchback). The failure hits HIS world by ~1 s and he reacts (lights die mid-sip, he hops back as the lid drops, the car slides
+  with him gripping the wheel). The title question sits over that shot, so the thumbnail = Norm + the failure.
+- **Affected, never hurt.** Allowed: startle, near miss, inconvenience (dark house, soaked by spray, stuck in a stopped train), comic reaction. Not allowed:
+  Norm (or anyone) injured, killed, falling, trapped in danger, bleeding, crowds panicking (advertiser-friendly + community guidelines + respect).
+- **Real disasters stay real.** Never put Norm inside a real historic event (that would invent a victim). Norm stars in the labelled SIMULATION / "what if"
+  hook and in everyday-consequence beats; real events (Tacoma, Ferrybridge, 1998 ice storm, 2003 blackout) stay schematic, with no people, e.g. Norm watches the
+  archive version on his TV/phone, or the real event is shown as its own date-carded sequence.
+- **Payoff callback with Norm:** same moment, built the right way, nothing happens to him ("that's why it's built like that"), plus a small relief/funny beat.
+- **More life everywhere:** Norm's idle motion, background life in every shot (birds, cars, lit windows, steam from his mug, wind in trees), and at least one
+  small human beat in the middle (Norm reacting to the explanation: squinting at the diagram, measuring the sag with his arms).
+- Accuracy rules are unchanged: SIMULATION tag on anything invented, real facts sourced twice.
+
 ## Monetisation first (owner, 2026-12-15)
 The point of the channel is income. Read MONETISATION.md every run: YouTube Partner Program, TikTok Creator
 Rewards and Instagram rules, plus the per-episode checklist. Creative freedom never overrides it.
@@ -151,7 +171,7 @@ narration so it swells in the gaps. Pick a mood per episode in scene.js: `CONFIG
 - ep06 kits for reuse: tower with stacked bending sections + x-ray section, `camRoom` (camera inside a moving object, rolls with it), interior
   shell fade-out, dusk city (instanced lit buildings, river, hills), HUD helpers (spirit level, energy bars, swing arrow). SFX `rain`, `whoosh`.
 
-## The hook is everything (owner priority)
+## The hook is everything (owner priority) — see the 2026-12-21 NORM direction above: the hook now always shows the failure affecting Norm
 The first 3 seconds must make a viewer think "wait — WHY?". Pick topics and framings with a genuinely dramatic,
 visual hook: something real breaking, collapsing, exploding, sinking or failing (historic disasters shown
 schematically and respectfully), or a striking "what would happen if" that looks dangerous. A dry fact is not
