@@ -574,3 +574,13 @@ reactions flinch/jumpBack/lookUp/shrug/thumbsUp/point/arms/squint, a mug with st
 (brittle concrete snap + grit) and `splash` (slab into water). ep10 scene.js kits: deformable slab + bars (bendTo), snap halves pivoting on supports, Drops
 (splash/chips/soil), stream bank extrusion + animated water + ducks, cottage, lathe planter (whole/broken pieces) with iron-mesh x-ray, materials lab
 (press + pull rig), Pantheon with a cutaway (half-shells + section faces), forceArrows (squeeze/stretch along a projected beam).
+
+## Owner direction 2026-12-21 evening (after ep10): no name, a different person every time, better looking and smoother
+Owner: ep10 is fine to post. For future videos: don't introduce or name the character, use a different person every episode, and make them look better (Norm
+looked generic, with ugly, floaty animation). Decision: "Norm" is retired from ep11 on. New kit engine/lowpoly/person.js: `personSpec(seed, overrides)` generates
+a varied person (skin tone, height/build, 8 hair styles, beard/glasses, jacket/hoodie/coat/sweater/shirt, jeans/trousers/skirt/shorts, scarf). Proportions are
+closer to real (head ~1/7 of height, not ep10's chibi head), limbs are tapered, and there are hands with thumbs. Animation: a real gait (hip swing, knee flex in
+swing, flat foot + toe-off, pelvis bob/yaw, shoulder counter-rotation), `phaseFor(distance)` so feet don't slide, idle weight shift, reactions blended with an
+overshooting ease, hair/ponytail/scarf lag. Checked in a new harness (engine/lowpoly/demo: line-up, face close-up, side-view gait): six seeds give six clearly
+different people, and the gait reads naturally side-on. Still to improve per episode: faces are simple and long hair is chunky. Rules in PLAYBOOK.md (evening
+direction). Each episode logs its person's seed in episodes.json; no repeated look within ~5 episodes.

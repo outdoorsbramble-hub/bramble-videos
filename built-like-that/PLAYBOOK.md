@@ -42,7 +42,21 @@ its bridge section was a tangent). Working guide from IG data: most stories fit 
    with rounded corners for the same reason? Tell me in the comments."), big "?" + COMMENT BELOW, then
    "NEXT: <next episode's question>" (must match the next topic in TOPICS.md).
 
-## OWNER DIRECTION 2026-12-21 afternoon (after ep09) — SOMEONE GETS AFFECTED, FROM FRAME 0. Overrides the hook recipes below.
+## OWNER DIRECTION 2026-12-21 evening (after ep10) — AN UNNAMED, DIFFERENT PERSON EVERY EPISODE. Overrides the "Norm" direction below.
+Owner after ep10: "you don't have to introduce him. Don't say his name. I don't really want him to have a name. And make it like a different person every time …
+and maybe make the person look a bit better. It was such a generic-looking person with such fluid, ugly animation." From ep11 on:
+- **No recurring character, no name.** Never name or introduce the person in the voice, captions or tags ("NORM" tags/lines are gone). Say "someone", "you",
+  or nothing; the picture shows who it happens to.
+- **A different person every episode**, varied on purpose across episodes: age, gender presentation, skin tone, height/build, hair, clothes. Log each episode's
+  person (seed + overrides) in episodes.json and don't repeat a look within ~5 episodes.
+- **Better-looking, smoother**: use `engine/lowpoly/person.js` (`Person` + `personSpec(seed, overrides)`), NOT norm.js (kept only for ep10 re-renders). It has
+  realistic proportions, tapered limbs, varied hair/clothes, a proper gait (use `p.phaseFor(distance)` so feet don't slide), idle weight shift, overshooting
+  reaction blends and hair/scarf lag. Check every new person in the harness before the episode (`node render.js engine/lowpoly/demo/lowpoly stills a:0.3 b:1
+  c:1.2`: line-up, face close-up, side-view gait) and keep improving the kit when something looks stiff or ugly.
+- Everything else from the afternoon direction still holds: the failure hits the person's everyday moment by ~1 s and they react; affected, never hurt; never
+  placed inside real disasters; the callback shows the right design protecting them; background life in every shot.
+
+## OWNER DIRECTION 2026-12-21 afternoon (after ep09) — SOMEONE GETS AFFECTED, FROM FRAME 0. Overrides the hook recipes below. (Name/recurring-character parts SUPERSEDED by the evening direction above.)
 Owner: "I'm missing a bit of life in these videos… I liked the blackout and the snap, but I need that to affect someone. Start the video with that, so you
 actually see: oh wow, that affected someone. It can be a default character that gets affected every time." From ep10 on:
 - **Recurring character: NORM** (the ordinary guy things happen to; owner can rename him). One original low-poly design reused in every episode so he's
@@ -63,7 +77,7 @@ actually see: oh wow, that affected someone. It can be a default character that 
 - Accuracy rules are unchanged: SIMULATION tag on anything invented, real facts sourced twice.
 
 ## Updates 2026-12-21 (ep10, first Norm episode)
-- NORM KIT EXISTS: `import { Norm } from '/engine/lowpoly/norm.js'`; `const n = new Norm(group, { mug: true })`; per frame `n.update(t, { pos, yaw, walk, walkAmt,
+- (SUPERSEDED for new episodes by person.js, see the evening direction) NORM KIT: `import { Norm } from '/engine/lowpoly/norm.js'`; `const n = new Norm(group, { mug: true })`; per frame `n.update(t, { pos, yaw, walk, walkAmt,
   react: { kind, u }, expr, look: [yaw, pitch], drop })`. He is ~2.3 m tall incl. beanie (chunky); feet at pos.y. For a dropped mug in later scenes pass
   `drop: { t0: -5, rest: v3(...) }` so separately rendered scenes agree. Framing that worked in a vertical frame: camera ~6 m away, looking back along the thing
   (slab/road/track) as Norm walks towards camera; target y ≈ 1.75 m so his head sits below the title (y≈650) and his feet above the captions.
