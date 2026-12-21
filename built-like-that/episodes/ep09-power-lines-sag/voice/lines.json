@@ -1,0 +1,12 @@
+{
+ "h": "Why do power lines sag?",
+ "s1": "That line was strung tight. Then the night froze. Metal shrinks in the cold, so the wire pulled harder, and harder, until it snapped!",
+ "s2": "So the sag is on purpose! Less sag means way more pull on the wire. A droopy line has slack to spare. When it shrinks, it just lifts a little.",
+ "s3": {"cap": "But ice adds weight. January 1998: freezing rain coated lines in Canada for days. About 1,000 steel pylons crumpled. Millions lost power, some for weeks.",
+        "say": "But ice adds weight. January nineteen ninety-eight: freezing rain coated lines in Canada for days. About a thousand steel pylons crumpled. Millions lost power, some for weeks."},
+ "s4": {"cap": "So why not let them sag way more? Heat stretches them too. August 2003: on a hot day, power lines in Ohio, heated by huge currents, sagged into trees. The blackout spread to about 50 million people.",
+        "say": "So why not let them sag way more? Heat stretches them too. August two thousand three: on a hot day, power lines in Ohio, heated by huge currents, sagged into trees. The blackout spread to about fifty million people."},
+ "s5": "So engineers pick the sag. Loose enough to survive the coldest, iciest night. Tight enough to clear the trees on the hottest day.",
+ "s6": "Remember that snap? That droop is what stops it. It's built like that for a reason.",
+ "s7": "Find the nearest pylon: how many wires does it carry? Number in the comments! Next: why concrete is full of steel."
+}

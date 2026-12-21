@@ -237,3 +237,29 @@ Watch: per-post YouTube views at 48 h and IG views on 3-post days vs the 2-post 
   Runs stay 09:41 / 12:41 / 15:41 (09:41 → 12:30, 12:41 → 17:00, 15:41 → 21:00 same day). The 17/19 evening alternation ends; 21:00 returns (dropped 20 Dec on
   thin data: one weak IG sample and ep06 on YouTube), now as the owner's choice, so it gets a fair 5+ samples. First 3-post day: today, Mon 21 Dec (ep08 12:30,
   ep09 17:00 from the 12:41 run, the 15:41 run fills 21:00).
+
+## 2026-12-21 12:41 run — ep09 power lines sag → Mon 21 Dec 17:00 (evening slot)
+- Slot check (Buffer list_posts 12:45 UK): nothing scheduled, sending or errored on the three channels; ep08 went out 12:30-12:32 as planned. Earliest open
+  slot ≥2 h away and <30 h = today's evening slot, 17:00 (alternates with Sun's 19:00; 4 h 15 min away; 12:30 → 17:00 = 4.5 h ✓; before 23:00 ✓).
+- TIMING/FREQUENCY: now the OWNER's 3/day plan (12:30 · 17:00 · 21:00, logged above while this run was rendering); 17:00 is the slot this run fills either way.
+  New evidence this run: ep07 (Sun 19:00) is stuck at 1,298 YouTube views,
+  the same ceiling as ep04 (Wed 17:00, 1,233) and ep05 (Thu 12:30, 1,292). Three slots, three days, the same ~1.25k cap → the slot isn't what limits YouTube;
+  it's the first-test-audience ceiling (see reviews.md lesson 1). IG still prefers lunch. Thu 24 Dec check: per-post YouTube views at 48 h on 3-post days vs the earlier 2-post days, and 21:00 vs 17:00.
+
+### Analytics snapshot 2026-12-21 12:45 UK (YouTube: Windsor 203257 Analytics (cache 3 h) + Data API, today; IG/TikTok: Buffer, last refreshed 20 Dec 23:27)
+| ep | slot | YT views | YT engaged | YT avg viewed | YT likes | YT subs | IG views | TikTok |
+|---|---|---|---|---|---|---|---|---|
+| 03 bridge | Wed 12:30 | 324 | 214 | 54 % | 8 | 1 | 293 | 0 |
+| 04 rail gaps | Wed 17:00 | 1,233 | 778 | 60 % | 37 | 1 | 133 | 0 |
+| 05 cooling towers | Thu 12:30 | 1,292 | 904 | 69.6 % | 24 | 2 | 1,219 | 0 |
+| 06 skyscraper ball | Thu 21:00 | 261 | 165 | 45 % | 7 | 0 | 147 | 0 |
+| 07 coned wheels | Sun 19:00 | 1,298 at ~17.5 h (+3 in 3 h: stalled) | (lag) | (lag) | 28 | ? | 143 | 0 |
+| 08 tyre grooves | Mon 12:30 | 22 at 15 min | – | – | 0 | – | (not yet) | 0 |
+Comments: still 0 everywhere. YouTube channel: 5 subscribers, 4,421 lifetime views (Data API).
+
+### Monetisation progress (2026-12-21 12:45)
+- YouTube YPP: 5 / 1,000 subs; ~4,450 views in 90 days, ~2,070 confirmed engaged + ep07 (not yet reported) / 10M. Early tier: 5/500 subs, ~4.5k / 3M views,
+  public uploads 8/3 ✓. From 1 Feb 2027 new applicants need 20M / 90 d.
+- TikTok Creator Rewards: followers ? / 10,000, 30-day views 0 / 100,000. 0 views on all 8 posts → account-level block; the owner needs to open the TikTok app
+  (check account status, that it's a Personal account, and whether posts are under review). All videos > 60 s ✓ (ep09 69.6 s).
+- Instagram: ~3,200 views across 7 reels (Buffer hasn't refreshed IG since 20 Dec 23:27). No UK Reels payout; audience building only.

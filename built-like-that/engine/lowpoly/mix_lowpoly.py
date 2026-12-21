@@ -5,6 +5,7 @@ voice/v_<key>.wav. Before ep04 every episode copied a mix.py that imported timin
 SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh (all synthesised, no samples, no copyright).
 (ep05) wind = 2.6 s gust swell of band-limited noise; rumble = 3.5 s low collapse roar with crackle.
 (ep06) rain = 6 s bed of hiss with random drop ticks on glass; whoosh = 0.9 s rising swish for fast camera moves.
+(ep09) hum = 4 s overhead-line mains buzz with corona crackle; zap = 1.6 s electric arc / flashover (crack, stuttering buzz, crackle).
 Music: engine/lowpoly/music.py (mood from CONFIG.music, default tension), ducked under the voice; whoosh on every cut."""
 import json, numpy as np, soundfile as sf
 SR = 48000
@@ -107,6 +108,17 @@ def synth(kind):
         roar = noise(L, 60) * 3 + 0.25 * (noise(L, 4) - noise(L, 20))
         drone = 0.3 * np.sin(2 * np.pi * (78 + 3 * np.sin(2 * np.pi * 0.4 * x)) * x)
         return (roar + drone) * np.minimum(1, x / 0.3) * np.minimum(1, (4.0 - x) / 0.8)
+    if kind == "hum":   # (ep09) overhead-line hum: 100 Hz mains buzz + harmonics with a slow corona crackle, 4 s bed
+        L = int(4.0 * SR); x = np.arange(L) / SR
+        buzz = sum(a * np.sin(2 * np.pi * f * x) for f, a in ((100, 1.0), (200, 0.5), (300, 0.3), (500, 0.15)))
+        crk = np.convolve((rng.random(L) > 0.9985) * rng.standard_normal(L), np.exp(-np.arange(90) / 12), "same")
+        return (0.5 * buzz + 1.2 * crk) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.6 * x)) * np.minimum(1, x / 0.4) * np.minimum(1, (4.0 - x) / 0.8)
+    if kind == "zap":   # (ep09) electric arc / flashover: sharp crack, buzzing arc that stutters, then crackle tail, 1.6 s
+        L = int(1.6 * SR); x = np.arange(L) / SR
+        crack = noise(L, 2) * np.exp(-x * 30) * 3
+        arc = np.sign(np.sin(2 * np.pi * 100 * x)) * (0.5 + 0.5 * (rng.random(L) > 0.4)) * np.exp(-x * 2.5) * (x < 0.9)
+        tail = noise(L, 3) * (rng.random(L) > 0.99) * 2 * np.exp(-x * 2)
+        return crack + 0.6 * np.convolve(arc, np.ones(6) / 6, "same") + tail
     raise ValueError(kind)
 
 def add(at, sig, g):

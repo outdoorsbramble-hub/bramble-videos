@@ -1,0 +1,208 @@
+{
+ "h": [
+  [
+   0.0,
+   1.471,
+   "Why do power lines sag?"
+  ]
+ ],
+ "s1": [
+  [
+   0.0,
+   1.245,
+   "That line was strung tight."
+  ],
+  [
+   1.545,
+   2.693,
+   "Then the night froze."
+  ],
+  [
+   2.993,
+   4.32,
+   "Metal shrinks in the cold,"
+  ],
+  [
+   4.48,
+   5.872,
+   "so the wire pulled harder,"
+  ],
+  [
+   6.032,
+   6.754,
+   "and harder,"
+  ],
+  [
+   6.914,
+   7.918,
+   "until it snapped!"
+  ]
+ ],
+ "s2": [
+  [
+   0.0,
+   1.537,
+   "So the sag is on purpose!"
+  ],
+  [
+   1.837,
+   4.033,
+   "Less sag means way more pull on the wire."
+  ],
+  [
+   4.333,
+   6.07,
+   "A droopy line has slack to spare."
+  ],
+  [
+   6.37,
+   7.245,
+   "When it shrinks,"
+  ],
+  [
+   7.405,
+   8.535,
+   "it just lifts a little."
+  ]
+ ],
+ "s3": [
+  [
+   0.0,
+   1.135,
+   "But ice adds weight."
+  ],
+  [
+   1.435,
+   3.251,
+   "January 1998:"
+  ],
+  [
+   3.471,
+   6.397,
+   "freezing rain coated lines in Canada for days."
+  ],
+  [
+   6.697,
+   9.016,
+   "About 1,000 steel pylons crumpled."
+  ],
+  [
+   9.316,
+   10.563,
+   "Millions lost power,"
+  ],
+  [
+   10.723,
+   11.699,
+   "some for weeks."
+  ]
+ ],
+ "s4": [
+  [
+   0.0,
+   1.79,
+   "So why not let them sag way more?"
+  ],
+  [
+   2.09,
+   3.365,
+   "Heat stretches them too."
+  ],
+  [
+   3.665,
+   4.993,
+   "August 2003:"
+  ],
+  [
+   5.213,
+   6.088,
+   "on a hot day,"
+  ],
+  [
+   6.248,
+   7.568,
+   "power lines in Ohio,"
+  ],
+  [
+   7.728,
+   9.18,
+   "heated by huge currents,"
+  ],
+  [
+   9.34,
+   10.51,
+   "sagged into trees."
+  ],
+  [
+   10.81,
+   13.361,
+   "The blackout spread to about 50 million people."
+  ]
+ ],
+ "s5": [
+  [
+   0.0,
+   1.596,
+   "So engineers pick the sag."
+  ],
+  [
+   1.896,
+   3.803,
+   "Loose enough to survive the coldest,"
+  ],
+  [
+   3.963,
+   4.815,
+   "iciest night."
+  ],
+  [
+   5.115,
+   7.625,
+   "Tight enough to clear the trees on the hottest day."
+  ]
+ ],
+ "s6": [
+  [
+   0.0,
+   1.098,
+   "Remember that snap?"
+  ],
+  [
+   1.398,
+   2.882,
+   "That droop is what stops it."
+  ],
+  [
+   3.182,
+   4.827,
+   "It's built like that for a reason."
+  ]
+ ],
+ "s7": [
+  [
+   0.0,
+   1.301,
+   "Find the nearest pylon:"
+  ],
+  [
+   1.521,
+   3.047,
+   "how many wires does it carry?"
+  ],
+  [
+   3.347,
+   4.541,
+   "Number in the comments!"
+  ],
+  [
+   4.841,
+   5.44,
+   "Next:"
+  ],
+  [
+   5.66,
+   7.392,
+   "why concrete is full of steel."
+  ]
+ ]
+}
