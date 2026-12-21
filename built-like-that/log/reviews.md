@@ -409,3 +409,20 @@ Engine improvements: mix_lowpoly.py gains `squeal` (stick-slip flange squeal), `
 wheel beats). ep07 scene.js adds reusable kits: curved tunnel (instanced horseshoe ring panels, lamps, trays, walkway, per-piece rail-head heat
 tint), generic metro train that follows a curve, lathe wheelsets with live taper morph + `wheelsetPose` (drift, roll, spin), deterministic
 world-space `Sparks`, grid-floor studio with straight + curved test track, `trace()` path overlay, `wheelPair()` cut-through, noise `meter()`.
+
+## Account analysis 2026-12-21 09:45 (before ep08) — table in schedule.md
+New since the last read: ep07 (coned wheels, Sun 19:00) reached **1,295 YouTube views in ~14.5 h**, the fastest start so far (ep04/ep05 needed ~3 days for ~1.2k).
+Its Instagram is the weakest low-poly reel (143 views and 12.9 s average watch, 17 %, at 4.4 h). Comments are still 0 on every post and every platform, and TikTok is still 0 on all 7 posts.
+YouTube average viewed is ep05 69.6 % (best, 78 s), ep04 60 %, ep03 54 % and ep06 45 %; per-video subscribers are ep05 2, ep03/ep04 1 each. The channel has 5 subscribers.
+Lessons:
+1. **A surprising claim in the title plus continuous danger on screen works on YouTube even without a collapse.** ep07 ("train wheels are CONES?",
+   sparks from frame 0) started faster than the two collapse episodes. The common factor of the YouTube winners (ep04, ep05, ep07) is a hook where something
+   is visibly going wrong from frame 0, under a question with a counter-intuitive subject. ep06 (motion, no danger) is the outlier at 45 %.
+   → APPLIED: ep08 opens on the danger every driver fears: a car hitting standing water at motorway speed in rain, spray from frame 0, wheels turned
+   but the car going straight on. It's relatable (not a historic disaster), real physics and shown as a SIMULATION.
+2. **Instagram is a lunchtime platform for us; YouTube doesn't care.** IG lunch posts get 293–1,219 views and evening posts 117–147 (ep07 at 19:00 is
+   the 4th evening flop and has the lowest IG watch %). YouTube's best start (ep07) was a Sunday 19:00. → APPLIED: ep08 takes the 12:30 lunch slot (Mon).
+   Keep the evening slot for YouTube, where it performs, and don't drop to 1/day.
+3. **0 comments after 7 episodes, whatever the question style** (yes/no, pick-one, opinion, local experience). Theory: a question costs effort, but an
+   ACTION with a binary result the viewer produces themselves is worth reporting. → APPLIED: ep08 ends with "do the 20p test: pass or fail?" (useful, takes
+   10 seconds at the car, one-word answer). If it is still 0, try a "guess the number" posed in the first 5 s and answered at the end.

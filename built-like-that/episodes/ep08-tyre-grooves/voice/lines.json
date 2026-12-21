@@ -1,0 +1,15 @@
+{
+ "h": "Why do tyres have grooves?",
+ "s1": "Watch! Standing water, motorway speed. The front wheels turn. The car goes straight on!",
+ "s2": "That's aquaplaning. The tyres aren't touching the road any more. They're surfing on water!",
+ "s3": "Here's why. A smooth tyre can't push the water away fast enough. It piles into a wedge, and lifts the tyre off the road.",
+ "s4": "Grooves are escape routes! Long grooves carry water out the back. Side cuts fling it sideways. Tens of litres, every second!",
+ "s6": "But wait: race cars use slicks, with no grooves at all! In the dry, more rubber means more grip. When it rains? On go grooved wets.",
+ "s7": {"cap": "It's not just tyres. In the 1960s, NASA cut thin grooves into runways. On grooved highway danger spots, wet-weather crashes fell by about 85%.",
+        "say": "It's not just tyres. In the nineteen sixties, NASA cut thin grooves into runways. On grooved highway danger spots, wet weather crashes fell by about eighty-five percent."},
+ "s8": {"cap": "But grooves wear out: about 8 mm when new, 1.6 mm at the UK legal limit, and far less water cleared.",
+        "say": "But grooves wear out: about eight millimetres when new, one point six at the UK legal limit, and far less water cleared."},
+ "s9": "Remember that slide? In the wet, grooves keep you on the road. It's built like that for a reason.",
+ "s10": {"cap": "Do the 20p test: can you see the coin's outer band? Pass or fail? Tell me below! Next: why power lines sag.",
+         "say": "Do the twenty p test: can you see the coin's outer band? Pass or fail? Tell me below! Next: why power lines sag."}
+}

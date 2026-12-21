@@ -227,7 +227,8 @@ export class Engine {
       }
     });
   }
-  brand() { this.text('BUILT LIKE THAT', 72, 112, 30, '#ffffff', 0.85, 'left', 'JetBrains Mono', 6); }
+  // (ep08) brand on a dark pill: plain outlined text looked garbled over light skies and studio backgrounds
+  brand() { this.tag('BUILT LIKE THAT', 186, 112, 26, '#ffffff', 0.9, 'rgba(10,18,28,0.55)'); }
 
   // ---------- frame ----------
   frame(key, t, SCENES, SRC) {

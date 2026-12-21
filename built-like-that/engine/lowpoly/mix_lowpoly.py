@@ -97,6 +97,16 @@ def synth(kind):
         while bt < 4.0: beats[int(bt * SR):int(bt * SR) + 1] = 1; bt += 0.55 if int(bt / 0.55) % 2 else 0.18
         thump = np.convolve(beats, np.sin(2 * np.pi * 95 * np.arange(int(0.08 * SR)) / SR) * np.exp(-np.arange(int(0.08 * SR)) / SR * 40), "same")
         return (rum + 0.8 * thump) * np.minimum(1, x / 0.3) * np.minimum(1, (4.0 - x) / 0.8)
+    if kind == "spray":   # (ep08) tyres through standing water: wet hiss with a swelling sheet of spray + droplet patter, 2.5 s
+        L = int(2.5 * SR); x = np.arange(L) / SR
+        sheet = (noise(L, 2) - noise(L, 10)) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.8 * x) ** 2)
+        pat = np.convolve((rng.random(L) > 0.996) * rng.standard_normal(L), np.exp(-np.arange(160) / 18), "same")
+        return (sheet + 1.6 * pat) * np.minimum(1, x / 0.08) * np.minimum(1, (2.5 - x) / 0.7)
+    if kind == "road":   # (ep08) car on a wet road: low tyre roar + engine drone, 4 s bed
+        L = int(4.0 * SR); x = np.arange(L) / SR
+        roar = noise(L, 60) * 3 + 0.25 * (noise(L, 4) - noise(L, 20))
+        drone = 0.3 * np.sin(2 * np.pi * (78 + 3 * np.sin(2 * np.pi * 0.4 * x)) * x)
+        return (roar + drone) * np.minimum(1, x / 0.3) * np.minimum(1, (4.0 - x) / 0.8)
     raise ValueError(kind)
 
 def add(at, sig, g):

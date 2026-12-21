@@ -17,7 +17,8 @@ for f in ('kokoro-v1.0.onnx', 'voices-v1.0.bin'):
 from kokoro_onnx import Kokoro
 
 def split(s):
-    return [p.strip() for p in re.findall(r'[^,.?!:;]+[,.?!:;]*', s) if p.strip(' ,.?!:;')]
+    # (ep08) a dot or comma between two digits (1.6, 10,000) is part of the number, not a phrase break
+    return [p.strip() for p in re.findall(r'(?:\d[.,]\d|[^,.?!:;])+[,.?!:;]*', s) if p.strip(' ,.?!:;')]
 
 GAP = {',': 0.16, ':': 0.22, ';': 0.22, '.': 0.30, '?': 0.30, '!': 0.30}
 

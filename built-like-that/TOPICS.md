@@ -10,11 +10,11 @@ joints/sun-kinked rails, Ferrybridge towers, then the rest. Add new high-drama i
 - [x] ep05 Why are cooling towers this shape? (Ferrybridge 1965: 3 of 8 blown down; curve lets a 5-inch shell stand) — scheduled 2026-12-17 12:30
 - [x] ep06 Why is there a giant ball inside this skyscraper? (Taipei 101 damper, Typhoon Soudelor 2015: swung 1 m; swings opposite the tower, up to 40% less movement) — scheduled 2026-12-17 21:00
 - [x] ep07 Why are train wheels cones? (solid axle, outer rail longer, 1 in 20 cone steers + self-centres; BART cylindrical wheels squeal -> tapered 2016; hunting) — scheduled 2026-12-20 19:00
-- [ ] ep08 Why do tyres have grooves? (aquaplaning) — PROMISED by ep07 teaser "NEXT: why tyres have grooves"
-- [ ] ep09 Why are pencils hexagonal? (round ones roll off the desk)
+- [x] ep08 Why do tyres have grooves? (aquaplaning simulation, water wedge, grooves = escape routes, slicks vs wets, NASA runway grooving ~85% fewer wet crashes, 8 mm -> 1.6 mm, 20p test) — scheduled 2026-12-21 12:30
+- [ ] ep09 Why do power lines sag? (tight lines snap as they shrink in the cold; ice load) — PROMISED by ep08 teaser "NEXT: why power lines sag" (moved up 2026-12-21: famous curiosity + real failure hook beats pencils)
 - [ ] ep10 Why is concrete full of steel bars? (concrete cracks under tension)
 - [ ] ep11 Why do railway tracks sit on stones? (ballast: drainage and spreading load)
-- [ ] ep12 Why do power lines sag? (tight lines snap as they shrink in the cold)
+- [ ] ep12 Why are pencils hexagonal? (round ones roll off the desk) — weakest hook on the list; only if a dramatic angle turns up
 
 Topic rule (2026-12-17, from IG data): prefer questions people already ask (famous curiosities, like manhole covers = only breakout so far) over questions
 that need setting up. Candidates to add: why are there holes in aeroplane windows, why are stop signs octagons, why do bridges have expansion teeth (done-ish), why
