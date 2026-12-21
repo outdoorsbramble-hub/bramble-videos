@@ -231,7 +231,7 @@ a respelled copy).
    captions, sound) and make at least one concrete engine/template improvement when practical. Commit and push.
 9. Send the owner a short summary (SendUserMessage): title, link, go-live time, honest review, analytics takeaway.
 
-## Timing update 2026-12-20 (data): evening slot now alternates 17:00 / 19:00 only — 21:00 dropped (IG evening posts 117–147 views vs lunch
+## Timing update 2026-12-20 (data, superseded 2026-12-21 by the owner's 12:30/17:00/21:00): evening slot alternated 17:00 / 19:00 only — 21:00 dropped (IG evening posts 117–147 views vs lunch
 293–1,219; the one 21:00 sample was the weakest low-poly episode on YouTube; 21:00 leaves no room before the 23:00 cut-off). Keep 2/day; if
 output has to fall to 1/day, keep the 12:30 lunch slot. Comment question default from ep07: test a local-experience question (0 comments so far
 on yes/no, pick-one and opinion questions).
@@ -249,11 +249,11 @@ SFX added: `squeal`, `grind`, `roll`.
   scene.js): makeTyre + setDepth (tread wear), hatchback (slick/grooved), race car, airliner, Spray, Rain, stripeTex, motorway/race/runway/lab sets,
   wedgeDiagram, footprint.
 
-## Timing and frequency — OWNER DECISION 2026-12-21: 3 A DAY (overrides the 2-a-day plan below)
-Owner: "upload 3 videos a day from now: one at 12:30, and the other 2 at other times." Slots (Europe/London), each ≥4 h apart, none 23:00–08:00:
-**08:30 (morning, new test slot) · 12:30 (fixed) · evening alternating 17:00 / 19:00.** The task now runs 09:41, 12:41 and 15:41:
-09:41 → today 12:30; 12:41 → today's evening slot; 15:41 → tomorrow 08:30. Frequency is fixed at 3/day by the owner; the 08:30 and evening slots may be
-moved with data (e.g. if 08:30 underperforms on YouTube after ~5 samples, try 15:30 or 21:00). Report honestly if 3/day hurts per-post views or quality.
+## Timing and frequency — OWNER DECISION 2026-12-21: 3 A DAY at 12:30 · 17:00 · 21:00 (overrides the 2-a-day plan below)
+Owner: "upload 3 videos a day from now: one at 12:30, the other 2 at other times", then (rejecting 08:30 as too soon): "12:30, 5 o'clock and 9 o'clock".
+The task runs 09:41, 12:41 and 15:41: 09:41 → today 12:30; 12:41 → today 17:00; 15:41 → today 21:00. Frequency is fixed at 3/day by the owner. 17:00 and
+21:00 may be nudged by up to an hour with data (keep ≥4 h apart, before 23:00); 21:00 replaces the 17/19 alternation and brings back the slot dropped
+on 20 Dec, so watch its numbers (IG evening posts have been weak; YouTube doesn't seem to mind). Report honestly if 3/day hurts per-post views or quality.
 Owner also wants every finished episode's mp4 sent in the chat (SendUserFile) with the summary.
 
 ## Timing and frequency (owner decision 2026-12-15: 2 a day, lunchtime + evening) — superseded on frequency by the section above

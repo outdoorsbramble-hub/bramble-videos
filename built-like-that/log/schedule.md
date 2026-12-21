@@ -233,3 +233,7 @@ Owner (live): "make a bit more out of my Buffer account… 3 videos a day from n
 17:00/19:00 (alternating), all ≥4 h apart and inside 08:00–23:00. 08:30 is a new morning test slot (UK commute/breakfast); evening keeps the 17/19 test.
 Scheduled task changed to run 09:41, 12:41 and 15:41 (15:41 fills the next morning's 08:30). First 08:30 post: Tue 22 Dec (from today's 15:41 run).
 Watch: per-post YouTube views at 48 h and IG views on 3-post days vs the 2-post days so far; YouTube can split impressions across same-day uploads.
+- 12:50 correction from the owner: "That's too soon. Like maybe say 12:30, 5 o'clock and 9 o'clock." → slots are now **12:30 · 17:00 · 21:00** (no 08:30).
+  Runs stay 09:41 / 12:41 / 15:41 (09:41 → 12:30, 12:41 → 17:00, 15:41 → 21:00 same day). The 17/19 evening alternation ends; 21:00 returns (dropped 20 Dec on
+  thin data: one weak IG sample and ep06 on YouTube), now as the owner's choice, so it gets a fair 5+ samples. First 3-post day: today, Mon 21 Dec (ep08 12:30,
+  ep09 17:00 from the 12:41 run, the 15:41 run fills 21:00).
