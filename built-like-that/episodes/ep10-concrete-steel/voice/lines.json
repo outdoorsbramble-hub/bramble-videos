@@ -1,0 +1,12 @@
+{
+ "h": "Why is concrete full of steel?",
+ "s1": "Norm's bridge had none. Concrete is incredibly strong when you squeeze it. But pull it, and it's about ten times weaker!",
+ "s2": "A slab that bends gets pulled. The top is squeezed, but the bottom is stretched, so the crack starts underneath, where you can't see it. Then it all goes at once.",
+ "s3": "So builders hide steel right where the pull is. Concrete takes the squeeze, steel takes the stretch. And the clever bit? Heat makes both grow by almost exactly the same amount, so they stay locked together.",
+ "s4": {"cap": "Who worked it out? A gardener! In 1867, Joseph Monier patented concrete planters with iron mesh inside, because plain concrete pots kept breaking.",
+        "say": "Who worked it out? A gardener! In eighteen sixty-seven, Joseph Monier patented concrete planters with iron mesh inside, because plain concrete pots kept breaking."},
+ "s5": {"cap": "But wait: Rome's Pantheon has no steel at all, and it's stood for 1,900 years. A dome is squeezed almost everywhere, so concrete alone can do it.",
+        "say": "But wait: Rome's Pantheon has no steel at all, and it's stood for nineteen hundred years. A dome is squeezed almost everywhere, so concrete alone can do it."},
+ "s6": "Remember Norm's bridge? Now there's steel inside, and it holds. It's built like that for a reason.",
+ "s7": "Knock on the nearest wall: concrete, brick, or wood? One word in the comments! Next: why railway tracks sit on stones."
+}

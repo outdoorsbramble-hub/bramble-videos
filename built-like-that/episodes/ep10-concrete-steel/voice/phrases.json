@@ -1,0 +1,208 @@
+{
+ "h": [
+  [
+   0.0,
+   1.666,
+   "Why is concrete full of steel?"
+  ]
+ ],
+ "s1": [
+  [
+   0.0,
+   1.241,
+   "Norm's bridge had none."
+  ],
+  [
+   1.541,
+   4.128,
+   "Concrete is incredibly strong when you squeeze it."
+  ],
+  [
+   4.428,
+   5.097,
+   "But pull it,"
+  ],
+  [
+   5.257,
+   6.853,
+   "and it's about ten times weaker!"
+  ]
+ ],
+ "s2": [
+  [
+   0.0,
+   1.697,
+   "A slab that bends gets pulled."
+  ],
+  [
+   1.997,
+   3.201,
+   "The top is squeezed,"
+  ],
+  [
+   3.361,
+   4.735,
+   "but the bottom is stretched,"
+  ],
+  [
+   4.895,
+   6.373,
+   "so the crack starts underneath,"
+  ],
+  [
+   6.533,
+   7.508,
+   "where you can't see it."
+  ],
+  [
+   7.808,
+   9.309,
+   "Then it all goes at once."
+  ]
+ ],
+ "s3": [
+  [
+   0.0,
+   2.68,
+   "So builders hide steel right where the pull is."
+  ],
+  [
+   2.98,
+   4.4,
+   "Concrete takes the squeeze,"
+  ],
+  [
+   4.56,
+   5.825,
+   "steel takes the stretch."
+  ],
+  [
+   6.125,
+   7.159,
+   "And the clever bit?"
+  ],
+  [
+   7.459,
+   10.711,
+   "Heat makes both grow by almost exactly the same amount,"
+  ],
+  [
+   10.871,
+   12.29,
+   "so they stay locked together."
+  ]
+ ],
+ "s4": [
+  [
+   0.0,
+   0.994,
+   "Who worked it out?"
+  ],
+  [
+   1.294,
+   2.056,
+   "A gardener!"
+  ],
+  [
+   2.356,
+   3.768,
+   "In 1867,"
+  ],
+  [
+   3.928,
+   7.68,
+   "Joseph Monier patented concrete planters with iron mesh inside,"
+  ],
+  [
+   7.84,
+   10.171,
+   "because plain concrete pots kept breaking."
+  ]
+ ],
+ "s5": [
+  [
+   0.0,
+   0.733,
+   "But wait:"
+  ],
+  [
+   0.953,
+   2.989,
+   "Rome's Pantheon has no steel at all,"
+  ],
+  [
+   3.149,
+   5.264,
+   "and it's stood for 1,900 years."
+  ],
+  [
+   5.564,
+   7.675,
+   "A dome is squeezed almost everywhere,"
+  ],
+  [
+   7.835,
+   9.526,
+   "so concrete alone can do it."
+  ]
+ ],
+ "s6": [
+  [
+   0.0,
+   1.351,
+   "Remember Norm's bridge?"
+  ],
+  [
+   1.651,
+   3.024,
+   "Now there's steel inside,"
+  ],
+  [
+   3.184,
+   4.011,
+   "and it holds."
+  ],
+  [
+   4.311,
+   5.956,
+   "It's built like that for a reason."
+  ]
+ ],
+ "s7": [
+  [
+   0.0,
+   1.269,
+   "Knock on the nearest wall:"
+  ],
+  [
+   1.489,
+   2.204,
+   "concrete,"
+  ],
+  [
+   2.364,
+   2.828,
+   "brick,"
+  ],
+  [
+   2.988,
+   3.648,
+   "or wood?"
+  ],
+  [
+   3.948,
+   5.321,
+   "One word in the comments!"
+  ],
+  [
+   5.621,
+   6.22,
+   "Next:"
+  ],
+  [
+   6.441,
+   8.353,
+   "why railway tracks sit on stones."
+  ]
+ ]
+}

@@ -6,6 +6,7 @@ SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, 
 (ep05) wind = 2.6 s gust swell of band-limited noise; rumble = 3.5 s low collapse roar with crackle.
 (ep06) rain = 6 s bed of hiss with random drop ticks on glass; whoosh = 0.9 s rising swish for fast camera moves.
 (ep09) hum = 4 s overhead-line mains buzz with corona crackle; zap = 1.6 s electric arc / flashover (crack, stuttering buzz, crackle).
+(ep10) crack = 1.2 s brittle concrete snap + grit; splash = 2.2 s slab plunging into water (thump, white water, droplets).
 Music: engine/lowpoly/music.py (mood from CONFIG.music, default tension), ducked under the voice; whoosh on every cut."""
 import json, numpy as np, soundfile as sf
 SR = 48000
@@ -119,6 +120,19 @@ def synth(kind):
         arc = np.sign(np.sin(2 * np.pi * 100 * x)) * (0.5 + 0.5 * (rng.random(L) > 0.4)) * np.exp(-x * 2.5) * (x < 0.9)
         tail = noise(L, 3) * (rng.random(L) > 0.99) * 2 * np.exp(-x * 2)
         return crack + 0.6 * np.convolve(arc, np.ones(6) / 6, "same") + tail
+    if kind == "crack":   # (ep10) concrete snapping: a dry brittle crack (very short broadband burst), a second split, then grit trickling, 1.2 s
+        L = int(1.2 * SR); x = np.arange(L) / SR
+        c1 = (noise(L, 1) - noise(L, 6)) * np.exp(-x * 60) * 3
+        c2 = np.roll((noise(L, 1) - noise(L, 8)) * np.exp(-x * 45) * 1.8, int(0.07 * SR))
+        low = np.sin(2 * np.pi * (140 - 60 * x) * x) * np.exp(-x * 14) * 0.8
+        grit = np.convolve((rng.random(L) > 0.993) * rng.standard_normal(L), np.exp(-np.arange(40) / 6), "same") * np.exp(-x * 3) * 1.5
+        return c1 + c2 + low + grit
+    if kind == "splash":   # (ep10) a slab dropping into a stream: low plunge thump, a burst of white water, falling droplets, 2.2 s
+        L = int(2.2 * SR); x = np.arange(L) / SR
+        plunge = np.sin(2 * np.pi * (75 - 25 * x) * x) * np.exp(-x * 7)
+        burst = (noise(L, 2) - noise(L, 14)) * np.exp(-x * 5) * 1.6
+        drops = np.convolve((rng.random(L) > 0.995) * rng.standard_normal(L), np.exp(-np.arange(120) / 14) * np.sin(np.arange(120) * 0.35), "same") * np.exp(-x * 1.4) * 2.2
+        return (plunge + burst + drops) * np.minimum(1, x / 0.01)
     raise ValueError(kind)
 
 def add(at, sig, g):
