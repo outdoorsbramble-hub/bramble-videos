@@ -10,7 +10,14 @@ improvements to make. At least one engine improvement per run when practical.
 5. Hand poses: mitt that opens/closes around a prop; reach() is IK-lite (elbow bends, no wrist).
 6. Breath puffs look like a white smear on the beard in close-ups: use a few small fading particles drifting forward.
 7. Moss patches are still chunky "leaves" up close: a fuzzier moss (many tiny flat quads or a noise texture) would read better.
-8. Staging helper flags framing; add a "facing" check (Bramble's back to camera in ep05's Biscuit lap went unflagged).
+8. Big physical events read small in wide portrait shots (ep06's snow dump lands low in frame, half under the caption band): add a quick insert/close-up camera for impacts.
+9. Bramble's crouch hides his legs/feet in a dark lump at the bottom; a kneel pose (one knee down) would read better side-on.
+Done: **ep06**: staging check now also warns when Bramble faces away from the camera (> ~110°, backlog #8; no false alarms
+on 19 ep06 stills, not yet seen firing); `fireFx(..., at)` takes any position (fire on a drift, on a raft) and `fire.rocks` can be
+hidden; fire-on-snow kit: `drift` with a melt pit (`driftState(k)` lowers the snow plug, shows a meltwater `puddle`), `vaporFx`
+steam, `snowFire()`, snowy pine `spine` with a loaded `bough` (`boughSnow`), falling `clump` + `heap` + `powderFx` burst,
+`carry()` armful of firewood, wet-log `raft` + `raftState()` (logs drop in one by one), `crossSection()` melt diagram,
+`headChip()` that keeps any chip fully on screen whatever its width.
 Done: **Staging check (ep05)**: `window.staging()` projects Bramble's and Biscuit's visible meshes to screen boxes and
 `render.mjs stills` prints warnings (Biscuit covering Bramble, anyone off screen or filling > 80 % of the frame). It caught
 the too-close hook camera and the off-screen Bramble on the first pass. **Moss + compass kit (ep05)**: `mossKit` (moss on
@@ -137,3 +144,34 @@ less "winter survival" than the channel so far, and there's no danger/drama, onl
   ep04 too fresh. ep03 curve: holds ≥ 1.0 to ~5.5 s, then a smooth slide to 0.40 at 70 % with no cliff.
 - **Next**: check ep04 (quiz) and ep05 (short myth) retention when data lands (~12-23); if ep05 ≥ ep03, keep myth vs fact
   as the base format at ~40 s and rotate the quiz in for variety. Fix the orbit collision before reusing it.
+
+## ep06 — Fire on snow (2026-12-21, publishes 21:00 UK Mon) — format: facts → goes wrong → fix, cold open on the failure
+Prediction: reach closer to ep02/ep03 (snowy winter camp, a visible failure in frame 1) than ep04's 45 views; avg view % ~50 %.
+Risk: two lessons in 37 s (fire base + snowy branch) could feel busy; the melt diagram's top half is empty sky.
+- **Hook**: the strongest first frame so far for "something is going wrong": fire already sitting in a pit with steam rising,
+  "HIS FIRE IS SINKING?!" in orange, Bramble's glasses fogging at 2.5 s, BISCUIT chip at 0.5 s. The question lands at 2.4 s
+  and the answer starts at 4.5 s, inside the ~5 s window where ep01 lost viewers.
+- **Story clarity**: fail → why (cross-section + close-up of the drowned logs) → try 2 → Biscuit plants his feet → snow
+  dumps → fix → warm ending. Biscuit has a real job (spots the second trap) without talking. Clear.
+- **Pacing**: 36.8 s, no line gap over 0.6 s. The melt scene (7 s) is the only explainer stretch; it has a moving diagram
+  (heat arrows, meltwater pocket, FIRE OUT stamp) and steam in 3D. The dump has ~0.8 s of action before the line (intended).
+- **Facts**: 2 sources found this run (The Ultralight Hiker; AMC emergency winter fire). Said only what they say: fire on snow
+  melts, sinks and goes out; bare ground easiest; raft of wet wood, thicker is better; snowy branches can drop and snuff it.
+  I didn't invent a "why wet logs" mechanism; the line says the raft keeps the fire up off the snow. Safety line includes
+  local fire rules and putting the fire out.
+- **Captions/overlays**: readable. Fix scene stacks three chips (fine, they arrive one by one). The `FIRE OUT!` stamp overhangs
+  the panel's top-right corner slightly.
+- **Camera**: first stills were too close everywhere (Bramble filling 107–131 % of the frame in the melt close-up, Biscuit
+  covering him at the start of try 2, Bramble in front of the raft). Fixed: hook ~7 m away, melt shows only the pit,
+  Biscuit enters from behind, Bramble moved back-left of the raft. The branch scenes are the flattest shots (static side view).
+- **Lighting**: dusk for the failure, blue hour + firelight for the fix/end; the warm glow on the snow at the end is the
+  nicest lighting moment the channel has had. The hook could use a touch more fire glow (the fire is half out by design).
+- **Animation**: pit plug + puddle + tilting logs sell the sinking; logs drop into the raft one by one with a hand reach.
+  Weak spots: the snow clump is small in frame and lands low (backlog #8); Bramble's walk with the armful is stiff (arms locked);
+  Biscuit's "won't budge" brace reads as a lean, not a dig-in; the crouch is a dark lump (backlog #9).
+- **Sound**: sizzle + bubbles + PSSSH when the fire dies, whine, bark, WHUMP, wet-log thunks, ignite whoosh, A-minor → C-major
+  music turn at the fix. -14.2 LUFS after a +1 dB trim (first pass was -15.1).
+- **Analytics on older episodes (to 12-18)**: ep03 1,206 / 55.0 % (still ~180 views a day), ep02 447 / 49.6 %, ep01 169 / 40.8 %,
+  ep04 45 / 82.9 % (17 engaged; reach collapse, not a retention problem: curve flat at 0.82 from 30 % to 80 %). ep05 not in yet.
+- **Next**: compare ep05 (forest myth) and ep06 (snow camp) first-48 h reach when the data lands (~12-23/24) to test topic family vs
+  format; an insert close-up for impacts; a kneel pose.

@@ -62,7 +62,7 @@ so a third of the audience is asleep at publish. Studies still put the Shorts pe
 
 | date | slot UK | slot UTC | why | episode |
 |---|---|---|---|---|
-| Mon 2026-12-21 | 21:00 | 21:00Z | slot A: 4 pm ET + 22:00 CET (US 66 % + Germany 20 %) | |
+| Mon 2026-12-21 | 21:00 | 21:00Z | slot A: 4 pm ET + 22:00 CET (US 66 % + Germany 20 %) | ✅ ep06 https://youtu.be/S2yiKYkUc5E |
 | Tue 2026-12-22 | 23:00 | 23:00Z | slot B: 6 pm ET US prime time | |
 | Wed 2026-12-23 | 21:00 | 21:00Z | slot A | |
 | Thu 2026-12-24 | 23:00 | 23:00Z | slot B (Christmas Eve, unusual day) | |
@@ -78,3 +78,4 @@ so a third of the audience is asleep at publish. Studies still put the Shorts pe
 - 2026-12-17: new plan — publish on upload (owner's steer, my call on the details); week-1 A/B test dropped. Asked owner to approve moving the run to ~21:07 UK.
 - 2026-12-17 10:23 run: revised plan (61 % US audience → US-evening `publish_at` slots); ep04 uploaded ~11:40 UK as private, scheduled 23:00 UK (bl18yfuJskM). Custom thumbnail refused (channel not verified).
 - 2026-12-20 run (fired 10:23, upload at 19:41 UK): kept the Sun 20:00 UK slot (weekend 3 pm ET + 21:00 CET; 20 % of views now from Germany); ep05 uploaded private with publish_at 20:00Z (1U0F3U8StI0), 19 min ahead. Custom thumbnail refused (channel not verified). Wrote the 12-21 → 12-27 plan (weekday A/B: 21:00 vs 23:00 UK).
+- 2026-12-21 10:23 run: filled Mon slot A (21:00 UK = 4 pm ET / 22:00 CET) per the 12-21 → 12-27 plan; ep06 uploaded ~11:00 UK as private with publish_at 21:00Z (S2yiKYkUc5E). Custom thumbnail refused (channel not verified). ep04's first-2-day reach (45 views) was far below ep02/ep03, but one 23:00 data point can't separate slot from topic; the A/B test continues as planned.

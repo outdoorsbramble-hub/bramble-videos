@@ -138,5 +138,28 @@
    "https://www.nps.gov/articles/10essentials.htm"
   ],
   "experiment": "1) repeat the best format so far (myth vs fact, ep03 54 % avg view) on a new topic; 2) shorter: 40 s vs ep03's 54 s. First weekend 20:00 UK publish."
+ },
+ {
+  "number": 6,
+  "slug": "ep06-fire-on-snow",
+  "title": "Why Did His Fire Sink Into the Snow? Biscuit Knew 🔥 #shorts",
+  "format": "facts → goes wrong → fix (cold open on the failure: fire already sinking in frame 1; two mistakes, Biscuit spots the second)",
+  "topic": "Winter campfire: building straight on snow, snow-loaded branches overhead, raft of wet logs",
+  "video_id": "S2yiKYkUc5E",
+  "url": "https://www.youtube.com/watch?v=S2yiKYkUc5E",
+  "date": "2026-12-21",
+  "publish_at": "2026-12-21T21:00:00Z (16:00 ET Mon, 22:00 CET) — slot A",
+  "length_s": 36.8,
+  "facts": [
+   "a fire on snow quickly melts the snow, sinks into it and goes out (The Ultralight Hiker)",
+   "you can't build a fire directly on top of snow; lay a bed of wet or damp branches as a platform (AMC)",
+   "easiest is a spot clear of snow; otherwise a raft of wet wood, the thicker the better (The Ultralight Hiker)",
+   "don't build under snow-covered branches: the snow can fall and snuff out the fire (AMC)"
+  ],
+  "sources": [
+   "https://www.theultralighthiker.com/2019/10/23/fire-on-the-snow/",
+   "https://oldprod.outdoors.org/?p=6291"
+  ],
+  "experiment": "1) back to the snowy winter-camp topic family after ep04's reach collapse (45 views/2 days); 2) cold open on the failure itself (sinking fire + 'What did he do wrong?'), first answer at 4.5 s. 36.8 s. Slot A test (21:00 UK Mon)."
  }
 ]

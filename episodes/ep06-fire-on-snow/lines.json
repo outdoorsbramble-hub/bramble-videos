@@ -1,0 +1,8 @@
+{
+ "hook": "Bramble's campfire is sinking into the snow. What did he do wrong?",
+ "melt": "He built it right on top of the snow. The heat melts it, so the fire sinks into its own puddle and goes out.",
+ "branch": "Try two. He picks a cozy spot under a snowy pine, but Biscuit won't budge.",
+ "dump": "Good call! Snow on the branches above can drop and snuff the fire out.",
+ "fix": "Bare ground is easiest. No bare ground? Lay a raft of wet logs, the thicker the better, and build on top.",
+ "end": "Now the fire sits up off the snow, and Biscuit gets the warm spot. Ever built a fire on snow? Tell us below."
+}

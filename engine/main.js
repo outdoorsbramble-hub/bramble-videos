@@ -11,19 +11,17 @@ const camera = new THREE.PerspectiveCamera(50, W / H, 0.05, 700);
 
 // ---------------- timeline ----------------
 export const SCENES = [
-  ['hook', 0, 6.5], ['myth', 6.5, 9.5], ['roots', 9.5, 16.8], ['biscuit', 16.8, 20.1], ['south', 20.1, 27.6],
-  ['fix', 27.6, 32.8], ['end', 32.8, 40.3]];
+  ['hook', 0, 4.4], ['melt', 4.4, 11.4], ['branch', 11.4, 16.6], ['dump', 16.6, 21.8], ['fix', 21.8, 28.8], ['end', 28.8, 36.8]];
 const VO = {
-  hook: [0.2, 6.02, "Bramble's lost, so he's following the moss. It only grows on the north side, right? Myth or fact?"],
-  myth: [6.6, 2.59, "Myth! Moss grows wherever it's damp and shady."],
-  roots: [9.6, 6.83, "It has no real roots, so it dries out fast. A rock's shadow, a crack, or dripping rain can put it on any side."],
-  biscuit: [16.9, 2.8, "Biscuit just found moss on every side of this tree."],
-  south: [20.2, 7.04, "North of the equator, the shady north side often has more. South of it, that flips. It's a hint, never a compass."],
-  fix: [27.7, 4.71, "So carry a paper map and a real compass, and learn to use them before you go."],
-  end: [32.9, 4.82, "Biscuit leads the way back to camp. Did you believe the moss myth? Tell us below."],
+  hook: [0.2, 3.75, "Bramble's campfire is sinking into the snow. What did he do wrong?"],
+  melt: [4.5, 6.5, "He built it right on top of the snow. The heat melts it, so the fire sinks into its own puddle and goes out."],
+  branch: [11.5, 4.81, "Try two. He picks a cozy spot under a snowy pine, but Biscuit won't budge."],
+  dump: [17.35, 4.0, "Good call! Snow on the branches above can drop and snuff the fire out."],
+  fix: [21.9, 6.55, "Bare ground is easiest. No bare ground? Lay a raft of wet logs, the thicker the better, and build on top."],
+  end: [28.9, 7.26, "Now the fire sits up off the snow, and Biscuit gets the warm spot. Ever built a fire on snow? Tell us below."],
 };
 // transition into each scene: flash | whip | dip | none
-const TRANS = { myth: 'flash', roots: 'whip', biscuit: 'whip', south: 'dip', fix: 'flash', end: 'whip' };
+const TRANS = { melt: 'flash', branch: 'dip', dump: 'none', fix: 'whip', end: 'flash' };
 window.TIMELINE = { SCENES, VO };
 
 // ---------------- helpers ----------------
@@ -552,6 +550,7 @@ function showCracks(cx, cz, r) {
 const fire = new THREE.Group(); scene.add(fire);
 { const l1 = box(0.9, 0.14, 0.14, 0x5a3d2b, 0, 0.07, 0); l1.rotation.y = 0.5; const l2 = box(0.9, 0.14, 0.14, 0x4a3022, 0, 0.12, 0); l2.rotation.y = -0.6; fire.add(l1, l2);
   for (let i = 0; i < 7; i++) { const a = i / 7 * 6.28; fire.add(mesh(new THREE.DodecahedronGeometry(0.13, 0), M(0x6d757e), Math.cos(a) * 0.55, 0.06, Math.sin(a) * 0.55)); } }
+fire.rocks = fire.children.slice(2, 9);
 const flames = [[0xff7a1a, 0.2, 0.6, 0, 0], [0xffb02e, 0.14, 0.45, 0.08, 0.05], [0xffe07a, 0.08, 0.3, -0.06, -0.03]].map(([c, r, h, x, z]) => { const m = mesh(new THREE.ConeGeometry(r, h, 6), B(c), x, 0.15 + h / 2, z, false); fire.add(m); m.h0 = h; return m; });
 const mugO = mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.18, 8), M(0x14857f), 0, -0.44, 0.12, false); man.armR.fore.add(mugO);
 // slabs for the ice-strength chart
@@ -560,6 +559,7 @@ const slabWhite = mesh(jitter(new THREE.BoxGeometry(1.6, 1, 1.4, 3, 2, 2), 0.02,
 const water = mesh(new THREE.BoxGeometry(9, 0.5, 3.2), new THREE.MeshPhongMaterial({ color: 0x1f4a66, shininess: 60, flatShading: true }), 0, -0.25, 0); scene.add(water);
 function hideExtra() {
   lake.visible = auger.visible = fire.visible = slabClear.visible = slabWhite.visible = water.visible = false; leash.forEach(l => l.visible = false);
+  if (typeof kitHide === 'function') kitHide();
   mugO.visible = false; collar.visible = true; camp.visible = pot.visible = bowl.visible = bottle.visible = pour.visible = snowball.visible = false;
   forest.visible = mapM.visible = cloth.visible = whistle.visible = false; if (typeof mossKit !== 'undefined') mossKit.visible = compass.visible = false; torches.forEach(g => g.visible = false); if (typeof headlamp === 'function') headlamp(0);
   plinth.visible = waterSlab.visible = false; slices.forEach(m => m.visible = false); pot.scale.setScalar(1); snowball.scale.setScalar(1); man.root.scale.setScalar(1); dog.root.scale.setScalar(1); man.walkAmt = 0.15; inMan.walkAmt = 0.15; dog.root.position.y = 0;
@@ -651,11 +651,11 @@ function reach(p, side, target, extra = {}) {
   arm.fore.rotation.set(-bend, 0, 0);
 }
 function handPos(p, side) { const f = (side === 'L' ? p.armL : p.armR).fore; p.root.updateMatrixWorld(true); return f.localToWorld(V(0, -0.36, 0.04)); }
-function fireFx(t, u, on = 1, capped = false) {
-  fire.visible = true; fire.position.copy(F); const fl = 1 + Math.sin(t * 21) * 0.15 + Math.sin(t * 33) * 0.1;
-  flames.forEach((f, i) => { const sy = Math.max(0.01, on * fl * (1 + i * 0.1 * Math.sin(t * 17 + i))); f.scale.set(on * (capped ? 1.4 : 1), capped ? Math.min(sy, 0.55) : sy, on * (capped ? 1.4 : 1)); f.position.y = 0.15 + f.h0 * f.scale.y / 2; f.rotation.y = t * (i + 1); });
-  glow.intensity = 7 * fl * on; glow.position.set(F.x, 0.8, F.z);
-  puffs.forEach((c, j) => { const s = (t * 0.3 + j / puffs.length) % 1; c.visible = on > 0.5; c.material.opacity = 0.22 * (1 - s); c.position.set(F.x + Math.sin(j * 2 + t) * 0.25 * s, 0.9 + s * 2.6, F.z - s * 0.5); c.scale.setScalar(0.8 + s * 3); });
+function fireFx(t, u, on = 1, capped = false, at = F) {
+  fire.visible = true; fire.position.copy(at); const fl = 1 + Math.sin(t * 21) * 0.15 + Math.sin(t * 33) * 0.1;
+  flames.forEach((f, i) => { const sy = Math.max(0.01, on * fl * (1 + i * 0.1 * Math.sin(t * 17 + i))); f.scale.set(on * (capped ? 1.4 : 1), capped ? Math.min(sy, 0.55) : sy, on * (capped ? 1.4 : 1)); f.position.y = 0.15 + f.h0 * f.scale.y / 2; f.rotation.y = t * (i + 1); f.visible = on > 0.02; });
+  glow.intensity = 7 * fl * on; glow.position.set(at.x, at.y + 0.8, at.z);
+  puffs.forEach((c, j) => { const s = (t * 0.3 + j / puffs.length) % 1; c.visible = on > 0.5; c.material.opacity = 0.22 * (1 - s); c.position.set(at.x + Math.sin(j * 2 + t) * 0.25 * s, at.y + 0.9 + s * 2.6, at.z - s * 0.5); c.scale.setScalar(0.8 + s * 3); });
 }
 function campBase(md, focus) { mood(md, focus); world.visible = true; camp.visible = true; }
 function crouch(p, o = {}) { pose(p, { lL: -1.3, lR: -1.25, kL: 2.2, kR: 2.15, lean: 0.35, ...o }); }
@@ -762,97 +762,151 @@ function holdMap(p, k, local = V(0.05, 1.22, 0.5)) {
 const NB = BIG.clone().add(V(0.7, 0, 0.75));   // Bramble's spot on the north (+z) side of the big pine
 const DB = BIG.clone().add(V(-0.8, 0, 1.15));   // Biscuit's spot, other side of the trunk
 const camAt = (o, x, y, z) => o.clone().add(V(x, y, z));
+// ---------------- fire-on-snow kit (ep06): snow drift with a melt pit, meltwater puddle, steam, snowy pine with a dumping bough, raft of wet logs ----------------
+const FS = F.clone(), DRH = 0.55, HR = 0.48;           // first fire: built on a deep drift at the camp's fire spot (drift height, pit radius)
+const drift = new THREE.Group(); scene.add(drift); drift.position.copy(FS);
+const plug = mesh(new THREE.CylinderGeometry(HR - 0.004, HR - 0.004, 1, 14), M(0xe3ecf7), 0, 0, 0, false);
+const puddle = mesh(new THREE.CircleGeometry(HR - 0.01, 14).rotateX(-Math.PI / 2), new THREE.MeshPhongMaterial({ color: 0x24506f, shininess: 90, specular: 0x8899aa, flatShading: true }), 0, 0, 0, false);
+{
+  drift.add(mesh(jitter(new THREE.CylinderGeometry(0.66, 0.92, DRH, 14, 2, true), 0.03, true), M(0xeef4fb), 0, DRH / 2, 0));
+  drift.add(mesh(new THREE.RingGeometry(HR, 0.665, 14, 1).rotateX(-Math.PI / 2), M(0xf4f8fd), 0, DRH, 0, false));
+  drift.add(mesh(new THREE.CylinderGeometry(HR, HR, DRH, 14, 1, true), new THREE.MeshLambertMaterial({ color: 0xa9bfd8, side: THREE.BackSide, flatShading: true }), 0, DRH / 2, 0, false));
+  drift.add(mesh(new THREE.RingGeometry(HR, HR + 0.09, 14, 1).rotateX(-Math.PI / 2), M(0x8a8f99), 0, DRH + 0.004, 0, false));   // sooty, slushy rim
+  drift.add(plug, puddle);
+}
+// k = 0 (fire sits on top) .. 1 (sunk to the bottom); returns the height the fire now rests at
+function driftState(k) { const top = lerp(DRH, 0.1, k); plug.scale.y = top; plug.position.y = top / 2; puddle.visible = k > 0.04; puddle.position.y = top + 0.012; return top; }
+const vapor = []; for (let i = 0; i < 12; i++) { const m = mesh(new THREE.IcosahedronGeometry(0.11, 1), B(0xf4f8ff, { transparent: true, opacity: 0.5, depthWrite: false }), 0, 0, 0, false); scene.add(m); vapor.push(m); }
+function vaporFx(t, at, amt, spread = 0.3) {
+  vapor.forEach((c, j) => { const s = (t * 0.55 + j / vapor.length) % 1; c.visible = amt > 0.02; c.material.opacity = Math.min(0.75, 0.45 * amt) * (1 - s) * Math.min(1, s * 6);
+    c.position.set(at.x + Math.sin(j * 2.3 + t * 0.8) * spread * (0.3 + s), at.y + 0.1 + s * 1.6 * Math.min(1.4, 0.6 + amt * 0.5), at.z + Math.cos(j * 1.7) * spread * 0.6 * s); c.scale.setScalar(0.6 + s * 2.2 * Math.min(1.6, 0.5 + amt * 0.6)); });
+}
+function snowFire(t, u, k, on) { const top = driftState(k); const at = V(FS.x, top - 0.03, FS.z); fireFx(t, u, on, false, at); fire.rocks.forEach(r => r.visible = false); fire.rotation.set(0.12 * k, 0, -0.16 * k); return at; }
+// snowy pine with one long, low, loaded bough
+const SP = V(-3.0, 0, 8.6), TP = V(-1.7, 0, 8.75);
+const spine = new THREE.Group(); scene.add(spine); spine.position.copy(SP);
+const bough = new THREE.Group(); bough.position.set(0.15, 2.05, 0.1); spine.add(bough);
+const boughSnow = mesh(jitter(new THREE.BoxGeometry(1.25, 0.2, 0.62, 4, 1, 2), 0.04, false), M(0xf6f9fd), 1.3, 0.2, 0);
+{
+  spine.add(mesh(new THREE.CylinderGeometry(0.2, 0.3, 3.0, 7), M(0x5a3d2b), 0, 1.5, 0));
+  for (let k = 0; k < 4; k++) { spine.add(mesh(new THREE.ConeGeometry(1.75 - k * 0.36, 2.0, 7), M(0x2a5339), 0, 3.3 + k * 1.1, 0)); spine.add(mesh(new THREE.ConeGeometry(0.95 - k * 0.19, 0.9, 7), M(0xf2f7fc), 0, 3.85 + k * 1.1, 0, false)); }
+  const br = mesh(new THREE.CylinderGeometry(0.04, 0.09, 2.1, 6), M(0x5a3d2b), 1.0, 0, 0); br.rotation.z = Math.PI / 2 + 0.06; bough.add(br);
+  const nd = mesh(jitter(new THREE.BoxGeometry(1.7, 0.16, 0.8, 4, 1, 2), 0.05, false), M(0x2f5f40), 1.15, 0.03, 0); bough.add(nd);
+  bough.add(boughSnow);
+}
+const clump = new THREE.Group(); scene.add(clump);
+for (let i = 0; i < 6; i++) clump.add(mesh(jitter(new THREE.IcosahedronGeometry(0.16 + hash(i, 4) * 0.1, 0), 0.03, false), M(0xf6f9fd), (hash(i, 1) - 0.5) * 0.5, (hash(i, 2) - 0.5) * 0.2, (hash(i, 3) - 0.5) * 0.35));
+const heap = mesh(jitter(new THREE.SphereGeometry(0.42, 9, 4, 0, Math.PI * 2, 0, Math.PI / 2), 0.05), M(0xf6f9fd), 0, 0, 0); scene.add(heap);
+const powder = []; for (let i = 0; i < 16; i++) { const m = mesh(new THREE.IcosahedronGeometry(0.07, 0), B(0xffffff, { transparent: true, opacity: 0.8, depthWrite: false }), 0, 0, 0, false); scene.add(m); powder.push(m); }
+function powderFx(at, a) { powder.forEach((p, i) => { p.visible = a > 0 && a < 1.1; if (!p.visible) return; const an = i / 16 * Math.PI * 2 + hash(i, 5); const v = 1.2 + hash(i, 6) * 1.6;
+  p.position.set(at.x + Math.cos(an) * v * a, at.y + 0.1 + (1.4 + hash(i, 7)) * a - 2.2 * a * a, at.z + Math.sin(an) * v * a * 0.7); p.material.opacity = 0.85 * (1 - a / 1.1); p.scale.setScalar(1 + a * 2.5); }); }
+// armful of firewood carried across the chest
+const armful = new THREE.Group(); for (let i = 0; i < 3; i++) { const w = mesh(new THREE.CylinderGeometry(0.06, 0.065, 0.75, 6), M(i % 2 ? 0x6b4a33 : 0x5a3d2b), 0, (i % 2) * 0.1, (i - 1) * 0.1); w.rotation.z = Math.PI / 2; armful.add(w); } scene.add(armful);
+function carry(p) { armful.visible = true; const c = rl(p, V(0, 1.02, 0.42)); armful.position.copy(c); armful.rotation.set(0, p.root.rotation.y, 0);
+  const side = V(0.3, 0, 0).applyAxisAngle(_up, p.root.rotation.y); reach(p, 'R', c.clone().add(side).add(V(0, -0.06, 0))); reach(p, 'L', c.clone().sub(side).add(V(0, -0.06, 0))); }
+// raft of wet logs: 5 along z, then 4 across on top ("the thicker the better")
+const F2 = V(0.4, 0, 8.0);
+const wetM = [new THREE.MeshPhongMaterial({ color: 0x4a3324, shininess: 40, specular: 0x4a4a4a, flatShading: true }), new THREE.MeshPhongMaterial({ color: 0x3b291d, shininess: 40, specular: 0x4a4a4a, flatShading: true })];
+const raft = []; for (let i = 0; i < 9; i++) { const top = i >= 5; const m = mesh(new THREE.CylinderGeometry(0.085, 0.095, top ? 1.0 : 1.15, 7), wetM[i % 2], 0, 0, 0); scene.add(m);
+  m.home = top ? V(F2.x, 0.265, F2.z + (i - 6.5) * 0.21) : V(F2.x + (i - 2) * 0.19, 0.09, F2.z); m.rot = top ? [0, 0, Math.PI / 2] : [Math.PI / 2, 0, 0]; raft.push(m); }
+function raftState(u, t0, dt) { let last = null; raft.forEach((m, i) => { const a = u - (t0 + i * dt) - (i >= 5 ? 0.3 : 0); m.visible = a > 0; if (!m.visible) return; const k = easeOut(clamp(a / 0.28));
+  m.position.copy(m.home).add(V(-0.4 * (1 - k), 0.55 * (1 - k), 0.3 * (1 - k))); m.rotation.set(...m.rot); if (k < 1) last = m.position.clone(); }); return last; }
+const RAFT_TOP = 0.33;
+function kitHide() { if (SEAT) SEAT.visible = true; drift.visible = spine.visible = clump.visible = heap.visible = armful.visible = false; boughSnow.visible = true; bough.rotation.set(0, 0, 0);
+  vapor.forEach(v => v.visible = false); powder.forEach(p => p.visible = false); raft.forEach(r => r.visible = false); fire.rocks.forEach(r => r.visible = true); fire.rotation.set(0, 0, 0); }
+const SEAT = camp.children.find(c => c.isGroup && Math.abs(c.position.x - (F.x - 1.35)) < 0.01);
+function campEp(md, focus) { campBase(md, focus); if (SEAT) SEAT.visible = false; grate.visible = yellowP.visible = darkP.visible = false; drift.visible = true; spine.visible = true; }
+
+// ---------------- scenes ----------------
+const BR1 = FS.clone().add(V(-0.92, 0, 0.38)), DB1 = FS.clone().add(V(0.86, 0, 0.5));
+function crouchAt(p, at, ry, o = {}) { p.root.visible = true; p.root.position.set(at.x, -0.43, at.z); p.root.rotation.y = ry; crouch(p, o); }
 S.hook = (u, t) => {
-  mossBase('overcast', BIG);
-  man.root.visible = true; dog.root.visible = true; dogReset(dog);
-  man.root.position.set(NB.x, -0.06, NB.z); man.root.rotation.y = -0.75;
-  const pt = sstep(2.3, 2.8, u);
-  stand(man, { hy: lerp(-0.55, 0.25, pt) + Math.sin(u * 2.4) * 0.05, hx: lerp(0.08, -0.1, pt), lean: 0.03, aR: lerp(-0.1, -1.25, pt), aRz: lerp(-0.08, -0.95, pt), eR: lerp(-0.2, -0.05, pt) });
-  const a = -0.35, mp = V(BIG.x + Math.sin(a) * 0.36 + 0.12, 1.3 + Math.sin(u * 5) * 0.03 * (1 - pt), BIG.z + Math.cos(a) * 0.36);
-  reach(man, 'L', mp);
-  dog.root.position.set(DB.x, -0.12, DB.z); dog.root.rotation.y = 0.75; sitDog(dog);
-  const tilt = sstep(3.6, 4.0, u);
-  dog.head.rotation.set(-0.3, 0.5 - tilt * 0.3, 0.35 * tilt); dogFace(dog, 0, lerp(0.4, 0.9, tilt)); dog.tail.rotation.z = Math.sin(t * 2.5) * 0.15;
-  const k = ease(u / 6.5);
-  look(camAt(BIG, lerp(-0.2, 0.0, k), lerp(1.75, 1.7, k), lerp(6.9, 6.3, k)), camAt(BIG, 0.0, 1.62, 0.6), 42);
+  campEp('dusk', FS);
+  const k = lerp(0.3, 0.82, ease(u / 4.4)); const on = lerp(1, 0.5, sstep(1.0, 4.2, u)); const at = snowFire(t, u, k, on);
+  vaporFx(t, at, 0.5 + 0.5 * k);
+  const lean = sstep(1.4, 2.2, u); crouchAt(man, BR1, faceTo(BR1, FS) - 0.85, { hx: 0.2 + 0.2 * lean, lean: 0.3 + 0.12 * lean, hy: 0.1 });
+  reach(man, 'R', rl(man, V(0.3, 0.62 + 0.04 * Math.sin(u * 3), 0.7))); man.armL.rotation.set(-0.3, 0, 0.15); man.armL.fore.rotation.set(-0.5, 0, 0);
+  lensMat.opacity = 0.85 * sstep(2.2, 2.7, u);
+  dog.root.visible = true; dogReset(dog); dog.root.position.set(DB1.x, -0.12, DB1.z); dog.root.rotation.y = faceTo(DB1, FS) + 0.35; sitDog(dog);
+  dog.head.rotation.set(0.15, 0, 0.3 * Math.sin(u * 1.8)); dogFace(dog, 0, -0.3 + 0.5 * Math.sin(u * 2)); dog.tail.rotation.z = Math.sin(t * 3) * 0.1;
+  const kc = ease(u / 4.4);
+  look(FS.clone().add(V(lerp(0.1, 0.0, kc), lerp(2.9, 2.75, kc), lerp(7.2, 6.6, kc))), FS.clone().add(V(0, 0.95, 0)), 41);
 };
-S.myth = (u, t) => {
-  mossBase('overcast', BIG);
-  man.root.visible = true; dog.root.visible = true; dogReset(dog);
-  // marches off "north" (towards camera), pointing the way... then stops dead when the stamp lands
-  const go = clamp(u / 1.6); const mp = NB.clone().add(V(0.15 * go, 0, 1.6 * easeOut(go)));
-  man.root.position.set(mp.x, -0.06, mp.z); man.root.rotation.y = 0.1;
-  if (u < 1.6) { const b = walker(man, u, 1.0); man.root.position.y += b; man.armR.rotation.set(-1.5, 0, -0.3); man.armR.fore.rotation.set(-0.05, 0, 0); }
-  else { const s = sstep(1.6, 1.9, u); stand(man, { aR: lerp(-1.5, -0.1, s), aRz: -0.3 * (1 - s), hx: -0.05, hy: -s * 0.5, lean: -0.05 * s }); }
-  dog.root.position.set(DB.x, -0.12, DB.z); dog.root.rotation.y = 0.9; sitDog(dog);
-  dog.head.rotation.set(-0.1, 0.3, 0.35); dogFace(dog, 0, 0.9); dog.tail.rotation.z = Math.sin(t * 2.5) * 0.15;
-  look(camAt(BIG, 0.0, 1.6, 8.6), camAt(BIG, 0.0, 1.1, 1.8), 42);
+S.melt = (u, t) => {
+  campEp('dusk', FS);
+  const k = lerp(0.82, 1, sstep(3.2, 5.0, u)); const on = lerp(0.5, 0.3, sstep(0, 3, u)) * (1 - sstep(5.1, 5.5, u)); const at = snowFire(t, u, k, on);
+  vaporFx(t, at, 0.7 + 1.0 * sstep(5.1, 5.4, u) * (1 - sstep(5.9, 7.0, u)));
+  crouchAt(man, BR1, faceTo(BR1, FS) - 0.55, { hx: 0.38, lean: 0.42, hy: 0.1 - 0.25 * sstep(5.4, 6.0, u) }); man.root.visible = false;
+  man.armR.rotation.set(-0.4, 0, -0.1); man.armR.fore.rotation.set(-0.8, 0, 0); man.armL.rotation.set(-0.3, 0, 0.15); man.armL.fore.rotation.set(-0.5, 0, 0);
+  lensMat.opacity = 0.85;
+  dog.root.visible = true; dogReset(dog); dog.root.position.set(DB1.x, -0.12, DB1.z); dog.root.rotation.y = faceTo(DB1, FS) + 0.35; sitDog(dog);
+  dog.head.rotation.set(0.35, 0, 0.25 * Math.sin(u * 1.5)); dogFace(dog, 0, -0.6 * sstep(5.2, 5.5, u)); dog.tail.rotation.z = Math.sin(t * 3) * 0.1; dog.root.visible = false;
+  const kc = ease(u / 7);
+  look(FS.clone().add(V(lerp(0.3, 0.2, kc), lerp(2.6, 2.4, kc), lerp(3.6, 3.1, kc))), FS.clone().add(V(0, 0.75, 0)), 42);
 };
-S.roots = (u, t) => {
-  mossBase('overcast', BIG);
-  // orbit the trunk from the north round the east to the south: moss on every face, then the split rock with moss in its sunny crack
-  const th = lerp(0.2, 2.45, ease(u / 7.3));
-  look(camAt(BIG, Math.sin(th) * 4.4, 1.3 + 0.12 * Math.sin(u * 0.6), Math.cos(th) * 4.4), camAt(BIG, 0, 1.0, 0), 42);
-  man.root.visible = true; dog.root.visible = true; dogReset(dog);
-  const mp = BIG.clone().add(V(-2.2, 0, 0.9)); man.root.position.set(mp.x, -0.06, mp.z); man.root.rotation.y = 1.1;
-  stand(man, { hx: 0.15, hy: Math.sin(u * 1.4) * 0.25, aR: -0.3, eR: -1.9, aRz: -0.3 }); reach(man, 'R', hl(man, V(0.05, 0.0, 0.3)));   // hand on chin
-  const dp = BIG.clone().add(V(-1.45, 0, 1.45)); dog.root.position.set(dp.x, 0, dp.z); dog.root.rotation.y = faceTo(dp, BIG);
-  dog.head.rotation.set(0.45 + Math.sin(u * 7) * 0.08, 0, 0); dogFace(dog, 0, 0.3); dog.tail.rotation.z = Math.sin(t * 5) * 0.3;
+const W0 = V(0.45, 0, 8.55), STOP = TP.clone().add(V(0.55, 0, -0.1)), DB2 = V(0.05, 0, 9.0);
+function branchCam(u, z0, z1, d) { const k = ease(u / d); look(V(-0.75, 2.0, lerp(z0, z1, k)), V(-0.85, 1.38, 8.65), 42); }
+S.branch = (u, t) => {
+  campEp('dusk', TP); driftState(1);
+  man.root.visible = true; const wk = ease(clamp(u / 2.8)); const mp = W0.clone().lerp(STOP, wk);
+  const turn = sstep(2.9, 3.5, u); man.root.rotation.y = lerp(-Math.PI / 2 + 0.15, Math.PI / 2 - 0.55, turn);
+  man.root.position.set(mp.x, -0.06, mp.z);
+  if (u < 2.85) man.root.position.y += walker(man, u, 0.9); else stand(man, { hy: 0.25 * turn, hx: -0.05 * turn });
+  carry(man);
+  dog.root.visible = true; dogReset(dog);
+  const dk = clamp(u / 2.0); const dp = W0.clone().add(V(1.4, 0, -0.35)).lerp(DB2, ease(dk));
+  dog.root.position.set(dp.x, dk < 1 ? dogTrot(dog, u) : 0, dp.z); dog.root.rotation.y = -Math.PI / 2 + 0.2;
+  if (dk >= 1) { const b = sstep(2.0, 2.4, u); dogBrace(dog, u, b); dog.head.rotation.set(-0.45 * b, -0.25 * b, 0); dogFace(dog, 0, -0.8 * b); }
+  branchCam(u, 16.6, 16.1, 5.2);
 };
-S.biscuit = (u, t) => {
-  mossBase('overcast', BIG);
-  man.root.visible = true; dog.root.visible = true; dogReset(dog);
-  // Biscuit trots a full lap round the trunk, nose down, sniffing every side
-  const ph = 0.4 + u * 1.95, R = 0.98; const dp = V(BIG.x + Math.sin(ph) * R, 0, BIG.z + Math.cos(ph) * R);
-  dog.root.position.set(dp.x, dogTrot(dog, u, 0.8), dp.z); dog.root.rotation.y = Math.atan2(Math.cos(ph), -Math.sin(ph));
-  dog.head.rotation.set(0.5 + Math.sin(u * 12) * 0.06, -0.35, 0); dogFace(dog, 0, 0.5); dog.tail.rotation.z = Math.sin(t * 9) * 0.45;
-  const mp = BIG.clone().add(V(-1.45, 0, -0.55)); man.root.position.set(mp.x, -0.06, mp.z); man.root.rotation.y = 0.95;
-  const surprise = sstep(2.0, 2.2, u);
-  stand(man, { hy: clamp(faceTo(mp, dp) - 0.95, -0.9, 0.9) * 0.7, hx: -0.08 * surprise, aL: -0.5 * surprise, aR: -0.5 * surprise, aLz: 0.5 * surprise, aRz: -0.5 * surprise, eL: -1.2 * surprise, eR: -1.2 * surprise, lean: -0.06 * surprise });
-  const k = ease(u / 3.3);
-  look(camAt(BIG, lerp(-0.05, -0.2, k), 1.75, lerp(7.2, 6.8, k)), camAt(BIG, -0.45, 1.05, 0.4), 42);
+S.dump = (u, t) => {
+  campEp('dusk', TP); driftState(1);
+  const fall = u - 0.3, imp = 0.63; boughSnow.visible = fall < 0;
+  bough.rotation.z = u < 0.3 ? Math.sin(u * 60) * 0.015 : 0.09 * Math.exp(-(u - 0.3) * 4) * Math.cos((u - 0.3) * 18);
+  const drop = V(TP.x, 0, TP.z);
+  if (fall >= 0 && fall < imp) { clump.visible = true; clump.position.set(drop.x, 2.2 - 4.9 * fall * fall, drop.z); clump.rotation.set(fall * 3, 0, fall * 2); }
+  if (fall >= imp) { heap.visible = true; heap.position.copy(drop); const s = easeOut(clamp((fall - imp) / 0.15)); heap.scale.set(s * 1.1, s * 0.75, s * 0.95); powderFx(drop, fall - imp); }
+  man.root.visible = true; man.root.position.set(STOP.x, -0.06, STOP.z); man.root.rotation.y = Math.PI / 2 - 0.55;
+  const jolt = sstep(imp + 0.3, imp + 0.45, u) * (1 - sstep(imp + 1.1, imp + 1.6, u));
+  man.root.position.x += 0.25 * sstep(imp + 0.3, imp + 0.55, u); man.root.position.y += 0.1 * Math.sin(Math.PI * clamp((u - imp - 0.3) / 0.35));
+  stand(man, { hy: lerp(0.25, -0.9, jolt) + 0.3 * sstep(2.2, 2.7, u), hx: -0.1 * jolt, lean: -0.12 * jolt });
+  carry(man);
+  dog.root.visible = true; dogReset(dog); dog.root.position.set(DB2.x, 0, DB2.z); dog.root.rotation.y = -Math.PI / 2 + 0.2;
+  const relax = sstep(1.3, 1.8, u);
+  if (relax < 1) { dogBrace(dog, u, 1 - relax); }
+  if (relax > 0.5) sitDog(dog);
+  dog.head.rotation.set(-0.45 * (1 - relax), -0.25 * (1 - relax) + 0.5 * relax, 0); dogFace(dog, u < 0.3 ? Math.abs(Math.sin(u * 30)) : 0.3 * relax + 0.1 * relax * Math.sin(t * 9), -0.8 * (1 - relax) + 0.8 * relax);
+  dog.tail.rotation.z = Math.sin(t * 12) * 0.45 * relax;
+  branchCam(u, 16.1, 15.5, 5.2); if (fall > imp && fall < imp + 0.3) shake(0.05 * (1 - (fall - imp) / 0.3), t);
 };
-S.south = (u, t) => {
-  mossBase('overcast', BIG);
-  man.root.visible = true; dog.root.visible = true; dogReset(dog);
-  const mp = BIG.clone().add(V(0.95, 0, 0.85)); man.root.position.set(mp.x, -0.06, mp.z); man.root.rotation.y = 0.25 + Math.sin(u * 0.7) * 0.15;
-  // scratches his head, then a slow realising nod
-  const scr = 1 - sstep(4.6, 5.0, u);
-  stand(man, { hy: lerp(0.6, 0.0, sstep(4.6, 5.2, u)) + Math.sin(u * 0.9) * 0.1, hx: 0.05 - 0.1 * Math.max(0, Math.sin((u - 5.3) * 6)) * sstep(5.2, 5.5, u), aR: lerp(-0.1, -0.35, scr), eR: lerp(-0.2, -1.7, scr), aRz: lerp(-0.08, -0.35, scr), lean: 0.03 });
-  if (scr > 0.5) reach(man, 'R', hl(man, V(0.17 + Math.sin(u * 14) * 0.03, 0.42, 0.02)));
-  const dp = mp.clone().add(V(-1.3, 0, 0.3)); dog.root.position.set(dp.x, -0.12, dp.z); dog.root.rotation.y = 0.55; sitDog(dog);
-  dog.head.rotation.set(-0.35, 0.45, 0.15 * Math.sin(u * 1.3)); dogFace(dog, 0.25 + 0.12 * Math.sin(t * 9), 0.6); dog.tail.rotation.z = Math.sin(t * 4) * 0.3;
-  const k = ease(u / 7.5);
-  look(camAt(mp, lerp(0.1, -0.05, k), lerp(1.75, 1.7, k), lerp(6.8, 6.0, k)), camAt(mp, -0.45, 2.05, 0), 42);
-};
+const BR2 = F2.clone().add(V(-1.0, 0, -0.5)), DB3 = F2.clone().add(V(1.05, 0, 0.55));
 S.fix = (u, t) => {
-  mossBase('golden', BIG);
-  man.root.visible = true; dog.root.visible = true; dogReset(dog);
-  const mp = BIG.clone().add(V(1.1, 0, 1.3)); man.root.position.set(mp.x, -0.06, mp.z); man.root.rotation.y = 0.2;
-  stand(man, { hx: 0.3 * sstep(0.4, 0.9, u), hy: 0, lean: 0.04 });
-  // paper map unfolds in both hands, then drops to the right hand while the compass comes up in the left
-  const mk = ease(clamp((u - 0.15) / 0.6)); const swap = sstep(1.9, 2.3, u);
-  const c = holdMap(man, mk, V(0.05 + 0.22 * swap, lerp(1.22, 1.05, swap), lerp(0.5, 0.42, swap)));
-  if (c) { const side = V(0.2, 0, 0).applyAxisAngle(_up, man.root.rotation.y); reach(man, 'R', c.clone().add(side)); if (swap < 0.5) reach(man, 'L', c.clone().sub(side)); }
-  if (swap >= 0.5) holdCompass(man, u - 2.1, V(-0.2, 1.32, 0.55), 0.95);
-  const dp = mp.clone().add(V(-1.05, 0, 0.35)); dog.root.position.set(dp.x, -0.12, dp.z); dog.root.rotation.y = 0.6; sitDog(dog);
-  dog.head.rotation.set(-0.35, 0.65, 0.1); dogFace(dog, 0.3 + 0.15 * Math.sin(t * 9), 0.8); dog.tail.rotation.z = Math.sin(t * 8) * 0.4;
-  const k = ease(u / 5.2);
-  look(camAt(mp, lerp(0.0, -0.15, k), lerp(1.7, 1.65, k), lerp(5.6, 4.9, k)), camAt(mp, -0.25, 1.68, 0), 40);
+  campEp('blue', F2); drift.visible = false;
+  const last = raftState(u, 2.7, 0.26);
+  const on = sstep(5.6, 6.3, u); if (on > 0) { fireFx(t, u, on, false, V(F2.x, RAFT_TOP, F2.z)); fire.rocks.forEach(r => r.visible = false); }
+  crouchAt(man, BR2, faceTo(BR2, F2) - 0.5, { hx: 0.25, lean: 0.38, hy: u < 2.4 ? 0.35 * Math.sin(u * 1.6) : 0 });
+  if (last) reach(man, 'R', last.clone().add(V(-0.1, 0.12, 0.1))); else { man.armR.rotation.set(-0.5, 0, -0.1); man.armR.fore.rotation.set(-0.6, 0, 0); }
+  man.armL.rotation.set(-0.3, 0, 0.15); man.armL.fore.rotation.set(-0.5, 0, 0);
+  dog.root.visible = true; dogReset(dog); dog.root.position.set(DB3.x, -0.12, DB3.z); dog.root.rotation.y = faceTo(DB3, F2) + 0.45; sitDog(dog);
+  dog.head.rotation.set(-0.05, 0, 0.2 * Math.sin(u * 1.4)); dogFace(dog, 0.2 + 0.1 * Math.sin(t * 9), 0.7); dog.tail.rotation.z = Math.sin(t * 6) * 0.3;
+  const kc = ease(u / 7);
+  look(F2.clone().add(V(lerp(0.1, 0.0, kc), lerp(2.75, 2.5, kc), lerp(6.4, 5.8, kc))), F2.clone().add(V(-0.25, 0.85, 0)), 42);
 };
 S.end = (u, t) => {
-  mossBase('golden', BIG);
-  man.root.visible = true; dog.root.visible = true; dogReset(dog);
-  const dir = V(0.42, 0, 0.91).normalize(), side = V(dir.z, 0, -dir.x);
-  const s0 = BIG.clone().add(V(0.9, 0, 1.6)); const walk = u * 0.95; const mp = s0.clone().add(dir.clone().multiplyScalar(walk));
-  man.root.position.set(mp.x, groundH(mp.x, mp.z) - 0.06, mp.z); man.root.rotation.y = Math.atan2(dir.x, dir.z);
-  man.root.position.y += walker(man, u, 0.9); holdCompass(man, 3, V(-0.2, 1.25, 0.5), 0.9);
-  const dp = mp.clone().add(dir.clone().multiplyScalar(1.1)).add(side.clone().multiplyScalar(1.0)); dog.root.position.set(dp.x, groundH(dp.x, dp.z) + dogTrot(dog, u), dp.z); dog.root.rotation.y = Math.atan2(dir.x, dir.z);
-  dog.head.rotation.set(-0.1, Math.sin(u * 1.5) * 0.3 - 0.2, 0); dogFace(dog, 0.35 + 0.15 * Math.sin(t * 9), 0.8); dog.tail.rotation.z = Math.sin(t * 12) * 0.5;
-  const k = ease(u / 7.5);
-  const cp = mp.clone().add(dir.clone().multiplyScalar(lerp(6.6, 7.0, k))).add(side.clone().multiplyScalar(lerp(-1.8, -1.3, k))); cp.y = lerp(1.7, 2.4, k);
-  look(cp, mp.clone().add(V(0, 1.8, 0)).add(dir.clone().multiplyScalar(0.5)).add(side.clone().multiplyScalar(0.45)), 42);
-  if (u > 6.9) ctxFade = (u - 6.9) / 0.6;
+  campEp('blue', F2); drift.visible = false; raftState(99, 0, 0);
+  fireFx(t, u, 1.15, false, V(F2.x, RAFT_TOP, F2.z)); fire.rocks.forEach(r => r.visible = false);
+  crouchAt(man, BR2, faceTo(BR2, F2) - 0.5, { hx: 0.15, lean: 0.3, hy: 0.15 * Math.sin(u * 0.8) });
+  const warm = Math.sin(u * 3) * 0.03; reach(man, 'R', F2.clone().add(V(-0.38, 0.78 + warm, 0.2))); reach(man, 'L', F2.clone().add(V(-0.45, 0.8 - warm, -0.12)));
+  lensMat.opacity = 0.85 * sstep(0.8, 1.3, u);
+  dog.root.visible = true; dogReset(dog);
+  const dk = sstep(1.4, 2.8, u); const dp = DB3.clone().add(V(0.25, 0, -0.35)).lerp(F2.clone().add(V(0.85, 0, 0.5)), dk);
+  if (u < 1.4) { dog.root.position.set(DB3.x + 0.25, -0.12, DB3.z - 0.35); dog.root.rotation.y = faceTo(dp, F2); sitDog(dog); }
+  else if (dk < 1) { dog.root.position.set(dp.x, dogTrot(dog, u, 0.8), dp.z); dog.root.rotation.y = faceTo(dp, F2) - 0.4; }
+  else { dog.root.position.set(dp.x, -0.08, dp.z); dog.root.rotation.y = faceTo(dp, F2) + 0.9; lieDog(dog); dog.head.rotation.set(0.25, -0.5, 0); }
+  dogFace(dog, 0.35 + 0.12 * Math.sin(t * 9), 0.6); dog.tail.rotation.z = Math.sin(t * 8) * 0.4;
+  const kc = ease(u / 8);
+  look(F2.clone().add(V(lerp(0.45, 0.2, kc), lerp(2.5, 3.0, kc), lerp(5.6, 6.6, kc))), F2.clone().add(V(0, 0.9, 0)), 42);
+  if (u > 7.4) ctxFade = (u - 7.4) / 0.6;
 };
 
 let ctxFade = 0;
@@ -969,8 +1023,6 @@ function reveal(u, A, B, right) {
   card('B', B, 795, 440, !okA ? '#1f9a50' : '#6b6f78', { scale: (!okA ? 1.08 : 0.88) * s_, rot: 0.035, alpha: !okA ? 1 : 0.75, mark: u > 0.1 ? (!okA ? '✓' : '✗') : null });
 }
 // ---------------- myth-vs-fact overlays (ep05 moss) ----------------
-const HIL = new Set(["BRAMBLE'S", 'LOST,', 'MOSS.', 'MOSS', 'NORTH', 'SIDE,', 'MYTH', 'FACT?', 'MYTH!', 'DAMP', 'SHADY.', 'NO', 'REAL', 'ROOTS,', 'FAST.', "ROCK'S", 'SHADOW,', 'CRACK,', 'DRIPPING', 'RAIN', 'ANY', 'SIDE.',
-  'BISCUIT', 'EVERY', 'EQUATOR,', 'FLIPS.', 'HINT,', 'NEVER', 'COMPASS.', 'PAPER', 'MAP', 'COMPASS,', 'LEARN', 'GO.', 'CAMP.', 'BELIEVE', 'MYTH?', 'BELOW.']);
 const MOSSG = '#7fc94a';
 function blob(x, y, r, a = 1) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#3d7226'; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(x + Math.cos(i * 1.3) * r * 0.45, y + Math.sin(i * 2.1) * r * 0.35, r * (0.55 + 0.1 * (i % 2)), 0, Math.PI * 2); ctx.fill(); }
   ctx.fillStyle = MOSSG; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(x + Math.cos(i * 1.7 + 1) * r * 0.35, y + Math.sin(i * 1.9) * r * 0.3 - 3, r * 0.38, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
@@ -996,32 +1048,6 @@ function trunkMap(u, a0) {
   spot(1.7, cx - 110, cy + 10, 'DRIP', cx - 200, cy - 60, () => { ctx.fillStyle = '#59b8ff'; ctx.beginPath(); ctx.moveTo(cx - 160, cy - 30); ctx.quadraticCurveTo(cx - 140, cy, cx - 160, cy + 8); ctx.quadraticCurveTo(cx - 180, cy, cx - 160, cy - 30); ctx.fill(); });
   ctx.restore();
 }
-OV.hook = (u) => {
-  const p = 1 + Math.sin(u * 5) * 0.015;
-  chip('MYTH OR FACT?', W / 2, 225, 56, '#101828', '#ffd23f', { scale: pop(u), rot: -0.03 });
-  txt('MOSS ONLY', W / 2, 365, 122, '#ffffff', { scale: p });
-  txt('GROWS NORTH?', W / 2, 500, 118, MOSSG, { scale: p, stroke: 24 });
-  if (u > 0.5) { const [x, y] = proj(dog.root.position.clone().add(V(0, 1.25, 0))); chip('BISCUIT', clamp(x, 200, 880), clamp(y, 660, 1200), 52, '#14857f', '#fff', { scale: pop(u - 0.5), rot: -0.05 }); }
-  if (u > 1.0 && u < 2.6) { const [x, y] = proj(man.root.position.clone().add(V(0, 2.35, 0))); chip('BRAMBLE', clamp(x, 200, 880), clamp(y, 640, 1200), 46, '#c8312a', '#fff', { scale: pop(u - 1.0), rot: 0.04 }); }
-  if (u > 2.7) { const [x, y] = proj(man.root.position.clone().add(V(0, 2.35, 0))); chip('"NORTH!"', clamp(x + 40, 200, 880), clamp(y, 640, 1200), 50, '#ffc58a', '#0b0f1a', { scale: pop(u - 2.7), rot: 0.05 }); }
-};
-OV.myth = (u) => {
-  stamp('MYTH!', W / 2, 400, 160, '#d7261e', u - 0.12, -0.12);
-  if (u > 1.0) chip('DAMP + SHADY = MOSS', W / 2, 600, 54, '#2f6f2a', '#fff', { scale: pop(u - 1.0), rot: 0.02 });
-  if (u > 1.75) { const [x, y] = proj(man.root.position.clone().add(V(0, 2.3, 0))); chip('?!', clamp(x + 50, 200, 880), clamp(y, 700, 1150), 64, '#ffd23f', '#0b0f1a', { scale: pop(u - 1.75), rot: 0.08 }); }
-};
-OV.roots = (u) => {
-  if (u < 2.9) { if (u > 0.5) chip('NO REAL ROOTS', W / 2, 280, 60, '#2f6f2a', '#fff', { scale: pop(u - 0.5), rot: -0.03 });
-    if (u > 1.9) { chip('DRIES OUT FAST', W / 2, 400, 60, '#c8312a', '#fff', { scale: pop(u - 1.9), rot: 0.03 }); sunIcon(W / 2 + 290, 400, 30, u, Math.min(1, (u - 1.9) / 0.2)); } }
-  trunkMap(u, 2.95);
-  if (u > 5.55) chip('ANY SIDE!', W / 2, 870, 66, '#ffd23f', '#0b0f1a', { scale: pop(u - 5.55), rot: -0.04 });
-};
-OV.biscuit = (u) => {
-  const [x, y] = proj(dog.root.position.clone().add(V(0, 1.2, 0))); if (u < 3.0) chip('BISCUIT', clamp(x, 200, 880), clamp(y, 560, 1200), 50, '#14857f', '#fff', { scale: pop(u - 0.1), rot: -0.04 });
-  if (u > 0.4) chip('MOSS ON EVERY SIDE', W / 2, 270, 58, '#2f6f2a', '#fff', { scale: pop(u - 0.4), rot: -0.02 });
-  ['N', 'E', 'S', 'W'].forEach((c, i) => { const t0 = 0.8 + i * 0.5; if (u > t0) { const xx = W / 2 + (i - 1.5) * 170; chip(c + ' ✓', xx, 400, 54, '#ffffff', '#1f7a3a', { scale: pop(u - t0), rot: (i % 2 ? 0.04 : -0.04) }); } });
-  if (u > 2.05) { const [mx, my] = proj(man.root.position.clone().add(V(0, 2.3, 0))); chip('?!', clamp(mx + 40, 200, 880), clamp(my, 560, 1150), 60, '#ffd23f', '#0b0f1a', { scale: pop(u - 2.05), rot: -0.08 }); }
-};
 // globe: north half -> moss on the north side, south half -> it flips
 function globe(u, a0, flipAt) {
   const a = u - a0; if (a < 0) return; const fade = 1 - sstep(4.75, 5.05, u); if (fade <= 0) return; const al = Math.min(1, a / 0.25) * fade; const cx = W / 2, cy = 500, r = 230;
@@ -1035,24 +1061,79 @@ function globe(u, a0, flipAt) {
   const f = u - flipAt; mini(cx - 40, cy + 115, false, f);
   if (f > 0) { txt('FLIPS: SOUTH SIDE', cx, cy + r + 44, 44, MOSSG, { alpha: al, scale: pop(f), stroke: 10 }); arrow(cx + 175, cy - 60, cx + 175, cy + 70, al * Math.min(1, f / 0.2)); }
 }
-OV.south = (u) => {
-  globe(u, 0.25, 3.45);
-  if (u > 5.0) { stamp('A HINT,', W / 2, 330, 104, '#d7261e', u - 5.0, -0.08); stamp('NOT A COMPASS', W / 2, 480, 90, '#d7261e', u - 5.45, -0.05); }
+// ---------------- fire-on-snow overlays (ep06) ----------------
+const HIL = new Set(['CAMPFIRE', 'SINKING', 'WRONG?', 'TOP', 'SNOW.', 'HEAT', 'MELTS', 'SINKS', 'PUDDLE', 'OUT.', 'TWO.', 'SNOWY', 'PINE,', 'BISCUIT', "BUDGE.",
+  'GOOD', 'CALL!', 'DROP', 'SNUFF', 'BARE', 'GROUND', 'EASIEST.', 'GROUND?', 'RAFT', 'WET', 'LOGS,', 'THICKER', 'BETTER,', 'TOP.', 'OFF', 'WARM', 'SPOT.', 'BELOW.']);
+const FIRE_O = '#ff9a3c';
+function flameIcon(x, y, s, a = 1) { if (s <= 0.01) return; ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = '#5a3d2b'; ctx.save(); ctx.rotate(0.25); ctx.fillRect(-60, -10, 120, 20); ctx.restore(); ctx.save(); ctx.rotate(-0.25); ctx.fillRect(-60, -10, 120, 20); ctx.restore();
+  const fl = (c, w, h) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(0, -10 - h); ctx.quadraticCurveTo(w, -10 - h * 0.35, w * 0.6, -6); ctx.quadraticCurveTo(0, 6, -w * 0.6, -6); ctx.quadraticCurveTo(-w, -10 - h * 0.35, 0, -10 - h); ctx.fill(); };
+  fl('#e8362d', 46, 110); fl(FIRE_O, 34, 80); fl('#ffd23f', 20, 48); ctx.restore(); }
+// cross-section: fire on snow -> heat down -> meltwater pocket -> fire sinks -> out
+function crossSection(u) {
+  const a = u - 0.15; if (a < 0) return; const fade = 1 - sstep(6.3, 6.7, u); if (fade <= 0) return; const al = Math.min(1, a / 0.25) * fade;
+  const x0 = 120, y0 = 230, w = 840, h = 560, cx = W / 2; ctx.save(); const s0 = pop(a); ctx.translate(cx, y0 + h / 2); ctx.scale(s0, s0); ctx.translate(-cx, -(y0 + h / 2));
+  panelBg(x0, y0, w, h, al);
+  ctx.save(); ctx.globalAlpha = al; roundRect(x0, y0, w, h, 34); ctx.clip();
+  const sy = y0 + 250, gy = y0 + h - 50;
+  ctx.fillStyle = '#dfeaf6'; ctx.fillRect(x0, sy, w, gy - sy); ctx.fillStyle = '#6b4a33'; ctx.fillRect(x0, gy, w, 60);
+  ctx.strokeStyle = '#9fb7d2'; ctx.lineWidth = 4; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(x0, sy + 60 + i * 70); ctx.lineTo(x0 + w, sy + 60 + i * 70); ctx.stroke(); }
+  const melt = sstep(2.3, 4.6, u), drop = sstep(3.3, 5.0, u), out = sstep(5.1, 5.4, u);
+  const depth = 40 + 170 * melt, pw = 170 + 40 * melt;
+  ctx.fillStyle = '#0b0f1a'; ctx.globalAlpha = al * 0.25; ctx.fillRect(cx - pw / 2 - 6, sy, pw + 12, depth * melt + 6); ctx.globalAlpha = al;
+  if (melt > 0.01) { ctx.fillStyle = '#2f6f9e'; roundRect(cx - pw / 2, sy - 2, pw, Math.max(10, depth * melt), 22); ctx.fill(); ctx.fillStyle = '#5aa6d8'; ctx.fillRect(cx - pw / 2 + 8, sy + Math.max(0, depth * melt * 0.55 - 10), pw - 16, 8); }
+  ctx.restore();
+  txt('SNOW', x0 + 120, sy + 95, 54, '#4a6f96', { alpha: al, stroke: 0 });
+  const fy = sy - 4 + drop * (depth * melt * 0.7);
+  flameIcon(cx, fy, 1.0, al * (1 - out));
+  if (u > 2.3 && u < 4.8) { const p = (u * 2) % 1; [-60, 0, 60].forEach((dx, i) => arrow(cx + dx, fy + 18 + p * 20, cx + dx, fy + 80 + p * 20, al * Math.min(1, (u - 2.3) * 4) * (1 - sstep(4.4, 4.8, u)))); txt('HEAT', cx + 220, sy - 70, 58, FIRE_O, { alpha: al * Math.min(1, (u - 2.3) * 4), stroke: 12 }); }
+  if (u > 3.4) txt('MELTWATER', cx + 250, sy + 120, 46, '#2f6f9e', { alpha: al, stroke: 0, scale: pop(u - 3.4) });
+  if (out > 0) for (let i = 0; i < 4; i++) { const s = ((u - 5.1) * 0.9 + i * 0.25) % 1; ctx.save(); ctx.globalAlpha = al * (1 - s) * 0.85; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(cx + (i - 1.5) * 40 + Math.sin(u * 3 + i) * 10, fy - 20 - s * 170, 22 + s * 30, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+  ctx.restore();
+  if (u > 0.5 && u < 2.3) chip('BUILT RIGHT ON SNOW', cx, y0 + 80, 50, '#101828', '#fff', { scale: pop(u - 0.5), rot: -0.02, alpha: al });
+  if (u > 5.25) stamp('FIRE OUT!', cx, y0 + 110, 110, '#d7261e', u - 5.25, -0.08);
+}
+function headChip(p, s, dy, size, bg, fg, u0, rot = 0.05, dx = 0) { const [x, y] = proj(p.root.position.clone().add(V(0, dy, 0))); ctx.save(); ctx.font = `${size}px ${FONT}`; const hw = (ctx.measureText(s).width + size * 0.9) / 2 + 30; ctx.restore(); chip(s, clamp(x + dx, hw, W - hw), clamp(y, 640, 1200), size, bg, fg, { scale: pop(u0), rot }); }
+OV.hook = (u) => {
+  const p = 1 + Math.sin(u * 5) * 0.015;
+  chip('WHAT WENT WRONG?', W / 2, 225, 56, '#101828', '#ffd23f', { scale: pop(u), rot: -0.03 });
+  txt('HIS FIRE IS', W / 2, 365, 120, '#ffffff', { scale: p });
+  txt('SINKING?!', W / 2, 505, 136, FIRE_O, { scale: p, stroke: 26 });
+  if (u > 0.5) { const [x, y] = proj(dog.root.position.clone().add(V(0, 1.25, 0))); chip('BISCUIT', clamp(x, 200, 880), clamp(y, 660, 1200), 52, '#14857f', '#fff', { scale: pop(u - 0.5), rot: -0.05 }); }
+  if (u > 2.5) headChip(man, '*GLASSES FOG*', 2.1, 44, '#ffffff', '#0b0f1a', u - 2.5, 0.05, -40);
+};
+OV.melt = (u) => { crossSection(u); };
+OV.branch = (u) => {
+  if (u > 0.2) chip('TRY 2', W / 2, 250, 64, '#101828', '#ffd23f', { scale: pop(u - 0.2), rot: -0.04 });
+  if (u > 1.3 && u < 3.4) { const [x, y] = proj(SP.clone().add(V(1.55, 2.5, 0.1))); chip('COZY SPOT?', clamp(x, 220, 860), clamp(y - 40, 380, 900), 52, '#2f6f2a', '#fff', { scale: pop(u - 1.3), rot: 0.04 }); }
+  if (u > 2.4) { const [x, y] = proj(dog.root.position.clone().add(V(0, 1.2, 0))); chip("BISCUIT WON'T BUDGE", clamp(x, 300, 780), clamp(y, 640, 1200), 46, '#14857f', '#fff', { scale: pop(u - 2.4), rot: -0.04 }); }
+  if (u > 3.5) headChip(man, '?', 2.35, 70, '#ffd23f', '#0b0f1a', u - 3.5, 0.08);
+};
+OV.dump = (u) => {
+  const imp = 0.93;
+  if (u > imp + 0.1 && u < imp + 1.6) headChip(man, '?!', 2.35, 70, '#ffd23f', '#0b0f1a', u - imp - 0.1, -0.08, 40);
+  if (u > 1.6) { const [x, y] = proj(SP.clone().add(V(1.4, 2.3, 0.1))); const ax = clamp(x + 250, 300, 820), ay = clamp(y - 200, 470, 900); arrow(ax, ay, x + 40, y - 40, Math.min(1, (u - 1.6) / 0.2)); chip('LOOK UP!', ax, ay - 50, 58, '#c8312a', '#fff', { scale: pop(u - 1.6), rot: 0.04 }); }
+  if (u > 2.6) chip('SNOWY BRANCH = NO FIRE', W / 2, 250, 52, '#101828', '#fff', { scale: pop(u - 2.6), rot: -0.02 });
+  if (u > 0.5 && u < 2.4) { const [x, y] = proj(dog.root.position.clone().add(V(0, 1.2, 0))); chip('GOOD CALL, BISCUIT', clamp(x, 300, 780), clamp(y, 640, 1200), 44, '#14857f', '#fff', { scale: pop(u - 0.5), rot: -0.04 }); }
 };
 OV.fix = (u) => {
-  if (u > 0.85) chip('PAPER MAP', W / 2 - 150, 255, 60, '#e2d3a6', '#0b0f1a', { scale: pop(u - 0.85), rot: -0.04 });
-  if (u > 1.95) chip('+ REAL COMPASS', W / 2 + 120, 370, 60, '#c8312a', '#fff', { scale: pop(u - 1.95), rot: 0.03 });
-  if (u > 2.85) chip('LEARN THEM BEFORE YOU GO', W / 2, 490, 50, '#1f9a50', '#fff', { scale: pop(u - 2.85), rot: -0.02 });
-  if (u > 3.4) chip('U.S. NATIONAL PARK SERVICE', W / 2, 590, 34, '#101828', '#fff', { scale: pop(u - 3.4) });
-  if (u > 2.4) { const [x, y] = proj(compass.getWorldPosition(V(0, 0, 0))); arrow(clamp(x - 230, 120, 900), y - 160, x - 40, y - 30, Math.min(1, (u - 2.4) / 0.2)); }
+  if (u < 2.8) { if (u > 0.3) chip('BARE GROUND = EASIEST', W / 2, 260, 54, '#1f9a50', '#fff', { scale: pop(u - 0.3), rot: -0.03 });
+    if (u > 1.6) chip('NO BARE GROUND?', W / 2, 385, 60, '#c8312a', '#fff', { scale: pop(u - 1.6), rot: 0.03 }); }
+  else {
+    chip('RAFT OF WET LOGS', W / 2, 260, 62, '#5a3d2b', '#fff', { scale: pop(u - 2.8), rot: -0.03 });
+    if (u > 4.3) chip('THICKER = BETTER', W / 2, 385, 58, '#ffd23f', '#0b0f1a', { scale: pop(u - 4.3), rot: 0.03 });
+    if (u > 5.6) chip('FIRE GOES ON TOP', W / 2, 505, 56, FIRE_O, '#0b0f1a', { scale: pop(u - 5.6), rot: -0.02 });
+  }
 };
 OV.end = (u) => {
-  if (u < 2.1) { const [x, y] = proj(dog.root.position.clone().add(V(0, 1.2, 0))); chip('BISCUIT LEADS', clamp(x, 220, 860), clamp(y, 560, 1150), 50, '#14857f', '#fff', { scale: pop(u - 0.15), rot: -0.04 }); }
-  if (u > 2.0) { const s = pop(u - 2.0); txt('DID YOU', W / 2, 260, 106, '#fff', { scale: s }); txt('BELIEVE IT?', W / 2, 372, 106, MOSSG, { scale: s, stroke: 22 });
-    if (u > 2.5) chip('YES', W / 2 - 150, 495, 58, '#2f6f9e', '#fff', { scale: pop(u - 2.5), rot: -0.05 });
-    if (u > 2.7) chip('NO', W / 2 + 150, 495, 58, '#c8312a', '#fff', { scale: pop(u - 2.7), rot: 0.05 });
-    if (u > 3.4 && u < 5.0) chip('TELL US BELOW', W / 2, 605, 48, '#ffd23f', '#0b0f1a', { scale: pop(u - 3.4) }); }
-  if (u > 5.0) chip('FOLLOW BRAMBLE + BISCUIT', W / 2, 605, 44, '#101828', '#fff', { scale: pop(u - 5.0) });
+  if (u > 0.3 && u < 2.0) chip('OFF THE SNOW = STAYS LIT', W / 2, 260, 50, '#1f9a50', '#fff', { scale: pop(u - 0.3), rot: -0.02 });
+  if (u > 1.1 && u < 3.4) headChip(man, '*GLASSES FOG*', 2.1, 44, '#ffffff', '#0b0f1a', u - 1.1, 0.05, -40);
+  if (u > 2.6 && u < 3.8) { const [x, y] = proj(dog.root.position.clone().add(V(0, 0.95, 0))); chip('WARM SPOT', clamp(x, 220, 860), clamp(y, 640, 1200), 50, '#14857f', '#fff', { scale: pop(u - 2.6), rot: -0.04 }); }
+  if (u > 3.6) { const s = pop(u - 3.6); txt('EVER BUILT A FIRE', W / 2, 265, 86, '#fff', { scale: s }); txt('ON SNOW?', W / 2, 375, 116, FIRE_O, { scale: s, stroke: 24 });
+    if (u > 4.0) chip('YES', W / 2 - 150, 500, 58, '#2f6f9e', '#fff', { scale: pop(u - 4.0), rot: -0.05 });
+    if (u > 4.2) chip('NOT YET', W / 2 + 150, 500, 58, '#c8312a', '#fff', { scale: pop(u - 4.2), rot: 0.05 });
+    if (u > 4.6 && u < 6.3) chip('TELL US BELOW', W / 2, 615, 48, '#ffd23f', '#0b0f1a', { scale: pop(u - 4.6) }); }
+  if (u > 6.3) chip('FOLLOW BRAMBLE + BISCUIT', W / 2, 615, 44, '#101828', '#fff', { scale: pop(u - 6.3) });
 };
 
 // ---------------- frame ----------------
@@ -1088,16 +1169,18 @@ window.staging = () => {
   const bx = Object.fromEntries(vis.map(([n, o]) => [n, screenBox(o)]));
   if (bx.Bramble && bx.Biscuit) { const a = bx.Bramble, b = bx.Biscuit; const ix = Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])), iy = Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
     const ov = ix * iy / Math.max(1, (a[2] - a[0]) * (a[3] - a[1])); if (ov > 0.12 && camera.position.distanceTo(dog.root.position) < camera.position.distanceTo(man.root.position)) w.push(`Biscuit covers ${Math.round(ov * 100)}% of Bramble`); }
+  if (man.root.visible) { const ry = man.root.rotation.y, f = V(Math.sin(ry), 0, Math.cos(ry)), c = camera.position.clone().sub(man.root.position).setY(0).normalize();
+    if (f.dot(c) < -0.35) w.push(`Bramble faces away from camera (${Math.round(Math.acos(clamp(f.dot(c), -1, 1)) * 57.3)}°)`); }
   for (const [n, r] of Object.entries(bx)) { if (r[2] < 0 || r[0] > W || r[3] < 0 || r[1] > H) w.push(n + ' off screen'); else if (r[3] - r[1] > H * 0.8) w.push(`${n} fills ${Math.round((r[3] - r[1]) / H * 100)}% of the frame height`); }
   return w;
 };
 window.renderThumb = () => {
   const bw = 1280, bh = 720; renderer.setSize(bw, bh, false); out.width = bw; out.height = bh; camera.aspect = bw / bh;
-  hideAll(); S.hook(3.2, 3.2); faceAnim(man, 1, 0);
-  look(camAt(BIG, -2.2, 1.45, -4.4), camAt(BIG, -1.6, 1.1, -0.4), 40);
+  hideAll(); S.hook(3.0, 3.0); faceAnim(man, 1, 0);
+  look(FS.clone().add(V(0.3, 1.9, 3.9)), FS.clone().add(V(0.75, 0.6, 0)), 40);
   renderer.render(scene, camera); ctx.drawImage(renderer.domElement, 0, 0);
   const T = (s_, x, y, size, fill, sw, rot = 0) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = `${size}px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = sw; ctx.strokeStyle = '#0b0f1a'; ctx.strokeText(s_, 0, 0); ctx.fillStyle = fill; ctx.fillText(s_, 0, 0); ctx.restore(); };
-  T('MOSS =', 760, 150, 140, '#ffffff', 28, -0.04); T('NORTH?', 740, 310, 140, '#7fc94a', 28, -0.04);
+  T('FIRE', 760, 150, 150, '#ffffff', 28, -0.04); T('SANK?!', 740, 315, 150, '#ff9a3c', 28, -0.04);
   return out.toDataURL('image/jpeg', 0.92);
 };
 window.renderBrand = (kind) => {

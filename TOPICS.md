@@ -3,7 +3,7 @@ Pick one per episode. Mark used ones with ✅ and the episode number. Add new id
 Each line: topic — the mistake (drama) — the fix (lesson).
 
 - ✅ ep01 Snow cave — forgot to mark the roof — mark the roof / vent / cold sink
-- Fire on snow — fire built straight on snow melts down and drowns — build on a platform of green logs
+- ✅ ep06 Fire on snow — fire built straight on snow sinks and drowns; snowy branch overhead — bare ground or a raft of wet logs; look up first
 - ✅ ep03 Water from snow (myth vs fact) — Bramble eats snow — melt it in a pot, splash of water first, boil
 - Cotton in the cold — sweaty cotton layer makes Bramble freeze — layering, wool/synthetics, vent before you sweat
 - Quinzhee (snow-pile hut) — hollows it out too soon, it slumps — wait for the snow to settle/harden (sinter)
@@ -25,3 +25,5 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Night navigation: Bramble's phone dies — why a headlamp + spare batteries and a paper map matter
 - Myth vs fact: 'follow a stream downhill to find people' — when it helps and when it leads into gorges (needs a SAR source)
 - Myth vs fact: 'the North Star is the brightest star' — how to actually find Polaris from the Big Dipper
+- Birch bark as winter tinder (Survival Kompass mentions it) — Bramble's wet tinder fizzles — birch bark / dry dead twigs (needs a second source)
+- Space blanket myth: 'use it as a fire base' — it melts (AMC) — could be a myth-vs-fact short

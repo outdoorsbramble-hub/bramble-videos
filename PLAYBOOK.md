@@ -130,6 +130,11 @@ description. Avoid medical treatment instructions, weapons, and anything that co
   beam on Bramble's hat), `whistle` (right mitt), `mapM` (folded map), `cloth` (bright orange marker), `torches` (searchers'
   beams). Biscuit rig: two-part legs (`leg.lower`), `dogFace(d, jaw 0..1, ears -1..1)` (howl/pant/ears flat/perked),
   `sitDog`, `lieDog`. Quiz overlays: `ask()` A/B cards, `countdown()`, `reveal()` ✓/✗, `pips()` progress, `searchMap()`.
+- Fire-on-snow kit (ep06): `fireFx(t,u,on,capped,at)` (any position; `fire.rocks` hideable), `drift` + `driftState(k)` (melt pit,
+  `puddle`), `snowFire()`, `vaporFx(t,at,amt)` steam, snowy pine `spine`/`bough`/`boughSnow` at `SP`, falling `clump`, `heap`,
+  `powderFx(at,a)`, `carry(p)` armful of wood, wet-log `raft` + `raftState(u,t0,dt)` at `F2`, `crossSection(u)` diagram,
+  `headChip()` (auto-fits chip width on screen), `campEp(mood, focus)` (camp without grate/seat/yellow snow). Staging check
+  also flags Bramble facing away from the camera.
 - Each frame: `hideAll()` then `S[scene](u, t)` (u = seconds into scene, t = global), then `OV[scene](u)`,
   captions from `VO` automatically (`HIL` words in yellow), white flash at scene starts.
 - Overlay helpers: `txt(text,x,y,size,fill,opts)`, `chip(text,x,y,size,bg,fg,{scale,rot})`, `pop(dt)`, `proj(vec3)`.
