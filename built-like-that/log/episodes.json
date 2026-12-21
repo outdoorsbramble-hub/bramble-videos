@@ -227,5 +227,34 @@
    "tiktok": null
   },
   "note": "TikTok channel no longer connected in Buffer at publish time (list_channels shows only YouTube + Instagram); not posted to TikTok."
+ },
+ {
+  "ep": 10,
+  "slug": "ep10-concrete-steel",
+  "title": "Why is concrete full of steel?",
+  "date": "2026-12-21",
+  "slot": "evening 21:00 (Mon)",
+  "length_s": 71.7,
+  "structure": "FIRST NORM EPISODE. SPRING STREAM hook: Norm (recurring character, mug in hand) walks onto a plain concrete footbridge, it cracks (CRACK! 0.55 s) and SNAPS into the stream at 0.88 s, he hops back onto the bank, mug dropped, splash (SIMULATION: A SLAB WITH NO STEEL) -> Norm peers at the halves: NORM'S BRIDGE / NO STEEL INSIDE -> materials LAB: squeeze test holds (meter full, HOLDS), pull test snaps at a tenth (SNAP!, ~10x WEAKER WHEN PULLED), Norm squints then flinches -> side-on simulation: WEIGHT, BENDS = PULLED, top SQUEEZED (green in), bottom STRETCHED (red out), camera dips under: THE CRACK STARTS UNDERNEATH, ALL AT ONCE (slab drops) -> formwork with steel bars at the bottom, concrete poured over; x-ray: CONCRETE: SQUEEZE / STEEL: STRETCH, NO CRACK; THE CLEVER BIT: heat panel, both bars grow ALMOST THE SAME, LOCKED TOGETHER -> sepia 1867 garden: A GARDENER!, 1867 FRANCE JOSEPH MONIER, x-ray planter with iron mesh, plain pot splits -> sunny Rome piazza: Pantheon crane, NO STEEL AT ALL, STOOD ~1,900 YEARS, cutaway with squeeze arrows round the dome, DOME: ALMOST ALL SQUEEZE / FLAT SLAB: NEEDS STEEL -> callback: Norm walks onto the reinforced bridge, x-ray bars, hops, IT HOLDS, thumbs up, BUILT LIKE THAT -> end card: Norm on the bridge, KNOCK ON THE NEAREST WALL: CONCRETE / BRICK / WOOD?, ONE WORD IN THE COMMENTS, NEXT: railway stones; camera ends on the hook framing (loop)",
+  "hook": "Norm steps onto a plain concrete footbridge; it snaps into the stream under him at 0.88 s, he hops back (SIMULATION; never hurt)",
+  "buffer_asset": "6b2950c906630953ba72a1e7",
+  "posts": {
+   "youtube": "6b2950d6c1e8351610c66830",
+   "instagram": "6b2950d64dfb42af07093de7",
+   "tiktok": null
+  },
+  "gate": {
+   "hook": 7,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  },
+  "voice": "am_michael 1.08",
+  "comment_question": "action + one-word result (knock on the nearest wall: concrete, brick or wood?)",
+  "style": "LOW-POLY 3D + recurring character NORM (engine/lowpoly/norm.js); spring-morning stream with cottage, ducks, birds; materials lab; sepia 1860s garden; sunny Roman piazza with cutaway dome; music mood wonder",
+  "note": "TikTok channel still not in Buffer (list_channels 21 Dec 15:45 shows only YouTube + Instagram); not posted to TikTok.",
+  "version": 1
  }
 ]

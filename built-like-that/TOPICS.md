@@ -12,8 +12,8 @@ joints/sun-kinked rails, Ferrybridge towers, then the rest. Add new high-drama i
 - [x] ep07 Why are train wheels cones? (solid axle, outer rail longer, 1 in 20 cone steers + self-centres; BART cylindrical wheels squeal -> tapered 2016; hunting) — scheduled 2026-12-20 19:00
 - [x] ep08 Why do tyres have grooves? (aquaplaning simulation, water wedge, grooves = escape routes, slicks vs wets, NASA runway grooving ~85% fewer wet crashes, 8 mm -> 1.6 mm, 20p test) — scheduled 2026-12-21 12:30
 - [x] ep09 Why do power lines sag? (tight line snaps in the cold [sim]; less sag = more pull; 1998 ice storm ~1,000 pylons; 2003 blackout: hot lines sagged into trees, ~50 million; engineers pick the sag) — scheduled 2026-12-21 17:00
-- [ ] ep10 Why is concrete full of steel bars? (concrete cracks under tension) — PROMISED by ep09 teaser "NEXT: why concrete is full of steel"
-- [ ] ep11 Why do railway tracks sit on stones? (ballast: drainage and spreading load)
+- [x] ep10 Why is concrete full of steel? (FIRST NORM EPISODE: his plain slab bridge snaps [sim]; ~10x weaker pulled; bent slab stretched underneath, crack starts at the bottom; bars at the bottom, same thermal growth; Monier 1867 planters; Pantheon no steel, dome squeezed) — scheduled 2026-12-21 21:00
+- [ ] ep11 Why do railway tracks sit on stones? (ballast: drainage and spreading load) — PROMISED by ep10 teaser "NEXT: why railway tracks sit on stones"; Norm's angle: his garden path / a track without ballast sinking in the wet
 - [ ] ep12 Why are pencils hexagonal? (round ones roll off the desk) — weakest hook on the list; only if a dramatic angle turns up
 
 Topic rule (2026-12-17, from IG data): prefer questions people already ask (famous curiosities, like manhole covers = only breakout so far) over questions

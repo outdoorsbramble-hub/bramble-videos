@@ -525,3 +525,52 @@ character. Decision: a recurring original low-poly character, NORM, in every epi
 hurt, never placed inside real disasters (those stay schematic), and a callback where the right design protects him. Rules in PLAYBOOK.md ("OWNER DIRECTION
 2026-12-21 afternoon"). Expected: higher swipe-stop and retention (a relatable person in frame 0), more comments (people react to Norm), and a stronger
 "consistent persona" for YouTube's inauthentic-content review. Check against ep04/ep05/ep07 (~1.25k YT ceiling) from ep10 on.
+
+## Account analysis 2026-12-21 15:45 (before ep10) — table in schedule.md
+1. **Relatable danger wins on YouTube: ep08 (aquaplaning) made 742 views in ~3 h, our fastest start ever.** ep07 needed ~14.5 h for 1,295. The topic is something
+   every viewer has lived through (driving in rain); the collapse episodes are historic and distant. That's the same bet as the owner's Norm direction: put an
+   ordinary person in an ordinary moment and let the failure hit him. → APPLIED: ep10's hook is Norm with a mug of tea stepping onto a garden footbridge that snaps.
+2. **The ~1.25k first-wave ceiling holds.** ep07 is flat at 1,298 (unchanged since 12:45). ep08 is the test that matters: if it passes ~1.3k by Wed it's the first second
+   wave, and the relatable/everyday hook gets the credit. ep09 (loop ending, two-sided story) and ep10 (Norm) give two more variables this week, so compare them at 48 h.
+3. **Comments: still 0, including ep08's 20p-test action at 742 views / 13 likes.** An action that needs a coin and a car is too much effort mid-scroll. → APPLIED:
+   ep10 asks for the smallest action possible (knock on the nearest wall), with three one-word answers shown as buttons. If ep08–ep10 all stay at 0, next try a
+   "guess the number" posed in the first 5 s and answered at the end.
+
+## ep10 Why is concrete full of steel? (2026-12-21, for Mon 21:00) — FIRST NORM EPISODE
+Promised by ep09's teaser. Hook score before writing: 7/10. There's no famous historic failure that's safe and clear to show, so the drama is Norm's own: his
+plain concrete footbridge snaps into the stream under his first step (labelled SIMULATION). He hops back onto the bank, drops his mug, and gets splashed. He's
+never hurt. Real history (Monier's 1867 planters, the Pantheon) stays free of people.
+Structure (deliberately unlike ep07–ep09: tunnel/lab, rainy motorway, winter pylons): spring-morning stream set with a cottage, ducks and birds → materials lab
+(squeeze vs pull rigs) → side-on simulation with a dip under the slab → formwork pour + x-ray bars → heat panel → sepia 1867 garden → sunny Roman piazza with a
+cutaway dome → callback on Norm's rebuilt bridge → end card that eases back to the hook framing (loop). A character across five scenes is new for the channel.
+Quality gate (stills: 4 rounds of key frames before rendering; final file: 0.5 s frames to 5 s then every 3 s, plus dense 0.5 s sheets of the whole video, all viewed):
+- Fixed before the full render: Norm too close and cut off by the frame (camera turned to look back along the slab as he walks towards us); title over his face;
+  lab and garden cameras pointed at empty space (sets are offset ±600 m: cameras now offset too); slab invisible side-on in a vertical frame (wider side camera,
+  thicker slab); splash drops like hail (smaller, translucent); planter mesh bars sticking out sideways (rebuilt as rods along the wall); Pantheon cutaway showed the
+  wrong half (sphere phi 0..π is +z); Norm moonwalking backwards on the end card (now stands still); mug state differing between separately rendered scenes (fixed
+  resting spot); meters and stamps over Norm's face; "NO STEEL" ring/tag clipped at the edge in the thumbnail (removed).
+- Gate fixes on the final file: pot-break beat too weak (pieces fall further, soil slumps; re-rendered s4); "DOME: SQUEEZE ONLY" overclaimed, since the Pantheon has
+  a little tension (Wikipedia: max 0.128 MPa) → "DOME: ALMOST ALL SQUEEZE" (re-rendered s5).
+- Thumbnail frame 0: "Why is concrete FULL OF STEEL?" over Norm in his orange beanie, mug in hand, walking towards a concrete slab over a stream. It reads, but the
+  failure isn't in frame 0 yet (crack from 0.15 s, CRACK! 0.55 s, SNAP! 0.88 s).
+- Drama by 1.5 s: yes. The slab snaps in a V at 0.88 s, with splash and chips; Norm jumps back with a shocked face, arms flung up.
+- Motion check: Norm walks the way he faces; the halves pivot on the bank edges and drop into the water (nothing through anything); the mug falls onto the bank;
+  no props carried between sets; birds/ducks don't cross the lens.
+- Readability: text inside x 60–1000, y 150–1500; captions y≈1440, sources y≈1530. Captions follow the phrase timing (make_voice phrases.json).
+- Facts: every on-screen/spoken fact checked against sources.md (≥2 sources each, fetched this run). Tags: SIMULATION, BEND EXAGGERATED, X-RAY VIEW, SCHEMATIC TEST
+  RIGS, GROWTH EXAGGERATED, SCHEMATIC, CUTAWAY · SCHEMATIC. Left out: Monier's 1877 beam patent (one source this run), strengths in MPa. Accuracy 10.
+- Monetisation checklist: 71.7 s ✓; clearly distinct from ep07–ep09 ✓ (new character, new sets, new shape); original researched script, sources on screen and in the
+  description ✓; original character, generic buildings, synthesised music + SFX, no stock ✓; flags YT false / IG unset ✓ (TikTok not connected).
+- Audio: music mood wonder; new synthesised `crack` and `splash` SFX; speech −20.5 dB vs gaps −26.3 dB RMS (5.8 dB, inside the 5–8 target). Unheard by me.
+Scores: hook 7, clarity 8, visuals 7, pacing 7, ending 7, accuracy 10 → PASS (1 fix round on the final file, after 4 still rounds).
+Would I stop scrolling? Probably. A cartoon guy with a cuppa stepping onto a bridge that snaps under him is a "whoa" anyone gets, and "why is concrete full of steel?"
+is a question people half-know. Honest weak spots: Norm's face is small in the hook (the vertical frame needs the slab too); frame 0 has no danger yet; the heat panel
+(~5 s) and the Pantheon crane (~5 s) are slow; the pour reads as a rising grey block rather than wet concrete; Norm's limbs are stiff capsules.
+Defaults changed: (a) the recurring character Norm is now in the engine (engine/lowpoly/norm.js) and in every hook from here on, per the owner;
+(b) comment action made smaller (knock on a wall, three one-word buttons).
+Expected: YouTube ≥ 1k at 48 h with avg viewed ≥ 60 % (a 21:00 slot sample with a strong everyday hook); IG ~150 (evening); first comment ("concrete"/"brick").
+Engine improvements: NEW engine/lowpoly/norm.js, the reusable Norm kit (body/limb rig, walk cycle, idle breathing + blinks, faces calm/happy/shock/worried/squint,
+reactions flinch/jumpBack/lookUp/shrug/thumbsUp/point/arms/squint, a mug with steam that can be dropped or left at a fixed rest spot). mix_lowpoly.py gains `crack`
+(brittle concrete snap + grit) and `splash` (slab into water). ep10 scene.js kits: deformable slab + bars (bendTo), snap halves pivoting on supports, Drops
+(splash/chips/soil), stream bank extrusion + animated water + ducks, cottage, lathe planter (whole/broken pieces) with iron-mesh x-ray, materials lab
+(press + pull rig), Pantheon with a cutaway (half-shells + section faces), forceArrows (squeeze/stretch along a projected beam).

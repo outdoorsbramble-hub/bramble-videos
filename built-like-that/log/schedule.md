@@ -267,3 +267,30 @@ Comments: still 0 everywhere. YouTube channel: 5 subscribers, 4,421 lifetime vie
   **TikTok NOT posted: at 13:18 Buffer list_channels showed only YouTube + Instagram; list_posts on the TikTok id 6b208a4bb77058c040c79d8e returned 403 "Actor can not
   access the specified channels".** The TikTok channel was disconnected/removed from the Buffer org (it had 0 views on all 8 posts anyway). Owner must reconnect it
   (ideally after checking the TikTok account itself) before TikTok can earn anything. Next open slot: today 21:00 (15:41 run → ep10 concrete).
+
+## 2026-12-21 15:41 run — ep10 concrete steel → Mon 21 Dec 21:00 (owner's late slot)
+- Slot check (Buffer list_posts 15:45 UK): only ep09 scheduled (YT + IG, 17:00 today); nothing sending or errored. Earliest open slot ≥2 h away and <30 h = today
+  21:00 (5 h 15 min away; 17:00 → 21:00 = 4 h ✓; before 23:00 ✓). Filled with ep10 (scheduled 16:16, YT 6b2950d6c1e8351610c66830, IG 6b2950d64dfb42af07093de7,
+  asset 6b2950c906630953ba72a1e7). Tomorrow's slots: 12:30 (09:41 run → ep11 railway ballast), 17:00, 21:00.
+- TIMING/FREQUENCY: no nudge. 21:00 is the owner's slot and gets its fair 5+ samples; nudging it to 22:00 would leave no data on the slot he chose and our only
+  21:00 sample (ep06) was a weak episode, not proof of a weak slot. Today is the first 3-post day (ep08 12:30, ep09 17:00, ep10 21:00).
+- Early 3/day signal: ep08 (12:30) reached 742 YouTube views in ~3 h, the fastest start ever (ep07 needed ~14.5 h for 1,295). So far a same-day second post
+  hasn't been shown to hurt the first; the real test is ep08/ep09/ep10 at 48 h (Wed 23 Dec) against the ~1.25k first-wave ceiling.
+- TikTok: still missing from Buffer list_channels (only YouTube + Instagram). Not posted. The owner needs to reconnect it.
+
+### Analytics snapshot 2026-12-21 15:45 UK (YouTube: Windsor 203257 Data API today + Analytics cache 6 h; IG: Buffer, last refreshed 20 Dec 23:27)
+| ep | slot | YT views | YT engaged | YT avg viewed | YT likes | YT subs | IG views | IG avg watch |
+|---|---|---|---|---|---|---|---|---|
+| 03 bridge | Wed 12:30 | 324 | 214 | 54 % | 8 | 1 | 293 | 30.6 s |
+| 04 rail gaps | Wed 17:00 | 1,235 | 778 | 60 % | 37 | 1 | 133 | 15.9 s |
+| 05 cooling towers | Thu 12:30 | 1,292 | 904 | 69.6 % | 24 | 2 | 1,219 | 25.2 s |
+| 06 skyscraper ball | Thu 21:00 | 261 | 165 | 45 % | 7 | 0 | 147 | 20.2 s |
+| 07 coned wheels | Sun 19:00 | 1,298 (flat since 12:45) | (lag) | (lag) | 28 | ? | 143 | 12.9 s |
+| 08 tyre grooves | Mon 12:30 | **742 at ~3 h** | (lag) | (lag) | 13 | ? | (not refreshed) | – |
+Comments: 0 everywhere (ep08 too, at 742 views / 13 likes). YouTube channel: 6 subscribers (+1 today), ~5,190 lifetime views.
+
+### Monetisation progress (2026-12-21 15:45)
+- YouTube YPP: 6 / 1,000 subs; ~5,190 views in 90 days, ~2,070 confirmed engaged (ep07/ep08 not yet reported) / 10M. Early tier: 6/500 subs, ~5.2k / 3M,
+  public uploads 8/3 ✓ (10 by tonight). From 1 Feb 2027 new applicants need 20M / 90 d.
+- TikTok Creator Rewards: not connected in Buffer; 0 views on all 8 earlier posts. Followers ? / 10,000, 30-day views 0 / 100,000.
+- Instagram: ~3,200 views across 8 reels (metrics not refreshed since 20 Dec 23:27). No UK Reels payout; audience building only.

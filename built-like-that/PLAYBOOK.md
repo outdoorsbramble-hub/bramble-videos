@@ -62,6 +62,16 @@ actually see: oh wow, that affected someone. It can be a default character that 
   small human beat in the middle (Norm reacting to the explanation: squinting at the diagram, measuring the sag with his arms).
 - Accuracy rules are unchanged: SIMULATION tag on anything invented, real facts sourced twice.
 
+## Updates 2026-12-21 (ep10, first Norm episode)
+- NORM KIT EXISTS: `import { Norm } from '/engine/lowpoly/norm.js'`; `const n = new Norm(group, { mug: true })`; per frame `n.update(t, { pos, yaw, walk, walkAmt,
+  react: { kind, u }, expr, look: [yaw, pitch], drop })`. He is ~2.3 m tall incl. beanie (chunky); feet at pos.y. For a dropped mug in later scenes pass
+  `drop: { t0: -5, rest: v3(...) }` so separately rendered scenes agree. Framing that worked in a vertical frame: camera ~6 m away, looking back along the thing
+  (slab/road/track) as Norm walks towards camera; target y ≈ 1.75 m so his head sits below the title (y≈650) and his feet above the captions.
+- Sets offset from the origin (±600 m) need the offset in every camera position too (ep10 round-1 stills pointed at empty sky).
+- Vertical frames can't show a 4–5 m span side-on from close: go ~9–10 m away, exaggerate the bend (tag it) and carry it with projected 2D arrows.
+- SFX `crack` (concrete snap) and `splash` (slab into water). ep10 kits listed in reviews.md.
+- Comment action default: the smallest possible action with one-word answers as on-screen buttons (ep10: knock on the nearest wall: concrete, brick or wood?).
+
 ## Monetisation first (owner, 2026-12-15)
 The point of the channel is income. Read MONETISATION.md every run: YouTube Partner Program, TikTok Creator
 Rewards and Instagram rules, plus the per-episode checklist. Creative freedom never overrides it.
