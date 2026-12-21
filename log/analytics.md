@@ -90,3 +90,28 @@ Windsor data 12-14 → 12-17 (YouTube still lags ~3 days; nothing after 12-17 ye
      (one fact per beat, a visual for each) should lift average view % and completion.
   Kept: question title + verdict stamp, Biscuit named on screen in the first second, Biscuit given a job (sniffs every
   side of the tree). New setting: overcast daytime pine forest → golden light at the fix (no dusk, no snowfall).
+
+## 2026-12-21 — ep06 run (10:23 UK)
+Windsor data 12-14 → 12-18 (YouTube lag ~3 days; nothing for ep05 yet, published 12-20):
+| video | publish (UK) | views | engaged | avg view % | avg dur | likes | first-2-day views |
+|---|---|---|---|---|---|---|---|
+| ep01 snow cave (66 s, facts→wrong→fix) | Mon 22:50 | 169 | 73 | 40.8 % | 31.2 s | 4 | 139 |
+| ep02 thin ice (60 s, facts→wrong→fix) | Tue 19:30 | 447 | 273 | 49.6 % | 34.5 s | 5 | 440 |
+| ep03 eating snow (54 s, myth vs fact) | Wed ~11:30 | **1,206** | 595 | **55.0 %** | 33.1 s | 10 | 1,013 |
+| ep04 lost at dusk (59 s, quiz) | Thu 23:00 | 45 | 17 | 82.9 % | 52.9 s | 0 | 45 |
+- **ep04's reach collapsed**: 45 views in its first two days vs 440–1,013 for ep02/ep03. The few who got it watched almost
+  all of it (curve flat at 0.82 from 30 % to 80 %; 17 engaged views, so a tiny sample), so the problem is that YouTube
+  showed it to very few people, not that people left. relative_retention_performance sits around 0.4–0.5 (middling vs
+  similar Shorts). Candidates: (a) the forest/navigation topic and quiz title pulled a weaker swipe-through in the first test
+  batch, (b) the first 23:00 UK publish, (c) day-to-day noise on a 4-day-old channel. Can't separate them with one data point.
+- ep03 (snow/water myth) is still earning ~170–190 views a day two days later: snowy winter-camp survival is what works so far.
+- Comments: one comment on ep05 (a viewer saying "first"); no topic requests or confusion. Not replied to (playbook).
+- Audience split unchanged from 12-20 (US 66 %, Germany 20 %, UK 10 %); slot plan stands.
+- **Changes tested in ep06 (max two):**
+  1. **Back to the snowy winter-camp family** (where ep02/ep03 did best) with fire on snow, a new topic. If ep06's reach
+     recovers to ep02/ep03 levels while ep05 (forest/moss) stays low, topic family matters more than format.
+  2. **Cold open on the failure itself**: the fire is already sinking in frame 1 under the title "HIS FIRE IS SINKING?!"
+     with the question "What did he do wrong?" (ep03's hook was a question as well, but the action was calm). The first
+     answer arrives at 4.5 s, inside the ~5 s window where ep01 lost 45 % of viewers.
+  Format: facts → goes wrong → fix, two mistakes (fire on snow, then a snowy branch that Biscuit spots). Length 36.8 s.
+  Slot: Mon 21:00 UK (slot A of the 12-21 plan).
