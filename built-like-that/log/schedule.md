@@ -303,7 +303,7 @@ Comments: 0 everywhere (ep08 too, at 742 views / 13 likes). YouTube channel: 6 s
   (12:30 1,277 · 17:00 1,164 · 21:00 1,151), so 3/day is not splitting the audience, and Monday added 5 subscribers (6 → 11), the best day yet. 21:00 looks fine
   on YouTube (ep10 1,151 in 12.5 h) and decent on Instagram (214 in 2.5 h vs ep06's 148 total), so no reason to move it yet. Re-check Thu 24 Dec at 48 h.
 - TikTok: Buffer's third channel slot (the plan allows 3 channels) now holds a DIFFERENT TikTok account, "infiniteasmr_yt" (6b2a35e101be4a856cadebdf), not
-  Built Like That. Not posted there. Built Like That has no TikTok in Buffer; the owner must decide whether to reconnect it (it would need a free channel slot).
+  Built Like That. 10:27: owner said to use it as a placeholder TikTok for now -> ep11 scheduled there for 12:30 too (6b2a507b7397126ce61d1352).
 
 ### Analytics snapshot 2026-12-22 09:45 UK (YouTube: Windsor 203257 Data API live + Analytics (lags ~2 days); IG: Buffer, refreshed 21 Dec 23:27)
 | ep | slot | YT views | YT engaged | YT avg viewed | YT likes | IG views | IG avg watch |

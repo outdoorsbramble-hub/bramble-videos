@@ -638,3 +638,8 @@ Engine improvements: mix_lowpoly.py gains `squelch` (mud pumped out under a slee
 2-car train with an extruded cab and per-car pitch over a deformable track (sleepers instanced, rails deformable), mud-pumping track state (sinkAt per axle,
 settlement behind the train) with deterministic per-axle mud bursts, instanced ballast with a round/sharp swap and a sideways-shove deformation, cutaway
 trackbed diorama with load-fan and drainage overlays, tamping machine with tines, sepia quay with sailing ship and wagonway wagon.
+
+## Owner feedback 2026-12-22 (after ep11): "much better video"; logo stamp on the slogan; TikTok placeholder
+- Logo: new engine `L.logoSlam()` + SFX `slam` (playbook "OWNER DIRECTION 2026-12-22"). Default for every episode from ep12. ep11 not re-posted, per the owner.
+- TikTok: owner asked to upload to the TikTok channel in Buffer for now ("just a placeholder"): ep11 scheduled there for 12:30 (6b2a507b7397126ce61d1352).
+  Future episodes go to it too until the owner says otherwise.

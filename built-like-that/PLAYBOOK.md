@@ -86,9 +86,17 @@ actually see: oh wow, that affected someone. It can be a default character that 
 - SFX `crack` (concrete snap) and `splash` (slab into water). ep10 kits listed in reviews.md.
 - Comment action default: the smallest possible action with one-word answers as on-screen buttons (ep10: knock on the nearest wall: concrete, brick or wood?).
 
+## OWNER DIRECTION 2026-12-22 (after ep11): LOGO STAMP on the slogan
+Owner: "much better video, just when you say built like that can you make like a logo and slam it down on the video like a stamp". From ep12 on, the slogan line
+("It's built like that for a reason") gets `L.logoSlam(t0, t, x, y, h)` (engine/lowpoly/lib.js: the brand badge from brand/avatar_800.png, navy plane-window shape,
+cyan ring, BUILT / LIKE / THAT stacked, THAT orange) slammed down from 2.6x with a squash, ink ring and orange specks, then held tilted. Use it INSTEAD of the old
+`L.stamp('BUILT LIKE THAT', ...)` pill. t0 ≈ L.P(slogan, i, 0.5) (on "built like that"); add SFX `['key', t0 + 0.16, 'slam', 0.9]`. Default x 540, y ≈ 640,
+h ≈ 500; keep it off the person's face. ep11 was NOT re-posted (owner: no need to recreate); ep11 s6 in the repo now shows it as the reference.
+
 ## Updates 2026-12-22 (ep11)
 - 3/day confirmed harmless on YouTube (Mon's 12:30/17:00/21:00 all reached ~1.15–1.28k within a day). Keep the owner's three slots.
-- Buffer's 3-channel limit: the third slot now holds a non-Built-Like-That TikTok (infiniteasmr_yt). Never post Built Like That there; post YouTube + Instagram.
+- TikTok (owner 2026-12-22): Buffer's third channel, TikTok "infiniteasmr_yt" (6b2a35e101be4a856cadebdf), is the PLACEHOLDER TikTok for Built Like That for now: post
+  every episode there too (tiktok.title + isAiGenerated true, title + hashtags only). Re-check list_channels each run in case the owner swaps it.
 - Comment test running: a GUESS posed in the first ~5 s and answered at the end (ep11: where the word "ballast" comes from). Compare comments with ep08–ep10.
 - Loop ending is optional: drop it when the reveal needs its own set (ep11), and compare retention.
 - A scene that sets a prop visible (e.g. a machine) must be undone in mode(), because render processes draw scenes in any order (ep11 tamper leaked into s4).

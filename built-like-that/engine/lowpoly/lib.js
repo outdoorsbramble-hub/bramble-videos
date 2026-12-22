@@ -195,6 +195,34 @@ export class Engine {
     c.fillStyle = color; c.beginPath(); c.roundRect(-w / 2, -size * 0.95, w, size * 1.35, 16); c.fill();
     c.fillStyle = '#10161e'; c.textAlign = 'center'; c.fillText(s, 0, size * 0.18); c.restore(); c.globalAlpha = 1;
   }
+  // (owner 2026-12-22 after ep11) the BUILT LIKE THAT logo slammed down like a rubber stamp on the slogan line. Same design as brand/avatar_800.png
+  // (plane-window badge: navy, cyan ring, stacked BUILT / LIKE / THAT with THAT in orange). Call from the overlay with the slogan time t0:
+  // L.logoSlam(t0, t, x, y, h) — falls in from 2.6x over 0.16 s, squashes on impact, ink ring + specks burst out, then holds (tilted, slight settle).
+  // Pair it with the 'slam' SFX at t0 + 0.16 in CONFIG.sfx. Draws nothing before t0. Keep h <= 560 and the badge inside y 150-1350.
+  logoSlam(t0, t, x = 540, y = 760, h = 520, a = 1) {
+    const u = t - t0; if (u < 0 || a <= 0) return; const c = this.ctx; const T = 0.16;
+    const fall = clamp(u / T), hit = u - T;
+    let sc = hit < 0 ? lerp(2.6, 1, fall * fall) : 1, sx = 1, sy = 1;
+    if (hit >= 0) { const k = Math.exp(-hit * 14) * Math.cos(hit * 45); sx = 1 + 0.09 * k; sy = 1 - 0.09 * k; }
+    const rot = -0.1 + (hit < 0 ? -0.12 * (1 - fall) : 0), al = a * (hit < 0 ? 0.35 + 0.65 * fall : 1);
+    const w = h * 0.8, r = w * 0.42;
+    // impact: ink ring + specks (behind the badge)
+    if (hit >= 0 && hit < 0.6) {
+      const q = hit / 0.6; c.save(); c.globalAlpha = a * (1 - q) * 0.9; c.strokeStyle = '#6fd3ff'; c.lineWidth = 14 * (1 - q) + 2;
+      c.beginPath(); c.roundRect(x - (w / 2) * (1 + 0.35 * q), y - (h / 2) * (1 + 0.35 * q), w * (1 + 0.35 * q), h * (1 + 0.35 * q), r * (1 + 0.35 * q)); c.stroke();
+      c.fillStyle = '#ff8a3d';
+      for (let i = 0; i < 18; i++) { const an = i * 2.399 + 0.3, d = (w * 0.55 + 40 * ((i * 7) % 5)) * (0.6 + 0.7 * Math.sqrt(q)); c.beginPath(); c.arc(x + Math.cos(an) * d, y + Math.sin(an) * d * 1.25, 9 * (1 - q) + 2, 0, 7); c.fill(); }
+      c.restore();
+    }
+    c.save(); c.globalAlpha = al; c.translate(x, y); c.rotate(rot); c.scale(sc * sx, sc * sy);
+    c.shadowColor = 'rgba(0,0,0,0.45)'; c.shadowBlur = hit < 0 ? 40 : 18; c.shadowOffsetY = hit < 0 ? 30 : 10;
+    c.fillStyle = '#0e2747'; c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, r); c.fill(); c.shadowColor = 'transparent';
+    c.lineWidth = h * 0.045; c.strokeStyle = '#6fd3ff'; c.beginPath(); c.roundRect(-w / 2 + c.lineWidth / 2, -h / 2 + c.lineWidth / 2, w - c.lineWidth, h - c.lineWidth, r * 0.95); c.stroke();
+    c.lineWidth = h * 0.012; c.strokeStyle = 'rgba(111,211,255,0.55)'; const ins = h * 0.1; c.beginPath(); c.roundRect(-w / 2 + ins, -h / 2 + ins, w - 2 * ins, h - 2 * ins, r * 0.78); c.stroke();
+    c.textAlign = 'center'; c.textBaseline = 'middle'; this.font(Math.round(h * 0.2));
+    c.fillStyle = '#eaf2ff'; c.fillText('BUILT', 0, -h * 0.2); c.fillText('LIKE', 0, 0); c.fillStyle = '#ff8a3d'; c.fillText('THAT', 0, h * 0.2);
+    c.restore(); c.globalAlpha = 1; c.textBaseline = 'alphabetic';
+  }
   arrow(x1, y1, x2, y2, color, a = 1, lw = 8) {
     const c = this.ctx; c.globalAlpha = a; c.strokeStyle = color; c.fillStyle = color; c.lineWidth = lw; c.lineCap = 'round';
     c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();

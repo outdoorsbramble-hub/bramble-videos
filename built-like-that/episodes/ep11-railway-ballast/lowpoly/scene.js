@@ -26,7 +26,7 @@ export const CONFIG = {
     ['s3', 0.0, 'rain', 0.5], ['s3', L.P('s3', 3, 0.3), 'squelch', 0.4], ['s3', L.P('s3', 6, 0.1), 'squelch', 0.6],
     ['s4', L.P('s4', 2, 0.3), 'gravel', 0.55], ['s4', L.P('s4', 3, 0.3), 'clank', 0.4], ['s4', L.P('s4', 4, 0.1), 'gravel', 0.3],
     ['s5', 0.0, 'rumble', 0.2], ['s5', L.P('s5', 1, 0.2), 'gravel', 0.4], ['s5', L.P('s5', 1, 0.55), 'gravel', 0.35], ['s5', L.P('s5', 1, 0.85), 'clank', 0.3],
-    ['s6', 0.0, 'roll', 0.28], ['s6', L.P('s6', 4, 0.4), 'clack', 0.3],
+    ['s6', 0.0, 'roll', 0.28], ['s6', L.P('s6', 4, 0.5) + 0.16, 'slam', 0.9],
     ['s7', 0.0, 'wind', 0.2], ['s7', L.P('s7', 3, 0.3), 'gravel', 0.35],
   ],
 };
@@ -462,7 +462,7 @@ export const SCENES = {
       L.tag('STONES UNDERNEATH', 540, 330, 58, '#ffffff', seg(t, L.P('s6', 1, 0), L.P('s6', 1, 0.3)) * (1 - seg(t, L.P('s6', 4, 0) - 0.2, L.P('s6', 4, 0))));
       mark(L, 860, 640, true, seg(t, L.P('s6', 3, 0), L.P('s6', 3, 0.3)) * (1 - seg(t, L.P('s6', 4, 0) - 0.1, L.P('s6', 4, 0))), 1.0);
       L.tag('NO SINK · NO SPLASH', 540, 1200, 44, '#5fe08a', seg(t, L.P('s6', 3, 0), L.P('s6', 3, 0.3)) * (1 - seg(t, L.P('s6', 4, 0) - 0.1, L.P('s6', 4, 0))));
-      L.stamp('BUILT LIKE THAT', 540, 300, COL.accent, seg(t, L.P('s6', 4, 0.4), L.P('s6', 4, 0.75)), 84);
+      L.logoSlam(L.P('s6', 4, 0.5), t, 540, 640, 500);
     };
   },
   s7(L, t, T) {  // sepia quay: ballast = ship stones; a wagonway wagon full of stones; guess reveal + comment ask + NEXT

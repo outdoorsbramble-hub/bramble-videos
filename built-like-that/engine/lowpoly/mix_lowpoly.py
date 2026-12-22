@@ -2,7 +2,7 @@
     python3 ../../engine/lowpoly/mix_lowpoly.py            -> mix.wav
 Reads timing.json (written by render.js: frame-rounded scene lengths, LEAD, and SFX cues from CONFIG.sfx) and
 voice/v_<key>.wav. Before ep04 every episode copied a mix.py that imported timings from the old 2D render.py.
-SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel (all synthesised, no samples, no copyright).
+SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam (all synthesised, no samples, no copyright).
 (ep05) wind = 2.6 s gust swell of band-limited noise; rumble = 3.5 s low collapse roar with crackle.
 (ep06) rain = 6 s bed of hiss with random drop ticks on glass; whoosh = 0.9 s rising swish for fast camera moves.
 (ep09) hum = 4 s overhead-line mains buzz with corona crackle; zap = 1.6 s electric arc / flashover (crack, stuttering buzz, crackle).
@@ -144,6 +144,12 @@ def synth(kind):
         clicks = np.convolve((rng.random(L) > 0.985) * rng.standard_normal(L), np.exp(-np.arange(30) / 4), "same") * 1.4
         crunch = (noise(L, 4) - noise(L, 40)) * 0.9
         return (clicks + crunch) * env
+    if kind == "slam":   # (2026-12-22) logo stamp slammed down: deep body thump + sharp rubber-stamp slap + short room tail, 0.9 s
+        L = int(0.9 * SR); x = np.arange(L) / SR
+        thump = np.sin(2 * np.pi * (70 - 30 * x) * x) * np.exp(-x * 11) * 1.3
+        slap = (noise(L, 1) - noise(L, 5)) * np.exp(-x * 70) * 2.2
+        tail = (noise(L, 6) - noise(L, 60)) * np.exp(-x * 9) * 0.35
+        return thump + slap + tail
     raise ValueError(kind)
 
 def add(at, sig, g):
