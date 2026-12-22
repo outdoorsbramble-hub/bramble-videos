@@ -103,6 +103,14 @@ h ≈ 500; keep it off the person's face. ep11 was NOT re-posted (owner: no need
 - SFX `squelch` (mud pumping) and `gravel` (stones). ep11 kits listed in reviews.md (train over a deformable track, ballast round/sharp swap, cutaway trackbed,
   tamping machine, sepia quay + ship).
 
+## Updates 2026-12-22 (ep12)
+- Frame 0 must show the FAILURE already happening (crack/break visible + its pop word on frame 0), not just the threat; keep the event running to ~2 s.
+- Close-ups: set `L.camera.near = 0.03` in setup (the engine default 0.5 m clips anything closer, e.g. ep12's hole macro rendered empty).
+- Reactions with an arm raise ('flinch', 'handsHead') hide the face from a front 3/4 camera: for the key hook moment prefer a body jolt + shocked face.
+- Seated people: ep12 `seated(p, t, st, sip)` in episodes/ep12-window-holes/lowpoly/scene.js (call after nothing else; it wraps p.update). The person.js beard
+  mesh reads badly in close-up: avoid beard for faces closer than ~1.5 m until the kit is improved.
+- SFX `glass` (pane cracking) and `cabin` (airliner cruise roar bed). ep12 kits listed in reviews.md (cabin, Crack texture, cloud Deck, exploded-view studio, air particles).
+
 ## Monetisation first (owner, 2026-12-15)
 The point of the channel is income. Read MONETISATION.md every run: YouTube Partner Program, TikTok Creator
 Rewards and Instagram rules, plus the per-episode checklist. Creative freedom never overrides it.

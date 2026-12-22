@@ -289,5 +289,37 @@
    "accuracy": 10
   },
   "note": "TikTok posted to Buffer's third channel (infiniteasmr_yt) on owner request 22 Dec 10:27: 'upload the TikTok for now, it's just a placeholder'."
+ },
+ {
+  "ep": 12,
+  "slug": "ep12-window-holes",
+  "title": "Why do plane windows have tiny holes?",
+  "date": "2026-12-22",
+  "slot": "evening 17:00 (Tue)",
+  "length_s": 80.0,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2a76f9d08cc8b0c839ab66",
+  "posts": {
+   "youtube": "6b2a77078c14d634a8692cbb",
+   "instagram": "6b2a77077e85706dfd92337f",
+   "tiktok": "6b2a7708567320170e7c0f9a"
+  },
+  "person": {
+   "seed": 12,
+   "overrides": "older man, short grey hair, round glasses, no beard (beard mesh looked bad in close-up), light skin 0xf0c8a8, teal sweater, grey trousers, 1.78 m, SEATED (new seated() pose helper)"
+  },
+  "hook": "window seat at 35,000 ft (SIMULATION): the outer pane of his window is already cracking at frame 0 (CRACK! on frame 0), crack runs to a full star with rings by 1.9 s; he jolts back with a shocked face, tea spills, then stares at it",
+  "comment_question": "ACTION + literal two-word reply: 'Next flight, look for the hole at the bottom of your window. Found it? Comment FOUND IT'",
+  "structure": "CABIN (new set: window row, seats, other passengers, cloud deck streaming past) hook -> EXTERIOR jet above clouds '35,000 FT' -> cabin 'HE'S FINE' -> exterior + real-event card (2 May 2018, Chicago->Newark, one cracked pane, landed early, cabin kept pressure) -> macro push into the hole -> NAVY STUDIO exploded view: 3 panes slide apart (scratch guard / middle + hole / outer = the real wall) -> air dots: dense cabin vs thin outside (<1/4 sea-level pressure), cabin pushes out, air flows in through the hole and fills the gap, same both sides, outer pane takes it all -> outer pane cracks, gap air escapes, middle pane takes over (green) -> cabin wall, two windows: NO HOLE fogs up vs HOLE stays clear -> callback in his seat: outer pane broke, spare held, logo slam -> sunset close-up of the hole: next flight find it, FOUND IT? -> exterior jet into the sunset, NEXT dams",
+  "style": "LOW-POLY 3D; airliner cabin interior + exterior jet (ep08 kit) + dark navy exploded-view studio with grid floor and air molecules; music mood tension; new SFX glass + cabin; logo slam (owner default from ep12)",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  }
  }
 ]

@@ -2,7 +2,7 @@
     python3 ../../engine/lowpoly/mix_lowpoly.py            -> mix.wav
 Reads timing.json (written by render.js: frame-rounded scene lengths, LEAD, and SFX cues from CONFIG.sfx) and
 voice/v_<key>.wav. Before ep04 every episode copied a mix.py that imported timings from the old 2D render.py.
-SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam (all synthesised, no samples, no copyright).
+SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin (all synthesised, no samples, no copyright).
 (ep05) wind = 2.6 s gust swell of band-limited noise; rumble = 3.5 s low collapse roar with crackle.
 (ep06) rain = 6 s bed of hiss with random drop ticks on glass; whoosh = 0.9 s rising swish for fast camera moves.
 (ep09) hum = 4 s overhead-line mains buzz with corona crackle; zap = 1.6 s electric arc / flashover (crack, stuttering buzz, crackle).
@@ -150,6 +150,17 @@ def synth(kind):
         slap = (noise(L, 1) - noise(L, 5)) * np.exp(-x * 70) * 2.2
         tail = (noise(L, 6) - noise(L, 60)) * np.exp(-x * 9) * 0.35
         return thump + slap + tail
+    if kind == "glass":   # (ep12) a window pane cracking: sharp high snap, a ringing glassy ping, then fine crackle as the crack runs, 1.3 s
+        L = int(1.3 * SR); x = np.arange(L) / SR
+        snap = (noise(L, 1) - noise(L, 3)) * np.exp(-x * 90) * 3
+        ping = (np.sin(2 * np.pi * 3100 * x) + 0.6 * np.sin(2 * np.pi * 4730 * x) + 0.4 * np.sin(2 * np.pi * 6210 * x)) * np.exp(-x * 9) * 0.5
+        run = np.convolve((rng.random(L) > 0.99) * rng.standard_normal(L), np.exp(-np.arange(20) / 3), "same") * np.exp(-x * 4) * (x < 0.8) * 1.4
+        return snap + ping + run
+    if kind == "cabin":   # (ep12) airliner cabin at cruise: steady low engine/air roar with a faint fan whine, 4 s bed (soft in, soft out)
+        L = int(4.0 * SR); x = np.arange(L) / SR; env = np.minimum(1, x / 0.4) * np.minimum(1, (4.0 - x) / 0.6)
+        roar = noise(L, 60) * 1.2 + noise(L, 200) * 1.5
+        whine = 0.04 * np.sin(2 * np.pi * 410 * x + 0.5 * np.sin(2 * np.pi * 0.3 * x))
+        return (roar / np.abs(roar).max() + whine) * env
     raise ValueError(kind)
 
 def add(at, sig, g):

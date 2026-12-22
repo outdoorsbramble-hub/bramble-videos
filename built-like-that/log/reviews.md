@@ -643,3 +643,55 @@ trackbed diorama with load-fan and drainage overlays, tamping machine with tines
 - Logo: new engine `L.logoSlam()` + SFX `slam` (playbook "OWNER DIRECTION 2026-12-22"). Default for every episode from ep12. ep11 not re-posted, per the owner.
 - TikTok: owner asked to upload to the TikTok channel in Buffer for now ("just a placeholder"): ep11 scheduled there for 12:30 (6b2a507b7397126ce61d1352).
   Future episodes go to it too until the owner says otherwise.
+
+## Account analysis 2026-12-22 12:45 (before ep12) — table in schedule.md
+1. **The ~1.2k YouTube ceiling holds, and it's per video, not per day.** ep08/ep09/ep10 have stopped at 1,278 / 1,180 / 1,167 (ep04/05/07 ~1.25–1.3k before
+   them) whatever the slot. Subscribers didn't move this morning (11). The lever left is the swipe decision in the first second: ep11's frame 0 showed a threat
+   (train behind her) rather than the failure. → APPLIED: ep12's frame 0 already shows the failure itself: the passenger's face, his window with a crack star
+   already on it, and "CRACK!" on screen at frame 0; the crack keeps running to 1.9 s.
+2. **A person close to camera, reacting, earns likes.** Like rate: ep10 3.3 %, ep09 2.9 % (people in the hook) vs ep08 1.4 %. ep11's honest weak spot was the
+   small face in the hook. → APPLIED: face-and-window close-up (face ~25 % of the frame width), shocked "O" mouth, jolt back, tea spilling.
+3. **Comments are still 0 on all 11 episodes** (yes/no, pick-one, opinion, local experience, action, guess). The guess test (ep11) is too young to read.
+   → APPLIED a different variant: a real-world action people will actually do on their next flight, with the exact two-word reply on screen ("COMMENT
+   'FOUND IT'"), so commenting costs nothing to think about. Compare with ep11's guess at 48 h.
+
+## ep12 Why do plane windows have tiny holes? (2026-12-22, for Tue 17:00)
+Promised by ep11's teaser. Hook score before writing: 8/10 — the most dramatic safe angle is a passenger's own window cracking at 35,000 ft (SIMULATION), with
+a real, harmless event to back it: 2 May 2018, a jet flying Chicago → Newark landed early in Cleveland with one cracked window pane and the cabin never lost
+pressure (PBS/AP + ABC7). Fatal window accidents were deliberately left out.
+Structure deliberately unlike ep09–ep11 (outdoor winter pylons, spring stream, autumn railway, all with someone walking): everything happens to someone SEATED
+indoors; new sets: an airliner cabin (window row, seats, other passengers, cloud deck streaming past), the exterior jet above the clouds, and a dark navy
+"exploded view" studio with air molecules (a new device for the channel: the physics shown as particles). Ending goes cabin → sunset close-up → exterior jet.
+Person: personSpec(12): older man, short grey hair, round glasses, light skin, teal sweater — clearly unlike ep10 (Norm) and ep11 (ponytail, mustard coat).
+Quality gate (5 still rounds before the full render, then the final file at 0.5 s to 5 s + every 3 s, plus dense 0.5 s sheets of the whole first render, all viewed):
+- Fixed before the full render: camera near plane 0.5 m clipped every close-up (the hole was invisible in the macro shot) → 0.03 m; first hook camera saw the
+  back of his head and then cut the hero window off → hero window moved beside his head (HX = −0.2) and the camera re-aimed; beard mesh looked like tusks in
+  close-up → no beard; s3 labels off screen / panes edge-on → wider camera + fixed-position labels; s5 seat backs blocked the window pair → seats + people hidden
+  for that shot; s7 his head blocked the window → hidden; CABIN/OUTSIDE tags collided with pane labels; crack too thin to read at phone size → 2x lines + glow.
+- Gate round 1 (full render) FAILED on: hook flinch raised his arm over his face at 0.5–1.0 s (face hidden at the key moment) → replaced with a jolt back +
+  shocked face; "ALTITUDE 35,000 FT" tag sat on the hole → removed (s1 says it); the 2018 card hid the jet → card moved up; crack finished by 0.6 s leaving a
+  2 s still → now keeps running to 1.9 s; the end card held one window close-up for ~9 s → the NEXT line now cuts to the jet flying into the sunset.
+  Re-rendered h, s1, s7.
+- Thumbnail frame 0: "Why do plane windows HAVE TINY HOLES?" over a passenger's face beside his window, a crack star on the glass, "CRACK!" and the hole visible
+  at the bottom of the pane. Reads at a glance.
+- Drama by 1.5 s: yes. Crack from frame 0, glass SFX at 0.04 s, he jolts with a shocked face and tea droplets fly at 0.17 s, crack rings grow to 1.9 s.
+- Motion check: nothing passes through anything; the jet flies the way it faces; tea falls with gravity; the outer pane alone cracks in the studio, the gap air
+  then leaks outward. Dead stretches: s2's first ~2 s (panes before they slide) and s5's first ~1.5 s are calm but have voice + a stamp.
+- Readability: text inside x 60–1000, y 150–1500; captions y≈1440, sources y≈1530. "THE REAL WALL" sits close to "THE HOLE" for ~1 s at 32 s (both readable).
+- Facts: every on-screen/spoken fact checked against sources.md (≥2 sources each, fetched this run). Kept conservative: "landed early" (diverted), "one cracked
+  window pane", no airline name or passenger count, "< 1/4 of sea-level pressure" (3.4 vs ~14.6 psi), no cabin psi (one source). Tags: SIMULATION (hook, he's
+  fine, fog comparison), SCHEMATIC: NOT THE REAL AIRCRAFT, EXPLODED VIEW · HOLE ENLARGED, NOT TO SCALE. Accuracy 10.
+- Monetisation checklist: 80.0 s ✓ (62–85); clearly distinct from ep09–ep11 ✓ (indoor seated person, three new sets, particle physics device); original
+  researched script with sources on screen and in the description ✓; generic jet (no livery), no logos, synthesised music + SFX ✓; flags YT false / TikTok true /
+  IG unset ✓.
+- Audio: music mood tension; new synthesised `glass` (pane crack: snap + glassy ping + running crackle) and `cabin` (cruise roar bed). Unheard by me.
+Scores: hook 8, clarity 8, visuals 7, pacing 7, ending 7, accuracy 10 → PASS (1 fix round on the final file, after 5 still rounds).
+Would I stop scrolling? Yes, I think so: your own plane window cracking is a universal fear, and the face makes it personal; the hole is something everyone has
+seen and wondered about (a question people already ask). Honest weak spots: 80 s is the longest since ep04 (the 2018 card + the studio section could be
+tighter); the cabin wall is a flat grey; the sip in the callback happens below frame; the studio middle section (s2–s4, ~37 s) has no person in it.
+Defaults changed: none permanently. Tested: (a) a seated, indoor person (all earlier people were walking outdoors); (b) particles as an explanation device;
+(c) the 'FOUND IT' literal-reply comment ask. Expected: YouTube past the ~1.2k plateau (famous curiosity + face-and-failure frame 0), IG 300+ at 17:00, ≥1 comment.
+Engine improvements: mix_lowpoly.py gains `glass` and `cabin`. ep12 scene.js kits: airliner cabin (window wall with rounded-rect openings, bezels, three-pane
+windows with a breather hole, overhead bins, seat rows, extra seated passengers), `seated()` pose helper for person.js (thighs forward, shins down, jolt, sip),
+`Crack` (animated canvas crack texture: rays + rings grow with u), `Deck` (streaming instanced cloud deck), fog texture, exploded-view studio (glass panes with
+glowing rims, grid floor), air-molecule particles with flow-through-the-hole and leak-out states, sunset/exterior palettes.
