@@ -42,6 +42,13 @@ its bridge section was a tangent). Working guide from IG data: most stories fit 
    with rounded corners for the same reason? Tell me in the comments."), big "?" + COMMENT BELOW, then
    "NEXT: <next episode's question>" (must match the next topic in TOPICS.md).
 
+## OWNER DIRECTION 2026-12-22 night (after ep13): NO "SCHEMATIC" / "SIMULATION" / "NOT REAL" LABELS. Overrides every tag rule below.
+Owner: "remove the, like where you say schematic or not real, because obviously it's not." From ep14 on, draw NO disclaimer tags on screen: no SIMULATION,
+SCHEMATIC, NOT THE REAL …, NO PEOPLE SHOWN, NOT TO SCALE, EXAGGERATED, ENLARGED (the small grey `small(L, …)` pill at y≈1360). The cartoon style already
+makes it obvious. Accuracy stays 10 without them: the script itself must make clear what is a "what if" ("Imagine…", "Build it straight and…") versus what
+really happened (real events keep their DATE / PLACE card and the spoken year), never present an invented event as real, and still exaggerate only for
+clarity. Sources tags (bottom-left) stay. ep13 went out with the labels (already published at 21:00, can't be replaced).
+
 ## OWNER DIRECTION 2026-12-21 evening (after ep10) — AN UNNAMED, DIFFERENT PERSON EVERY EPISODE. Overrides the "Norm" direction below.
 Owner after ep10: "you don't have to introduce him. Don't say his name. I don't really want him to have a name. And make it like a different person every time …
 and maybe make the person look a bit better. It was such a generic-looking person with such fluid, ugly animation." From ep11 on:
@@ -68,13 +75,13 @@ actually see: oh wow, that affected someone. It can be a default character that 
   with him gripping the wheel). The title question sits over that shot, so the thumbnail = Norm + the failure.
 - **Affected, never hurt.** Allowed: startle, near miss, inconvenience (dark house, soaked by spray, stuck in a stopped train), comic reaction. Not allowed:
   Norm (or anyone) injured, killed, falling, trapped in danger, bleeding, crowds panicking (advertiser-friendly + community guidelines + respect).
-- **Real disasters stay real.** Never put Norm inside a real historic event (that would invent a victim). Norm stars in the labelled SIMULATION / "what if"
+- **Real disasters stay real.** Never put Norm inside a real historic event (that would invent a victim). Norm stars in the (unlabelled, since 2026-12-22) "what if"
   hook and in everyday-consequence beats; real events (Tacoma, Ferrybridge, 1998 ice storm, 2003 blackout) stay schematic, with no people, e.g. Norm watches the
   archive version on his TV/phone, or the real event is shown as its own date-carded sequence.
 - **Payoff callback with Norm:** same moment, built the right way, nothing happens to him ("that's why it's built like that"), plus a small relief/funny beat.
 - **More life everywhere:** Norm's idle motion, background life in every shot (birds, cars, lit windows, steam from his mug, wind in trees), and at least one
   small human beat in the middle (Norm reacting to the explanation: squinting at the diagram, measuring the sag with his arms).
-- Accuracy rules are unchanged: SIMULATION tag on anything invented, real facts sourced twice.
+- Accuracy rules are unchanged: real facts sourced twice; invented "what if" moments made clear by the script (no on-screen SIMULATION tag since 2026-12-22).
 
 ## Updates 2026-12-21 (ep10, first Norm episode)
 - (SUPERSEDED for new episodes by person.js, see the evening direction) NORM KIT: `import { Norm } from '/engine/lowpoly/norm.js'`; `const n = new Norm(group, { mug: true })`; per frame `n.update(t, { pos, yaw, walk, walkAmt,
@@ -225,7 +232,7 @@ narration so it swells in the gaps. Pick a mood per episode in scene.js: `CONFIG
   set up). Put the subject of the question on screen from frame 0.
 - When a topic has no real failure (e.g. dampers are about comfort), don't invent one: use the most dramatic REAL moment (ep06: the ball
   swinging a metre in a typhoon) and keep accuracy 10.
-- Whenever animation exaggerates motion or size (sway, bending, swing period), show a small "SWAY EXAGGERATED"-style tag (ep06 `exag()`).
+- (SUPERSEDED 2026-12-22, owner: no disclaimer tags) Exaggerated motion/size used to get a small "SWAY EXAGGERATED" tag (ep06 `exag()`); don't draw it now.
 - ep06 kits for reuse: tower with stacked bending sections + x-ray section, `camRoom` (camera inside a moving object, rolls with it), interior
   shell fade-out, dusk city (instanced lit buildings, river, hills), HUD helpers (spirit level, energy bars, swing arrow). SFX `rain`, `whoosh`.
 

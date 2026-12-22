@@ -749,3 +749,8 @@ canyon (vertex-coloured strata walls, rim plateau, shrubs, mesas, viewpoint rail
 for gravity wedges, mid or one-side burst with flying blocks, per-layer stress colours), `Water` (stateless particle jets from emitters that land and slide
 downstream), flood sheet, reservoir polygon that follows the dam face, voussoir arch bridge that tips into a dam plan, plan-view push arrows and animated
 flow arrows round an arch, dimension line helper.
+
+## Owner feedback 2026-12-22 night (after ep13): drop the "schematic / not real" labels
+- Owner: "remove the, like where you say schematic or not real, because obviously it's not." ep13 had already gone out at 21:00 (YT/IG/TikTok placeholder all
+  sent), so it keeps its labels (a published post can't be swapped and we never delete one). From ep14 on: no SIMULATION / SCHEMATIC / NOT THE REAL / NO PEOPLE
+  SHOWN / EXAGGERATED tags; the script makes "what if" vs real clear, real events keep their date/place card. Playbook updated ("OWNER DIRECTION 2026-12-22 night").
