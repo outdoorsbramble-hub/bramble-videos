@@ -115,3 +115,25 @@ Windsor data 12-14 → 12-18 (YouTube lag ~3 days; nothing for ep05 yet, publish
      answer arrives at 4.5 s, inside the ~5 s window where ep01 lost 45 % of viewers.
   Format: facts → goes wrong → fix, two mistakes (fire on snow, then a snowy branch that Biscuit spots). Length 36.8 s.
   Slot: Mon 21:00 UK (slot A of the 12-21 plan).
+
+## 2026-12-22 — ep07 run (10:23 UK)
+Windsor data 12-14 → 12-19 (YouTube lag ~3 days; still nothing for ep05 (12-20) or ep06 (12-21)):
+| video | publish (UK) | views | engaged | avg view % | avg dur | likes | daily views 12-17 / 18 / 19 |
+|---|---|---|---|---|---|---|---|
+| ep01 snow cave (66 s) | Mon 22:50 | 169 | 73 | 40.8 % | 31.2 s | 4 | — |
+| ep02 thin ice (60 s) | Tue 19:30 | 447 | 273 | 49.6 % | 34.5 s | 5 | 7 / 0 / 0 |
+| ep03 eating snow (54 s, myth vs fact) | Wed ~11:30 | **1,224** | 603 | **54.6 %** | 32.8 s | 11 | 166 / 193 / 18 |
+| ep04 lost at dusk (59 s, quiz) | Thu 23:00 | 59 | 21 | 73.8 % | 48.6 s | 0 | 25 / 20 / 14 |
+- ep03's long tail stopped on 12-19 (193 → 18 views): the algorithm's test push for it is over. ep04 never got a push
+  (25/20/14 a day). Nothing new on retention (ep04's curve was pulled 12-21: flat ~0.8, tiny sample), so no retention pull
+  this run to save credits; the next useful pull is ep05/ep06 once their rows land (~12-23/24).
+- Comments: still only the one "first" comment on ep05. No requests.
+- Can't conclude anything new about slots: the A (21:00) vs B (23:00) test needs ep06 (A, Mon) vs ep07 (B, Tue) 48-hour rows.
+- **Changes tested in ep07 (max two), following the owner's 12-21 direction:**
+  1. **Story-first structure with an open loop on screen the whole time**: a moon → sun "night bar" with a clock that only
+     reaches the sun in the last scene ("Can he last till dawn?" set in the first second, paid off with MADE IT! at 37.5 s),
+     plus a slapstick beat (Biscuit steals the foam pad). If average view % beats ep03's 54.6 % at 43.6 s, story > pure lesson.
+  2. **New location + more dynamic camera**: a moonlit mountain ridge above a sea of cloud (first night-sky episode, stars,
+     rock outcrops), 14 camera set-ups in 43.6 s (wides, overheads, low side shots, an arc), dawn wide at the end.
+  Topic stays in the snowy winter-camp family (sleeping warm on snow: ground conduction, squashed bag fill, pad R-values).
+  Slot: Tue 23:00 UK (slot B of the 12-21 plan).
