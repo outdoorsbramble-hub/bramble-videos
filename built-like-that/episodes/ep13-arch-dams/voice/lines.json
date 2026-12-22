@@ -1,0 +1,13 @@
+{
+ "h": "Why are giant dams curved?",
+ "s1": "A straight wall, and the lake punched right through it! Curve the same wall, and it holds. So what changed?",
+ "s2": "Look from above. The water pushes on the whole wall. A straight wall bends, like a plank, and its back gets stretched. Concrete hates that. It cracks.",
+ "s3": "Now take an arch bridge, and tip it on its side. The push runs round the curve, into the rock on both sides. Every bit is squeezed, and concrete loves being squeezed.",
+ "s4": {"cap": "But that rock has to hold. In 1959, in France, the rock under one side of the Malpasset dam gave way. The arch lost its grip, and the flood reached the town of Fréjus. More than 400 people died. So arch dams are only built where the rock is strong.",
+        "say": "But that rock has to hold. In nineteen fifty-nine, in France, the rock under one side of the Malpassay dam gave way. The arch lost its grip, and the flood reached the town of Frayzhuss. More than four hundred people died. So arch dams are only built where the rock is strong."},
+ "s5": {"cap": "Straight dams exist too, but they hold by weight alone, so they need far more concrete. Hoover Dam does both: curved, and 200 metres thick at the base.",
+        "say": "Straight dams exist too, but they hold by weight alone, so they need far more concrete. Hoover Dam does both: curved, and two hundred metres thick at the base."},
+ "s6": "Remember that burst? Curved, the same thin wall holds back the whole lake. It's built like that for a reason.",
+ "s7": {"cap": "Malpasset was just 1.5 metres thick at the top. Guess how thick Hoover Dam is at the top. Comment a number! Next: why lifts don't fall.",
+        "say": "Malpassay was just one and a half metres thick at the top. Guess how thick Hoover Dam is at the top. Comment a number! Next: why lifts don't fall."}
+}

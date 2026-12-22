@@ -161,6 +161,12 @@ def synth(kind):
         roar = noise(L, 60) * 1.2 + noise(L, 200) * 1.5
         whine = 0.04 * np.sin(2 * np.pi * 410 * x + 0.5 * np.sin(2 * np.pi * 0.3 * x))
         return (roar / np.abs(roar).max() + whine) * env
+    if kind == "torrent":   # (ep13) a dam breach / flood: a deep surging roar with a white-water hiss on top and rolling boulder knocks, 4 s (sharp in, long tail)
+        L = int(4.0 * SR); x = np.arange(L) / SR; env = np.minimum(1, x / 0.08) * np.exp(-np.maximum(0, x - 1.2) * 0.7)
+        roar = noise(L, 120) * 2.0 * (1 + 0.35 * np.sin(2 * np.pi * 1.3 * x + 2 * np.sin(2 * np.pi * 0.4 * x)))
+        hiss = (noise(L, 2) - noise(L, 10)) * 0.9
+        knocks = np.convolve((rng.random(L) > 0.9993) * rng.standard_normal(L), np.exp(-np.arange(600) / 90) * np.sin(np.arange(600) * 0.05), "same") * 2.5
+        return (roar / np.abs(roar).max() + hiss / np.abs(hiss).max() * 0.5 + knocks) * env
     raise ValueError(kind)
 
 def add(at, sig, g):

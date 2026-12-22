@@ -695,3 +695,57 @@ Engine improvements: mix_lowpoly.py gains `glass` and `cabin`. ep12 scene.js kit
 windows with a breather hole, overhead bins, seat rows, extra seated passengers), `seated()` pose helper for person.js (thighs forward, shins down, jolt, sip),
 `Crack` (animated canvas crack texture: rays + rings grow with u), `Deck` (streaming instanced cloud deck), fog texture, exploded-view studio (glass panes with
 glowing rims, grid floor), air-molecule particles with flow-through-the-hole and leak-out states, sunset/exterior palettes.
+
+## Account analysis 2026-12-22 15:45 (before ep13) — table in schedule.md
+1. **ep11 is the fastest starter we've had: 796 YouTube views and 32 likes in ~3 h (4.0 % like rate, best ever; ep08–ep10 needed ~a day for ~1.2k at
+   1.4–3.3 %), and the channel gained 2 subscribers this afternoon (13).** What's different: a person visibly hit by the failure inside the first second
+   (sprayed with mud) + an everyday thing everyone has seen. → APPLIED: ep13's hook is a person's own moment ruined: a hiker's selfie at a dam viewpoint, the
+   straight wall already cracked and spurting behind him at frame 0, bursting at 0.4 s while he reacts (hands on head).
+2. **Comments are still 0 on all 11 published episodes**; ep11's "guess, answered at the end" had none after 3 h. My read: when the video gives the answer,
+   there's nothing left to say. → APPLIED: an UNREVEALED numeric guess ("Guess how thick Hoover Dam is at the top. Comment a number!"), with the answer only in
+   the YouTube description, so the cheapest possible comment (one number) is also the only way to settle it.
+3. **YouTube treats every slot the same (~1.2k first wave at 12:30, 17:00 and 21:00); Instagram only breaks out at lunch.** Nothing to change in the owner's
+   timing; the per-video ceiling is the hook/topic, not the slot. → kept 21:00 for ep13 and put the effort into frame 0.
+
+## ep13 Why are giant dams curved? (2026-12-22, for Tue 21:00)
+Promised by ep12's teaser. Hook score before writing: 8/10 — a dam bursting is about as dramatic as safe engineering gets, and "why are dams curved?" is a
+question people already ask. Real event handled respectfully: Malpasset, France, 2 Dec 1959 (a thin arch dam; the rock under one side gave way; the flood
+reached Fréjus; more than 400 people died), shown at night as a SCHEMATIC with no people and a quiet text card, no SFX on the death toll line. Vajont was
+deliberately left out (the dam survived; the story is the landslide, and it's far darker).
+Structure deliberately unlike ep10–ep12 (stream bridge, autumn railway, airliner cabin + studio): a new desert red-rock canyon set with a turquoise lake;
+new devices: a block-built dam that bows / bursts / curves / thickens on demand, a top-down PLAN VIEW with force arrows, an arch bridge standing over the gorge
+that tips onto its side and becomes the dam, a night-time historical reconstruction, and a stepped-wedge gravity-dam comparison. Person: personSpec(71),
+young man, curly black hair, brown skin, cobalt jacket, khaki shorts, holding a phone — unlike ep10 (Norm), ep11 (woman, ponytail, mustard coat), ep12
+(older man, grey hair, teal sweater).
+Quality gate (3 still rounds before the full render, a dense 6 fps check of the hook + s1, then the final file at 0.5 s to 5 s + every 3 s, all viewed):
+- Fixed before the full render: lake invisible (ShapeGeometry flipped face-down → DoubleSide); hook camera too close (the dam read as a grey wall, nothing
+  else) → camera 4.6 m beyond him and 4.4 m up, looking past him at the dam, him on the right third; the T-pose "arms" reaction → hands on head; plan views
+  cut the dam's ends → cameras raised to ~175 m; the Malpasset wedge was hidden behind its own canyon wall → camera moved to the other rim + brighter rock;
+  the flood aerial flew over a giant blue box → camera rises upstream and looks down the valley; gravity-dam shot from the rim showed only sand → camera
+  inside the canyon; logo slam over his face → moved to the free side; end card was 60 % flat lake → downstream view of the arch.
+- Fixed after the dense hook/s1 check: a white "foam" box at the flood front looked like a slab in daylight → foam front only in the night scene (s1 re-rendered).
+- Thumbnail frame 0: "Why are giant dams CURVED?" over a cracked grey dam wall with water already spurting through the crack, "CRACK!", and the hiker
+  holding his phone up on the right. Reads at a glance, though the lake behind the wall is only a sliver at the top.
+- Drama by 1.5 s: yes. Jets from frame 0, burst at 0.4 s (BOOM!), blocks and water blast out by 1.0 s, his hands on his head by 0.85 s.
+- Motion check: blocks fly downstream with gravity and settle on the canyon floor; water blobs arc down and slide along the floor; the arch breaks from the
+  side whose rock went; nothing passes through anything; birds hidden near the lens. Dead stretches: none over ~2 s.
+- Readability: text inside x 60–1000, y 150–1500; captions y≈1440, sources y≈1530.
+- Facts: every on-screen/spoken fact checked against sources.md (≥2 sources each, fetched this run). Kept conservative: "more than 400" (sources give 421, 423
+  and 424); "the rock under one side gave way" (fault / left-abutment wedge); "200 m" for Hoover's 660 ft base; no Malpasset height (60 / 66 / 66.5 m disagree).
+  Tags: SIMULATION (hook, curved holds), SCHEMATIC · BEND EXAGGERATED, SCHEMATIC · NO PEOPLE SHOWN, SCHEMATIC · NOT THE REAL DAM. Accuracy 10.
+- Monetisation checklist: 76.7 s ✓ (62–85); clearly distinct from ep10–ep12 ✓ (new set, plan view, tipping-arch device, night reconstruction); original
+  researched script with sources on screen and in the description ✓; generic dam (no real-dam likeness claimed), no logos, synthesised music + SFX ✓;
+  flags YT false / TikTok true / IG unset ✓.
+- Audio: music mood storm; new synthesised `torrent` (dam-breach roar). Hook SFX lowered so the question stays clear (hook mix ~2.3 dB above the narration
+  sections). Unheard by me.
+Scores: hook 8, clarity 8, visuals 7, pacing 7, ending 7, accuracy 10 → PASS (gate on the final file found nothing new after the s1 fix).
+Would I stop scrolling? Yes: a dam bursting behind someone's selfie is a clear "whoa", and the plan-view "plank vs arch" is the kind of reveal that gets
+shared. Honest weak spots: the person is smaller than ep12's face close-up (the dam has to fit in the frame); no person for ~45 s in the middle (s2–s5); the
+water is chunky white blobs rather than a sheet; the night sequence is dim on a phone; the end card repeats one dam shot for ~10 s.
+Defaults changed: none permanently. Tested: (a) unrevealed guess as the comment ask (answer only in the description); (b) plan view + tipping-arch analogy as
+the explanation device. Expected: YouTube past ~1.3k at 48 h (famous curiosity + a failure on frame 0), ≥1 comment with a number.
+Engine improvements: mix_lowpoly.py gains `torrent` (dam breach / flood roar with white-water hiss and boulder knocks). ep13 scene.js kits: desert red-rock
+canyon (vertex-coloured strata walls, rim plateau, shrubs, mesas, viewpoint railing), `Dam` (instanced two-layer block dam: curve, bow, crest/base thickness
+for gravity wedges, mid or one-side burst with flying blocks, per-layer stress colours), `Water` (stateless particle jets from emitters that land and slide
+downstream), flood sheet, reservoir polygon that follows the dam face, voussoir arch bridge that tips into a dam plan, plan-view push arrows and animated
+flow arrows round an arch, dimension line helper.

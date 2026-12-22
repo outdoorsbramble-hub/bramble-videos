@@ -321,5 +321,29 @@
    "ending": 7,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 13,
+  "slug": "ep13-arch-dams",
+  "title": "Why are giant dams curved?",
+  "date": "2026-12-22",
+  "slot": "evening 21:00 (Tue)",
+  "length_s": 76.7,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2aa2af20cb9a5bf0f64913",
+  "posts": {
+   "youtube": "6b2aa2ccc1104e0a01e749a4",
+   "instagram": "6b2aa2c3c2400027f5e594ac",
+   "tiktok": "6b2aa2c4c1104e0a01e7475a"
+  },
+  "person": {
+   "seed": 71,
+   "overrides": "young man, curly black hair, brown skin 0xb07850, cobalt jacket 0x3557c8 over white, khaki shorts, 1.76 m, phone (selfie), no glasses/beard"
+  },
+  "hook": "selfie at a canyon-rim viewpoint; behind him a thin STRAIGHT dam (SIMULATION) is already cracked and spurting at frame 0 (CRACK!), bursts at 0.4 s (BOOM!), blocks + water blast down the canyon, he puts his hands on his head (never hurt)",
+  "comment_question": "UNREVEALED GUESS: 'Malpasset was 1.5 m thick at the top. Guess how thick Hoover Dam is at the top. Comment a number!' Answer only in the YouTube description (about 14 m / 45 ft)",
+  "structure": "NEW SET: desert red-rock canyon + turquoise lake. Selfie hook (straight wall bursts) -> wide crane over the flood (STRAIGHT WALL x) -> rewind: same wall morphs into an arch, push arrows, HOLDS -> he squints: WHAT CHANGED? -> PLAN VIEW from above: push on THE WHOLE WALL, BENDS LIKE A PLANK, back STRETCHED (red), CRACK! -> an ARCH BRIDGE standing over the gorge TIPS ON ITS SIDE and becomes the curved dam: push arrows, cyan flow round the curve INTO THE ROCK (glowing abutments), ALL SQUEEZED -> NIGHT, SCHEMATIC, NO PEOPLE: 2 DECEMBER 1959 MALPASSET DAM, FRANCE, a thin arch; the rock wedge under the left side slides out (THE ROCK GAVE WAY), arch breaks from that side, flood down the valley (TOWARDS FREJUS), quiet card MORE THAN 400 LIVES LOST -> day: STRONG ROCK ONLY -> STRAIGHT DAM grows into a stepped wedge (HOLDS BY WEIGHT, FAR MORE CONCRETE) -> morphs curved (HOOVER DAM-STYLE: BOTH, CURVED + HEAVY, 200 m THICK AT THE BASE) -> callback selfie, curved wall holds, thumbs up, BUILT LIKE THAT logo slam -> golden-hour end card: MALPASSET TOP 1.5 m, HOOVER DAM TOP ? m, COMMENT A NUMBER, NEXT: WHY DON'T LIFTS FALL?",
+  "next": "Why don't lifts fall? (Otis safety brake, 1854)"
  }
 ]

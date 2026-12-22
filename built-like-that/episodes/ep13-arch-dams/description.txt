@@ -1,0 +1,19 @@
+Why are giant dams curved? A straight wall bends like a plank under the lake, its back gets stretched and concrete cracks. Curve it into an arch and the push runs round the curve into the rock on both sides, so every bit of the wall is squeezed, which concrete handles brilliantly. But the rock has to hold: in 1959 the rock under one side of the Malpasset arch dam in France gave way, and the flood reached Fréjus. More than 400 people died.
+
+Malpasset was 1.5 m thick at the top. Guess how thick Hoover Dam is at the top: comment a number! (Answer: about 14 m / 45 ft.)
+Next episode: why don't lifts fall?
+
+Sources:
+- Wikipedia, Arch dam: https://en.wikipedia.org/wiki/Arch_dam
+- Practical Engineering, why are there no short arch dams: https://practical.engineering/blog/2025/8/5/why-are-there-no-short-arch-dams
+- PBS Building Big, dam basics: https://www.pbs.org/wgbh/buildingbig/dam/basics.html
+- PBS Building Big, Hoover Dam: https://www.pbs.org/wgbh/buildingbig/wonder/structure/hoover.html
+- Wikipedia, Malpasset Dam: https://en.wikipedia.org/wiki/Malpasset_Dam
+- damfailures.org, Malpasset Dam (France, 1959): https://damfailures.org/case-study/malpasset-dam-france-1959
+- UWE, Malpasset geology case history: https://environment.uwe.ac.uk/geocal/totalgeology/histories/case12.htm
+- Cornell SimScience, Malpasset background: https://sethna.lassp.cornell.edu/SimScience/cracks/advanced/malpasset_backg.html
+- USBR, Hoover Dam FAQ: https://www.usbr.gov/lc/hooverdam/faqs/damfaqs.html
+- NPS, Hoover Dam: https://www.nps.gov/articles/nevada-and-arizona-hoover-dam.htm
+- ASCE, Hoover Dam landmark: https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/hoover-dam
+
+#engineering #howthingswork #shorts #dams #civilengineering

@@ -1,0 +1,228 @@
+{
+ "h": [
+  [
+   0.0,
+   1.563,
+   "Why are giant dams curved?"
+  ]
+ ],
+ "s1": [
+  [
+   0.0,
+   0.853,
+   "A straight wall,"
+  ],
+  [
+   1.013,
+   2.591,
+   "and the lake punched right through it!"
+  ],
+  [
+   2.891,
+   3.951,
+   "Curve the same wall,"
+  ],
+  [
+   4.111,
+   4.937,
+   "and it holds."
+  ],
+  [
+   5.237,
+   6.261,
+   "So what changed?"
+  ]
+ ],
+ "s2": [
+  [
+   0.0,
+   0.918,
+   "Look from above."
+  ],
+  [
+   1.218,
+   2.97,
+   "The water pushes on the whole wall."
+  ],
+  [
+   3.27,
+   4.471,
+   "A straight wall bends,"
+  ],
+  [
+   4.631,
+   5.462,
+   "like a plank,"
+  ],
+  [
+   5.622,
+   6.996,
+   "and its back gets stretched."
+  ],
+  [
+   7.296,
+   8.428,
+   "Concrete hates that."
+  ],
+  [
+   8.728,
+   9.478,
+   "It cracks."
+  ]
+ ],
+ "s3": [
+  [
+   0.0,
+   1.477,
+   "Now take an arch bridge,"
+  ],
+  [
+   1.637,
+   2.871,
+   "and tip it on its side."
+  ],
+  [
+   3.171,
+   4.813,
+   "The push runs round the curve,"
+  ],
+  [
+   4.973,
+   6.639,
+   "into the rock on both sides."
+  ],
+  [
+   6.939,
+   8.168,
+   "Every bit is squeezed,"
+  ],
+  [
+   8.328,
+   10.255,
+   "and concrete loves being squeezed."
+  ]
+ ],
+ "s4": [
+  [
+   0.0,
+   1.423,
+   "But that rock has to hold."
+  ],
+  [
+   1.723,
+   3.142,
+   "In 1959,"
+  ],
+  [
+   3.302,
+   4.007,
+   "in France,"
+  ],
+  [
+   4.167,
+   7.265,
+   "the rock under one side of the Malpasset dam gave way."
+  ],
+  [
+   7.565,
+   8.903,
+   "The arch lost its grip,"
+  ],
+  [
+   9.063,
+   11.106,
+   "and the flood reached the town of Fr\u00e9jus."
+  ],
+  [
+   11.406,
+   13.41,
+   "More than 400 people died."
+  ],
+  [
+   13.71,
+   16.532,
+   "So arch dams are only built where the rock is strong."
+  ]
+ ],
+ "s5": [
+  [
+   0.0,
+   1.427,
+   "Straight dams exist too,"
+  ],
+  [
+   1.587,
+   3.145,
+   "but they hold by weight alone,"
+  ],
+  [
+   3.305,
+   5.02,
+   "so they need far more concrete."
+  ],
+  [
+   5.32,
+   6.684,
+   "Hoover Dam does both:"
+  ],
+  [
+   6.904,
+   7.429,
+   "curved,"
+  ],
+  [
+   7.589,
+   9.58,
+   "and 200 metres thick at the base."
+  ]
+ ],
+ "s6": [
+  [
+   0.0,
+   1.113,
+   "Remember that burst?"
+  ],
+  [
+   1.413,
+   1.938,
+   "Curved,"
+  ],
+  [
+   2.098,
+   4.582,
+   "the same thin wall holds back the whole lake."
+  ],
+  [
+   4.882,
+   6.527,
+   "It's built like that for a reason."
+  ]
+ ],
+ "s7": [
+  [
+   0.0,
+   3.037,
+   "Malpasset was just 1.5 metres thick at the top."
+  ],
+  [
+   3.337,
+   5.476,
+   "Guess how thick Hoover Dam is at the top."
+  ],
+  [
+   5.776,
+   6.765,
+   "Comment a number!"
+  ],
+  [
+   7.065,
+   7.664,
+   "Next:"
+  ],
+  [
+   7.884,
+   9.063,
+   "why lifts don't fall."
+  ]
+ ]
+}

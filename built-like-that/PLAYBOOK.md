@@ -111,6 +111,15 @@ h ≈ 500; keep it off the person's face. ep11 was NOT re-posted (owner: no need
   mesh reads badly in close-up: avoid beard for faces closer than ~1.5 m until the kit is improved.
 - SFX `glass` (pane cracking) and `cabin` (airliner cruise roar bed). ep12 kits listed in reviews.md (cabin, Crack texture, cloud Deck, exploded-view studio, air particles).
 
+## Updates 2026-12-22 (ep13)
+- Comment ask under test: an UNREVEALED guess with a one-number reply (answer only in the YouTube description). Compare with ep11 (guess answered in-video) and
+  ep12 (literal "FOUND IT") at 48 h; 0 comments on everything so far.
+- Wide sets with a person: the camera goes 4–5 m beyond the person and ~4 m up, looking PAST them at the failure, person on one third (a selfie-style camera
+  1–2 m away hid the failure behind them). Keep the logo slam on the side away from the person.
+- ShapeGeometry rebuilt as a horizontal surface can end up facing down: give flat water/terrain shapes `side: THREE.DoubleSide`.
+- Plan views of something ~70 m wide need the camera ~170 m up at fov 50 in a vertical frame.
+- SFX `torrent` (dam breach / flood roar). ep13 kits listed in reviews.md (canyon, Dam, Water jets, flood sheet, tipping arch bridge, plan-view flow arrows).
+
 ## Monetisation first (owner, 2026-12-15)
 The point of the channel is income. Read MONETISATION.md every run: YouTube Partner Program, TikTok Creator
 Rewards and Instagram rules, plus the per-episode checklist. Creative freedom never overrides it.
