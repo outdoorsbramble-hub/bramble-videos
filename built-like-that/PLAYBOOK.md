@@ -86,6 +86,15 @@ actually see: oh wow, that affected someone. It can be a default character that 
 - SFX `crack` (concrete snap) and `splash` (slab into water). ep10 kits listed in reviews.md.
 - Comment action default: the smallest possible action with one-word answers as on-screen buttons (ep10: knock on the nearest wall: concrete, brick or wood?).
 
+## Updates 2026-12-22 (ep11)
+- 3/day confirmed harmless on YouTube (Mon's 12:30/17:00/21:00 all reached ~1.15–1.28k within a day). Keep the owner's three slots.
+- Buffer's 3-channel limit: the third slot now holds a non-Built-Like-That TikTok (infiniteasmr_yt). Never post Built Like That there; post YouTube + Instagram.
+- Comment test running: a GUESS posed in the first ~5 s and answered at the end (ep11: where the word "ballast" comes from). Compare comments with ep08–ep10.
+- Loop ending is optional: drop it when the reveal needs its own set (ep11), and compare retention.
+- A scene that sets a prop visible (e.g. a machine) must be undone in mode(), because render processes draw scenes in any order (ep11 tamper leaked into s4).
+- SFX `squelch` (mud pumping) and `gravel` (stones). ep11 kits listed in reviews.md (train over a deformable track, ballast round/sharp swap, cutaway trackbed,
+  tamping machine, sepia quay + ship).
+
 ## Monetisation first (owner, 2026-12-15)
 The point of the channel is income. Read MONETISATION.md every run: YouTube Partner Program, TikTok Creator
 Rewards and Instagram rules, plus the per-episode checklist. Creative freedom never overrides it.

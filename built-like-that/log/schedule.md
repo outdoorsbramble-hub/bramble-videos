@@ -294,3 +294,34 @@ Comments: 0 everywhere (ep08 too, at 742 views / 13 likes). YouTube channel: 6 s
   public uploads 8/3 ✓ (10 by tonight). From 1 Feb 2027 new applicants need 20M / 90 d.
 - TikTok Creator Rewards: not connected in Buffer; 0 views on all 8 earlier posts. Followers ? / 10,000, 30-day views 0 / 100,000.
 - Instagram: ~3,200 views across 8 reels (metrics not refreshed since 20 Dec 23:27). No UK Reels payout; audience building only.
+
+## 2026-12-22 09:41 run — ep11 railway ballast → Tue 22 Dec 12:30 (lunch)
+- Slot check (Buffer list_posts 09:42 UK): nothing scheduled, sending or errored on YouTube/Instagram. Earliest open slot ≥2 h away and <30 h = today 12:30
+  (2 h 48 min away). Filled with ep11 (scheduled 10:22; YT 6b2a4f5b83c0b5e7d6ba9832, IG 6b2a4f5c4574ea9215577bdd, asset 6b2a4f51d42dce0655abdf32).
+  Today's later slots: 17:00 (12:41 run → ep12 plane-window holes), 21:00 (15:41 run).
+- TIMING/FREQUENCY: no nudge. First 3-post day (Mon) answered the main question: all three posts hit the same ~1.15–1.28k YouTube first wave within a day
+  (12:30 1,277 · 17:00 1,164 · 21:00 1,151), so 3/day is not splitting the audience, and Monday added 5 subscribers (6 → 11), the best day yet. 21:00 looks fine
+  on YouTube (ep10 1,151 in 12.5 h) and decent on Instagram (214 in 2.5 h vs ep06's 148 total), so no reason to move it yet. Re-check Thu 24 Dec at 48 h.
+- TikTok: Buffer's third channel slot (the plan allows 3 channels) now holds a DIFFERENT TikTok account, "infiniteasmr_yt" (6b2a35e101be4a856cadebdf), not
+  Built Like That. Not posted there. Built Like That has no TikTok in Buffer; the owner must decide whether to reconnect it (it would need a free channel slot).
+
+### Analytics snapshot 2026-12-22 09:45 UK (YouTube: Windsor 203257 Data API live + Analytics (lags ~2 days); IG: Buffer, refreshed 21 Dec 23:27)
+| ep | slot | YT views | YT engaged | YT avg viewed | YT likes | IG views | IG avg watch |
+|---|---|---|---|---|---|---|---|
+| 01 plane windows | Mon 19:00 | 32 | 11 | – | 3 | 118 | 8.4 s |
+| 02 manhole | Mon 12:30 | 5 | 1 | 8 % | 0 | 1,137 | 21.2 s |
+| 03 bridge | Wed 12:30 | 326 | 215 | 53.8 % | 8 | 295 | 30.5 s |
+| 04 rail gaps | Wed 17:00 | 1,238 | 776 | 60.2 % | 37 | 134 | 15.8 s |
+| 05 cooling towers | Thu 12:30 | 1,293 | 907 | 69.5 % | 25 | 1,220 | 25.2 s |
+| 06 skyscraper ball | Thu 21:00 | 264 | 167 | 45.3 % | 8 | 148 | 20.1 s |
+| 07 coned wheels | Sun 19:00 | 1,308 | (lag) | (lag) | 28 | 145 | 13.2 s |
+| 08 tyre grooves | Mon 12:30 | 1,277 (~21 h) | (lag) | (lag) | 18 | 1,264 | 29.4 s |
+| 09 power lines | Mon 17:00 | 1,164 (~16.5 h) | (lag) | (lag) | 34 | 345 | 23.6 s |
+| 10 concrete steel | Mon 21:00 | 1,151 (~12.5 h) | (lag) | (lag) | 38 | 214 (2.5 h) | 19.7 s |
+Comments: 0 everywhere. Shares: YT 1 (ep05), IG 4. YouTube channel: 11 subscribers (+5 since Mon 15:45).
+
+### Monetisation progress (2026-12-22 09:45)
+- YouTube YPP: 11 / 1,000 subs; ~8,060 views in 90 days, ~2,080 confirmed engaged (ep07–ep10 not yet reported) / 10M. Early tier: 11/500 subs, ~8k / 3M,
+  public uploads 10/3 ✓. From 1 Feb 2027 new applicants need 20M / 90 d.
+- TikTok Creator Rewards: no Built Like That TikTok in Buffer (slot now used by another account). Followers ? / 10,000, 30-day views 0 / 100,000.
+- Instagram: ~4,820 views across 10 reels. No UK Reels payout; audience building only.

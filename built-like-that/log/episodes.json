@@ -256,5 +256,38 @@
   "style": "LOW-POLY 3D + recurring character NORM (engine/lowpoly/norm.js); spring-morning stream with cottage, ducks, birds; materials lab; sepia 1860s garden; sunny Roman piazza with cutaway dome; music mood wonder",
   "note": "TikTok channel still not in Buffer (list_channels 21 Dec 15:45 shows only YouTube + Instagram); not posted to TikTok.",
   "version": 1
+ },
+ {
+  "ep": 11,
+  "slug": "ep11-railway-ballast",
+  "title": "Why do train tracks sit on stones?",
+  "date": "2026-12-22",
+  "slot": "lunch 12:30 (Tue)",
+  "length_s": 77.9,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2a4f51d42dce0655abdf32",
+  "posts": {
+   "youtube": "6b2a4f5b83c0b5e7d6ba9832",
+   "instagram": "6b2a4f5c4574ea9215577bdd",
+   "tiktok": null
+  },
+  "person": {
+   "seed": 37,
+   "overrides": "ponytail (black), mustard coat over dark top, jeans, white trainers, dark skin (0x8a5a3c), 1.70 m, no glasses/beard/scarf"
+  },
+  "hook": "a passer-by walks towards camera on the footpath as a regional train rolls along a track laid on wet ground (SIMULATION: no stones); sleepers plunge and squirt mud from 0.4 s, she is sprayed at 0.95 s and jumps back (never hurt); IT SINKS!",
+  "comment_question": "GUESS test: posed at ~5 s ('where does the word ballast come from? answer at the end'), revealed at the end (ships) + 'comment your guess'",
+  "structure": "AUTUMN BRANCH LINE after rain: train on a no-stone track, mud pumping spray hits a passer-by -> slow-motion side close-up: sleepers sink under each bogie, SQUIRT!, MUD PUMPING (a real fault on wet trackbeds) -> stones drop in: BALLAST + QUICK GUESS panel -> CUTAWAY DIORAMA (trackbed as a cake slice): train wheel -> rail -> sleeper -> stones -> ground, load fans widen (SAME WEIGHT, MUCH WIDER PATCH) -> JOB 2 WATER: rain drains through the gaps out to the sides vs NO STONES: soaks in, soil -> mud, track sinks -> same track, round pebbles vs sharp stones under a sideways shove (pebbles roll, track slides / sharp lock, track stays put) -> yellow tamping machine: tines plunge, squeeze, sunk sleeper lifted LEVEL AGAIN -> callback: same passer-by, train on ballast, nothing splashes, wave + thumbs up, BUILT LIKE THAT -> sepia 1800s quay: sailing ship with stones on deck, wagonway wagon of stones: A SHIP WORD!, EARLY WAGONWAYS TYNESIDE, DID YOU GUESS SHIPS? COMMENT YOUR GUESS, NEXT: plane window holes",
+  "style": "LOW-POLY 3D, new person (person.js seed 37); autumn branch line (orange/red trees, puddles, light rain), cutaway diorama on a dark studio, sepia 1800s quay; music mood tension; new SFX squelch + gravel",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  },
+  "note": "Buffer's third channel is now a different TikTok account (infiniteasmr_yt), not Built Like That: not posted to TikTok."
  }
 ]

@@ -584,3 +584,57 @@ swing, flat foot + toe-off, pelvis bob/yaw, shoulder counter-rotation), `phaseFo
 overshooting ease, hair/ponytail/scarf lag. Checked in a new harness (engine/lowpoly/demo: line-up, face close-up, side-view gait): six seeds give six clearly
 different people, and the gait reads naturally side-on. Still to improve per episode: faces are simple and long hair is chunky. Rules in PLAYBOOK.md (evening
 direction). Each episode logs its person's seed in episodes.json; no repeated look within ~5 episodes.
+
+## Account analysis 2026-12-22 09:45 (before ep11) — table in schedule.md
+1. **3 a day did not cost per-post YouTube views.** Monday's three posts all reached the same first-wave level within a day: ep08 12:30 1,277 (~21 h),
+   ep09 17:00 1,164 (~16.5 h), ep10 21:00 1,151 (~12.5 h), against ep04/ep05/ep07's ~1.25k ceiling on 1-2-post days. Subscribers went 6 → 11 in ~18 h,
+   the best day so far. So frequency isn't the limit; each video still stops at ~1.2k, which is a per-video (hook/retention) ceiling. Keep 3/day.
+2. **A person in the hook lifts engagement.** ep10 (first episode with someone in the failure) has the best like rate yet: 38 likes / 1,151 views = 3.3 %
+   (ep09 2.9 %, ep07 2.2 %, ep08 1.4 %), and on Instagram 214 views in 2.5 h at 21:00 (the earlier 21:00 reel, ep06, has 148 in total). ep09 at 17:00 got 345 IG
+   views, the best evening reel. → APPLIED: a new person (seed 37, mustard raincoat, ponytail) walks towards camera with the train looming behind her and
+   gets sprayed by the pumped mud at 0.95 s; same person in the callback.
+3. **Instagram only breaks out at lunch** (ep02 1,137, ep05 1,220, ep08 1,264, all 12:30; every other slot 118–345), and comments are still 0 on all 10
+   episodes, including ep10's knock-on-a-wall action. → APPLIED: this 12:30 episode uses an everyday sight (stones by every railway), and tests a guess
+   question posed early (5 s: "where does the word ballast come from? answer at the end") with the reveal and "comment your guess" at the end.
+
+## ep11 Why do train tracks sit on stones? (2026-12-22, for Tue 12:30)
+Promised by ep10's teaser. Hook score before writing: 7/10 → angle chosen for drama: a train on a track laid straight on wet ground (SIMULATION), every
+sleeper plunging and squirting mud ("mud pumping", a real trackbed fault, two university sources), a passer-by sprayed and jumping back (never hurt).
+Structure deliberately unlike ep08–ep10 (rainy motorway, winter pylons, spring stream): an autumn branch line after rain; a cutaway diorama of the trackbed
+(new device: the layers as a cake slice, with load fans and drainage drops); a "same track, two kinds of stone" test (round pebbles vs sharp ballast, the track
+shoved sideways); a tamping machine; a sepia 1800s quay with a sailing ship for the end-card reveal. No loop ending this time (the reveal needed its own set).
+Person: personSpec(37) with ponytail, mustard coat, dark skin, white trainers — clearly not ep10's Norm look.
+Quality gate (3 rounds of key stills before rendering; final file: 0.5 s frames to 5 s then every 3 s, plus dense 0.5 s sheets of the whole video, all viewed):
+- Fixed before the full render: the train nose was a rotated box that read as a yellow cube (now an extruded cab profile with a yellow lower panel); the hook
+  camera was too close (train cut off) and a fence ran across the foreground (fence moved to the far side); the person walked away from camera (now towards it,
+  train behind); the big squirt fired where no wheel was (now at the person's sleeper as the leading axle passes); s1 slow-motion camera sat under the train
+  (now outside, looking down at the sleeper ends); RAIL / SIDEWAYS SHOVE tags clipped at the frame edge; the ship was hidden behind the quay and inside its own
+  hull (quay lowered, ship raised, camera at a 3/4 bow view, stones on deck).
+- Gate round 1 (full render) FAILED: s1 had a ~2.5 s empty stretch before the train arrived; the shove in s4 was too small to see; s5's camera saw the side of
+  the tamper and the sunk sleeper was invisible; a stills run also showed the tamper leaking into s4 when scenes render out of order (now hidden in mode()).
+  Fixed: train starts closer, shove ~2x, sink 0.2 m (tagged), camera low by the tines with red "sunk" / green "lifted" arrows. Re-rendered s1, s4, s5.
+- Thumbnail frame 0: "Why do train tracks SIT ON STONES?" over a passer-by in a mustard coat walking towards camera with a maroon train looming right behind
+  her on a stoneless, muddy track. Reads at a glance; the mud spray starts at 0.4 s, so frame 0 itself shows the threat more than the failure.
+- Drama by 1.5 s: yes. Mud squirts from the sleepers from 0.4 s, she's sprayed at 0.95 s (SPLAT!) and jumps back; IT SINKS! at 1.7 s.
+- Motion check: train drives the way it faces, wheels turn, the cars pitch over the sinking sleepers; mud comes from the sleeper ends as each leading axle
+  passes; the person walks the way she faces with planted feet; nothing passes through anything; the tamper no longer leaks into other scenes.
+- Readability: text inside x 60–1000, y 150–1500; captions y≈1440, sources y≈1530.
+- Facts: every on-screen/spoken fact checked against sources.md (≥2 sources each, fetched this run). Kept conservative: "a real fault on wet trackbeds"; "probably
+  reused" ships' ballast (RailScot: "no doubt"); "near Newcastle / Tyneside". Tags: SIMULATION (no-stone track, shove test), SLOW MOTION, SINK/SHOVE EXAGGERATED,
+  CUTAWAY · SCHEMATIC, SCHEMATIC · 1800s. Left out: ballast depths, stone sizes, slab-track costs (one source each). Accuracy 10.
+- Monetisation checklist: 77.9 s ✓ (62–85); clearly distinct from ep08–ep10 ✓ (new person, new sets, cutaway device, A/B stone test, no loop); original
+  researched script with sources on screen and in the description ✓; generic train (invented livery), no logos, synthesised music + SFX, no stock ✓;
+  flags YT false / IG unset ✓ (TikTok: no Built Like That channel in Buffer).
+- Audio: music mood tension; new synthesised `squelch` and `gravel`; hook SFX lowered so the question is clear. By a phrase-mask measure speech sits only ~2.4 dB
+  over the gaps, because the gaps here are short and carry the music swells + event SFX (the hook's post-question hit is louder than the question, on purpose).
+  Unheard by me; if the owner finds it busy, lower the music bed for episodes with lots of SFX.
+Scores: hook 8, clarity 8, visuals 7, pacing 7, ending 7, accuracy 10 → PASS (1 fix round on the final file, after 3 still rounds).
+Would I stop scrolling? Yes, probably. A train looming behind someone while the track squirts mud at her is a clear "whoa, why?", and nearly everyone has seen
+those stones. Honest weak spots: 77.9 s is longer than ep09/ep10 (~70 s); the end card holds one sepia ship shot for ~15 s; the slow-motion close-up has a quiet
+2 s after the bogie passes; the cutaway's load fans are flat 2D shapes; the person's face is small in the hook.
+Defaults changed: (a) no loop ending this time (the reveal needed its own set) — compare ep11's retention with ep09/ep10, which looped; (b) comment test:
+"guess" posed early, answered at the end. Expected: YouTube > 1.3k at 48 h (lunch + everyday subject), IG 800+ at lunch, at least one comment with a guess.
+Engine improvements: mix_lowpoly.py gains `squelch` (mud pumped out under a sleeper) and `gravel` (stones shifting/crunching). ep11 scene.js kits: regional
+2-car train with an extruded cab and per-car pitch over a deformable track (sleepers instanced, rails deformable), mud-pumping track state (sinkAt per axle,
+settlement behind the train) with deterministic per-axle mud bursts, instanced ballast with a round/sharp swap and a sideways-shove deformation, cutaway
+trackbed diorama with load-fan and drainage overlays, tamping machine with tines, sepia quay with sailing ship and wagonway wagon.
