@@ -1,0 +1,228 @@
+{
+ "h": [
+  [
+   0.0,
+   1.952,
+   "Why do train tracks sit on stones?"
+  ]
+ ],
+ "s1": [
+  [
+   0.0,
+   1.837,
+   "Watch the same track without them."
+  ],
+  [
+   2.137,
+   4.214,
+   "Every sleeper sinks into the wet ground,"
+  ],
+  [
+   4.374,
+   6.221,
+   "and pumps mud up like a squirt gun!"
+  ],
+  [
+   6.521,
+   8.285,
+   "Engineers call it mud pumping."
+  ],
+  [
+   8.585,
+   9.277,
+   "It's real."
+  ]
+ ],
+ "s2": [
+  [
+   0.0,
+   1.674,
+   "Those stones are called ballast."
+  ],
+  [
+   1.974,
+   2.4,
+   "Quick,"
+  ],
+  [
+   2.56,
+   4.068,
+   "guess where that word comes from."
+  ],
+  [
+   4.368,
+   5.356,
+   "Answer at the end!"
+  ],
+  [
+   5.656,
+   6.363,
+   "Job one:"
+  ],
+  [
+   6.583,
+   7.494,
+   "spread the weight."
+  ],
+  [
+   7.794,
+   9.421,
+   "The rail presses on the sleeper,"
+  ],
+  [
+   9.581,
+   10.944,
+   "the sleeper on the stones,"
+  ],
+  [
+   11.104,
+   14.564,
+   "and the stones fan it out over a much wider patch of ground."
+  ]
+ ],
+ "s3": [
+  [
+   0.0,
+   0.779,
+   "Job two:"
+  ],
+  [
+   0.999,
+   1.515,
+   "water."
+  ],
+  [
+   1.815,
+   4.477,
+   "Rain runs straight through the gaps between the stones."
+  ],
+  [
+   4.777,
+   5.545,
+   "Without them,"
+  ],
+  [
+   5.705,
+   6.57,
+   "it soaks in,"
+  ],
+  [
+   6.73,
+   7.999,
+   "the soil turns to mud,"
+  ],
+  [
+   8.159,
+   9.147,
+   "and the track sinks."
+  ]
+ ],
+ "s4": [
+  [
+   0.0,
+   0.85,
+   "But why sharp,"
+  ],
+  [
+   1.01,
+   1.936,
+   "ugly stones?"
+  ],
+  [
+   2.236,
+   4.151,
+   "Round pebbles roll like marbles."
+  ],
+  [
+   4.451,
+   7.241,
+   "Sharp ones lock together and grip every sleeper,"
+  ],
+  [
+   7.401,
+   9.373,
+   "so the track can't slide sideways."
+  ]
+ ],
+ "s5": [
+  [
+   0.0,
+   1.356,
+   "And when a sleeper does sink,"
+  ],
+  [
+   1.516,
+   5.902,
+   "a tamping machine squeezes stones back underneath and levels the track again."
+  ]
+ ],
+ "s6": [
+  [
+   0.0,
+   1.033,
+   "Remember that track?"
+  ],
+  [
+   1.333,
+   2.439,
+   "Stones underneath,"
+  ],
+  [
+   2.599,
+   3.921,
+   "the water drains away,"
+  ],
+  [
+   4.081,
+   5.351,
+   "and the sleepers stay put."
+  ],
+  [
+   5.651,
+   7.296,
+   "It's built like that for a reason."
+  ]
+ ],
+ "s7": [
+  [
+   0.0,
+   0.413,
+   "Oh,"
+  ],
+  [
+   0.573,
+   1.277,
+   "and ballast?"
+  ],
+  [
+   1.577,
+   2.517,
+   "It's a ship word!"
+  ],
+  [
+   2.817,
+   8.08,
+   "Early wagonways near Newcastle probably reused the stones ships carried for balance."
+  ],
+  [
+   8.38,
+   9.143,
+   "Did you guess it?"
+  ],
+  [
+   9.443,
+   10.432,
+   "Comment your guess!"
+  ],
+  [
+   10.732,
+   11.331,
+   "Next:"
+  ],
+  [
+   11.551,
+   13.631,
+   "why plane windows have tiny holes."
+  ]
+ ]
+}

@@ -2,7 +2,7 @@
     python3 ../../engine/lowpoly/mix_lowpoly.py            -> mix.wav
 Reads timing.json (written by render.js: frame-rounded scene lengths, LEAD, and SFX cues from CONFIG.sfx) and
 voice/v_<key>.wav. Before ep04 every episode copied a mix.py that imported timings from the old 2D render.py.
-SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh (all synthesised, no samples, no copyright).
+SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel (all synthesised, no samples, no copyright).
 (ep05) wind = 2.6 s gust swell of band-limited noise; rumble = 3.5 s low collapse roar with crackle.
 (ep06) rain = 6 s bed of hiss with random drop ticks on glass; whoosh = 0.9 s rising swish for fast camera moves.
 (ep09) hum = 4 s overhead-line mains buzz with corona crackle; zap = 1.6 s electric arc / flashover (crack, stuttering buzz, crackle).
@@ -133,6 +133,17 @@ def synth(kind):
         burst = (noise(L, 2) - noise(L, 14)) * np.exp(-x * 5) * 1.6
         drops = np.convolve((rng.random(L) > 0.995) * rng.standard_normal(L), np.exp(-np.arange(120) / 14) * np.sin(np.arange(120) * 0.35), "same") * np.exp(-x * 1.4) * 2.2
         return (plunge + burst + drops) * np.minimum(1, x / 0.01)
+    if kind == "squelch":   # (ep11) wet mud pumped out under a sleeper: low suction gulp with a falling pitch, a wet slap, then sticky drips, 1.0 s
+        L = int(1.0 * SR); x = np.arange(L) / SR
+        gulp = np.sin(2 * np.pi * (110 - 70 * x) * x + 3 * np.sin(2 * np.pi * 9 * x)) * np.exp(-x * 9) * np.minimum(1, x / 0.02)
+        slap = np.roll((noise(L, 3) - noise(L, 20)) * np.exp(-x * 30) * 1.4, int(0.06 * SR))
+        drips = np.convolve((rng.random(L) > 0.997) * rng.standard_normal(L), np.exp(-np.arange(200) / 30) * np.sin(np.arange(200) * 0.12), "same") * np.exp(-x * 3) * 1.6
+        return gulp + slap + drips
+    if kind == "gravel":   # (ep11) stones shifting / crunching (ballast poured, shoved or tamped): dense clicky grains over a low crunch, 1.4 s
+        L = int(1.4 * SR); x = np.arange(L) / SR; env = np.sin(np.pi * np.minimum(1, x / 1.4)) ** 0.7
+        clicks = np.convolve((rng.random(L) > 0.985) * rng.standard_normal(L), np.exp(-np.arange(30) / 4), "same") * 1.4
+        crunch = (noise(L, 4) - noise(L, 40)) * 0.9
+        return (clicks + crunch) * env
     raise ValueError(kind)
 
 def add(at, sig, g):
