@@ -159,6 +159,10 @@ description. Avoid medical treatment instructions, weapons, and anything that co
   `camLife(t)` adds a slow handheld drift (`camStill = true` or `camShake = k` per scene); `shots(u, list, end)` = several
   moving set-ups per scene (dolly `from/to` or `arc`), see the try-2 scene in `engine/main.js` for an example.
   `walker()` now counter-swings the arms, sways the hips and keeps the head level.
+- **Ridge + sleeping kit (ep07)**: `ridgeBase('ridge'|'ridgeDawn', focus)` (moonlit ridge above a cloud sea, stars + moon / dawn),
+  `ridgeH(x,z)` ground height, `sleeper(p, at, ry, sit, {shiver, base})` (Bramble in a mummy bag, 0 = lying, 1 = sitting up),
+  `foam` + `foamState(k)`, `air` + `airState(k)`, `pack7`, `curlDog(d, wake)` (sleeping husky, tail over nose), `breath2()` breath puffs,
+  `p.chatter` teeth chatter, overlays `nightBar(k, clock)` and `bagSection(u, {heat, sq, foam, air, weight})`. `T_` = current time.
 - Each frame: `hideAll()` then `S[scene](u, t)` (u = seconds into scene, t = global), then `OV[scene](u)`,
   captions from `VO` automatically (`HIL` words in yellow), white flash at scene starts.
 - Overlay helpers: `txt(text,x,y,size,fill,opts)`, `chip(text,x,y,size,bg,fg,{scale,rot})`, `pop(dt)`, `proj(vec3)`.

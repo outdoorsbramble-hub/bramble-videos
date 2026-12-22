@@ -161,5 +161,32 @@
    "https://oldprod.outdoors.org/?p=6291"
   ],
   "experiment": "1) back to the snowy winter-camp topic family after ep04's reach collapse (45 views/2 days); 2) cold open on the failure itself (sinking fire + 'What did he do wrong?'), first answer at 4.5 s. 36.8 s. Slot A test (21:00 UK Mon)."
+ },
+ {
+  "number": 7,
+  "slug": "ep07-cold-ground",
+  "title": "Freezing in a Winter Sleeping Bag? Biscuit Stole the Fix 🥶 #shorts",
+  "topic": "Sleeping warm on snow: cold ground drains heat, squashed bag fill underneath, pad R-values (5+ on snow, they add up)",
+  "video_id": "UWNKqapRhrU",
+  "url": "https://youtu.be/UWNKqapRhrU",
+  "date": "2026-12-22",
+  "publish_at": "2026-12-22T23:00:00Z",
+  "length_s": 43.6,
+  "format": "story with stakes (night clock: can he last till dawn?) → why → gag → fix",
+  "facts": [
+   "Contact with cold ground drains body heat; the ground is far bigger than you (REI)",
+   "Down underneath a sleeper is compressed (Sea to Summit)",
+   "R-value = thermal resistance; winter: R 5+ (AMC), 4-5+ (Alpkit)",
+   "R-values are additive: stack pads, e.g. foam + inflatable (AMC, Alpkit)",
+   "Husky tail over face/paws: breathes pre-warmed air (AKC)"
+  ],
+  "sources": [
+   "https://www.rei.com/blog/camp/how-to-stay-warm-in-a-sleeping-bag",
+   "https://seatosummit.com/blogs/ask-baz/the-physics-of-insulation-in-sleeping-bags",
+   "https://www.outdoors.org/resources/amc-outdoors/gear/winter-sleeping-pad-systems/",
+   "https://www.alpkit.com/support/stickies/sleeping-mats-and-r-values",
+   "https://www.akc.org/expert-advice/lifestyle/northern-breeds-rock-cold-weather/"
+  ],
+  "experiment": "1) story-first open loop: moon→sun night bar + clock on screen all episode, paid off with MADE IT! at dawn, plus a slapstick beat (Biscuit steals the foam pad); 2) new moonlit mountain-ridge location above a cloud sea + 14 camera set-ups. 43.6 s. Slot B test (23:00 UK Tue)."
  }
 ]

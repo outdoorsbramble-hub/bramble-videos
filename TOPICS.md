@@ -12,7 +12,7 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Tracking animals in snow — misreads which way the tracks go — read toe direction and gait
 - Tarp shelter in wind — tarp pitched facing the wind flaps all night — low end into the wind, taut ridgeline
 - Keeping boots and feet warm — sleeps with wet boots outside, they freeze — boots in a bag inside the sleeping bag
-- Sleeping warm — sleeps straight on the snow — insulated pad underneath matters more than the bag on top
+- ✅ ep07 Sleeping warm — sleeps straight on the snow — insulated pad underneath matters more than the bag on top (R 5+, stack pads)
 - Bowline knot — knot slips on the bear-hang/tarp — tie a bowline (rabbit out of the hole)
 - Fire starting with a ferro rod — wet tinder fails — birch bark / feather sticks, tinder bundle
 - Pressure ridges on lake ice (MN DNR: 'always dangerous') — Bramble climbs one for the view — go around them
@@ -27,3 +27,5 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Myth vs fact: 'the North Star is the brightest star' — how to actually find Polaris from the Big Dipper
 - Birch bark as winter tinder (Survival Kompass mentions it) — Bramble's wet tinder fizzles — birch bark / dry dead twigs (needs a second source)
 - Space blanket myth: 'use it as a fire base' — it melts (AMC) — could be a myth-vs-fact short
+- Sleep-warm follow-ups (sources seen in ep07 research, REI): sleep in dry clothes (moisture siphons heat), snack before bed, pee before sleeping — a 'bedtime checklist' quiz
+- Quinzhee vs tent at -15: which is warmer? (needs a source on snow-shelter temperatures)

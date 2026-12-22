@@ -3,6 +3,10 @@ After every upload: an honest critique of the episode, analytics vs prediction o
 improvements to make. At least one engine improvement per run when practical.
 
 ## Engine improvement backlog (top = next)
+-1. **ep07 findings**: plaid torso pokes through the sides of the lying sleeping bag (red blocks along the bag edges): widen
+   `sbag.up` or hide the torso box when lying. Bag leg baffles read as a caterpillar up close (softer rings or a quilted texture).
+   Lying Bramble's face can't turn to look at something beside him (head yaw while lying rolls the face; needs a roll axis).
+   The curled Biscuit is a big grey box from behind; reads well only from his face/tail side (use `DRY`-style facing towards camera).
 0. **Owner, 2026-12-21**: more varied, bigger-looking outdoors. Build a new location kit each run (river valley with banks
    and stones, frozen waterfall, ridge with a view, birch wood, lakeshore at dawn, blizzard), foreground dressing for depth.
    Next craft steps for motion: anticipation/settle on big actions, head-leads-body turns, Biscuit trot with body bounce
@@ -16,6 +20,13 @@ improvements to make. At least one engine improvement per run when practical.
 7. Moss patches are still chunky "leaves" up close: a fuzzier moss (many tiny flat quads or a noise texture) would read better.
 8. Big physical events read small in wide portrait shots (ep06's snow dump lands low in frame, half under the caption band): add a quick insert/close-up camera for impacts.
 9. Bramble's crouch hides his legs/feet in a dark lump at the bottom; a kneel pose (one knee down) would read better side-on.
+Done: **ep07**: mountain-ridge location kit (`ridge`, `ridgeH()` shelf + drop-offs with rock on steep faces, cloud sea, 26 distant
+peaks, snow-capped outcrops, sastrugi), night sky (`stars`, `moon`), moods `ridge`/`ridgeDawn`, `ridgeBase()`; sleeping kit:
+`sleeper(p, at, ry, sit, {shiver})` lies Bramble down / sits him up in a mummy bag (`sbag` parts ride on the rig), `foam` pad
+with `foamState(k)` unroll, inflatable `air` + `airState(k)`, `pack7`; `curlDog(d, wake)` curled-up sleeping husky with a tail
+wrapped over the nose + closed eyes (`d.sleep`); teeth chatter (`p.chatter`); `breath2()` small separate breath puffs
+(backlog #6); overlays `nightBar()` (moon→sun progress + clock) and `bagSection()` (cross-section: heat arrows, squash, pads);
+staging check no longer counts box corners behind the camera (false "fills 389 %" warnings in close shots).
 Done: **ep06**: staging check now also warns when Bramble faces away from the camera (> ~110°, backlog #8; no false alarms
 on 19 ep06 stills, not yet seen firing); `fireFx(..., at)` takes any position (fire on a drift, on a raft) and `fire.rocks` can be
 hidden; fire-on-snow kit: `drift` with a melt pit (`driftState(k)` lowers the snow plug, shows a meltwater `puddle`), `vaporFx`
@@ -187,3 +198,32 @@ landing on Biscuit's head); no "*glasses fog*" chips. Applied the same day: play
 `life()` secondary motion, `camLife()` handheld drift, `shots()` multi-shot cameras with an establishing wide (demo in the
 try-2 scene), new walk cycle, asterisk chips removed. Tested on stills (wide + low angle reframed after the staging check
 flagged Biscuit blocking Bramble).
+
+## ep07 — Sleeping warm on snow (2026-12-22, publishes 23:00 UK Tue) — format: story with stakes (night clock) → why → gag → fix
+Prediction: snowy winter-camp topic + the on-screen "till dawn?" loop should hold viewers better than ep06's straight lesson;
+avg view % ~50 % at 43.6 s. Reach: if it lands near ep02/ep03 (400–1,000 in 2 days) the topic family still works; the 23:00 slot
+is the B leg of the A/B test. Risk: 43.6 s is the longest since ep04; the middle has two diagram scenes back to back (why, squash).
+- **Hook**: wide establishing shot of a moonlit ridge with "-15°C ON THE RIDGE / FREEZING?!", night bar at 11:40 PM, cut at 1.9 s
+  to Bramble shivering in his bag with breath puffs. The question lands at 4.5 s, answer starts at 4.8 s. The first frame is a
+  wide where Bramble is small: weaker cover than ep06's close fire, but the title does the work.
+- **Story clarity**: stakes (can he last till dawn) → why (ground drains heat) → worse (squashed fill) → Biscuit is fine (tail over
+  nose) → the plan (foam pad) → the gag (Biscuit steals it) → the fix (R-value, stack pads) → dawn payoff with MADE IT!. Clear,
+  and the night bar keeps the open loop visible.
+- **Pacing**: 7 scenes, a cut or move every ~2–3 s. The why + squash diagrams are 12.8 s together, the slowest stretch.
+- **Facts**: 5 sources found this run (REI, Sea to Summit, AMC, Alpkit, AKC). Said only what they say; the R2 + R3.5 = R5.5 sum is
+  labelled EXAMPLE on screen and in the description. "R 5+ on snow" follows AMC's "at least 5" for winter.
+- **Captions/overlays**: readable; panels sit between the night bar and the caption band. The night bar's clock chip is small (38 px).
+- **Camera**: first pass was far too close everywhere (cameras 1–3 m; Bramble filling 87–389 % of the frame). Pulled back to 4–6 m;
+  Biscuit's shot moved to his face side; the gag re-staged so the pad is behind Bramble (Biscuit no longer jumps across the lens).
+  14 set-ups incl. two wides, an overhead, low side shots and an arc.
+- **Lighting**: best sky yet: stars, moon, cloud sea, blue moonlight; dawn wide is warm and clearly "morning". Night interiors of the
+  shot are a bit flat/blue-grey; Bramble's face is readable but could use a warm headlamp or rim light.
+- **Animation**: shiver + teeth chatter + breath puffs sell the cold; sitting up in the bag is smooth; Biscuit's hop is quick and
+  lands with a settle. Weak: torso plaid pokes through the bag sides, the reach to the pack is a bit stiff, the air pad is a flat
+  slab with no visible inflation detail, Biscuit's curl reads as a block from behind (see backlog -1).
+- **Sound**: wind, teeth chatter, snores, rustle/zip, foam scrape, hop thump, inflating breaths, ding on R 5.5, A-minor night music
+  turning to C-major at dawn. -14.5 LUFS.
+- **Analytics on older episodes (to 12-19)**: ep03 1,224 / 54.6 % (tail ended 12-19: 193 → 18 a day), ep02 447 / 49.6 %, ep01 169 /
+  40.8 %, ep04 59 / 73.8 % (never pushed). ep05/ep06 rows not in yet.
+- **Next**: check ep05/ep06/ep07 first-48 h reach + retention when rows land (~12-23 → 12-25), especially whether the night bar holds
+  viewers through the diagram middle; fix the bag/torso poke-through; a warm rim light for night faces; shorter diagram stretch.
