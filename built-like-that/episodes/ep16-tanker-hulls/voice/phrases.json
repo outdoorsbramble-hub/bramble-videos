@@ -1,0 +1,218 @@
+{
+ "h": [
+  [
+   0.0,
+   1.941,
+   "Why do oil tankers have two hulls?"
+  ]
+ ],
+ "s1": [
+  [
+   0.0,
+   2.329,
+   "Imagine a tanker with just one steel skin."
+  ],
+  [
+   2.629,
+   4.058,
+   "One rock rips it open,"
+  ],
+  [
+   4.218,
+   5.609,
+   "and the oil pours straight out."
+  ],
+  [
+   5.909,
+   6.647,
+   "By morning,"
+  ],
+  [
+   6.807,
+   7.749,
+   "it's on the beach."
+  ]
+ ],
+ "s2": [
+  [
+   0.0,
+   0.912,
+   "Look inside."
+  ],
+  [
+   1.212,
+   2.574,
+   "One thin wall of steel,"
+  ],
+  [
+   2.734,
+   3.837,
+   "and right behind it,"
+  ],
+  [
+   3.997,
+   4.799,
+   "the cargo."
+  ],
+  [
+   5.099,
+   5.929,
+   "Tear that wall,"
+  ],
+  [
+   6.089,
+   7.796,
+   "and nothing holds the oil back."
+  ]
+ ],
+ "s3": [
+  [
+   0.0,
+   0.494,
+   "So,"
+  ],
+  [
+   0.654,
+   2.612,
+   "build a second hull inside the first,"
+  ],
+  [
+   2.772,
+   3.992,
+   "with a gap between them."
+  ],
+  [
+   4.292,
+   6.077,
+   "Now the rock rips the outer skin,"
+  ],
+  [
+   6.237,
+   7.685,
+   "and only reaches the gap."
+  ],
+  [
+   7.985,
+   9.377,
+   "The oil stays inside."
+  ]
+ ],
+ "s4": [
+  [
+   0.0,
+   0.692,
+   "It's real."
+  ],
+  [
+   0.992,
+   1.671,
+   "Alaska,"
+  ],
+  [
+   1.831,
+   3.071,
+   "1989."
+  ],
+  [
+   3.371,
+   5.979,
+   "The single-hull Exxon Valdez hit Bligh Reef,"
+  ],
+  [
+   6.139,
+   8.47,
+   "and spilled about 11 million gallons."
+  ]
+ ],
+ "s5": [
+  [
+   0.0,
+   0.809,
+   "The next year,"
+  ],
+  [
+   0.969,
+   2.888,
+   "America made double hulls the law."
+  ],
+  [
+   3.188,
+   4.203,
+   "The world followed,"
+  ],
+  [
+   4.363,
+   6.338,
+   "and the old single hulls were phased out."
+  ]
+ ],
+ "s6": [
+  [
+   0.0,
+   0.788,
+   "Single hull:"
+  ],
+  [
+   1.008,
+   1.672,
+   "one rip,"
+  ],
+  [
+   1.832,
+   2.799,
+   "and it pours out."
+  ],
+  [
+   3.099,
+   3.833,
+   "Double hull:"
+  ],
+  [
+   4.053,
+   4.716,
+   "one rip,"
+  ],
+  [
+   4.876,
+   6.044,
+   "and the gap takes the hit."
+  ],
+  [
+   6.344,
+   7.989,
+   "It's built like that for a reason."
+  ]
+ ],
+ "s7": [
+  [
+   0.0,
+   0.513,
+   "Guess:"
+  ],
+  [
+   0.733,
+   2.977,
+   "how wide is the gap between the two hulls?"
+  ],
+  [
+   3.277,
+   4.196,
+   "Comment a number,"
+  ],
+  [
+   4.356,
+   5.151,
+   "in metres!"
+  ],
+  [
+   5.451,
+   6.05,
+   "Next:"
+  ],
+  [
+   6.27,
+   8.552,
+   "why cranes carry giant concrete blocks."
+  ]
+ ]
+}

@@ -157,6 +157,19 @@ h ≈ 500; keep it off the person's face. ep11 was NOT re-posted (owner: no need
 - raw.githubusercontent.com/.../main/... can 404 for a minute after a push (CDN cache): use the commit-SHA URL for upload_asset instead.
 - Engine: SFX `aeolian` (vortex hum). ep15 kits listed in reviews.md (Chimney with sway / topple / strakes, kite, 3D swirl overlays, wind streaks, meter, snowy park).
 
+## Updates 2026-12-23 (ep16)
+- LENGTH default is now ~64–70 s (aim for ~165 spoken words; keep ≥62 s). IG data: Monday's 1k+ reels were 70–75 s, every 77–80 s reel since stalled at 150–300 with
+  15–22 s average watch. Hold after the title question ≤0.5 s, then cut to the closest, most dramatic shot of the failure.
+- Keep one physical disaster running through the first ~12–15 s across several shots before the explanation.
+- Series-number test: `CONFIG.epno = N` puts "BUILT LIKE THAT · #N" on the brand pill (lib.js). Compare follows per 1k views from ep16 on.
+- X-ray views: set the Sea material transparent (~0.34), hide `sea.far`, show a dark seabed; never hide geometry by pushing it to y −40 under a see-through sea
+  (it shows) — collapse it to a degenerate triangle instead.
+- Don't stand the camera on a pier/deck when the subject is below deck level: the deck hides it. Side-by-side comparisons of wide objects don't fit a vertical
+  frame: show them one after the other from the same framing.
+- Bright orange edges on dark holes read as fire: use bare-steel grey for torn metal.
+- Engine: SFX `gush`; ep16 kits listed in reviews.md (Tanker + hole, Cutaway, Slick, Blobs, hookShip, dawn sound set + pier). `node engine/lowpoly/shipframe.mjs` frames
+  a ship-on-a-reef shot (bow/stern/block/gash/person on screen for a heading + reef point) before stills.
+
 ## Monetisation first (owner, 2026-12-15)
 The point of the channel is income. Read MONETISATION.md every run: YouTube Partner Program, TikTok Creator
 Rewards and Instagram rules, plus the per-episode checklist. Creative freedom never overrides it.

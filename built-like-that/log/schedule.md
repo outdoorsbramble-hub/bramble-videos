@@ -462,3 +462,32 @@ Windsor still has NO Built Like That YouTube (accounts: 251835 Bramble, 252044 s
 | 13 arch dams | Tue 22 21:03 | 226 (16 h) | 203 | 21.0 s | 28 % | 2 | 0 | 0 | 0 |
 | 14 lifts | Wed 23 12:33 | 138 (1 h) | 62 | 13.6 s | 32 % | 1 | 0 | 0 | 0 |
 Instagram followers: **3** (14 posts). ~7.6k views in total.
+
+## 2026-12-23 15:41 run — ep16 oil tanker hulls → Wed 23 Dec 21:00 (owner's late slot)
+- Slot check (Buffer list_posts 15:42 UK): only ep15 scheduled (17:00, YouTube + Instagram); nothing sending or errored. Earliest open slot ≥2 h away and <30 h =
+  today 21:00 (5 h 18 min away; 17:00 → 21:00 = 4 h ✓; before 23:00 ✓). Filled with ep16 (scheduled 16:33; YT 6b2bf7bafed5c1156860af86, IG 6b2bf7ba9bb41d32ab4254b4,
+  asset 6b2bf7ad68e82feabdfd9592). Next: Thu 24 Dec 12:30 (09:41 run → ep17 cranes).
+- TIMING/FREQUENCY: no nudge. No new YouTube data since 22 Dec 22:29 (Buffer hasn't refreshed; Windsor still has no 203257), so nothing justifies moving 21:00 — and
+  the last 21:00 post with data (ep13) was Tuesday's best on YouTube. Instagram: Tuesday's 21:00 reel (ep13) has the best skip rate of the week (27.6 %) but only
+  248 views at 18.5 h; all three of Tuesday's reels stalled (160–300) while Monday's three broke 1k — same slots, so the difference is the videos, not the times.
+  3/day: still no sign it hurts; flagging that Tue/Wed IG reach is down across ALL slots, which I attribute to content/length first (see reviews.md).
+- CHANNELS: Buffer lists only YouTube + Instagram. No TikTok post again (TikTok Creator Rewards progress stays at zero until a Built Like That TikTok is connected).
+
+### Analytics snapshot 2026-12-23 15:45 UK (IG: Windsor builtlikethat_ig, live; YouTube: Buffer, still last refreshed 22 Dec 22:29 — no newer YouTube read possible)
+| ep | slot | length | IG views | IG skip | IG avg watch | IG likes/comments | YT views (stale) |
+|---|---|---|---|---|---|---|---|
+| 07 coned wheels | Sun 19:00 | 77.4 s | 145 | 35 % | 13.2 s | 0/0 | 1,308 |
+| 08 tyre grooves | Mon 12:30 | 75.3 s | 1,295 | 31 % | 29.3 s | 38/0 | 1,285 |
+| 09 power lines | Mon 17:00 | 69.7 s | 1,214 | 32 % | 24.2 s | 39/0 | 1,186 |
+| 10 concrete steel | Mon 21:00 | 71.7 s | 1,047 | 28 % | 33.9 s | 30/0 | 1,185 |
+| 11 railway ballast | Tue 12:30 | 77.9 s | 300 (27 h) | 28 % | 15.3 s | 3/3 | 1,166 |
+| 12 window holes | Tue 17:00 | 80.0 s | 160 (22.5 h) | 43 % | 15.8 s | 0/0 | 1,131 |
+| 13 arch dams | Tue 21:00 | 76.7 s | 248 (18.5 h) | 28 % | 22.0 s | 3/0 | 328 (stale; 1,283 via Windsor 09:45) |
+| 14 lifts | Wed 12:30 | 77.5 s | 150 (3 h) | 35 % | 17.8 s | 2/0 | (not refreshed) |
+YouTube channel: 16 subscribers at 09:45 (last possible read). Instagram followers 3 (13:30).
+
+### Monetisation progress (2026-12-23 15:45)
+- YouTube YPP: ~16 / 1,000 subs; ~11.7k views in 90 days (no fresh data) / 10M. Early tier: ~16/500 subs, ~11.7k / 3M, public uploads 15/3 ✓ (+ ep15 17:00, ep16 21:00 today).
+  From 1 Feb 2027 new applicants need 20M / 90 d. Verdict unchanged: only a per-video breakout moves this; volume alone at ~1.2k/post will not.
+- TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
+- Instagram: ~7.6k views across 14 reels, 3 followers. No UK Reels payout; audience building only.

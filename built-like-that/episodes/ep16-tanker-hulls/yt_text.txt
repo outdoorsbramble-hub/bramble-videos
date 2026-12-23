@@ -1,0 +1,15 @@
+Why do oil tankers have two hulls? With one steel skin, a rock that rips the hull lets the cargo pour straight into the sea. A second hull inside the first leaves a gap, so a rip only floods the gap and the oil stays inside. The single-hull Exxon Valdez hit Bligh Reef in Alaska on 24 March 1989 and spilled about 11 million gallons; the next year the US Oil Pollution Act made double hulls the law, and the IMO's MARPOL rules phased single hulls out worldwide.
+
+Guess: how wide is the gap between the two hulls? Comment a number in metres! (Answer: up to about 2 m on a big tanker. The rules ask for the lesser of 2 m or a size-based figure, never under 1 m.)
+
+Next episode: why cranes carry giant concrete blocks.
+
+Sources:
+- NOAA OR&R, Exxon Valdez: https://response.restoration.noaa.gov/node/1264
+- History.com, Exxon Valdez oil spill: https://www.history.com/articles/exxon-valdez-oil-spill
+- Alaska DEC, Exxon Valdez: https://dec.alaska.gov/spar/ppr/response-resources/publications-conferences/exxon-valdez
+- Exxon Valdez Oil Spill Trustee Council: https://evostc.state.ak.us/oil-spill-facts/details-about-the-accident/
+- IMO, double hull requirements: https://www.imo.org/en/OurWork/Environment/Pages/constructionrequirements.aspx
+- Transport Canada TP 11710, double hull standards: https://tc.canada.ca/en/marine-transportation/publications/tp-11710-standards-double-hull-construction-oil-tankers-2009
+
+#engineering #howthingswork #ships #oiltanker #shorts

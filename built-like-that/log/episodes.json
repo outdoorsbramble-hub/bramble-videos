@@ -411,5 +411,39 @@
    "ending": 7,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 16,
+  "slug": "ep16-tanker-hulls",
+  "title": "Why do oil tankers have two hulls?",
+  "date": "2026-12-23",
+  "slot": "evening 21:00 (Wed)",
+  "length_s": 65.7,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2bf7ad68e82feabdfd9592",
+  "posts": {
+   "youtube": "6b2bf7bafed5c1156860af86",
+   "instagram": "6b2bf7ba9bb41d32ab4254b4",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (only YouTube + Instagram listed 23 Dec 15:42)",
+  "person": {
+   "seed": 1601,
+   "overrides": "older woman, long grey hair, skin 0xd9a27c, teal raincoat 0x1f8a8a over cream, dark-green trousers, green wellies, orange scarf, 1.64 m"
+  },
+  "hook": "cold sound at dawn, shingle beach; she stands facing camera (left third), behind her a single-hull tanker already grinding over a reef at frame 0 (CRUNCH!, white spray), black oil globs burst from its side from 0.25 s (OIL! at 0.75 s), hands on head; cut at 2.6 s to a close shot of the hull as the rock rips a jagged hole and the oil pours out; what-if made clear by the script ('Imagine a tanker with just one steel skin')",
+  "comment_question": "UNREVEALED NUMBER: 'Guess: how wide is the gap between the two hulls? Comment a number, in metres!' Gap shown glowing with a ? bracket, never measured on screen; answer (up to ~2 m) only in the YouTube description",
+  "structure": "NEW SET: a cold sound at dawn (shingle beach, pine headlands, snowy peaks, reef beacon, pier). Hook wide (tanker on the reef, spray, oil) -> close on the hull: ONE STEEL SKIN, RIIIP (jagged hole), OIL gushes, slick rolls towards camera -> NEXT MORNING: black wash and globs on the shingle, she steps back -> X-RAY CUTAWAY seen past her on the pier (transparent sea): LOOK INSIDE, ONE WALL OF STEEL, OIL right behind it, rock rises, RIP, oil pours out of the bottom and up to the surface, level drops, NOTHING HOLDS IT BACK -> second hull drops in, SECOND HULL, GAP, rock rips the outer skin only, sea floods the gap, OIL STAYS IN + tick -> IT'S REAL: night aerial, ALASKA · 24 MARCH 1989 / Prince William Sound, at night, generic tanker with mast lights on the reef (no name on hull, no people, no wildlife), SINGLE HULL, BLIGH REEF, 11 MILLION GALLONS OF OIL, slick spreading -> daylight beach: 1990 · US LAW / DOUBLE HULLS, a new green double-hull tanker passes, WORLDWIDE / SINGLE HULLS PHASED OUT -> pier: SINGLE HULL rip + pours (X), DOUBLE HULL rip + gap floods (tick) -> callback: sunny beach, same reef, the double-hull tanker scrapes: spray only, NO OIL, thumbs up, logo slam -> end card: push in on the glowing gap, HOW WIDE IS THE GAP?, COMMENT A NUMBER (METRES), NEXT cranes",
+  "style": "LOW-POLY 3D; dawn sound palette (new), x-ray cutaway with a transparent sea (new device), night aerial for the real event; brand pill now 'BUILT LIKE THAT · #16' (series-number test); music mood tension; new SFX gush; logo slam",
+  "next": "Why do cranes carry giant concrete blocks?",
+  "gate": {
+   "hook": 7,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  }
  }
 ]

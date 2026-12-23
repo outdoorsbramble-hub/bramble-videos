@@ -185,6 +185,12 @@ def synth(kind):
         tone = (np.sin(2 * np.pi * 62 * x + 0.3 * np.sin(2 * np.pi * 1.25 * x)) + 0.5 * np.sin(2 * np.pi * 124 * x) + 0.25 * np.sin(2 * np.pi * 187 * x + 1)) * puls
         hiss = (noise(L, 8) - noise(L, 60)) * 1.4 * (0.7 + 0.3 * np.sin(2 * np.pi * 0.35 * x))
         return (tone / np.abs(tone).max() * 0.8 + hiss / np.abs(hiss).max() * 0.5) * env
+    if kind == "gush":   # (ep16) thick oil pouring out of a torn hull: a low glugging pour (burbles at a wandering rate) over a dark liquid rush, 3 s
+        L = int(3.0 * SR); x = np.arange(L) / SR; env = np.minimum(1, x / 0.15) * np.minimum(1, (3.0 - x) / 0.9)
+        rate = 5 + 2 * np.sin(2 * np.pi * 0.7 * x); ph = 2 * np.pi * np.cumsum(rate) / SR
+        glug = np.sin(2 * np.pi * (70 + 25 * np.sin(ph)) * x) * (0.5 + 0.5 * np.sin(ph)) ** 3
+        rush = noise(L, 18) - noise(L, 120) * 0.6
+        return (glug / np.abs(glug).max() * 0.9 + rush / np.abs(rush).max() * 0.55) * env
     raise ValueError(kind)
 
 def add(at, sig, g):

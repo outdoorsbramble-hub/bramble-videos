@@ -256,7 +256,9 @@ export class Engine {
     });
   }
   // (ep08) brand on a dark pill: plain outlined text looked garbled over light skies and studio backgrounds
-  brand() { this.tag('BUILT LIKE THAT', 186, 112, 26, '#ffffff', 0.9, 'rgba(10,18,28,0.55)'); }
+  // (ep16) optional episode number on the brand pill (CONFIG.epno): series identity test for follows; left edge kept at x≈60
+  brand() { const n = this.data.cfg.epno, s = n ? `BUILT LIKE THAT · #${n}` : 'BUILT LIKE THAT'; this.font(26, 'JetBrains Mono', 800);
+    const w = this.ctx.measureText(s).width; this.tag(s, 78 + w / 2, 112, 26, '#ffffff', 0.9, 'rgba(10,18,28,0.55)'); }
 
   // ---------- frame ----------
   frame(key, t, SCENES, SRC) {

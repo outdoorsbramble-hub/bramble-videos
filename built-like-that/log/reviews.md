@@ -887,3 +887,55 @@ New metric: **skip rate** (share of viewers who swipe away in the first seconds)
    → Next episode to TEST: a spoken "Follow for part two" style hook on the NEXT teaser is cheap; but the channel is about stand-alone answers, so first try
    pinning the series identity (same opening sting + "Built Like That #16") and compare follows per 1k views.
 Gate target from now: aim for an IG skip rate ≤ 30 % and avg watch ≥ 20 s; read both at ≥ 36 h. Check ep15 (17:00) on the 24 Dec runs.
+
+## Account analysis 2026-12-23 15:45 (before ep16) — table in schedule.md
+Data limits: YouTube unchanged since last night (Buffer not refreshed, Windsor still lacks 203257); Instagram live via Windsor.
+1. **Length tracks the Instagram breakouts.** Monday's three 1k+ reels ran 69.7–75.3 s; every reel since (76.7–80 s) stalled at 150–300 views with 15–22 s average
+   watch, even with healthy skip rates (ep11 and ep13 at 28 %). Not proof (other things changed too), but the cheapest lever I control. → APPLIED: ep16 is 65.7 s,
+   the shortest since ep02 (cut the post-question hook hold from 1.9 s to 0.45 s and wrote to ~165 words). Expect: higher avg watch % and a better IG push.
+2. **The breakouts keep one physical disaster running through the first ~15 s** (car aquaplaning, line snapping into a blackout, slab snapping into the stream).
+   → APPLIED: ep16's oil disaster runs continuously for 13 s across three shots (wide hook, close rip with the oil gushing out, black wash on the beach next morning)
+   before any explanation.
+3. **Reach without follows** (IG 3 followers on ~7.6k views; YT ~16 subs on ~11.7k). → TEST from ep16: the brand pill reads "BUILT LIKE THAT · #16" for the whole video
+   (series identity). Compare followers/subs gained per 1k views for ep16+ vs ep08–ep15.
+
+## ep16 Why do oil tankers have two hulls? (2026-12-23, for Wed 21:00)
+Promised by ep15's teaser. Hook score before writing: 7.5/10 — a tanker ripping open with oil pouring out is a universally understood disaster, and "two hulls"
+is a question people half-know. Most dramatic angle: the tear happens next to someone on a beach and the oil is at her boots by morning (what-if; she is never
+in the real event). The real event (Exxon Valdez, night, generic ship, no wildlife or people shown) carries the "it's real" re-hook at ~31 s.
+Structure deliberately unlike ep13–ep15 (canyon + plan view; dusk cutaway tower; spring park + top-down swirls): a cold sound at dawn, an X-RAY CUTAWAY with a
+transparent sea seen past her on a pier (new device: oil level visibly drops, the gap floods blue), a night aerial for the real event, a sunny callback.
+Person: personSpec(1601) — older woman, long grey hair, medium skin, teal raincoat, orange scarf, green wellies. Unlike ep13 (young man, cobalt), ep14 (woman, bun,
+glasses, rust coat), ep15 (man, red hoodie).
+Quality gate (4 still rounds framed with proj.mjs + a new tanker-framing helper, one full render, a 0.5 s dense check of the whole file, 2 fix rounds, then the
+final file at 0.5 s to 5 s + every 3 s — all viewed):
+- Fixed before the full render: person off-frame in the hook (screen right = −x again), tanker a speck at 330 m → reef moved to 210 m with the gash near the stern
+  so the white block shares the frame; waves washing over her feet (beach too low for the sea amplitude) → steeper beach, calmer sea; underwater shot unreadable
+  (dark, hull bottom unlit) → replaced by an above-water close-up of the rip; pier deck hid the cutaway's underwater half → camera moved off the deck; side-by-side
+  cutaways would have been tiny in a vertical frame → sequential single/double from the same framing; slick triangles "hidden" at −40 m showed through the x-ray
+  sea → degenerate triangles instead.
+- Fixed after the full render: hole rim was orange and read as fire → bare-steel grey; end card was a 10 s static shot → push-in on a glowing, pulsing gap; the
+  11 MILLION counter disagreed with the caption while counting → shows 11 MILLION with a pop; hook held 1.9 s of a slow wide shot → cut at 2.6 s to the close rip.
+  Also "Just after midnight" had one source → card now "Prince William Sound, at night" (History.com 00:04 + EVOSTC 12:04 a.m.).
+- Thumbnail frame 0: "Why do oil tankers have TWO HULLS?" over the tanker on the reef with white spray and "CRUNCH!", her on the left with hands on head. Reads;
+  the oil itself is small in the wide shot — the honest weak spot.
+- Drama by 1.5 s: yes — grinding + spray + CRUNCH at 0, oil globs from 0.25 s, OIL! at 0.75 s; big close rip at 2.6–5 s.
+- Motion check: tanker slides along its heading and stops on the reef (drives the way it faces); oil jets out of the side and lands on the water; rock rises under the
+  cutaway keel, single hull leaks from the bottom and the oil rises to the surface, double hull floods only the gap; new tanker sails bow-first. Nothing passes
+  through anything that shouldn't. Dead stretches: s3 (gap explanation, ~7 s, same framing but with the hull drop, rip and flood) is the slowest beat.
+- Readability: text inside x 60–1000, y 150–1500; captions y≈1440, sources y≈1530; the brand pill is a little longer with "· #16" (left edge unchanged).
+- Facts: all spoken/on-screen facts in sources.md with ≥2 sources each (NOAA, History.com, Alaska DEC, EVOSTC, IMO, Transport Canada). Left out (one source only):
+  1,300 miles of coastline; how much a double hull would have saved. Gap width is never stated on screen (it's the comment answer). Accuracy 10.
+- Monetisation checklist: 65.7 s ✓ (62–85); clearly distinct from ep13–ep15 ✓; original researched script with sources on screen and in the description ✓; generic
+  ships, no logos or hull names, synthesised music + SFX ✓; flags YT isAiGenerated false / IG unset ✓; TikTok: no channel to post to.
+- Audio: music mood tension; new synthesised SFX `gush` (oil glugging out); loudness normalised to −14 LUFS by assemble.py. Unheard by me.
+Scores: hook 7, clarity 8, visuals 7, pacing 7, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Probably: a tanker tearing open with oil pouring out is instantly readable, and the x-ray cutaway answers the question cleanly. Honest weak
+spots: in the wide hook the oil is small and her pose is one held reaction; the cutaway interior below the waterline is dark (oil behind a tinted sea); the
+next-morning beach shot is the least polished (black wash reads as a dark wedge).
+Defaults changed: (a) LENGTH target now ~64–70 s (was 75–80 in practice) — check IG avg watch / skip and YT views against ep11–ep15; (b) series number on the brand
+pill (test). Kept: unrevealed-number comment ask.
+Engine improvements: lib.js `brand()` shows `CONFIG.epno` ("BUILT LIKE THAT · #16"); world.js `Sea.far` kept so x-ray scenes can hide the far plane; mix_lowpoly.py
+gains `gush`. ep16 scene.js kits: `Tanker` (crude tanker with deck pipes, accommodation block, night lights, `hole(u)` torn side plating), `Cutaway` (sliced hull,
+single/double, droppable inner hull, oil level, flooding gap, rising reef rock), `Slick` (faceted oil sheet with a ragged front, degenerate when off), `Blobs`
+(instanced glob emitter on paths: oil, foam, fish), `hookShip()` (slide-and-stop on a reef keyed to a hull point), dawn sound set (shingle beach, headlands, beacon, pier).

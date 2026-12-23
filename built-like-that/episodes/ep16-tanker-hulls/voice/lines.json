@@ -1,0 +1,11 @@
+{
+ "h": "Why do oil tankers have two hulls?",
+ "s1": "Imagine a tanker with just one steel skin. One rock rips it open, and the oil pours straight out. By morning, it's on the beach.",
+ "s2": "Look inside. One thin wall of steel, and right behind it, the cargo. Tear that wall, and nothing holds the oil back.",
+ "s3": "So, build a second hull inside the first, with a gap between them. Now the rock rips the outer skin, and only reaches the gap. The oil stays inside.",
+ "s4": {"cap": "It's real. Alaska, 1989. The single-hull Exxon Valdez hit Bligh Reef, and spilled about 11 million gallons.",
+        "say": "It's real. Alaska, nineteen eighty-nine. The single-hull Exxon Valdez hit Bligh Reef, and spilled about eleven million gallons."},
+ "s5": "The next year, America made double hulls the law. The world followed, and the old single hulls were phased out.",
+ "s6": "Single hull: one rip, and it pours out. Double hull: one rip, and the gap takes the hit. It's built like that for a reason.",
+ "s7": "Guess: how wide is the gap between the two hulls? Comment a number, in metres! Next: why cranes carry giant concrete blocks."
+}

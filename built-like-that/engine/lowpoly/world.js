@@ -23,7 +23,7 @@ export class Sea {
     this.mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.35, metalness: 0.15 }));
     this.mesh.receiveShadow = true; scene.add(this.mesh);
     const far = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000, 1, 1).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: deep, roughness: 0.4 }));
-    far.position.y = -1.6; scene.add(far);
+    far.position.y = -1.6; scene.add(far); this.far = far;   // (ep16) kept so x-ray scenes can hide it
   }
   update(t, amp = this.amp, cam = null) {   // cam: no foam on facets near the lens (big pale near-camera triangles read as glitches)
     const p = this.g.attributes.position.array, b = this.base, c = this.cols, tmp = new THREE.Color();
