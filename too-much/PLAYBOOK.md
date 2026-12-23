@@ -1,0 +1,51 @@
+# Too Much: playbook
+
+YouTube Shorts channel. Each episode answers **"What happens if you have TOO MUCH ___?"** with Benny, a clay kid, in real 3D (Blender) clay stop-motion. ~30 s.
+
+## Accounts and posting
+- Windsor `youtube` account **252156** (the channel was called Blox/Block Storyverse and the owner is renaming it Too Much). NEVER upload to any other account (251835 Bramble, 252044 Spot the Suspects, 252121 tickbybit).
+- One episode a day. Uploaded **private with `publish_at` 19:00 Europe/London the same day**, so the owner can watch it in chat and object before it goes live. 19:00 is a starting guess (evening viewing), not data: review it once ~10 episodes have numbers.
+- `made_for_kids` **false** (owner's decision: not a children's channel). So keep it honestly general-audience: humour that lands with teens and adults, no nursery tone, no "hey kids", no toys-as-ads. `category_id` "27".
+- Title: `What Happens If You Have Too Much Water? 💧 #shorts` (<= 100 chars). Description: "What happens when you have too much of… anything?", 1-2 lines putting the danger in proportion, "Sources:" with real URLs opened this run, which numbers are our own calculation, 4-5 hashtags. 8-10 tags.
+- Hosting: copy the mp4 to `too-much/videos/`, commit, push, pass the **commit-SHA** raw URL (`https://raw.githubusercontent.com/outdoorsbramble-hub/bramble-videos/<sha>/too-much/videos/<file>.mp4`) once it returns 200; under 95 MB. `git rm` it after the upload succeeds.
+
+## Owner's rules (his words boiled down; never break)
+- First thing on screen AND first words spoken, from frame 0: "What happens if you have too much ___?"
+- Only things a person really can have too much of (water, screen time, walking…). Not silly ones like bunnies.
+- No character dialogue; narrator only. No Kokoro voice. Words must be pronounced properly.
+- Dramatic: Benny is really, visibly affected. Open with a glimpse of what actually happens.
+- Different scenes, not one room. Benny doesn't have to be in every shot.
+- Not nerdy: simple words, no lecture, at most 2-3 facts. Must not look like everybody else's explainer.
+- One consistent art style: chunky clay. No grain filter. Hands, legs and elbows bend the right way.
+- Real facts, researched, with sources.
+
+## Topic safety
+Never: drugs, alcohol, medicines or overdoses, dieting/not eating/bingeing/weight, self-harm, sex, real people. Put danger in proportion (say how unlikely it is) and never give a "how to hurt yourself" recipe. Consequences are cartoonish (swelling, steaming, floating), never gore or death.
+
+## Making an episode
+1. `bash too-much/engine/setup.sh` (about 5 min). Work in `/home/claude/ep/` (outside the repo). `PY=/home/claude/tm-venv/bin/python`, `E=/home/claude/bramble-videos/too-much/engine`.
+2. Research: two independent good sources per fact (health bodies, journals, universities), opened this run. No source, no fact.
+3. Script: 7-9 short lines, 26-34 s total. Shape that works: question + glimpse of the disaster → normal amount is lovely → a bit more, first funny symptom → a lot more, big physical gag → the surprising inside-the-body or science moment → the extreme → Benny's punchline, ideally cutting back to the opening shot so it loops. Vary it so episodes don't feel like a template.
+4. `lines.json` → `python3 $E/voice.py .` Every line must print OK (speech recognition heard it right). If CHECK, read what was heard: a number or spelling difference is fine, a wrong word means reword the line. Per-line speed: `["text",1.1]`.
+5. `shots.py`: a line `SH={'s1':(0,2.9),...}` and one builder per shot returning `f(t,k)` (t = episode seconds). See `episodes/ep01-banana/shots.py` for full examples (kitchen, belly, 400-banana physics burial, heart character, bedroom, exploding house). It uses the names already imported by render.py.
+6. **Test stills first**: `$PY $E/render.py . s3 6.1 7.4`, then `python3 $E/sheet.py s.jpg st/*.jpg` and LOOK. Check 2-3 stills of every shot before the full render: nothing covering Benny's face, title/captions clear, scene lit, hands right.
+7. Full render: `nohup $PY $E/render.py . > r.log 2>&1 &` then poll with `sleep 580` in the foreground. 12-25 s a frame, 12 fps, so 1.3-2.5 h. It resumes if re-run and skips finished frames. If the first frames take over 25 s, set `TM_SCALE=0.85`. Never end the turn while it renders.
+8. `mix.py` (copy the pattern below), `episode.json` (format in comp.py), `python3 $E/comp.py . 0 1 2.5 …` for stills, then `python3 $E/comp.py .`
+9. `python3 $E/voice.py . hear`: every word must survive the mix.
+10. Quality gate below, then upload, then log.
+
+### Cheat sheet
+- World: Benny ~4 units tall at the origin facing -y; camera sits at y ≈ -9…-15 looking at z ≈ 3. Vertical frame. Title covers the top ~8-30 %, captions sit at ~67-78 %: keep faces between them.
+- `b=Benny(); b.pose(hip,lean,turn,sq(uash),head=(rx,ry,rz),look=(x,y),lid=(l,r) 1=shut,brow=(-1 worried..1 angry),browh,mouth=grin|o|scream|grit|wavy|small|full|smile,cheek 1-1.8,belly 1-2.4,lh,rh=hand xyz,lf,rf=foot xyz,hair 0-1.15 (stands on end),eye,pup,k=frame)`; whole body moves with `b.root`.
+- Timing: `kf(t,(t0,v0),(t1,v1)…)` eased values or tuples, `pick(t,(t0,'a'),…)` switches, `back(x)` pop-in, `ease(x)`. Work in shot time: `t-=SH['s3'][0]`.
+- Sets: `kitchen()`, `bedroom()`, `h,roof=house()` (night street). Build at least one NEW set each episode and add good ones to sets.py.
+- Clay parts: `ball, rbox, Tube(...).update(points), num('400','#3b3fd1',1.5)` (3D clay numbers), `clay(name,hex)`, `gloss(name,hex,rough,emission)`, `area(loc,look,size,power,colour)`, `world(colour,strength)`, `camera(lens,fstop)`, `camset(cam,loc,look,focus)`. Items: `IT={m.name:m for m in make_items()}`; `inst(IT['mug'],loc,rot,scale)`: donut pizza burger ice note pad clock mug duck gift bunny lolly ball phone banana carrot coin.
+- Physics: rigid bodies work (s4 in ep01).
+- Sound: `from sound import *; S=Mix(END,VO,EP)`; `S.fx(t,plop(),.4)`; effects: click pop thud plop munch whoosh rewind heart flush rumble tick boing groan burp slide; music `S.m(0,sting([48,55,60]))`, `S.sec(a,b,'bounce'|'tip'|'panic',semitones)`; `S.write()`.
+
+## Self-critique (the owner specifically asked for this)
+**Before uploading**, pull frames from the finished file (every 0.5 s for the first 4 s, then every 1.5 s), look at them, and score 1-10 in `log/reviews.md`: hook in the first second; clear with the sound off; is Benny affected; funny; variety of scenes; movement (any shot where nothing changes for 1 s?); clean image (nothing hiding faces, no clipping, readable text); facts right; would I stop scrolling? Hook must be ≥ 7 and facts 10, nothing else under 6. Otherwise fix the weakest shot and re-render just that one (max 2 rounds).
+**Be a harsh critic, not a salesman.** Name the worst shot and why. Compare with the last episode: is it actually better?
+**Every run improves something**: take one item off the "Fix next" list in `log/reviews.md`, do it, tick it off, add what you noticed.
+**Analytics**: before choosing a topic, read Windsor `get_data` (youtube, 252156; get_fields first): views, average view %, likes, subscribers per video. YouTube lags 1-3 days. Don't draw conclusions from fewer than ~5 videos.
+**Owner feedback** goes in `FEEDBACK.md`, newest first, and outranks everything else here.
