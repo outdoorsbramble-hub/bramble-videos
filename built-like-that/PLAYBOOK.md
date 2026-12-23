@@ -127,6 +127,19 @@ h ≈ 500; keep it off the person's face. ep11 was NOT re-posted (owner: no need
 - Plan views of something ~70 m wide need the camera ~170 m up at fov 50 in a vertical frame.
 - SFX `torrent` (dam breach / flood roar). ep13 kits listed in reviews.md (canyon, Dam, Water jets, flood sheet, tipping arch bridge, plan-view flow arrows).
 
+## Updates 2026-12-23 (ep14)
+- Comment ask default from ep14: an UNREVEALED number guess with the answer only in the YouTube description. ep13 got the first 2 YouTube comments we've ever had
+  this way (ep11's in-video-answered guess got 3 on IG, 0 on YouTube). Keep it until a run of episodes says otherwise.
+- Judge Instagram at ≥36 h: evening reels that looked dead at 2–12 h (ep09 17:00, ep10 21:00) reached 1.0–1.2k, level with lunch.
+- Keep the person on screen through the explanation (retention: ep07's long lab section 43.8 % avg viewed vs 60–70 % for ep04/ep05). Prefer showing the mechanism
+  working on HER thing (ep14: the governor trips her lift) over a separate studio.
+- "What if" physics stays realistic in scale: show a failure the way the real safety system would meet it (ep14: drop ~1.5 floors, governor trips at ~120 %).
+- Cameras near a cut-open set: keep the camera in front of the cut plane (z > the front face) and the line of sight clear of side walls; check the first stills.
+- A ground plane must not run across a pit or basement you want to show (ep14 pit buffers were hidden): build the ground with a hole (Shape + holes, DoubleSide).
+- Held props in a falling vehicle: in free fall they float with the person (no relative motion); they drop when the vehicle brakes (ep14 `cupAt`).
+- Engine: `Sparks` now exported from world.js (import { Sparks } from '/engine/lowpoly/world.js'); SFX `snap` (steel rope parting) and `crowd` (gasp + cheer). ep14 kits
+  listed in reviews.md (cutaway tower, lift car + safety gear, snapping ropes, governor, pit buffers, 1854 exhibition hall, ratchet tower, wagon spring).
+
 ## Monetisation first (owner, 2026-12-15)
 The point of the channel is income. Read MONETISATION.md every run: YouTube Partner Program, TikTok Creator
 Rewards and Instagram rules, plus the per-episode checklist. Creative freedom never overrides it.

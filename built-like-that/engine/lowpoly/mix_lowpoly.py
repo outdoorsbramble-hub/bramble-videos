@@ -2,7 +2,7 @@
     python3 ../../engine/lowpoly/mix_lowpoly.py            -> mix.wav
 Reads timing.json (written by render.js: frame-rounded scene lengths, LEAD, and SFX cues from CONFIG.sfx) and
 voice/v_<key>.wav. Before ep04 every episode copied a mix.py that imported timings from the old 2D render.py.
-SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin (all synthesised, no samples, no copyright).
+SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin, torrent, snap, crowd (all synthesised, no samples, no copyright).
 (ep05) wind = 2.6 s gust swell of band-limited noise; rumble = 3.5 s low collapse roar with crackle.
 (ep06) rain = 6 s bed of hiss with random drop ticks on glass; whoosh = 0.9 s rising swish for fast camera moves.
 (ep09) hum = 4 s overhead-line mains buzz with corona crackle; zap = 1.6 s electric arc / flashover (crack, stuttering buzz, crackle).
@@ -167,6 +167,18 @@ def synth(kind):
         hiss = (noise(L, 2) - noise(L, 10)) * 0.9
         knocks = np.convolve((rng.random(L) > 0.9993) * rng.standard_normal(L), np.exp(-np.arange(600) / 90) * np.sin(np.arange(600) * 0.05), "same") * 2.5
         return (roar / np.abs(roar).max() + hiss / np.abs(hiss).max() * 0.5 + knocks) * env
+    if kind == "snap":   # (ep14) a steel hoist rope parting: sharp crack, a twangy metallic ring that falls in pitch, then a whip-swish, 1.1 s
+        L = int(1.1 * SR); x = np.arange(L) / SR
+        crack = (noise(L, 1) - noise(L, 4)) * np.exp(-x * 80) * 3
+        twang = (np.sin(2 * np.pi * (520 - 260 * x) * x) + 0.5 * np.sin(2 * np.pi * (1370 - 500 * x) * x)) * np.exp(-x * 6) * 0.7
+        whip = (noise(L, 3) - noise(L, 25)) * np.exp(-((x - 0.18) / 0.09) ** 2) * 1.2
+        return crack + twang + whip
+    if kind == "crowd":   # (ep14) a crowd gasping then cheering: many detuned voice-band murmurs swelling, with claps, 2.6 s
+        L = int(2.6 * SR); x = np.arange(L) / SR; env = np.minimum(1, x / 0.35) * np.minimum(1, (2.6 - x) / 0.9)
+        mur = sum(np.sin(2 * np.pi * (180 + 37 * j) * x + 3 * np.sin(2 * np.pi * (2.1 + 0.4 * j) * x)) * (0.6 + 0.4 * np.sin(2 * np.pi * (0.7 + 0.13 * j) * x + j)) for j in range(9)) / 9
+        breath = (noise(L, 6) - noise(L, 40)) * 0.6
+        claps = np.convolve((rng.random(L) > 0.9985) * rng.standard_normal(L), np.exp(-np.arange(240) / 30), "same") * 1.6 * (x > 0.6)
+        return (mur * 0.6 + breath + claps) * env
     raise ValueError(kind)
 
 def add(at, sig, g):

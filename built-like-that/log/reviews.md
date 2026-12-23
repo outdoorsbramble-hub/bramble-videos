@@ -754,3 +754,67 @@ flow arrows round an arch, dimension line helper.
 - Owner: "remove the, like where you say schematic or not real, because obviously it's not." ep13 had already gone out at 21:00 (YT/IG/TikTok placeholder all
   sent), so it keeps its labels (a published post can't be swapped and we never delete one). From ep14 on: no SIMULATION / SCHEMATIC / NOT THE REAL / NO PEOPLE
   SHOWN / EXAGGERATED tags; the script makes "what if" vs real clear, real events keep their date/place card. Playbook updated ("OWNER DIRECTION 2026-12-22 night").
+
+## Account analysis 2026-12-23 09:45 (before ep14) — table in schedule.md
+1. **The comment tests finally worked.** ep13 (unrevealed numeric guess, answer only in the description) has **2 YouTube comments** in ~12.5 h — the first
+   comments on any of our 13 videos — and the most likes yet (55, 4.3 %). Instagram ep11 (guess posed early, answered at the end) got **3 IG comments**.
+   Reading: give people a number to say and keep the answer out of the video. → APPLIED: ep14 asks "How many steel ropes hold the lift you use every day?
+   Comment a number!" with the answer (4–8) only in the YouTube description.
+2. **Instagram evening posts are slow burners, not dead.** After a day-plus ep09 (Mon 17:00) reached 1,214 IG views and ep10 (Mon 21:00) 1,046 — as many as
+   the lunch posts (1.1–1.3k). Earlier "IG evening is weak" readings were taken too early (most evening reels were measured at <12 h). → Timing: no reason to
+   move 17:00 or 21:00; judge IG at ≥36 h from now on.
+3. **Retention drops when the middle has no person or stakes.** YouTube Analytics now has ep07 (coned wheels, a long grid-floor lab section): 43.8 % average
+   viewed vs 69.5 % for ep05 and 60.2 % for ep04; ep12 (37 s studio middle, nobody in it) is the slowest of the last four on YouTube (1,144 at ~16.5 h, 2.3 %
+   likes vs 2.6–4.3 %). → APPLIED: ep14 has no studio at all; she stays in her lift through the explanation (the governor trips HER car, the jaws clamp beside
+   her), and the history beat is a real scene with people (the 1854 crowd), not a diagram.
+
+## ep14 Why don't lifts fall? (2026-12-23, for Wed 12:30)
+Promised by ep13's teaser. Hook score before writing: 8/10 — "every rope snaps" is a universal fear, the lift is somewhere everyone stands every day, and
+the payoff (sparks, then it just stops) is a real "wait, why?" moment. Most dramatic angle found: a cutaway tower (front of the building sliced off) so the
+whole fall, the snapping ropes AND the safety jaws are visible in one vertical frame, with her inside.
+Accuracy choice: the what-if drop is deliberately short (free fall ~0.75 s, jaws bite, stopped by ~1.5 s, about a floor and a half) because a real overspeed
+trip happens quickly; a long plunge would have misrepresented how the safety works. Same for the governor beat: the car speeds up from 2.5 to ~3.1 m/s
+(~120 %), then the governor trips (first draft showed 9.6 m/s — fixed before upload). Script marks the what-if ("Imagine every rope snaps"); real events keep
+their date card (NEW YORK · 1854; CHICAGO · 16 NOV 2018). No disclaimer tags (owner 2026-12-22). Chicago is a generic tower with the car doors closed: no
+people shown. Otis is a generic top-hatted figure; the 1854 crowd is generic.
+Structure deliberately unlike ep11–ep13 (outdoor railway, airliner cabin + studio, desert canyon + plan view): an indoor dusk CUTAWAY TOWER (shaft, office
+floors either side, floor plates streaming past), a slow-motion REPLAY of the hook from the safety gear (new device), a SEPIA 1854 exhibition hall with a
+crowd, a macro of the wagon spring, the machine-room governor, a night x-ray for the real event, the pit, and a pull-back to a dusk skyline.
+Person: personSpec(1401) — woman, black hair in a bun, dark skin 0x7a4e32, glasses, rust coat over cream, navy trousers, 1.68 m, coffee cup. Unlike ep11
+(woman, ponytail, mustard coat, light skin), ep12 (older man, grey hair, seated), ep13 (young man, curly hair, cobalt jacket).
+Lessons applied (from this morning's analysis): (1) comment ask = unrevealed number ("How many steel ropes hold the lift you use every day? Comment a
+number!"; answer 4–8 only in the description); (3) no studio — she is on screen in the hook, the replay, the governor beat, the ropes shot, the pit and the
+callback; her coffee floats beside her in the free fall and smashes on the floor when the jaws bite (a small "affected, never hurt" beat).
+Quality gate (3 still rounds before the full render, a 10 fps check of the hook and a 6 fps check of the replay from the rendered scenes, then the final file
+at 0.5 s to 5 s + every 3 s, plus a 1.5 fps sheet of 14–40 s, all viewed):
+- Fixed before the full render: s1 replay shots pointed at bare walls (camera behind the side wall) → cameras moved in front of the wall plane, framing her
+  plus the safety gear; the T-pose "arms" reaction → hands on head; hook rope break hidden behind the title → break point just above the crosshead, camera
+  further back, a flash at the break on frame 0, SNAP! moved to the side; 1854 rope only 1 m long → platform lowered; pit buffers hidden by the ground plane
+  (it ran across the pit) → ground built with a hole for the tower; machine-room and pit lights added.
+- Fixed after the first full render: one-handed reaction read as a wave → she lets go of the coffee (free arm), cup floats then drops; head cut off in the
+  replay jaw shot → reframed; NEW YORK · 1854 card overlapped the ELISHA OTIS tag → card leaves first; governor speed overstated (9.6 m/s) → ~3.1 m/s;
+  GOVERNOR and 2ND ROPE labels collided → GOVERNOR leaves first.
+- Thumbnail frame 0: "Why don't lifts FALL?" over the lit car at floor 40 with her inside, ropes parting above the car with a flash and "SNAP!". Readable;
+  the break itself is small (ropes are thin) — the honest weak spot of the frame.
+- Drama by 1.5 s: yes — ropes parting at frame 0, car drops from 0.1 s, sparks + SCREECH at 0.75 s, STOPPED. at 1.6 s, hands on head.
+- Motion check: car falls straight between the rails, upper rope ends recoil upward, lower ends whip and settle on the roof, sparks only while braking, cup
+  falls only when the car decelerates; nothing passes through anything; birds and cars only in wide shots. Dead stretches: none over ~2 s.
+- Readability: text inside x 60–1000, y 150–1500; captions y≈1440, sources y≈1530.
+- Facts: every on-screen/spoken fact checked against sources.md (≥2 sources each, fetched this run). Kept conservative: "1854" (ASME, Guinness, Wikipedia; PBS
+  says 1853), "has the rope cut" (an assistant with an axe), "a few inches", "several steel ropes, far more than it needs" (no fixed count on screen), "all six
+  people got out safely". Accuracy 10.
+- Monetisation checklist: 77.5 s ✓ (62–85); clearly distinct from ep11–ep13 ✓; original researched script with sources on screen and in the description ✓; no
+  logos/brands (generic lift, generic tower), synthesised music + SFX ✓; flags YT false / TikTok true / IG unset ✓.
+- Audio: music mood tension; new synthesised SFX `snap` (steel rope parting) and `crowd` (1850s crowd gasp + cheer). Level proxy: speech −19.5 dB RMS, gaps
+  −25.9 dB (6.4 dB under, inside the 5–8 dB target). Unheard by me.
+Scores: hook 8, clarity 8, visuals 7, pacing 8, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Yes: a lift with someone in it, the ropes going, sparks — and it stops. It's a question people already ask. Honest weak spots: the
+snapping ropes are thin on a phone; the governor shot is abstract (a wheel and two red weights) and leans on its labels; the shaft palette is brown-grey;
+the person is mid-size in the hook (the whole car has to fit).
+Defaults changed: none permanently. Tested: (a) a slow-motion REPLAY of the hook as the "so what grabbed it?" beat (if retention at 5–12 s holds better than
+ep12/ep13, make it a rotating device); (b) the unrevealed-number comment ask again, to see whether ep13's 2 comments repeat.
+Engine improvements: mix_lowpoly.py gains `snap` and `crowd`; world.js now exports the `Sparks` kit (was copied per episode, ep07 → ep14). ep14 scene.js kits:
+cutaway tower (shaft, guide rails, landing doors, numbered floor plates, office floors with lit walls, desks), lift car with sling, safety gear and clamping jaws,
+hoist ropes that snap (recoiling upper ends, whipping lower ends), machine room with traction sheave and a governor whose flyweights move out + a rope grip,
+governor rope with moving markers, pit buffers, fall/brake profile `drop(tau)`, `cupAt()` (a held object floating in free fall then dropping when the car
+brakes), sepia 1854 exhibition hall (iron dome ribs, bunting, crowd with cheering arms), ratchet tower with teeth, wagon spring whose bow sets its span.

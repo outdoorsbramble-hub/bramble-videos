@@ -328,3 +328,28 @@ export class Dust {   // soft puffs that swell and fade (derailments, brakes, ba
     for (; k < this.p.length; k++) this.p[k].visible = false;
   }
 }
+
+// (ep14) Sparks moved into the shared kit (first written for ep07's flanges, reused for ep14's safety jaws). Deterministic, world space:
+//   const sp = new Sparks(scene, 400); per frame: sp.update(t, (tb, i) => ({ p, fwd, side }), (tb) => 0..1 share alive, { life, speed, size }); sp.hide()
+export class Sparks {
+  constructor(scene, n = 260) {
+    this.n = n; this.m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0xffd27a }), n);
+    this.m.frustumCulled = false; scene.add(this.m); this.o = new THREE.Object3D(); this.hide();
+  }
+  hide() { this.o.scale.set(0, 0, 0); this.o.updateMatrix(); for (let i = 0; i < this.n; i++) this.m.setMatrixAt(i, this.o.matrix); this.m.instanceMatrix.needsUpdate = true; }
+  update(t, src, on, { life = 0.42, speed = 1, size = 1 } = {}) {
+    const o = this.o, vel = v3(0, 0, 0), pos = v3(0, 0, 0);
+    for (let i = 0; i < this.n; i++) {
+      const ph = (i * 0.6180339) % 1, u = ((t / life + ph) % 1) * life, tb = t - u, h = ((i * 7919) % 1000) / 1000, h2 = ((i * 104729) % 997) / 997;
+      const I = on(tb);
+      if (I <= 0 || h > I) { o.scale.set(0, 0, 0); o.updateMatrix(); this.m.setMatrixAt(i, o.matrix); continue; }
+      const s = src(tb, i);
+      vel.copy(s.fwd).multiplyScalar(-(0.5 + 4.5 * h2) * speed).addScaledVector(s.side, (0.3 + 2.6 * ((i * 0.377) % 1)) * speed).add(v3(0, (0.6 + 2.4 * h) * speed, 0));
+      pos.copy(s.p).addScaledVector(vel, u); pos.y -= 4.9 * u * u;
+      const vNow = vel.clone(); vNow.y -= 9.8 * u;
+      o.position.copy(pos); o.lookAt(pos.clone().add(vNow)); const f = 1 - u / life;
+      o.scale.set(0.012 * size, 0.012 * size, ((0.05 + 0.1 * h) * f + 0.01) * (0.6 + 0.4 * size)); o.updateMatrix(); this.m.setMatrixAt(i, o.matrix);
+    }
+    this.m.instanceMatrix.needsUpdate = true;
+  }
+}

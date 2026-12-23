@@ -1,0 +1,13 @@
+{
+ "h": "Why don't lifts fall?",
+ "s1": "Imagine every rope snaps, forty floors up. The car drops, then sparks, and it stops. So what grabbed it?",
+ "s2": {"cap": "The trick is older than you think. New York, 1854. Elisha Otis stands on a platform, high above a crowd, and has the rope cut. It drops a few inches, and stops.",
+        "say": "The trick is older than you think. New York, eighteen fifty-four. Elisha Otis stands on a platform, high above a crowd, and has the rope cut. It drops a few inches, and stops."},
+ "s3": "His secret: a wagon spring on top, held by the rope's pull. Cut the rope, the spring snaps open, and its ends lock into toothed rails on both sides.",
+ "s4": "Today it watches the speed. A governor up top spins with the car. Too fast, and its weights fly out, grab a second rope, and clamp safety jaws onto the rails.",
+ "s5": {"cap": "And every rope snapping? A lift hangs on several steel ropes, far more than it needs. Chicago, 2018: one of seven ropes broke on an express lift. The other six held, and all six people got out safely.",
+        "say": "And every rope snapping? A lift hangs on several steel ropes, far more than it needs. Chicago, twenty eighteen: one of seven ropes broke on an express lift. The other six held, and all six people got out safely."},
+ "s6": "Still not enough? Shock absorbers wait at the very bottom.",
+ "s7": "So, every rope snaps? Your lift just stops. It's built like that for a reason.",
+ "s8": "Guess how many steel ropes hold the lift you use every day. Comment a number! Next: why tall chimneys wear spirals."
+}

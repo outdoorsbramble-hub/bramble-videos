@@ -1,0 +1,16 @@
+# ep14 Why don't lifts fall? — sources (all fetched 2026-12-23)
+
+| On-screen / spoken fact | Sources (≥2) |
+|---|---|
+| New York, 1854, Crystal Palace exhibition: Elisha Otis demonstrated his safety elevator | ASME "Elisha Graves Otis" (asme.org/topics-resources/content/elisha-graves-otis); Guinness World Records "First safety elevator (lift)"; Wikipedia "Elisha Otis" (1854, New York Crystal Palace). (PBS "They Made America" says 1853; three sources say 1854, so 1854 is used.) |
+| He stood on the platform high in the air and had the rope cut; it dropped only a few inches and stopped | ASME ("ordered the rope … to be cut with an axe", "fell only a few inches"); Guinness ("had his assistant cut the elevator cable … dropped only a few inches"); TIME (rode the platform high in the air and ordered the rope cut) |
+| The trick: a wagon spring held in place by the rope's pull; cut, it snaps open and its ends lock into saw-toothed (ratchet) rails on both sides | ASME (quoting Fucini: spring held by the pull of the platform's weight on the cable, snapped open, ends engaged saw-toothed ratchet-bar beams on either side); TIME (used wagon spring, platform's weight held it, snapped open, ends caught ratchet bars) |
+| Today a governor watches the speed; it spins with the car; too fast, its flyweights fly out, grab a second (governor) rope, which works the safety jaws that clamp the rails | Elevator World "A look at safety systems in a modern high-rise elevator" (flyweights spring outward, grab the governor rope; safeties clamp onto the rails); TK Elevator "Governor module" (governor rope-gripping jaw seizes the governor rope, which operates the car safety lever and the safety jaws that grip the guide rails); HowStuffWorks "How Elevators Work" p5 (governor activates the safeties when the elevator moves too quickly) |
+| A lift hangs on several steel ropes, far more than it needs | HowStuffWorks p4 ("between four and eight, typically"; one rope can support the car on its own); Otis "High-rise safety systems" and Elevator World ("many cables – far more than are needed to support a fully loaded car") |
+| Chicago, November 2018 (16 Nov): one of seven ropes broke on an express lift; the other six held; all six people got out safely | ABC7 Chicago (Otis inspection report: Nov. 16, one of seven hoist ropes broke, no freefall, six passengers safely rescued); Elevator World (late 2018, 875 N Michigan Ave, one of seven suspension cables broke, six passengers unhurt) |
+| Shock absorbers (buffers) wait at the bottom | Otis "High-rise safety systems" (buffers at the bottom of the hoistway absorb the energy of a descending car); Elevator World (hydraulic buffers at the bottom of the hoistway) |
+| Comment answer (description only): most lifts hang on 4 to 8 ropes | HowStuffWorks p4 |
+
+"What if" hook: the script says "Imagine every rope snaps"; the drop is kept short (~1.5 floors, stops in ~1.5 s) because an overspeed trip happens quickly; not presented as a real event.
+The Chicago building is drawn as a generic cutaway tower (no likeness claimed); no people are shown in that car.
+Otis is a historical public figure shown as a generic top-hatted figure (no likeness claimed); the crowd is generic.

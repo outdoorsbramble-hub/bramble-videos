@@ -345,5 +345,37 @@
   "comment_question": "UNREVEALED GUESS: 'Malpasset was 1.5 m thick at the top. Guess how thick Hoover Dam is at the top. Comment a number!' Answer only in the YouTube description (about 14 m / 45 ft)",
   "structure": "NEW SET: desert red-rock canyon + turquoise lake. Selfie hook (straight wall bursts) -> wide crane over the flood (STRAIGHT WALL x) -> rewind: same wall morphs into an arch, push arrows, HOLDS -> he squints: WHAT CHANGED? -> PLAN VIEW from above: push on THE WHOLE WALL, BENDS LIKE A PLANK, back STRETCHED (red), CRACK! -> an ARCH BRIDGE standing over the gorge TIPS ON ITS SIDE and becomes the curved dam: push arrows, cyan flow round the curve INTO THE ROCK (glowing abutments), ALL SQUEEZED -> NIGHT, SCHEMATIC, NO PEOPLE: 2 DECEMBER 1959 MALPASSET DAM, FRANCE, a thin arch; the rock wedge under the left side slides out (THE ROCK GAVE WAY), arch breaks from that side, flood down the valley (TOWARDS FREJUS), quiet card MORE THAN 400 LIVES LOST -> day: STRONG ROCK ONLY -> STRAIGHT DAM grows into a stepped wedge (HOLDS BY WEIGHT, FAR MORE CONCRETE) -> morphs curved (HOOVER DAM-STYLE: BOTH, CURVED + HEAVY, 200 m THICK AT THE BASE) -> callback selfie, curved wall holds, thumbs up, BUILT LIKE THAT logo slam -> golden-hour end card: MALPASSET TOP 1.5 m, HOOVER DAM TOP ? m, COMMENT A NUMBER, NEXT: WHY DON'T LIFTS FALL?",
   "next": "Why don't lifts fall? (Otis safety brake, 1854)"
+ },
+ {
+  "ep": 14,
+  "slug": "ep14-lift-safety",
+  "title": "Why don't lifts fall?",
+  "date": "2026-12-23",
+  "slot": "lunch 12:30 (Wed)",
+  "length_s": 77.5,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2ba37a3ee53b524e6d0428",
+  "posts": {
+   "youtube": "6b2ba394b205fc5c2e386cda",
+   "instagram": "6b2ba395d2c51bc3825aeb3e",
+   "tiktok": "6b2ba395bb9e79a598e86254"
+  },
+  "person": {
+   "seed": 1401,
+   "overrides": "woman, black hair in a bun, dark skin 0x7a4e32, glasses, rust coat 0xc8643a over cream, navy trousers, 1.68 m, coffee cup (lets go in the free fall; cup floats, then drops when the jaws bite)"
+  },
+  "hook": "cutaway tower, she rides the lift at floor 40 with a coffee; every hoist rope already parting at frame 0 (flash + SNAP!), car drops from 0.1 s, safety jaws bite at 0.75 s (sparks, SCREECH!), STOPPED. by 1.6 s, hands on head; what-if made clear by the script ('Imagine every rope snaps'), drop kept short (~1.5 floors) for accuracy",
+  "comment_question": "UNREVEALED NUMBER again: 'Guess how many steel ropes hold the lift you use every day. Comment a number!' Answer (4-8) only in the YouTube description",
+  "structure": "NEW SET: dusk cutaway tower (shaft, rails, numbered floor plates, office floors). Hook -> slow-motion REPLAY from the safety gear (ropes above the car, her face at FLOOR 40, sparks at the jaws, STOPPED, WHAT GRABBED IT?) -> SEPIA 1854 New York Crystal Palace hall with a crowd: Otis on his platform tips his hat, rope CUT!, drops A FEW INCHES, STOPPED -> macro of the wagon spring held bowed by the rope; cut, it SNAPS OPEN, pawl ends LOCKED in the toothed rails -> machine room: governor spins with the car, 2.5 -> 3.1 m/s TOO FAST!, flyweights fly out, grip the 2ND ROPE -> at her car the SAFETY JAWS CLAMP -> wide x-ray: SEVERAL STEEL ROPES 1-6, FAR MORE THAN IT NEEDS -> NIGHT, CHICAGO 16 NOV 2018 (doors closed, no people): 1 OF 7 BROKE (red), THE OTHER 6 HELD (cyan), car lowered and stopped, ALL 6 PEOPLE SAFE -> pit: SHOCK ABSORBERS -> callback: snap again, JUST STOPS, she shrugs, logo slam -> pull back through the tower to the dusk skyline: HOW MANY ROPES? ? COMMENT A NUMBER, NEXT chimney spirals",
+  "style": "LOW-POLY 3D; dusk cutaway building interior (new) + sepia 1854 exhibition hall (new) + night x-ray; music mood tension; new SFX snap + crowd; logo slam",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 8,
+   "ending": 7,
+   "accuracy": 10
+  }
  }
 ]

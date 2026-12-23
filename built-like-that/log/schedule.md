@@ -381,3 +381,35 @@ Comments: 0 everywhere (ep11's guess test: 0 after 3 h). YouTube channel: **13 s
   uploads 11/3 ✓ (+ ep12 17:00, ep13 21:00 today). From 1 Feb 2027 new applicants need 20M / 90 d.
 - TikTok Creator Rewards: no Built Like That TikTok connected (placeholder account in use on owner request). Followers ? / 10,000, 30-day views 0 / 100,000.
 - Instagram: ~4,840 views across 10 measured reels (no refresh since last night). No UK Reels payout; audience building only.
+
+## 2026-12-23 09:41 run — ep14 lifts → Wed 23 Dec 12:30 (owner's lunch slot)
+- Slot check (Buffer list_posts 09:45 UK): nothing scheduled, sending or errored on the three channels (ep13 went out at 21:00 last night). Earliest open slot
+  ≥2 h away and <30 h = today 12:30 (2 h 45 min away; first post of the day; before 23:00 ✓). Filled with ep14 (scheduled 10:34; YT 6b2ba394b205fc5c2e386cda, IG 6b2ba395d2c51bc3825aeb3e, TikTok placeholder infiniteasmr_yt 6b2ba395bb9e79a598e86254,
+  asset 6b2ba37a3ee53b524e6d0428). Next: today 17:00 (12:41 run → ep15 chimney spirals).
+- TIMING/FREQUENCY: no nudge. YouTube still treats 12:30 / 17:00 / 21:00 alike (Tue: ep11 12:30 1,194, ep12 17:00 1,144, ep13 21:00 1,283 — the 21:00 post
+  is the best of the three). Instagram's evening reels caught up after a day (ep09 17:00 1,214, ep10 21:00 1,046 vs lunch 1.1–1.3k), so the "IG evening is weak"
+  note was premature; Tuesday's IG reels (259 / 145 / 170) were last refreshed at 23:27 and are too young to judge. 3/day: per-post views are flat across the
+  run (~1.15–1.3k on YouTube for every post since Sunday) — no sign that the third post is eating the others.
+- Channels: Buffer still has YouTube + Instagram + the TikTok placeholder (infiniteasmr_yt); the old Built Like That TikTok id 6b208a4bb77058c040c79d8e is not in
+  the org (403 if queried). Placeholder TikTok: 0 views on every post so far.
+
+### Analytics snapshot 2026-12-23 09:45 UK (YouTube: Windsor 203257 Data API (lifetime) + Analytics (lags ~2 days); IG: Buffer, refreshed 22 Dec 23:27)
+| ep | slot | YT views | YT engaged | YT avg viewed | YT likes | YT comments | IG views | IG avg watch |
+|---|---|---|---|---|---|---|---|---|
+| 04 rail gaps | Wed 17:00 | 1,239 | 776 | 60.2 % | 38 | 0 | 134 | 15.8 s |
+| 05 cooling towers | Thu 12:30 | 1,294 | 907 | 69.5 % | 25 | 0 | 1,220 | 25.2 s |
+| 07 coned wheels | Sun 19:00 | 1,309 | **839** | **43.8 %** | 28 | 0 | 145 | 13.2 s |
+| 08 tyre grooves | Mon 12:30 | 1,290 | (lag) | (lag) | 19 | 0 | 1,293 | 29.3 s |
+| 09 power lines | Mon 17:00 | 1,193 | (lag) | (lag) | 34 | 0 | **1,214** | 24.3 s |
+| 10 concrete steel | Mon 21:00 | 1,191 | (lag) | (lag) | 39 | 0 | **1,046** | 31.5 s |
+| 11 railway ballast | Tue 12:30 | 1,194 | (lag) | (lag) | 31 | 0 | 259 (11 h) | 15.6 s, **3 comments** |
+| 12 window holes | Tue 17:00 | 1,144 (~16.5 h) | (lag) | (lag) | 26 | 0 | 145 (6 h) | 15.5 s |
+| 13 arch dams | Tue 21:00 | **1,283 (~12.5 h)** | (lag) | (lag) | **55** | **2** | 170 (2.5 h) | 20 s |
+Subscribers gained (Analytics, lagged): ep03 1, ep04 1, ep05 2, ep07 1. YouTube channel: **16 subscribers** (+3 since Tue 15:45), 10,448 lifetime views.
+
+### Monetisation progress (2026-12-23 09:45)
+- YouTube YPP: 16 / 1,000 subs; ~10,450 views in 90 days (~2,900 confirmed engaged; ep08+ not reported yet) / 10M. Early tier: 16/500 subs, ~10.4k / 3M, public
+  uploads 13/3 ✓. From 1 Feb 2027 new applicants need 20M / 90 d. At the current ~1.2k per post × 3/day the 10M bar is out of reach without a breakout; the lever
+  is the per-video ceiling (hook + share/comment signals), not volume.
+- TikTok Creator Rewards: no Built Like That TikTok connected (placeholder account in use on owner request, 0 views). Followers ? / 10,000, 30-day views 0 / 100,000.
+- Instagram: ~8,560 views across 13 reels (up from ~4,840 as the evening reels caught up). No UK Reels payout; audience building only.
