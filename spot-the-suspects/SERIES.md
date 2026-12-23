@@ -21,42 +21,33 @@ The engine's `overhead2` holds `SID`, `LOLA` and `ZIGGY` (the in-scene outfits),
 | 4 | Beach | Lola, Sid, Ziggy | Ziggy (dug it up in his sandcastle) | boat-hire keys | a wave soaks him (seaweed hair, crab on nose) | speedboat | shopping bag |
 | 5 | Shopping centre | Sid, Ziggy, Lola | Sid (fished it out of the fountain) | a lady's handbag | runs up the DOWN escalator, ends with a SALE bag on his head | black cab | train ticket |
 | 6 | Train station | Ziggy, Lola, Sid | Bandit (found it in lost property) | the last piece | ticket barrier slams shut, BONK: "I didn't buy a ticket!" | night train | all 6 pieces form the map: the Blue Moon Diamond is in the museum |
+| 7 | Museum (finale) | Sid, Lola, Ziggy | Lola (lifted the Blue Moon Diamond from its case in round 3) | a dinosaur bone | none: the family slip on the cleaner's WET FLOOR sign (E1 callback), Pip catches the diamond and cuffs them | caught! police van ("THEY GOT AWAY... NOT THIS TIME!") | jail-cell bickering; diamond back in its case. Series over |
 
-Scoreboard after E6: SLY FAMILY 6 - 0 OFFICER PIP. MAP PIECES 6/6. The E6 end card says "NEXT: THE MUSEUM - FINALE!".
+Final scoreboard after E7: SLY FAMILY 6 - 1 OFFICER PIP, "CASE CLOSED". MAP PIECES 6/6. The E7 end card says "NEW SUSPECTS NEXT TIME!". **Series 1 is finished** (S1E7 published 2026-12-23).
 
-### NEXT: Episode 7, The Museum (series finale)
+## Series 2: Captain Redbeard's Crew and the Lost Treasure (7 episodes). NEXT UP: S2E1 The Zoo
 
-**The search:** the family follow the map into the City Museum to steal the Blue Moon Diamond. Use a fresh round order (not Ziggy, Lola, Sid; for example Sid, Lola, Ziggy).
+**The goal:** the legendary chest of Captain Goldtooth is buried somewhere on the coast. Its location is stamped across **6 golden doubloons**, scattered around the city long ago. Each doubloon shows a picture of where the next one is hidden. Pirate captain Redbeard and his crew are hunting them down, one per episode. Officer Pip (back after his first win, now with a magnifying glass) chases them. In E7 the crew reach the treasure at the lighthouse, and Pip catches them.
 
-**Hiding ideas:**
-- Sid freezes as a statue among statues and look-alike posing people.
-- Lola poses beside the portrait gallery (people taking selfies with the art).
-- Ziggy hides in a suit of armour in a row of armour, peeking out now and then.
-- Bandit's bonus: he sneaks off with a dinosaur bone from the skeleton.
+**Cast (in-scene outfits to add to the engine's `overhead2` / `rig`, plus close-up versions in the episode script):**
+- **Captain Redbeard:** big, bushy red beard, black tricorn hat (new `hat='tricorn'` in `rig._head`), long red coat (`coat=True`, red), gold buttons. Pompous; thinks he's a legend.
+- **First Mate Marge:** eye patch (new `patch=True`), red-and-white spotted bandana, teal-and-white striped top, gold hoop earring. The brains; bossy and quick.
+- **Little Barney:** the kid cabin boy: oversized black captain's hat that slips over his eyes, yellow neckerchief, blue-and-white stripes, wooden toy telescope. Clumsy and excited.
+- **Squawk (bonus):** a green-and-red parrot (new sprite, about the size of Bandit's peek sprite). Steals shiny things and flaps off.
+- **Look-alikes every episode:** people in red coats or beards (no tricorn), eye patches with plain bandanas, kids in blue stripes with normal caps, other birds (pigeons, ducks, a toucan at the zoo).
 
-**Busy museum life:** school groups with a guide, a security guard, a cleaner with a WET FLOOR sign (needed for the ending), visitors with audio guides, a sketching artist, a gift shop, and the diamond under a glass case with a laser rope.
+**Rotation for who gets the doubloon:** E1 Squawk, E2 Marge, E3 Barney, E4 Redbeard, E5 Squawk, E6 Marge, E7 Barney grabs the chest's key, and Squawk steals something shiny when it isn't him. Shuffle the round order each episode (never the same as the episode before).
 
-**The catch:** during round 3, one of them lifts the diamond (it glints on screen). In the outro:
-1. The alarms ring.
-2. The family run, but slip on Pip's WET FLOOR sign, a callback to Episode 1.
-3. Pip finally catches them: handcuffs, then a jail-cell scene with the family behind bars bickering.
-4. The scoreboard flips to "SLY FAMILY 6 - 1 OFFICER PIP" with a "CASE CLOSED" stamp.
-5. Pip's triumphant line: "Told you I'd catch them!"
+| Ep | Location | Hiding ideas | Who gets the doubloon / Squawk steals | Pip's gag | Escape | Picture on the doubloon (leads to) |
+|---|---|---|---|---|---|---|
+| 1 | The Zoo | Redbeard in the gorilla enclosure crowd with a banana; Marge feeding the giraffes from a platform; Barney in a queue for the penguin show | Squawk plucks it from the penguin pool | a monkey nicks Pip's hat and he climbs after it | zoo safari jeep | a snowflake (the ice rink) |
+| 2 | The Ice Rink | Redbeard wobbling on skates holding the barrier; Marge doing spins; Barney pushing a penguin skate-aid | Marge (frozen in the ice by the hockey goal) / Squawk takes a skater's glittery hairclip | Pip skates straight into the ice-resurfacing machine's path | the ice-resurfacing machine | a fish (the aquarium) |
+| 3 | The Aquarium | Redbeard pretending to be a diver statue by the shark tank; Marge in the tunnel crowd; Barney at the touch pool | Barney (fished it from the touch pool) / Squawk steals a shiny shell | Pip gets splashed by the dolphins' show | a submarine-tour boat | a pumpkin and apples (the food market) |
+| 4 | The Food Market | Redbeard at the cheese stall "sampling" everything; Marge haggling at the fish stall; Barney hiding in a fruit crate | Redbeard (in a wheel of cheese) / Squawk grabs a shiny teapot | Pip slips through a pile of rolling melons | a delivery tricycle | an open book (the library) |
+| 5 | The Library | Redbeard behind a giant atlas; Marge on a rolling ladder; Barney in story-time with the kids | Squawk (perched on a high shelf) | "SHHH!" Pip is shushed so loudly a bookcase domino-falls on him | a book-return trolley down the ramp | an anchor (the harbour) |
+| 6 | The Harbour | Redbeard on a fishing boat deck; Marge mending nets; Barney up a mast in the crow's nest | Marge (in a lobster pot) / Squawk steals a captain's brass bell | Pip steps onto a rowing boat that drifts off | their pirate ship (dialogue on deck) | all 6 doubloons make a picture of the lighthouse at Skull Rock |
+| 7 | The Lighthouse (finale) | Redbeard digging with the treasure hunters on the beach; Marge among sightseers on the lighthouse gallery; Barney in the rock pools with buckets | Barney unlocks the chest during round 3 (it glows) | none: the crew trip over their own treasure chest lid/rope, Pip catches them | caught: Pip's police boat tows their ship in ("THEY GOT AWAY... NOT THIS TIME!") | jail-cell scene; scoreboard to "PIRATES 6 - 1 PIP" with "CASE CLOSED"; end card "NEW SUSPECTS NEXT TIME!" |
 
-**End card:** "How many did you get?" plus a tease: "NEW SUSPECTS NEXT TIME!".
+**Story logic:** E1 opens with Redbeard unrolling an old note: "Goldtooth's six doubloons... the first is at the zoo!" (the narrator says it in round 1's intro, kept under about 6 s). Nobody knows a location until a doubloon shows it on screen. Pip appears in every scene (on duty with a coffee or a magnifier), then gives chase in the outro.
 
-**Narration examples:**
-- "The map led the Sly Family here... the Blue Moon Diamond is in this museum!"
-- "Round one. Find Big Sid!"
-- "And this time... Officer Pip finally caught them!"
-
-## Series 2 onwards
-
-After E7, design a new series with **new suspects**, as the owner planned: the channel is about suspects in general, not one fixed cast. For example, a gang of jewel thieves, a lone cat burglar and her parrot, or pirates. Write the full 7-episode arc here before making S2E1. The arc needs:
-- a goal the suspects are working towards, with one step forward per episode
-- a clue chain from each location to the next
-- a recurring pursuer (Pip can return)
-- a location-specific escape gag each episode
-- the catch in Episode 7
-
-Keep every format rule in the playbook: round lengths, fixed camera, `U = 1.01`, shuffled order, rotating "who gets the item", and a bonus sidekick. Give the new suspects outfits as distinctive as the Sly Family's, plus near-miss look-alikes.
+**Engine work for S2E1:** add `hat='tricorn'`, `patch=True` (eye patch), `bandana` and the parrot sprite; rename the scoreboard text to "DOUBLOONS n / 6" and "PIRATES n - 0 PIP" (Pip carries his S1 win as a sticker: "S1 CHAMP"); update `N_*` close-up outfits and the thumbnail line "CAN YOU FIND THE PIRATES?".

@@ -68,7 +68,7 @@ The folder `spot-the-suspects/` belongs only to this channel. Never touch Brambl
 
 ## 3. How to make an episode (the engine is in `engine/`)
 
-The engine is the S1E6 build. Several file names are historical:
+The engine is the S1E6 build, plus the S1E7 finale files (`museum.py`, `ep13.py`, `cine13.py`, `audio13.py`, `render13.py`, `preview13.py`); start new episodes from the S1E7 files, since `ep13.py` adds the round-3 bonus prompt ("ROUND 3 + BONUS", "+ SPOT BANDIT TOO?"). `crop.py <t> x:y,x:y out.png` renders 2× zoomed 300 px crops of the scene to check suspects up close. Several file names are historical:
 
 | File | What it is |
 |---|---|
