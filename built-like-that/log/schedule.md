@@ -442,3 +442,23 @@ YouTube channel: 16 subscribers at 09:45 (no newer read possible this run).
   From 1 Feb 2027 new applicants need 20M / 90 d. Same verdict as this morning: the lever is a per-video breakout, not volume.
 - TikTok Creator Rewards: no TikTok channel in Buffer at all now. Followers ? / 10,000, 30-day views 0 / 100,000.
 - Instagram: ~7.3k views across 13 measured reels on Buffer's last refresh. No UK Reels payout; audience building only.
+
+### Owner update 2026-12-23 ~13:30: Built Like That Instagram connected in Windsor (instagram 17841473046649254 "builtlikethat_ig"), read-only use
+Windsor still has NO Built Like That YouTube (accounts: 251835 Bramble, 252044 spotthesuspect, 252121 tickbybit, 252156 bloxstoryverse; 203257 gone).
+| ep | posted (UK) | IG views | reach | avg watch | skip rate | likes | comments | shares | saves |
+|---|---|---|---|---|---|---|---|---|---|
+| 01 plane windows | Mon 15 19:05 | 118 | 111 | 8.4 s | **77 %** | 0 | 0 | 0 | 0 |
+| 02 manhole covers | Mon 15 12:31 | 1,137 | 1,049 | 21.2 s | 29 % | 18 | 0 | 1 | 2 |
+| 03 bridges | Tue 16 12:33 | 295 | 271 | 30.5 s | 30 % | 3 | 0 | 0 | 0 |
+| 04 rail gaps | Tue 16 17:04 | 134 | 127 | 15.8 s | 37 % | 1 | 0 | 0 | 0 |
+| 05 cooling towers | Wed 17 12:33 | 1,220 | 1,093 | 25.2 s | **21 %** | 18 | 0 | 0 | 2 |
+| 06 skyscraper ball | Wed 17 21:04 | 148 | 120 | 20.1 s | 48 % | 3 | 0 | 0 | 0 |
+| 07 coned wheels | Sun 20 19:02 | 145 | 139 | 13.2 s | 35 % | 0 | 0 | 0 | 0 |
+| 08 tyre grooves | Mon 21 12:32 | 1,295 | 1,103 | 29.3 s | 31 % | 38 | 0 | 3 | 2 |
+| 09 power lines | Mon 21 17:05 | 1,214 | 1,114 | 24.2 s | 32 % | 39 | 0 | 0 | 4 |
+| 10 concrete steel | Mon 21 21:02 | 1,047 | 934 | **33.9 s** | 28 % | 30 | 0 | 0 | 2 |
+| 11 railway ballast | Tue 22 12:33 | 300 (25 h) | 273 | 15.3 s | 28 % | 3 | 3 | 0 | 0 |
+| 12 window holes | Tue 22 17:04 | 160 (20 h) | 144 | 15.9 s | 43 % | 0 | 0 | 0 | 0 |
+| 13 arch dams | Tue 22 21:03 | 226 (16 h) | 203 | 21.0 s | 28 % | 2 | 0 | 0 | 0 |
+| 14 lifts | Wed 23 12:33 | 138 (1 h) | 62 | 13.6 s | 32 % | 1 | 0 | 0 | 0 |
+Instagram followers: **3** (14 posts). ~7.6k views in total.

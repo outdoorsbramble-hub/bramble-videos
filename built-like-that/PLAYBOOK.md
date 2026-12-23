@@ -9,6 +9,10 @@ outside this folder, and never use Bramble's YouTube account.
   if anything errors; never guess). Every episode goes to all three.
 - Windsor.ai is NOT used to upload Built Like That (its free plan's 1 upload/day belongs to Bramble). Windsor may
   be used read-only for YouTube analytics: connector `youtube`, accounts ["203257"] (Built Like That) only.
+  (owner, 2026-12-23) Windsor also has the Built Like That INSTAGRAM, read-only: connector `instagram`, accounts ["17841473046649254"] (builtlikethat_ig) only
+  (never "tickbybit" or other accounts). Use it for per-reel views, reach, avg watch (`media_reel_avg_watch_time`, ms), **skip rate** (`media_reel_skip_rate`
+  = the hook score), likes/comments/shares/saves and `followers_count`. As of 23 Dec the Built Like That YouTube (203257) is NOT in Windsor: use Buffer's
+  YouTube metrics and never read the other YouTube accounts listed there.
 - Hosting: push the mp4 to `built-like-that/videos/<slug>.mp4`, then Buffer `upload_asset` with
   url `https://raw.githubusercontent.com/outdoorsbramble-hub/bramble-videos/main/built-like-that/videos/<slug>.mp4`
   (one asset, reused for all three posts). Once the asset is "ready", delete the mp4 from the repo and push.

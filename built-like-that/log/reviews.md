@@ -874,3 +874,16 @@ snapping back to idle); mix_lowpoly.py gains `aeolian`. ep15 scene.js kits: `Chi
 about the break edge in any direction `psi`, broken end that falls with it `dropTo`, three-start helical strakes that grow `grow`), diamond kite with bow tail and
 sagging line (`kiteAt`, release + drift), 3D-anchored `swirl()` / `poly()` / `arrow3()` overlay helpers, `windStreaks()` (streaks deflected round a cylinder),
 `meter()`, snowy winter park with frozen lake, bare trees and deterministic snowfall.
+
+## Instagram via Windsor, 2026-12-23 ~13:30 (owner connected builtlikethat_ig; table in schedule.md)
+New metric: **skip rate** (share of viewers who swipe away in the first seconds) = the direct score of the hook.
+1. The hook matters most on Instagram, but it isn't the whole story. The worst skip rates (ep01 77 %, ep06 48 %, ep12 43 %) all went nowhere (118–160 views), and the
+   best (ep05 cooling towers 21 %) broke out. But Tuesday's ep11 and ep13 skipped at a healthy 28 % and still sit at 200–300 views after 16–25 h, while Monday's
+   three (28–32 %) all passed 1k. So a skip rate under ~32 % gets a reel into the next pool, and what happens there decides the rest. ep12 (window holes, 43 %)
+   confirms the earlier lesson: a remote setting (airliner cabin) opened weakly.
+2. Avg watch time tracks breakouts: 1k+ reels hold 21–34 s; the stalled ones 13–16 s (ep04, ep07, ep11, ep12, ep14 so far). Something that holds people past
+   ~20 s is what gets pushed. ep10 (33.9 s) and ep03 (30.5 s) had the longest-running physical event before the explanation.
+3. Followers are tiny (3) even with ~7.6k views: the account gets reach but no follow-through. The end card shows NEXT, but there's no reason to follow.
+   → Next episode to TEST: a spoken "Follow for part two" style hook on the NEXT teaser is cheap; but the channel is about stand-alone answers, so first try
+   pinning the series identity (same opening sting + "Built Like That #16") and compare follows per 1k views.
+Gate target from now: aim for an IG skip rate ≤ 30 % and avg watch ≥ 20 s; read both at ≥ 36 h. Check ep15 (17:00) on the 24 Dec runs.
