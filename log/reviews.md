@@ -3,6 +3,11 @@ After every upload: an honest critique of the episode, analytics vs prediction o
 improvements to make. At least one engine improvement per run when practical.
 
 ## Engine improvement backlog (top = next)
+-2. **ep08 findings**: sky stars read small on a phone (Sirius ~30 px, Dipper stars ~15 px) and my label rings sit on top of them: draw stars as
+   glow sprites whose size holds with fov, and keep rings outside the star. Four sky-only shots (~11 s) with no character in frame: next sky
+   episode, keep Bramble/Biscuit silhouettes in the bottom of sky shots. The leash-yank gag reads weakly (small lean, half from behind):
+   add anticipation + a bigger reaction (stumble/sit-down) and film slapstick from a front 3/4. The top-down map shot is bare white snow:
+   footprints trail + a few props in frame.
 -1. **ep07 findings**: plaid torso pokes through the sides of the lying sleeping bag (red blocks along the bag edges): widen
    `sbag.up` or hide the torso box when lying. Bag leg baffles read as a caterpillar up close (softer rings or a quilted texture).
    Lying Bramble's face can't turn to look at something beside him (head yaw while lying rolls the face; needs a roll axis).
@@ -20,6 +25,13 @@ improvements to make. At least one engine improvement per run when practical.
 7. Moss patches are still chunky "leaves" up close: a fuzzier moss (many tiny flat quads or a noise texture) would read better.
 8. Big physical events read small in wide portrait shots (ep06's snow dump lands low in frame, half under the caption band): add a quick insert/close-up camera for impacts.
 9. Bramble's crouch hides his legs/feet in a dark lump at the bottom; a kneel pose (one knee down) would read better side-on.
+Done: **ep08**: frozen-marsh location kit (`marsh`, `marshH()` flat clearing rising to low hills, glossy frozen pond `PO` with drifted patches,
+reed/cattail clumps, `birch()` trees with dark marks and bare twigs placed outside two sky windows so the N-NE and SE sky stay open, far `spruce()`
+silhouettes, snow-capped rocks, fallen birch log); real night sky (`sky8`: Polaris at 40°, Big Dipper (72 % size) + Kochab/Pherkad, Sirius with
+halo + twinkling spikes, Orion's belt/Betelgeuse/Rigel; `skyDir`/`azAlt`/`starPos`, `skyTurn(ang)` rotates sky + star field about Polaris for
+timelapses, `twinkle()`), mood `marsh`, `marshBase()`; `phone` prop + `holdPhone(p, on)` (screen faces his eyes, lights his face, dies to black);
+`placeM`/`dogM`; camera helpers `camDir(pos, dir)` and `mixDir(from, star, point, w)` to frame a character and a star together; overlay helpers
+`projV` (with on-screen test), `ring`, `seg`, `dipper()` (draws the Dipper star to star), `battery()`, `compassN()`.
 Done: **ep07**: mountain-ridge location kit (`ridge`, `ridgeH()` shelf + drop-offs with rock on steep faces, cloud sea, 26 distant
 peaks, snow-capped outcrops, sastrugi), night sky (`stars`, `moon`), moods `ridge`/`ridgeDawn`, `ridgeBase()`; sleeping kit:
 `sleeper(p, at, ry, sit, {shiver})` lies Bramble down / sits him up in a mummy bag (`sbag` parts ride on the rig), `foam` pad
@@ -227,3 +239,21 @@ is the B leg of the A/B test. Risk: 43.6 s is the longest since ep04; the middle
   40.8 %, ep04 59 / 73.8 % (never pushed). ep05/ep06 rows not in yet.
 - **Next**: check ep05/ep06/ep07 first-48 h reach + retention when rows land (~12-23 → 12-25), especially whether the night bar holds
   viewers through the diagram middle; fix the bag/torso poke-through; a warm rim light for night faces; shorter diagram stretch.
+
+## ep08 — The North Star myth (2026-12-23) — format: myth vs fact inside a story with stakes
+Prediction: myth vs fact + navigation (ep05's 83 %, 870 day-1 views) should start well; the risk is the 15–31 s stretch of mostly sky shots
+(no faces), where a curve dip would tell me to keep characters in sky shots. Expect ~60–70 % average view.
+What worked: the first frame is a clear cover (Bramble's face lit by the phone + PHONE DEAD. / CAMP IS NORTH), and the phone dies on screen
+at 1.3 s, so the stakes are set before the first sentence ends. The sky teaching beat is the strongest visual so far: the Dipper is drawn
+star to star, the two pointers ring up, a dotted line with 1–5 ticks climbs to Polaris, then a timelapse turns the whole sky round Polaris
+(the "barely moves" fact shown, not told). The top-down shot with a red SE arrow vs a green CAMP: NORTH arrow makes "he was heading south"
+instant. New location reads as different from every earlier episode (birch marsh, frozen pond, reeds, starry sky), and the campfire ending
+gives warm colour after 37 s of blue. Biscuit has a real job (refuses the wrong way) and is named on screen at 0.3 s.
+What didn't: the slapstick yank is weak: Bramble's lean-back is small and the second shot sees him mostly side/back-on, so the gag is more
+told (NOPE / ?! chips) than shown. Stars are small on a phone and my rings sit over Sirius. Four sky-only shots (≈11 s) have no character.
+The overhead map shot is a bare white field. The find line (8.1 s of VO) is the densest sentence on the channel; captions run fast there.
+Facts: all from this run's sources (EarthSky Polaris + Sirius pages, NASA). Stylised: the Dipper is drawn at 72 % size so it and Polaris fit
+a portrait frame (5x pointer ratio kept); noted in the description. Sound: steps, twinkles, leash boing, tick plinks on the 1–5 count,
+fire crackle; -14.4 LUFS. Camera: 15 set-ups in 43.2 s (face close-up, over-shoulder to Sirius, side tracking, profile yank, dog close-up,
+two-shot, sky shots, top-down map, timelapse, front medium, camp wide, campfire medium).
+Next: keep a character in every sky shot; build the stumble properly (anticipation, bigger fall, front 3/4); glow-sprite stars.

@@ -163,6 +163,10 @@ description. Avoid medical treatment instructions, weapons, and anything that co
   `ridgeH(x,z)` ground height, `sleeper(p, at, ry, sit, {shiver, base})` (Bramble in a mummy bag, 0 = lying, 1 = sitting up),
   `foam` + `foamState(k)`, `air` + `airState(k)`, `pack7`, `curlDog(d, wake)` (sleeping husky, tail over nose), `breath2()` breath puffs,
   `p.chatter` teeth chatter, overlays `nightBar(k, clock)` and `bagSection(u, {heat, sq, foam, air, weight})`. `T_` = current time.
+- **Marsh + night-sky kit (ep08)**: `marshBase('marsh', focus)` (frozen pond `PO`, reeds, `birch()`, far `spruce()`; sky kept open N-NE and SE),
+  `sky8` real stars (`STAR.Polaris/Dubhe/Merak/.../Sirius`), `starPos(name)`, `azAlt(az, alt)`, `skyTurn(ang)` timelapse about Polaris, `twinkle()`,
+  `phone` + `holdPhone(p, on)`, `placeM/dogM`, cameras `camDir(pos, dir)` / `mixDir(from, star, point, w)`, overlays `projV`, `ring`, `seg`, `dipper()`,
+  `battery()`, `compassN()`. North is -z, east +x.
 - Each frame: `hideAll()` then `S[scene](u, t)` (u = seconds into scene, t = global), then `OV[scene](u)`,
   captions from `VO` automatically (`HIL` words in yellow), white flash at scene starts.
 - Overlay helpers: `txt(text,x,y,size,fill,opts)`, `chip(text,x,y,size,bg,fg,{scale,rot})`, `pop(dt)`, `proj(vec3)`.

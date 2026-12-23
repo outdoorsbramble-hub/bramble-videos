@@ -24,8 +24,10 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Would-you-survive quiz ideas: thin ice fell-through (no rescue instructions, just 'call for help, spread weight' only with a solid source), whiteout on a ridge, storm while canoeing, campfire left overnight
 - Night navigation: Bramble's phone dies — why a headlamp + spare batteries and a paper map matter
 - Myth vs fact: 'follow a stream downhill to find people' — when it helps and when it leads into gorges (needs a SAR source)
-- Myth vs fact: 'the North Star is the brightest star' — how to actually find Polaris from the Big Dipper
+- ✅ ep08 Myth vs fact: 'the North Star is the brightest star' — how to actually find Polaris from the Big Dipper
 - Birch bark as winter tinder (Survival Kompass mentions it) — Bramble's wet tinder fizzles — birch bark / dry dead twigs (needs a second source)
 - Space blanket myth: 'use it as a fire base' — it melts (AMC) — could be a myth-vs-fact short
 - Sleep-warm follow-ups (sources seen in ep07 research, REI): sleep in dry clothes (moisture siphons heat), snack before bed, pee before sleeping — a 'bedtime checklist' quiz
 - Quinzhee vs tent at -15: which is warmer? (needs a source on snow-shelter temperatures)
+- Southern Cross navigation (NASA: no bright south pole star) — for southern-hemisphere viewers; needs its own source on the method
+- Myth vs fact: 'the moon/sun rises exactly in the east' — seasonal shift (needs an astronomy source)

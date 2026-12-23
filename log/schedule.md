@@ -64,7 +64,7 @@ so a third of the audience is asleep at publish. Studies still put the Shorts pe
 |---|---|---|---|---|
 | Mon 2026-12-21 | 21:00 | 21:00Z | slot A: 4 pm ET + 22:00 CET (US 66 % + Germany 20 %) | ✅ ep06 https://youtu.be/S2yiKYkUc5E |
 | Tue 2026-12-22 | 23:00 | 23:00Z | slot B: 6 pm ET US prime time | ✅ ep07 https://youtu.be/UWNKqapRhrU |
-| Wed 2026-12-23 | 21:00 | 21:00Z | slot A | |
+| Wed 2026-12-23 | 21:00 | 21:00Z | slot A | ✅ ep08 https://youtu.be/GBaHuqrrmOs |
 | Thu 2026-12-24 | 23:00 | 23:00Z | slot B (Christmas Eve, unusual day) | |
 | Fri 2026-12-25 | 22:00 | 22:00Z | Friday 4–7 pm ET window (Christmas Day, unusual day) | |
 | Sat 2026-12-26 | 20:00 | 20:00Z | weekend 12–6 pm ET window (3 pm ET), 21:00 CET | |
@@ -80,3 +80,4 @@ so a third of the audience is asleep at publish. Studies still put the Shorts pe
 - 2026-12-20 run (fired 10:23, upload at 19:41 UK): kept the Sun 20:00 UK slot (weekend 3 pm ET + 21:00 CET; 20 % of views now from Germany); ep05 uploaded private with publish_at 20:00Z (1U0F3U8StI0), 19 min ahead. Custom thumbnail refused (channel not verified). Wrote the 12-21 → 12-27 plan (weekday A/B: 21:00 vs 23:00 UK).
 - 2026-12-21 10:23 run: filled Mon slot A (21:00 UK = 4 pm ET / 22:00 CET) per the 12-21 → 12-27 plan; ep06 uploaded ~11:00 UK as private with publish_at 21:00Z (S2yiKYkUc5E). Custom thumbnail refused (channel not verified). ep04's first-2-day reach (45 views) was far below ep02/ep03, but one 23:00 data point can't separate slot from topic; the A/B test continues as planned.
 - 2026-12-22 10:23 run: filled Tue slot B (23:00 UK = 6 pm ET US prime time) per the 12-21 → 12-27 plan; ep07 uploaded ~10:40 UK as private with publish_at 23:00Z (UWNKqapRhrU). Custom thumbnail refused (channel not verified). Windsor rows still end 12-19, so ep06 (slot A) vs ep07 (slot B) can be compared ~12-25.
+- 2026-12-23 10:23 run: filled Wed slot A (21:00 UK = 4 pm ET / 22:00 CET) per the 12-21 → 12-27 plan; ep08 uploaded ~10:47 UK as private with publish_at 21:00Z (GBaHuqrrmOs). Custom thumbnail refused (channel not verified). Windsor rows still end 12-20, so the A/B comparison (ep06 vs ep07) waits for ~12-24/25; ep05's Sunday 20:00 publish took 870 views on day 1, which supports keeping weekend 20:00.

@@ -137,3 +137,30 @@ Windsor data 12-14 → 12-19 (YouTube lag ~3 days; still nothing for ep05 (12-20
      rock outcrops), 14 camera set-ups in 43.6 s (wides, overheads, low side shots, an arc), dawn wide at the end.
   Topic stays in the snowy winter-camp family (sleeping warm on snow: ground conduction, squashed bag fill, pad R-values).
   Slot: Tue 23:00 UK (slot B of the 12-21 plan).
+
+## 2026-12-23 — ep08 run (10:23 UK)
+Windsor data 12-14 → 12-20 (lag ~3 days; ep05's first day is in, nothing yet for ep06 12-21 or ep07 12-22):
+| video | publish (UK) | views | engaged | avg view % | avg dur | likes | first-day views |
+|---|---|---|---|---|---|---|---|
+| ep01 snow cave (66 s) | Mon 22:50 | 170 | 74 | 40.3 % | 30.8 s | 4 | 96 |
+| ep02 thin ice (60 s) | Tue 19:30 | 447 | 273 | 49.6 % | 34.5 s | 5 | — |
+| ep03 eating snow (54 s, myth vs fact) | Wed ~11:30 | 1,225 | 603 | 54.6 % | 32.8 s | 11 | — |
+| ep04 lost at dusk (59 s, quiz) | Thu 23:00 | 59 | 21 | 73.8 % | 48.6 s | 0 | 25 |
+| **ep05 moss myth (40 s, myth vs fact)** | Sun 20:00 | **870** | 368 | **83.0 %** | 42.6 s | 8 | **870** |
+- **ep05 is the channel's best start: 870 views on day 1 and 83 % average view percentage** (viewers watched 42.6 s of a 40.3 s Short,
+  so many looped it). Its curve starts at 1.39 (rewatches), falls to ~1.0 by 25 % (≈10 s, the end of the MYTH! stamp + first fact),
+  then declines gently to 0.52 at 92 %, and drops to 0.40 in the last 7 % (≈37.5–40 s = the "comment below" end card).
+  relative_retention_performance ≈ 0.50–0.52 (about average for Shorts of that length).
+- What this says: (1) **myth vs fact is 2 for 2** (ep03 54.6 %, ep05 83 %) and the format with the most views; (2) the forest/navigation
+  topic did fine, so ep04's collapse was more likely the quiz format/title or day-to-day noise than the forest topic; (3) shorter (40 s)
+  lifted average view % a lot. The end card is where the last viewers leave, as before.
+- Comments: one new on ep05 (a viewer saying "first" plus a reference to another channel). No requests, no confusion. Not replied to.
+- Slot test: still waiting for ep06 (slot A, Mon 21:00) and ep07 (slot B, Tue 23:00) rows; ep05's Sunday 20:00 publish worked well,
+  which supports keeping weekend 20:00.
+- **Changes tested in ep08 (max two):**
+  1. **Myth vs fact (the winning format) inside the owner's story-with-stakes structure**: stakes in the first second (PHONE DEAD. CAMP IS NORTH,
+     phone dies on screen), the myth is Bramble's plan, Biscuit refuses the wrong way (gag: the leash yanks Bramble back), payoff BACK AT CAMP.
+  2. **A second navigation myth right after ep05**, to see if navigation topics keep beating the snow-camp family (night sky, North Star).
+  Kept from ep05: ~40 s target (43.2 s), Biscuit named on screen in the first second. End card shortened to the last 3 s with the payoff
+  (camp, Biscuit by the fire) still on screen under it, to soften the last-7 % drop. New location: frozen marsh with birches under a real
+  December evening sky (Sirius SE, Big Dipper NNE, Polaris). Slot: Wed 21:00 UK (slot A).
