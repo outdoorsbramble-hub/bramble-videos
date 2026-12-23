@@ -1,0 +1,120 @@
+# Spot the Suspects: daily producer playbook
+
+This is the playbook for the daily automated run. It makes **one** new episode of the YouTube Shorts channel **Spot the Suspects**, uploads it with Windsor.ai, and logs everything.
+
+The folder `spot-the-suspects/` belongs only to this channel. Never touch Bramble Outdoors files (the repo root, `engine/`, `episodes/`, `log/`) or anything in `built-like-that/`.
+
+## 1. Accounts and publishing
+
+- **YouTube:** the Windsor.ai connector `youtube`, account **252044**. Its `account_name` is `spotthesuspect` (spotthesuspect@gmail.com).
+  - Before uploading, check with `get_data` (fields `account_name`, `video_title`, `published_at`) that the account still exists and is named `spotthesuspect`.
+  - If it isn't, upload nothing. Stop and tell the owner.
+  - Never use account 251835, which is Bramble Outdoors.
+- **Publish time:** 18:00 Europe/London (the owner's plan). Upload as `private` with `publish_at` set to 18:00 UK that day.
+  - If 18:00 is less than 15 minutes away, upload as `public` instead.
+  - If 18:00 has already passed, still use `private` and schedule for 18:00 the next day.
+- **Hosting:** Windsor needs a public URL.
+  1. Copy the final mp4 to `spot-the-suspects/videos/<name>.mp4`, then commit and push it.
+  2. Upload from `https://raw.githubusercontent.com/outdoorsbramble-hub/bramble-videos/main/spot-the-suspects/videos/<url-encoded name>.mp4`.
+  3. After the upload succeeds, delete the mp4 from the repo, then commit and push again.
+- **The file must be under 95 MB.** Windsor's cap is 100 MB and GitHub refuses files over 100 MB. Episodes come out at about 105 to 110 MB with `crf 18`, so always run a final re-encode (below) and check the size.
+- **Upload settings:** `made_for_kids` false (the call to action is "comment your score", and comments are off on made-for-kids videos); `category_id` "24" (Entertainment).
+  - **Title** (100 characters or fewer): `Spot the Suspects – Ep N: <Location> <emoji> #spotthesuspects #puzzle #findthem`
+  - **Description:** the short caption (below), then the hashtags.
+  - **Tags:** spot the suspects, find the suspect, puzzle, wheres wally, hidden object, challenge.
+- **Caption style** (the owner's approved short form):
+  > Map piece 4 is buried on the beach! 🗺️ Can you find the Sly Family before time runs out? Comment your score out of 4! 🐶
+  >
+  > #spotthesuspects #puzzle #findthem #shorts
+- **One upload per run.** Windsor's daily upload allowance is shared with Bramble Outdoors on the same login. If Windsor refuses the upload because of a limit or quota, don't retry in a loop and don't use another service. Log it, keep the video in `videos/`, and tell the owner exactly what the error said. The next run can upload the waiting video first instead of making a new one.
+
+## 2. Standing format rules (set by the owner, all still in force)
+
+### Look and camera
+
+- Video is 1080×1920 at 30 fps, about 80 seconds long.
+- The first frame is a thumbnail: "SPOT THE SUSPECTS", the episode number, the location, "CAN YOU FIND THE SLY FAMILY?" (or the new cast), all the suspect cards, and "BEAT THE CLOCK!". It is fully drawn at frame 0.
+- "Where's Wally" difficulty:
+  - Very crowded; everyone is doing something with properly jointed animation (arms, legs and feet). Use `rig.py`; no robotic sliding.
+  - The look is clean and real-life, like looking down on London from a skyscraper.
+  - Add near-miss look-alikes for every suspect.
+- **The camera is fixed for the whole game.** No zooming in or out, and every suspect stays in frame the whole time. Reveals dim the scene and circle the suspect in place.
+- **Zoom level:** people at `U = 1.01`, the same as S1E5 and S1E6. The owner said S1E4 (`U = 0.92`) was eye-straining and asked for about 10% closer, keeping the density. Keep `U = 1.01` with 250 to 350 people.
+
+### Rounds
+
+- **Round lengths are 15 s, then 12 s, then 10 s.** The Bandit (or sidekick) bonus runs during round 3 as "SPOT BANDIT TOO?".
+- **Shuffle the round order every episode.** Don't repeat the previous episode's order.
+- **Rotate who gets the map piece or prize.** When a family member gets it, Bandit steals something else.
+
+### Story and outro
+
+- Story logic must make sense: the last clue leads to this location, the new piece's clue leads to the next one, and nobody knows anything they haven't learned on screen.
+- **Cinematic outro, in this order:**
+  1. Pip's "Stop! Police!" close-up.
+  2. A side-on chase.
+  3. Pip foiled by a gag that belongs to this location.
+  4. A "THEY GOT AWAY..." escape.
+  5. A dialogue scene in the getaway vehicle, with the new clue.
+  6. The scoreboard and "MAP PIECES n/6".
+  7. The end card: "How many did you get? Comment your score".
+- Captions are burned in for every narrator and character line.
+
+## 3. How to make an episode (the engine is in `engine/`)
+
+The engine is the S1E6 build. Several file names are historical:
+
+| File | What it is |
+|---|---|
+| `ep12.py` | Episode script: timings, thumbnail, header, rounds, reveals, captions, scoreboard, end card, voice timings (`VT`) |
+| `station.py` | Scene module. Copy it for a new location: `scene_<loc>(ctx, t)`, the `*_state` / `*_pos` functions for each suspect, `HIDE` / `GRAB` for Bandit, and `CFG` |
+| `cine6.py` | Outro shots: `park_corridor`, `chase_bg`, `shot_run`, `shot_wave` (the gag), `van_side` (the vehicle), `shot_escape`, `van_bg` / `van_shot`, `sandcastle_back` (the clue), `shot_van` (the dialogue) |
+| `audio12.py` | Soundtrack. It has a location sound-effects block (`# the station:`), a gag block (after `from ep12 import O_RUN...`) and an escape block. It prints `overlap a b` when voice lines overlap, so fix those |
+| `rig.py` | Jointed figures. Actions include: dig, detect, net, bags2, push, book, cream, carry, tray, mop, serve, type, photo, selfie, phone, coffee, cheer, throw, catch, sleep, shrug, point and more. Poses: sit, run, jump, `leg={'climb': k}` |
+
+Steps:
+
+1. Set up the tools and fonts:
+   ```bash
+   pip install --break-system-packages -q cairocffi opencv-python-headless kokoro-onnx soundfile scipy
+   mkdir -p ~/.fonts && cp engine/fonts/* ~/.fonts/ && fc-cache -f
+   ```
+   Copy `engine/` to `/home/claude/work/` and work there. Copy the new files back into `engine/` (and `episodes/S<s>E<n>/`) when done, so the engine keeps improving.
+2. **Plan the episode** with a list of 15 or more real activities for the location and a sneaky, location-specific activity for each suspect (at least two moving).
+3. **Write the scene module.** Copy `station.py` to `<loc>.py` and keep the same helpers: `walker`, `routine`, `pop`, the Bandit drawing, and depth sorting by y. The visible world runs from y 330 to 1920 (the header covers y < 330). Captions sit at y 470.
+   - Test frames with `python3 scene_test.py 5.0,40.6` (change the module name inside it) and look at the PNGs. Aim for about 0.3 s per frame.
+4. **Write the episode script.** Copy `ep12.py` to `ep<n>.py` and edit:
+   - the import, `CREW4` order, `R_FIND`, `spot()` (ring centres)
+   - `EP_NUM`, `EP_LOC`
+   - the reveal captions, the round-1 `CAPS` (time them from the pauses in `v_r1.wav`), and `VT` keys
+   - `MAP PIECES`, the scoreboard and the `NEXT:` text
+   - `THEFT` (Bandit's moment, `R_START[2] + 6.5`)
+
+   Also make `render<n>.py` and `preview<n>.py` (copies with the import changed), and copy `cine6.py` to `cine<n>.py` and `audio12.py` to `audio<n>.py`.
+5. **Record the voices** with `python3 make_voice.py lines.json <voice> <speed>`. It writes `v_<key>.wav` and `dur.json`.
+   - Narrator: af_heart 1.1. Sid: bm_george 0.95. Lola: bf_emma 1.0. Pip: am_michael 1.05. Extras: bm_lewis 1.05 or bf_isabella 1.05.
+   - Ziggy: af_sky 1.15, then pitch the wav up with `scipy.signal.resample_poly(a, 100, 119)` and update its `dur.json` entry.
+   - Reused clips are in `engine/` (`v_pip1` "Stop! Police!", `v_pip3` "I'll catch them next time!", `v_escape4` "The Sly Family got away!").
+   - Keep `fb2` under about 2.5 s, `tease` under about 2 s and `end` under about 3.4 s, or they overlap or run past the end.
+6. **Preview** with `python3 preview<n>.py 0,8,17.8,24,32,37,44.4,48.5,50,51.5,54,55.3,57.5,62.5,64.6,67,68.3,70.5,73.5,77 sheet.png` and look at it. Check the thumbnail, every reveal (no ring under the header), the gag, the escape, the dialogue and the scoreboard. Fix problems before the full render.
+7. **Render the audio and video:**
+   1. Run `python3 audio<n>.py` (no overlaps allowed).
+   2. Render the segments in two parallel queues: `g0 g2 c2 s8 g_line` and `g1 c3 g3 c1 s9` with `render<n>.py`. This takes about 6 minutes.
+   3. Re-encode `c1`, `c2` and `c3` to `c?s.mp4` at crf 25.
+   4. Join them with the concat demuxer in the order `g_line g0 g1 g2 g3 c1s c2s c3s s8 s9`.
+   5. Mux with `-map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart`.
+   6. **Final size pass:** `ffmpeg -i in.mp4 -c:v libx264 -crf 23 -preset veryfast -pix_fmt yuv420p -c:a copy -movflags +faststart out.mp4`. Check it is under 95 MB, and use crf 24 or 25 if not.
+8. **Quality gate:** grab frames either side of every segment join and at the key moments, and look at them. The duration must equal `T_TOTAL`. Check volume with `volumedetect` (max close to -1 dB).
+
+## 4. Analytics and self-review (every run)
+
+- Pull per-video data for account 252044 with Windsor `get_data`: `video_title`, `published_at`, `video_view_count`, `video_like_count`, plus `views`, `average_view_percentage` and `subscribers_gained` by date. Record the numbers in `log/reviews.md`.
+- Early pattern (2026-12-23):
+  - Posts at about 10:00 to 12:00 UTC or 19:30 got 1,100 to 1,260 views (E1, E4, E5). E3 at 12:00 UTC got 474.
+  - Late posts got very little: 21:13 got 6 (E2) and 20:15 got 55 (E6).
+  - The owner's 18:00 slot fits this. If the data clearly says otherwise, tell the owner with the numbers, but don't change the time without his say.
+- After each upload, write an honest self-review in `log/reviews.md`: difficulty, animation smoothness, scene detail, story clarity, outro jokes, sound. Note one concrete improvement and make it (in the engine, or in the next episode's plan) when practical.
+
+## 5. Series plan
+
+`SERIES.md` holds the story state. Read it every run and update it after each episode.
