@@ -2,7 +2,7 @@
     python3 ../../engine/lowpoly/mix_lowpoly.py            -> mix.wav
 Reads timing.json (written by render.js: frame-rounded scene lengths, LEAD, and SFX cues from CONFIG.sfx) and
 voice/v_<key>.wav. Before ep04 every episode copied a mix.py that imported timings from the old 2D render.py.
-SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin, torrent, snap, crowd (all synthesised, no samples, no copyright).
+SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin, torrent, snap, crowd, aeolian (all synthesised, no samples, no copyright).
 (ep05) wind = 2.6 s gust swell of band-limited noise; rumble = 3.5 s low collapse roar with crackle.
 (ep06) rain = 6 s bed of hiss with random drop ticks on glass; whoosh = 0.9 s rising swish for fast camera moves.
 (ep09) hum = 4 s overhead-line mains buzz with corona crackle; zap = 1.6 s electric arc / flashover (crack, stuttering buzz, crackle).
@@ -179,6 +179,12 @@ def synth(kind):
         breath = (noise(L, 6) - noise(L, 40)) * 0.6
         claps = np.convolve((rng.random(L) > 0.9985) * rng.standard_normal(L), np.exp(-np.arange(240) / 30), "same") * 1.6 * (x > 0.6)
         return (mur * 0.6 + breath + claps) * env
+    if kind == "aeolian":   # (ep15) vortex-shedding hum round a swaying steel chimney: a low droning tone whose loudness pulses with each swirl, wind hiss underneath, 4 s bed
+        L = int(4.0 * SR); x = np.arange(L) / SR; env = np.minimum(1, x / 0.5) * np.minimum(1, (4.0 - x) / 0.8)
+        puls = 0.55 + 0.45 * np.sin(2 * np.pi * 1.25 * x) ** 2
+        tone = (np.sin(2 * np.pi * 62 * x + 0.3 * np.sin(2 * np.pi * 1.25 * x)) + 0.5 * np.sin(2 * np.pi * 124 * x) + 0.25 * np.sin(2 * np.pi * 187 * x + 1)) * puls
+        hiss = (noise(L, 8) - noise(L, 60)) * 1.4 * (0.7 + 0.3 * np.sin(2 * np.pi * 0.35 * x))
+        return (tone / np.abs(tone).max() * 0.8 + hiss / np.abs(hiss).max() * 0.5) * env
     raise ValueError(kind)
 
 def add(at, sig, g):

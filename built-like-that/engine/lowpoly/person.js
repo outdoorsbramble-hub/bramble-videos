@@ -7,7 +7,7 @@
 //   walk = p.phaseFor(distanceWalked) keeps the feet planted (no sliding).
 // personSpec(seed, overrides): skin, height (1.58-1.9 m), build, hair (short|long|bun|ponytail|curly|bald|cap|beanie), hairCol, beard, glasses,
 //   top (jacket|hoodie|coat|sweater|shirt), topCol, inner (shirt colour under an open jacket/coat), bottom (jeans|trousers|skirt|shorts), bottomCol, shoeCol, scarf.
-// react kinds: flinch, jumpBack, lookUp, shrug, thumbsUp, point, arms, squint, wave, handsHead. expr: calm, happy, shock, worried, squint.
+// react kinds (optionally with react.prev = {kind, u} to chain smoothly, ep15): flinch, jumpBack, lookUp, shrug, thumbsUp, point, arms, squint, wave, handsHead. expr: calm, happy, shock, worried, squint.
 // Animation: proper gait (hip swing, knee flex in swing phase, ankle keeps the foot flat then toes off, pelvis bob/yaw, shoulder counter-rotation,
 // elbow swing), idle weight shift + breathing + blinks, reactions blended with an overshooting ease, hair/ponytail/scarf lag behind the motion.
 import { THREE, v3, clamp, ease, lerp } from './lib.js';
@@ -158,11 +158,13 @@ export class Person {
     if (this.mug && !this._dropped) pose.R = [-0.45, -0.12, 1.35];
     let lean = 0, jump = 0, back = 0, headP = look[1], headY = look[0], headR = 0;
     const A = this.arms; let thumb = false;
-    if (react) {
-      const u = clamp(react.u), e = backOut(u);
+    // (ep15) react.prev = { kind, u = 1 }: start the new reaction from the previous pose instead of snapping back to idle (smooth chains like
+    // holding a kite line -> thumbs up). The previous kind is applied first, then the new one blends over it with the overshooting ease.
+    const doReact = (kind, uu) => {
+      const u = clamp(uu), e = backOut(u);
       const free = !this.mug || this._dropped;
       const setA = (side, tgt, w = e) => { const p = side === 'L' ? pose.L : pose.R; for (let i = 0; i < 3; i++) p[i] = lerp(p[i], tgt[i], w); };
-      switch (react.kind) {
+      switch (kind) {
         case 'flinch': lean = -0.22 * e; setA('L', [-1.35, 0.45, 1.5]); if (free) setA('R', [-1.35, -0.45, 1.5]); headP -= 0.1 * e; headR = 0.08 * e; break;
         case 'jumpBack': { const h = Math.sin(Math.PI * clamp(u * 1.25)); jump = 0.28 * h; back = -0.85 * ease(clamp(u * 1.2)); lean = -0.28 * Math.sin(Math.PI * clamp(u));
           const up = ease(clamp(u * 3)) * (1 - 0.7 * ease(clamp((u - 0.55) / 0.45)));
@@ -177,7 +179,8 @@ export class Person {
         case 'wave': setA('L', [-0.4, 1.9 + 0.25 * Math.sin(t * 10), 1.2]); break;
         case 'handsHead': setA('L', [-2.6, 0.45, 2.3]); if (free) setA('R', [-2.6, -0.45, 2.3]); lean = -0.06 * e; break;
       }
-    }
+    };
+    if (react) { if (react.prev) doReact(react.prev.kind, react.prev.u ?? 1); doReact(react.kind, react.u); }
     this.spine.rotation.x += lean; this.hips.position.y += jump / this.k; R.position.addScaledVector(v3(Math.sin(yaw), 0, Math.cos(yaw)), back);
     A.forEach((a, i) => { const p = i === 0 ? pose.L : pose.R; a.sh.rotation.set(p[0], 0, p[1] + (i === 0 ? 1 : -1) * 0.02 * br * idle); a.el.rotation.set(-p[2], 0, 0); a.wrist.rotation.set(-0.1, 0, 0); });
     A[1].thumb.scale.setScalar(thumb ? 1.6 : 1); A[1].thumb.rotation.set(thumb ? -0.4 : 0, 0, thumb ? -2.2 : -0.5);

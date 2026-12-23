@@ -1,0 +1,16 @@
+Why do tall chimneys wear spirals? Wind past a round chimney peels off in swirls, one side then the other, and each one tugs it sideways, across the wind. If those tugs match the chimney's own sway rhythm, the swing builds, like pushing a swing. That's how a steady wind snapped a tall steel ride tower at a closed theme park in Ohio in January 2002. The fix, from Christopher Scruton (with D. E. J. Walshe) at Britain's National Physical Laboratory in 1957: spiral fins, so the swirls break off at different heights at different moments and cancel out.
+
+Count the fins: how many spirals wrap the chimney? Comment a number! (Answer: three. Scruton strakes are usually "three-start", three fins 120° apart.)
+
+Next episode: why oil tankers have two hulls.
+
+Sources:
+- Wikipedia, Vortex shedding: https://en.wikipedia.org/wiki/Vortex_shedding
+- Helical strakes (VIV suppression): https://helicalstrakes.com
+- Wikipedia, Helical strake: https://en.wikipedia.org/wiki/Helical_strake
+- Scruton & Walshe, US patent 3,076,533: https://patents.google.com/patent/US3076533
+- Wikipedia, VertiGo (ride): https://en.wikipedia.org/wiki/VertiGo_(ride)
+- PointBuzz, VertiGo collapses: https://pointbuzz.com/Content/top10-9
+- Coasterpedia, VertiGo (Cedar Point): https://coasterpedia.net/wiki/VertiGo_(Cedar_Point)
+
+#engineering #howthingswork #chimney #physics #shorts

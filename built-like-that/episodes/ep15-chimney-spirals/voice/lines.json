@@ -1,0 +1,13 @@
+{
+ "h": "Why do tall chimneys wear spirals?",
+ "s1": "Imagine a plain steel chimney, on a steady breeze. No storm. The wind blows this way, but it swings that way. Side to side!",
+ "s2": "Look from above. Air peels off one side in a swirl, then the other. Left, right, left. Each swirl tugs it sideways.",
+ "s3": "Now match the chimney's own sway rhythm, and every tug lands right on time, like pushing a swing. Higher, and higher.",
+ "s4": {"cap": "It's real. Ohio, 2002. A theme park, shut for winter. A steady wind set a tall steel ride tower swinging, until it snapped.",
+        "say": "It's real. Ohio, two thousand and two. A theme park, shut for winter. A steady wind set a tall steel ride tower swinging, until it snapped."},
+ "s5": {"cap": "The fix? In 1957, Christopher Scruton, at Britain's National Physical Laboratory, came up with fins that wrap round a chimney, in a spiral.",
+        "say": "The fix? In nineteen fifty-seven, Christopher Scruton, at Britain's National Physical Laboratory, came up with fins that wrap round a chimney, in a spiral."},
+ "s6": "Now the swirls break off at different heights, at different moments. The tugs fight each other, and the swing never builds.",
+ "s7": "Plain: swings. Spiral: barely moves. So, a steady breeze? It doesn't even notice. It's built like that for a reason.",
+ "s8": "Count the fins: how many spirals wrap this chimney? Comment a number! Next: why oil tankers have two hulls."
+}

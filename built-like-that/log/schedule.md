@@ -413,3 +413,32 @@ Subscribers gained (Analytics, lagged): ep03 1, ep04 1, ep05 2, ep07 1. YouTube 
   is the per-video ceiling (hook + share/comment signals), not volume.
 - TikTok Creator Rewards: no Built Like That TikTok connected (placeholder account in use on owner request, 0 views). Followers ? / 10,000, 30-day views 0 / 100,000.
 - Instagram: ~8,560 views across 13 reels (up from ~4,840 as the evening reels caught up). No UK Reels payout; audience building only.
+
+## 2026-12-23 12:41 run — ep15 chimney spirals → Wed 23 Dec 17:00 (owner's evening slot)
+- Slot check (Buffer list_posts 12:45 UK): nothing scheduled, sending or errored (ep14 went out at 12:30). Earliest open slot ≥2 h away and <30 h = today 17:00
+  (4 h 15 min away; 12:30 → 17:00 = 4.5 h ✓; before 23:00 ✓). Filled with ep15 (scheduled 13:16; YT 6b2bc989cdc497646c7f3ef5, IG 6b2bc98acdc497646c7f3ef9,
+  asset 6b2bc979d669ed4ee704dfac). Next: today 21:00 (15:41 run → ep16 oil tankers).
+- TIMING/FREQUENCY: no nudge. Nothing new to justify moving 17:00: YouTube still flat at ~1.13–1.31k per post across every slot since Sunday (Buffer, refreshed
+  22 Dec 22:29); IG evening reels need ≥36 h before judging. 3/day still shows no cannibalisation.
+- CHANNELS: Buffer now lists only YouTube + Instagram. The TikTok placeholder (infiniteasmr_yt 6b2a35e101be4a856cadebdf) is gone too, so ep15 has NO TikTok post.
+  TikTok Creator Rewards progress is therefore zero until the owner connects a Built Like That TikTok to Buffer.
+- DATA: Windsor no longer has the Built Like That YouTube account (get_data for 203257 → "not available; configured: 251835 (Bramble)"). Did NOT read Bramble's account.
+  YouTube numbers below are Buffer's (views + likes + comments only; no retention/subs). Owner needs to re-grant 203257 in Windsor for subs/retention.
+
+### Analytics snapshot 2026-12-23 12:45 UK (YouTube: Buffer, refreshed 22 Dec 22:29; IG: Buffer, refreshed 22 Dec 23:27; ep14 posted 12:30, too new)
+| ep | slot | YT views | YT likes | YT comments | IG views | IG avg watch |
+|---|---|---|---|---|---|---|
+| 07 coned wheels | Sun 19:00 | 1,308 | 28 | 0 | 145 | 13.2 s |
+| 08 tyre grooves | Mon 12:30 | 1,285 | 19 | 0 | 1,293 | 29.3 s |
+| 09 power lines | Mon 17:00 | 1,186 | 35 | 0 | 1,214 | 24.3 s |
+| 10 concrete steel | Mon 21:00 | 1,185 | 38 | 0 | 1,046 | 31.5 s |
+| 11 railway ballast | Tue 12:30 | 1,166 | 30 | 0 | 259 (11 h) | 15.6 s, 3 comments |
+| 12 window holes | Tue 17:00 | 1,131 | 26 | 0 | 145 (6 h) | 15.5 s |
+| 13 arch dams | Tue 21:00 | 328 (1.5 h, stale) — Windsor at 09:45 had 1,283 | 14 | 1 (2 at 09:45) | 170 (2.5 h) | 20 s |
+YouTube channel: 16 subscribers at 09:45 (no newer read possible this run).
+
+### Monetisation progress (2026-12-23 12:45)
+- YouTube YPP: 16 / 1,000 subs (09:45 figure); ~11.7k views in 90 days (Buffer + ep13 from Windsor) / 10M. Early tier: 16/500 subs, ~11.7k / 3M, public uploads 14/3 ✓.
+  From 1 Feb 2027 new applicants need 20M / 90 d. Same verdict as this morning: the lever is a per-video breakout, not volume.
+- TikTok Creator Rewards: no TikTok channel in Buffer at all now. Followers ? / 10,000, 30-day views 0 / 100,000.
+- Instagram: ~7.3k views across 13 measured reels on Buffer's last refresh. No UK Reels payout; audience building only.

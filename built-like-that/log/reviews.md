@@ -818,3 +818,59 @@ cutaway tower (shaft, guide rails, landing doors, numbered floor plates, office 
 hoist ropes that snap (recoiling upper ends, whipping lower ends), machine room with traction sheave and a governor whose flyweights move out + a rope grip,
 governor rope with moving markers, pit buffers, fall/brake profile `drop(tau)`, `cupAt()` (a held object floating in free fall then dropping when the car
 brakes), sepia 1854 exhibition hall (iron dome ribs, bunting, crowd with cheering arms), ratchet tower with teeth, wagon spring whose bow sets its span.
+
+## Account analysis 2026-12-23 12:45 (before ep15) — table in schedule.md
+Data limits this run: Windsor lost access to the Built Like That YouTube account (only Bramble's is configured), so no retention or subscriber read; Buffer's metrics
+were last refreshed last night. Lessons from what there is:
+1. **YouTube has a hard first-wave plateau (~1.13–1.31k) for every post since Sunday, whatever the slot, topic or hook.** The only thing that moved between posts was
+   engagement: ep13's unrevealed number got the first comments and the best like rate (4.3–4.6 %). → APPLIED: ep15 keeps the unrevealed-number ask but makes it
+   something you can only answer by WATCHING AGAIN ("Count the fins", fins visible, number never spoken, answer in the description). Expect: more comments and a
+   longer average view than ep14 if rewatches count.
+2. **Instagram breakouts (≥1k) are the episodes where the failure hits an everyday thing next to a person straight away** (ep08 aquaplaning 29 s avg watch, ep09
+   blackout 24 s, ep10 slab snap 31.5 s), not the ones that open on something remote (ep07 13 s, ep12 cabin 15.5 s). → APPLIED: ep15's hook is a chimney coming down
+   right behind someone flying a kite in a park, collapse under way by 1.5 s, and a real dated event lands at ~30 s as the re-hook.
+3. **Explanations without the person still creep in.** ep15's two diagram beats (overhead swirls, fin slices) have no person in shot — ~13 s in total, shorter than
+   ep12's 37 s studio and ep13's 45 s. The rest (rewind, rhythm, 1957, callback) keeps him on screen. Check ep15's retention against ep14 when Windsor is back.
+
+## ep15 Why do tall chimneys wear spirals? (2026-12-23, for Wed 17:00)
+Promised by ep14's teaser. Hook score before writing: 7.5/10 — "spirals on chimneys" is a thing people notice but rarely question, so the hook has to carry it:
+a tall chimney swinging and coming down behind a man flying a kite is about as strong as the topic gets. The "wait, what?" turn is real physics: the wind blows
+one way but the chimney swings ACROSS it (the kite shows the wind direction).
+Real event: Cedar Point, Ohio, 14 Jan 2002 (VertiGo; the park was closed for winter; one 265 ft / 81 m tower snapped in steady wind, vortex shedding). Shown as
+generic towers in the snow, no people, no ride name on screen ("OHIO, USA · JANUARY 2002 / A theme park shut for winter"). Sway figures left out (sources disagree).
+Structure deliberately unlike ep12–ep14 (cabin + studio; desert canyon + plan view; dusk cutaway tower + sepia 1854): a bright spring park and brick works with a
+kite; new devices: a top-down "LOOKING DOWN" view over the chimney mouth with 3D-anchored swirl lines (Karman street, LEFT / RIGHT / LEFT), a sway meter + trail
+of the top for resonance, a snowy winter reconstruction, fins that spiral up the stack, height slices with out-of-step swirls, a side-by-side twin, and an orbit
+end card that doubles as the comment question.
+Person: personSpec(1501) — man, short black hair, light-tan skin, red hoodie, jeans, white trainers, 1.78 m, kite. Unlike ep12 (older man, grey hair, teal),
+ep13 (young man, curly hair, cobalt), ep14 (woman, bun, glasses, rust coat).
+Quality gate (2 still rounds before the full render using a new projection helper to frame shots by numbers, then the whole final at 0.5 s (dense), the
+standard 0.5 s / 3 s sheets, and spot frames of the 2002 collapse — all viewed):
+- Fixed before the full render: person off-frame left in the hook / rhythm / callback shots (screen right = −x when looking down +z) → cameras re-placed with a
+  projection check; chimney too small and its fall ran off-screen and onto the sheds → wider lens, fall direction angled away from camera (new `psi`), buckle
+  point lowered so the top lies flat in the yard; white end caps on the stack segments (top looked solid from above) → open-ended segments + dark mouth;
+  kite missing from the wind shot → camera moved behind the kite; logo slam over the chimney → moved to the free side.
+- Fixed after the full render: "LOOKING DOWN" and "WIND ↓" tags overlapped for 0.3 s; the snapped 2002 tower ended propped on its stump half out of frame →
+  the broken end now falls too (new `dropTo`) and the camera follows it down (s2 + s4 re-rendered).
+- Thumbnail frame 0: "Why do tall chimneys wear SPIRALS?" over a plain chimney mid-swing with "CLANG!", the man on the right with hands on his head. Reads, but
+  a still can't show the swing: the frame-0 drama is only the sound word + his pose. Honest weak spot.
+- Drama by 1.5 s: yes — swinging + CLANG from frame 0, BANG + buckle at 0.5 s, clearly toppling by 1.5 s, CRASH + dust at ~2.3 s.
+- Motion check: the top section pivots on the break edge and lands in the empty yard, the stump springs back, dust where it lands; the 2002 tower's broken end
+  kicks back and falls with the section (no clipping through the stump); kite + tail stream downwind; nothing passes through anything. Dead stretches: none > ~2 s.
+- Readability: text inside x 60–1000, y 150–1500; captions y≈1440, sources y≈1530. The NEXT title overlaps the chimney top in the last 3 s (outlined, readable).
+- Facts: every on-screen/spoken fact checked against sources.md (≥2 sources each, fetched this run). Kept conservative: "a tall steel ride tower" (no name),
+  "81 m", "steady wind", "shut for winter", "Christopher Scruton" named with the patent/Wikipedia crediting him and Walshe (both named in the description). Accuracy 10.
+- Monetisation checklist: 76.8 s ✓ (62–85); clearly distinct from ep12–ep14 ✓; original researched script, sources on screen + description ✓; generic chimney/works/
+  towers, no logos, synthesised music + SFX ✓; flags YT false / IG unset ✓; TikTok: no channel to post to.
+- Audio: music mood tension; new synthesised SFX `aeolian` (pulsing vortex hum). Mix normalised −14 LUFS by assemble.py. Unheard by me.
+Scores: hook 8, clarity 8, visuals 7, pacing 7, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Probably yes: a factory chimney coming down behind a guy with a kite is a clear "whoa", and the top-down swirl shot is the most
+explanatory visual we've made. Honest weak spots: his hands-on-head pose is held for the whole hook (no change of reaction); in the wide shots he is small;
+the 2002 towers are plain poles; the kite line cuts across the frame in the rhythm shot; the two diagram beats have no person in shot.
+Defaults changed: none permanently. Tested: (a) "count it on screen" comment ask (rewatch bait, answer only in the description); (b) top-down view as the core
+explainer device (if ep15's 3–15 s retention beats ep14, make plan/top-down views a rotating device).
+Engine improvements: person.js `react.prev` (chain reactions smoothly: the new pose starts from the previous one, e.g. kite-line hold → thumbs up, instead of
+snapping back to idle); mix_lowpoly.py gains `aeolian`. ep15 scene.js kits: `Chimney` (tapered segmented stack: first-mode bending sway, buckle + rigid topple
+about the break edge in any direction `psi`, broken end that falls with it `dropTo`, three-start helical strakes that grow `grow`), diamond kite with bow tail and
+sagging line (`kiteAt`, release + drift), 3D-anchored `swirl()` / `poly()` / `arrow3()` overlay helpers, `windStreaks()` (streaks deflected round a cylinder),
+`meter()`, snowy winter park with frozen lake, bare trees and deterministic snowfall.

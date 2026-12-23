@@ -140,6 +140,19 @@ h ≈ 500; keep it off the person's face. ep11 was NOT re-posted (owner: no need
 - Engine: `Sparks` now exported from world.js (import { Sparks } from '/engine/lowpoly/world.js'); SFX `snap` (steel rope parting) and `crowd` (gasp + cheer). ep14 kits
   listed in reviews.md (cutaway tower, lift car + safety gear, snapping ropes, governor, pit buffers, 1854 exhibition hall, ratchet tower, wagon spring).
 
+## Updates 2026-12-23 (ep15)
+- Framing by numbers: before stills, check where the person, the hero object and its fall land on screen with `node engine/lowpoly/proj.mjs` (three.js in node:
+  `new PerspectiveCamera(fov, 1080/1920)`, `lookAt`, `project`). Remember: a camera looking down +z has screen RIGHT = −x. Saved two still rounds on ep15.
+- A long falling section must end ON the ground: either break it low (pivot height ≈ 0) or let the broken end fall too (ep15 Chimney `dropTo`); a section
+  left propped on its stump reads as a glitch.
+- Cylinders built from stacked segments: open-ended geometry + DoubleSide, or the end caps show as white discs from above.
+- Comment ask under test: "count it on screen" (the fins are visible, the number is never said; answer only in the YouTube description).
+- Person kit: `react: { kind, u, prev: { kind } }` chains poses smoothly (no snap back to idle between two reactions).
+- Buffer (23 Dec): only YouTube + Instagram are connected; the TikTok placeholder is gone too. Windsor lost the Built Like That YouTube account (only Bramble's
+  251835 is configured): never read Bramble's; use Buffer's YouTube metrics until the owner re-grants 203257.
+- raw.githubusercontent.com/.../main/... can 404 for a minute after a push (CDN cache): use the commit-SHA URL for upload_asset instead.
+- Engine: SFX `aeolian` (vortex hum). ep15 kits listed in reviews.md (Chimney with sway / topple / strakes, kite, 3D swirl overlays, wind streaks, meter, snowy park).
+
 ## Monetisation first (owner, 2026-12-15)
 The point of the channel is income. Read MONETISATION.md every run: YouTube Partner Program, TikTok Creator
 Rewards and Instagram rules, plus the per-episode checklist. Creative freedom never overrides it.

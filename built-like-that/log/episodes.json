@@ -377,5 +377,39 @@
    "ending": 7,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 15,
+  "slug": "ep15-chimney-spirals",
+  "title": "Why do tall chimneys wear spirals?",
+  "date": "2026-12-23",
+  "slot": "evening 17:00 (Wed)",
+  "length_s": 76.8,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2bc979d669ed4ee704dfac",
+  "posts": {
+   "youtube": "6b2bc989cdc497646c7f3ef5",
+   "instagram": "6b2bc98acdc497646c7f3ef9",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org this run (placeholder infiniteasmr_yt also gone)",
+  "person": {
+   "seed": 1501,
+   "overrides": "man, short black hair, light-tan skin 0xe8b894, red hoodie 0xb5302c, jeans, white trainers, 1.78 m, no glasses/beard; flying a kite"
+  },
+  "hook": "breezy spring park beside a small works; he faces camera flying a kite; behind him a PLAIN steel chimney is already swinging side to side at frame 0 (CLANG!), buckles low at 0.5 s (BANG!), the top section topples sideways into the yard (CRASH + dust by ~2.3 s); he has let go of the kite line, hands on head (never hurt); what-if made clear by the script ('Imagine a plain steel chimney')",
+  "comment_question": "UNREVEALED COUNT (new twist on the number guess): 'Count the fins: how many spirals wrap this chimney? Comment a number!' The fins are on screen (rewatch to count); the voice never says the number; answer (three) only in the YouTube description",
+  "structure": "NEW SET: spring park + brick works + kite. Hook collapse -> REWIND high shot from downwind: kite streams at us, WIND arrows, NO STORM, chimney swings ACROSS (SWAY, SIDE TO SIDE!) -> LOOKING DOWN over the chimney top: Karman swirls peel off LEFT / RIGHT / LEFT, tug arrow, EACH SWIRL TUGS IT SIDEWAYS -> ground: ITS OWN RHYTHM, TUG arrows, sway meter climbs to red, trail of the top, LIKE PUSHING A SWING, HIGHER... AND HIGHER! -> IT'S REAL: snowy winter theme park, OHIO, USA · JANUARY 2002, a theme park shut for winter, three tall steel ride towers (no people), RIDE TOWER · 81 m, STEADY WIND, one swings and SNAPS, lies in the snow -> THE FIX? 1957 · CHRISTOPHER SCRUTON (NPL, UK) card, orbit as three spiral fins grow up the top half (SPIRAL FINS) -> slices: DIFFERENT HEIGHTS / DIFFERENT MOMENTS, swirls out of step, tug arrows opposite, THE TUGS CANCEL OUT, meter stays green -> twin comparison PLAIN swings / SPIRAL barely moves -> callback: hook framing, steady breeze, spiral chimney still, thumbs up (smooth chain from kite pose), logo slam -> orbit round the finned top: COUNT THE FINS, HOW MANY SPIRALS?, COMMENT A NUMBER, NEXT oil tankers",
+  "style": "LOW-POLY 3D; bright spring day (new palette after ep14 dusk) + overhead plan view with 3D-anchored swirl lines + grey snowy winter reconstruction; music mood tension; new SFX aeolian; logo slam",
+  "next": "Why do oil tankers have two hulls?",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  }
  }
 ]
