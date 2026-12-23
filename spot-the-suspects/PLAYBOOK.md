@@ -16,7 +16,13 @@ The folder `spot-the-suspects/` belongs only to this channel. Never touch Brambl
 - **Hosting:** Windsor needs a public URL.
   1. Copy the final mp4 to `spot-the-suspects/videos/<name>.mp4`, then commit and push it.
   2. Upload from `https://raw.githubusercontent.com/outdoorsbramble-hub/bramble-videos/main/spot-the-suspects/videos/<url-encoded name>.mp4`.
-  3. After the upload succeeds, delete the mp4 from the repo, then commit and push again.
+  3. After the YouTube upload succeeds, **keep the mp4 in `videos/`** for the Instagram run (below), and write `log/pending_instagram.json`: `{"ep": "S1E7", "file": "videos/<name>.mp4", "caption": "<short caption + hashtags>", "youtube_publish_at": "<ISO>"}`. Commit and push.
+- **Instagram:** the Windsor connector `instagram`, account **17841431480507971** (`spotthesuspect`). Instagram's API can't schedule, so a separate scheduled task, "Spot the Suspects Instagram", runs at about 17:58 UK. It:
+  1. reads `log/pending_instagram.json`
+  2. calls `instagram_create_video_post` with the raw GitHub URL, the same short caption, `share_to_feed` true and `is_ai_generated` true
+  3. then deletes the mp4 and the pending file, logs the Reel in `log/episodes.json`, and pushes.
+
+  Never use builtlikethat_ig or tickbybit.
 - **The file must be under 95 MB.** Windsor's cap is 100 MB and GitHub refuses files over 100 MB. Episodes come out at about 105 to 110 MB with `crf 18`, so always run a final re-encode (below) and check the size.
 - **Upload settings:** `made_for_kids` false (the call to action is "comment your score", and comments are off on made-for-kids videos); `category_id` "24" (Entertainment).
   - **Title** (100 characters or fewer): `Spot the Suspects – Ep N: <Location> <emoji> #spotthesuspects #puzzle #findthem`
