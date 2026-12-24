@@ -3,6 +3,7 @@ import math, random
 import cairocffi as cairo
 from overhead import (W, H, INKC, hx, nz, BOIL, wob_path, ell_pts, rect_pts, poly_pts, ink, shape, hatch_clip,
                       shadow_ell, PAL, SKINS, HAIRS, CLOTH, plane_top, box, floor)
+import pirate
 
 PANTS = [hx(c) for c in ('#3d3d3d', '#2f3e5c', '#5c4a3a', '#6b7280', '#24324a', '#4a5d3a', '#7a5c3e')]
 BW = (hx('#f4f4f4'), hx('#1f1f26')); RB = (hx('#e63946'), hx('#1f1f26'))
@@ -21,6 +22,8 @@ def limb(ctx, x0, y0, x1, y1, col, w=4.6):
     ctx.set_line_cap(cairo.LINE_CAP_BUTT)
 
 def held(ctx, kind, x, y, f, sd, t):
+    if pirate.held(ctx, kind, x, y, f, sd, t):
+        return
     if kind == 'phone':
         ctx.rectangle(x - 2.6, y - 7, 5.2, 8.5); ink(ctx, hx('#222222'), 1)
         ctx.rectangle(x - 1.6, y - 6, 3.2, 6); ctx.set_source_rgb(*hx('#8fd3ff')); ctx.fill()
@@ -216,6 +219,7 @@ def person(ctx, x, y, u, f, t=0.0, pose='stand', view='front', walk=None, sid=0,
         shape(ctx, rect_pts(-bw + 1, top - 1, 2 * bw - 2, 5, 5), f['scarf'], sd + 15, 0.3, 1.4)
         if not back:
             shape(ctx, rect_pts(bw - 8, top + 3, 4, 11, 4), f['scarf'], sd + 16, 0.2, 1.2)
+    pirate.torso(ctx, f, bw, top, bot, back, False, 1, sd)
     if f.get('backpack'):
         if back:
             shape(ctx, rect_pts(-9, top + 4, 18, 22, 5), f['backpack'], sd + 17, 0.4, 1.8)
@@ -412,6 +416,7 @@ def person(ctx, x, y, u, f, t=0.0, pose='stand', view='front', walk=None, sid=0,
         shape(ctx, ell_pts(0, hy - 9, 6.5, 3.5, 8), hc, sd + 43, 0.2, 1.3)
     elif hat == 'hood':
         shape(ctx, ell_pts(0, hy, 13, 12.5, 14, math.pi * 0.85, math.pi * 2.15), hc, sd + 44, 0.4, 1.8)
+    pirate.head_front(ctx, f, hy, back, sd)
     if hands.get('P'):
         held(ctx, hands['P'] if isinstance(hands['P'], str) else 'paper', 0, -40, f, sd, t)
     if hands.get('H'):

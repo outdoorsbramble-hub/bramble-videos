@@ -25,7 +25,7 @@ The folder `spot-the-suspects/` belongs only to this channel. Never touch Brambl
   Never use builtlikethat_ig or tickbybit.
 - **The file must be under 95 MB.** Windsor's cap is 100 MB and GitHub refuses files over 100 MB. Episodes come out at about 105 to 110 MB with `crf 18`, so always run a final re-encode (below) and check the size.
 - **Upload settings:** `made_for_kids` false (the call to action is "comment your score", and comments are off on made-for-kids videos); `category_id` "24" (Entertainment).
-  - **Title** (100 characters or fewer): `Spot the Suspects – Ep N: <Location> <emoji> #spotthesuspects #puzzle #findthem`
+  - **Title** (100 characters or fewer): `Spot the Suspects – Ep N: <Location> <emoji> #spotthesuspects #puzzle #findthem`. From Series 2 on, use `S2 Ep N` (for example `Spot the Suspects – S2 Ep 1: The Zoo 🦁 #spotthesuspects #puzzle #findthem`).
   - **Description:** the short caption (below), then the hashtags.
   - **Tags:** spot the suspects, find the suspect, puzzle, wheres wally, hidden object, challenge.
 - **Caption style** (the owner's approved short form):
@@ -39,6 +39,7 @@ The folder `spot-the-suspects/` belongs only to this channel. Never touch Brambl
 ### Look and camera
 
 - Video is 1080×1920 at 30 fps, about 80 seconds long.
+- A spoken hook in the first ~1.5 s (since S2E1, captioned at y 1420 under the thumbnail cards), because Instagram skip rates passed 55 %.
 - The first frame is a thumbnail: "SPOT THE SUSPECTS", the episode number, the location, "CAN YOU FIND THE SLY FAMILY?" (or the new cast), all the suspect cards, and "BEAT THE CLOCK!". It is fully drawn at frame 0.
 - "Where's Wally" difficulty:
   - Very crowded; everyone is doing something with properly jointed animation (arms, legs and feet). Use `rig.py`; no robotic sliding.
@@ -68,7 +69,15 @@ The folder `spot-the-suspects/` belongs only to this channel. Never touch Brambl
 
 ## 3. How to make an episode (the engine is in `engine/`)
 
-The engine is the S1E6 build, plus the S1E7 finale files (`museum.py`, `ep13.py`, `cine13.py`, `audio13.py`, `render13.py`, `preview13.py`); start new episodes from the S1E7 files, since `ep13.py` adds the round-3 bonus prompt ("ROUND 3 + BONUS", "+ SPOT BANDIT TOO?"). `crop.py <t> x:y,x:y out.png` renders 2× zoomed 300 px crops of the scene to check suspects up close. Several file names are historical:
+The engine is the S1E6 build, plus the S1E7 finale files (`museum.py`, `ep13.py`, `cine13.py`, `audio13.py`) and the **Series 2 files from S2E1: start new Series 2 episodes from these**:
+- `zoo.py`: the scene
+- `ep14.py`: the episode script, with the spoken hook `VT['hook']` at 0.12 s, "SERIES 2 - EPISODE n" and the NEW SUSPECTS sticker on the thumbnail, the parrot mugshot, and DOUBLOONS / PIRATES on the scoreboard
+- `cine14.py`: the outro, with `shot_gag`, `shot_escape` (jeep) and `shot_jeep` (dialogue)
+- `audio14.py`, `render14.py`, `preview14.py`
+- `pirate.py`: the pirate accessories, props, parrot, doubloon and animals, hooked into `rig.py` and `overhead2.py`
+- `crew2.py`: REDBEARD, MARGE, BARNEY and PIP
+
+Check the suspects up close with `zcrop2.py 16.9:0,31.3:1,43.7:2,46.9:3 out.png`, which crops around `ep.spot(i, t)`. `crop.py <t> x:y,x:y out.png` renders 2× zoomed 300 px crops of the scene to check suspects up close. Several file names are historical:
 
 | File | What it is |
 |---|---|

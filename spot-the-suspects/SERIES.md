@@ -25,7 +25,7 @@ The engine's `overhead2` holds `SID`, `LOLA` and `ZIGGY` (the in-scene outfits),
 
 Final scoreboard after E7: SLY FAMILY 6 - 1 OFFICER PIP, "CASE CLOSED". MAP PIECES 6/6. The E7 end card says "NEW SUSPECTS NEXT TIME!". **Series 1 is finished** (S1E7 published 2026-12-23).
 
-## Series 2: Captain Redbeard's Crew and the Lost Treasure (7 episodes). NEXT UP: S2E1 The Zoo
+## Series 2: Captain Redbeard's Crew and the Lost Treasure (7 episodes). NEXT UP: S2E2 The Ice Rink
 
 **The goal:** the legendary chest of Captain Goldtooth is buried somewhere on the coast. Its location is stamped across **6 golden doubloons**, scattered around the city long ago. Each doubloon shows a picture of where the next one is hidden. Pirate captain Redbeard and his crew are hunting them down, one per episode. Officer Pip (back after his first win, now with a magnifying glass) chases them. In E7 the crew reach the treasure at the lighthouse, and Pip catches them.
 
@@ -40,7 +40,7 @@ Final scoreboard after E7: SLY FAMILY 6 - 1 OFFICER PIP, "CASE CLOSED". MAP PIEC
 
 | Ep | Location | Hiding ideas | Who gets the doubloon / Squawk steals | Pip's gag | Escape | Picture on the doubloon (leads to) |
 |---|---|---|---|---|---|---|
-| 1 | The Zoo | Redbeard in the gorilla enclosure crowd with a banana; Marge feeding the giraffes from a platform; Barney in a queue for the penguin show | Squawk plucks it from the penguin pool | a monkey nicks Pip's hat and he climbs after it | zoo safari jeep | a snowflake (the ice rink) |
+| 1 | The Zoo **(DONE 2026-12-24, round order Barney, Marge, Redbeard)** | Barney in the penguin-show queue among striped kids; Marge feeding the giraffes from the platform; Redbeard sidling along the gorilla glass eating a banana | Squawk plucks it from the penguin pool in round 3 | a monkey drops on a vine and steals Pip's hat (and wears it on the zoo gate) | zebra-striped safari jeep at sunset | a snowflake (the ice rink) |
 | 2 | The Ice Rink | Redbeard wobbling on skates holding the barrier; Marge doing spins; Barney pushing a penguin skate-aid | Marge (frozen in the ice by the hockey goal) / Squawk takes a skater's glittery hairclip | Pip skates straight into the ice-resurfacing machine's path | the ice-resurfacing machine | a fish (the aquarium) |
 | 3 | The Aquarium | Redbeard pretending to be a diver statue by the shark tank; Marge in the tunnel crowd; Barney at the touch pool | Barney (fished it from the touch pool) / Squawk steals a shiny shell | Pip gets splashed by the dolphins' show | a submarine-tour boat | a pumpkin and apples (the food market) |
 | 4 | The Food Market | Redbeard at the cheese stall "sampling" everything; Marge haggling at the fish stall; Barney hiding in a fruit crate | Redbeard (in a wheel of cheese) / Squawk grabs a shiny teapot | Pip slips through a pile of rolling melons | a delivery tricycle | an open book (the library) |
@@ -48,6 +48,10 @@ Final scoreboard after E7: SLY FAMILY 6 - 1 OFFICER PIP, "CASE CLOSED". MAP PIEC
 | 6 | The Harbour | Redbeard on a fishing boat deck; Marge mending nets; Barney up a mast in the crow's nest | Marge (in a lobster pot) / Squawk steals a captain's brass bell | Pip steps onto a rowing boat that drifts off | their pirate ship (dialogue on deck) | all 6 doubloons make a picture of the lighthouse at Skull Rock |
 | 7 | The Lighthouse (finale) | Redbeard digging with the treasure hunters on the beach; Marge among sightseers on the lighthouse gallery; Barney in the rock pools with buckets | Barney unlocks the chest during round 3 (it glows) | none: the crew trip over their own treasure chest lid/rope, Pip catches them | caught: Pip's police boat tows their ship in ("THEY GOT AWAY... NOT THIS TIME!") | jail-cell scene; scoreboard to "PIRATES 6 - 1 PIP" with "CASE CLOSED"; end card "NEW SUSPECTS NEXT TIME!" |
 
+**Done so far:** S2E1 The Zoo (published 2026-12-24 18:00 UK, YouTube hciKQ61hql0). Scoreboard after E1: **PIRATES 1 - 0 PIP**, **DOUBLOONS 1 / 6**. Pip wears an "S1 CHAMP" rosette on the scoreboard. In the E1 jeep scene Squawk said "Shiny! Shiny!", Redbeard spotted the picture on the back, Barney read it: "A snowflake... the next one is at the ice rink!"
+
+**Next (S2E2 The Ice Rink):** Marge gets the doubloon (frozen in the ice by the hockey goal), Squawk steals a skater's glittery hairclip. Round order must differ from E1's Barney / Marge / Redbeard (e.g. Redbeard, Barney, Marge). Round 1 intro: "The snowflake on the doubloon led the pirates to the ice rink!" Scoreboard goes to PIRATES 2 - 0 PIP, DOUBLOONS 2 / 6.
+
 **Story logic:** E1 opens with Redbeard unrolling an old note: "Goldtooth's six doubloons... the first is at the zoo!" (the narrator says it in round 1's intro, kept under about 6 s). Nobody knows a location until a doubloon shows it on screen. Pip appears in every scene (on duty with a coffee or a magnifier), then gives chase in the outro.
 
-**Engine work for S2E1:** add `hat='tricorn'`, `patch=True` (eye patch), `bandana` and the parrot sprite; rename the scoreboard text to "DOUBLOONS n / 6" and "PIRATES n - 0 PIP" (Pip carries his S1 win as a sticker: "S1 CHAMP"); update `N_*` close-up outfits and the thumbnail line "CAN YOU FIND THE PIRATES?".
+**Engine work for S2E1 (done):** `pirate.py` (tricorn, captain's hat with `slip`, bandana, eye patch, bushy beard, hoop, neckerchief, coat buttons, belt, telescope/banana/lettuce/balloons props, parrot, doubloon, zoo animals, monkey) and `crew2.py` (REDBEARD, MARGE, BARNEY, PIP). Originally planned: add `hat='tricorn'`, `patch=True` (eye patch), `bandana` and the parrot sprite; rename the scoreboard text to "DOUBLOONS n / 6" and "PIRATES n - 0 PIP" (Pip carries his S1 win as a sticker: "S1 CHAMP"); update `N_*` close-up outfits and the thumbnail line "CAN YOU FIND THE PIRATES?".

@@ -11,6 +11,7 @@ import math
 import cairocffi as cairo
 from overhead import STY, BOIL, wob_path, ink, shape, ell_pts, rect_pts, poly_pts, shadow_ell, hx, PAL, INKC
 from overhead2 import held, txt, PANTS, SKINS, HAIRS
+import pirate
 
 CLEAN = {'ampk': 0.28}      # wobble kept low for a crisp, clean look
 
@@ -298,10 +299,23 @@ def solve(f, t, pose, view, walk, sid, act, stride, facing, ph, bw):
         L, R = (-8, -38), (8, -38)
     elif a == 'passport':
         R = (fx * (bw + 4), -38); P.props['R'] = 'passport'
+    elif a == 'telescope':
+        R = (fx * 5, -56 + math.sin(th * 0.7) * 1.0); L = (fx * -2, -50) if not side else (fx * 9, -52); P.props['R'] = 'telescope'
+    elif a == 'banana':
+        k = smooth(max(0.0, math.sin(th * 1.7)) * 1.4)
+        R = (fx * (bw - 2 - 8 * k), -28 - 24 * k); P.props['R'] = 'banana'
+        if k > 0.8:
+            P.mood = 'o'
+    elif a == 'lettuce':
+        R = (fx * (bw + 5), -84 + 3 * math.sin(th * 2.0)); P.props['R'] = 'lettuce'
+    elif a == 'balloons':
+        R = (fx * (bw + 3), -40); P.props['R'] = 'balloons'
+    elif a == 'bucket':
+        P.props['L'] = 'bucket'
     if side and a not in (None, 'bag', 'watch'):
         # in profile, both hands act toward the front; far hand trails slightly
         if a != 'vendthrow' and L == P.hands[0] or a in ('phone', 'wave', 'point', 'cup', 'drink', 'eat', 'hotdog', 'finger', 'flag', 'throw', 'selfie',
-                                    'floss', 'icecream', 'lolly', 'chat', 'scratch', 'magnify', 'passport'):
+                                    'floss', 'icecream', 'lolly', 'chat', 'scratch', 'magnify', 'passport', 'banana', 'lettuce', 'balloons'):
             L = (facing * 3, -24)
     P.hands = [L, R]
     return P
@@ -368,6 +382,7 @@ def _torso_front(ctx, f, bw, back, sd, side=False, facing=1):
             for s_ in (-1, 1):
                 ctx.move_to(s_ * 7, top + 1); ctx.line_to(s_ * 8, top + 18)
             ctx.set_source_rgb(*f['backpack']); ctx.set_line_width(2.4); ctx.stroke()
+    pirate.torso(ctx, f, w, top, bot, back, side, facing, sd)
     return sh, top
 
 def _head(ctx, f, t, back, side, facing, sd, mood, act, pose, face_dx):
@@ -434,6 +449,7 @@ def _head(ctx, f, t, back, side, facing, sd, mood, act, pose, face_dx):
             shape(ctx, ell_pts(-2, 0, 12, 12, 14, math.pi * 0.6, math.pi * 2.0), hc, sd + 44, 0.3, 1.8)
         elif hat == 'top':
             shape(ctx, ell_pts(0, -6, 13, 4.5, 12), hc, sd + 35, 0.2, 1.6); shape(ctx, rect_pts(-7, -21, 14, 15, 5), hc, sd + 36, 0.2, 1.8)
+        pirate.head_side(ctx, f, sd)
         ctx.restore()
         return
     # front / back: same look as before
@@ -535,6 +551,7 @@ def _head(ctx, f, t, back, side, facing, sd, mood, act, pose, face_dx):
         shape(ctx, ell_pts(0, hy - 9, 6.5, 3.5, 8), hc, sd + 43, 0.2, 1.3)
     elif hat == 'hood':
         shape(ctx, ell_pts(0, hy, 13, 12.5, 14, math.pi * 0.85, math.pi * 2.15), hc, sd + 44, 0.4, 1.8)
+    pirate.head_front(ctx, f, hy, back, sd, face_dx)
 
 
 def person(ctx, x, y, u, f, t=0.0, pose='stand', view='front', walk=None, sid=0, act=None, stride=1.0, facing=1, ph=None, leg=None):
