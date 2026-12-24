@@ -992,3 +992,48 @@ mast, slewing head, cab with warning lamp, apex + live tie rods, triangular jib 
 yaw, theta = tip about the pad edge, slew, droop, fold = jib hinge, d, blocks fractional = dropping in, sway), `Load` (beam bundle on a hook block with slings + cable,
 layers), `hookPose()` (inverted-pendulum style topple with jib fold so the tip stays on the ground, deterministic landing scan for the load), city street + building
 site set (pavement, Heras fence, concrete frame going up, portacabins, instanced city with a window texture), windArrows(), pivotTri()/beam() see-saw overlay.
+
+## Account analysis 2026-12-24 12:45 (before ep18) — table in schedule.md
+Data: almost nothing new since 09:45 (YouTube via Buffer still at the 02:29 refresh; Instagram +0–20 views per reel; ep17 only 13 min old).
+1. **The Instagram stall is now 10 reels long (Tue–Thu, every slot, 63–80 s), so it isn't length or slot.** The three 1k+ breakouts in the 3/day era (Mon:
+   tyres, power lines, concrete) were all things the viewer meets every day; the stalled ones are things they watch from a distance (dams, chimneys, tankers,
+   lifts, plane windows, cranes). → APPLIED: ep18 is about the viewer's OWN car — the most personal object we've done — and the hook shows the misconception
+   most people hold ("old cars were built like tanks") failing.
+2. **Comments stay at ~0 whatever the ask** (yes/no, pick-one, local experience, action, unrevealed number; only ep13 got 2 and ep11 got 3 on IG).
+   → APPLIED (test): the cheapest reply possible about the viewer's own thing: "Old car or new? What year is yours? Comment the year!" Compare comments per 1k views.
+3. **Hard impact in the first second beats a slow failure** (ep17's own note: the 8 s topple had no early hit). → APPLIED: the car hits the wall at 0.03 s, with
+   BANG on frame 0, and the dummy whips forward by 0.3 s.
+
+## ep18 Why are cars built to crumple? (2026-12-24, for Thu 17:00)
+Promised by ep17's teaser. Hook score before writing: 7.5/10 — a car slamming a crash barrier is instantly readable, and the twist ("not a dent… but the dummy takes
+the whole hit") flips a belief most viewers hold. Most dramatic real angle: the September 2009 IIHS test where a 1959 car's cabin caved in against a 2009 car
+(shown as generic 1950s/2000s cars, no makes; archive grain + date card; dummies only, no people).
+Structure deliberately unlike ep15–ep17 (snowy park + top-down swirls; dawn beach + x-ray hull; sunny street + see-saw + gauge): an INDOOR crash-test hall (new set),
+slow-motion replays and a window close-up on the dummy, a LIVE FORCE GRAPH drawn in sync with the replays (new device: spike vs hump, same area), an x-ray
+safety-cell cage, a head-on archive sequence from a high angle, then the callback with the engineer.
+Person: personSpec(1801) — middle-aged man, bald, glasses, pale skin, hi-vis yellow jacket over navy, navy trousers, 1.84 m (a test engineer). Unlike ep14–ep17.
+Quality gate (3 still rounds framed with proj.mjs, a full render, the whole file at 0.5 s (dense), 2 fix rounds, final file at 0.5 s to 5 s + every 3 s — all viewed):
+- Fixed before the full render: the engineer stood with his back to camera in the middle of the hook → moved behind the lane facing the camera; flood-lamp heads were
+  big white rectangles in the foreground → dark housings with a small lit face, -z stands moved out of shot; dust puffs read as grey boulders → removed; the dummy and
+  crumple close-ups were too tight → pulled back; the red car's approach was out of frame → new chase camera behind it.
+- Fixed after the full render: s1 opened on an empty barrier for ~1.3 s → the camera now tracks the tank car in; the graph sat empty for ~5 s → the tank now drives
+  in on screen while the axes appear, and SAME SHOVE = SAME AREA only shows once both curves exist; the archive sequence showed an empty floor for ~5 s → high
+  diagonal camera that sees both cars approaching from the first frame; a cone in the foreground → removed; the hook's impact point was hidden behind the barrier's
+  plain concrete side → chevrons on the barrier sides (thumbnail now: chevron wall + nose + dummy + shocked engineer + BANG).
+- Motion check: cars drive the way they face, wheels turn with distance, the tank stops dead and rebounds without passing into the barrier, the crumple front folds
+  back to the wall (never through it), front wheels shift back with the crush, the 2009/1959 noses meet at one point and both crumple; dummies stay in their seats.
+- Facts: every spoken/on-screen fact in sources.md with ≥2 sources (HowStuffWorks, Wikipedia, IIHS Classroom, Open Culture, GM Authority). Kept conservative: no
+  makes named; "head-on at 40 mph"; the force graph is schematic (4x width, 1/4 height, equal area) and the tank/red cars are a clear "imagine". Accuracy 10.
+- Monetisation checklist: 66.7 s ✓ (62–85); clearly distinct from ep15–ep17 ✓; original researched script, sources on screen + description ✓; generic cars, no
+  badges or logos, synthesised music + SFX ✓; flags YT isAiGenerated false / IG unset ✓; TikTok: no channel to post to.
+- Audio: music mood tension; new SFX `crunch` (body crumpling: low hit + run of metal crinkles + ring + tinkles) and `beep` (test-hall warning pips); −15.3 LUFS. Unheard by me.
+Scores: hook 7, clarity 9, visuals 7, pacing 6, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Yes, probably: BANG + a car against a chevron wall + a crash dummy is instantly "crash test", and the graph/x-ray make the answer obvious.
+Honest weak spots: the hook's tank car is dark grey in a dark hall and doesn't break (the drama is the stop and the dummy, not wreckage); the engineer is small
+in the hook; the hall ceiling lights clutter the title area; the archive cars are simple; ~3 s lull at 19.5–22.5 s (empty graph axes while the
+tank car is still driving in, after 2 fix rounds — next time start the replay car inside the frame when a graph opens).
+Defaults changed: none permanently. Tested: a personal one-number comment ask ("what year is yours?"); the live force graph as the explainer device.
+Engine improvements: mix_lowpoly.py gains `crunch` and `beep`. ep18 scene.js kits: `Car` (deformable low-poly car from a side profile: per-face paint/roof/glass/lights,
+open near-side windows, crush(c, cc) = accordion crumple zone + cabin collapse, modern and 1950s-style profiles with fins and chrome bumpers, x-ray cage + zone overlay),
+`Dummy` (seated, belted crash dummy with target decals, pose(lean, whip)), crash-test hall set (chevron barrier, flood stands, high-speed cameras, beacon, lanes),
+`forceGraph()` (live force-time curves with equal-area shading, 4x LONGER / ¼ THE FORCE annotations), archive `grain()` overlay.

@@ -1,0 +1,188 @@
+{
+ "h": [
+  [
+   0.0,
+   1.687,
+   "Why are cars built to crumple?"
+  ]
+ ],
+ "s1": [
+  [
+   0.0,
+   1.776,
+   "Imagine one built like a tank."
+  ],
+  [
+   2.076,
+   2.553,
+   "Bang:"
+  ],
+  [
+   2.773,
+   3.591,
+   "not a dent!"
+  ],
+  [
+   3.891,
+   5.976,
+   "But the dummy inside takes the whole hit."
+  ]
+ ],
+ "s2": [
+  [
+   0.0,
+   1.388,
+   "Now one built to crumple."
+  ],
+  [
+   1.688,
+   2.441,
+   "Same wall,"
+  ],
+  [
+   2.601,
+   3.5,
+   "same speed."
+  ],
+  [
+   3.8,
+   4.952,
+   "The front folds up,"
+  ],
+  [
+   5.112,
+   6.828,
+   "and the dummy just rocks forward."
+  ]
+ ],
+ "s3": [
+  [
+   0.0,
+   0.782,
+   "Here's why."
+  ],
+  [
+   1.082,
+   5.057,
+   "Stopping from 40 mph takes the same shove either way."
+  ],
+  [
+   5.357,
+   6.824,
+   "The tank stops in an instant."
+  ],
+  [
+   7.124,
+   8.739,
+   "Crumpling stretches the stop out."
+  ],
+  [
+   9.039,
+   10.112,
+   "4 times longer,"
+  ],
+  [
+   10.272,
+   11.857,
+   "and the force drops to a quarter!"
+  ]
+ ],
+ "s4": [
+  [
+   0.0,
+   1.432,
+   "But only the ends crumple."
+  ],
+  [
+   1.732,
+   3.703,
+   "The middle is a rigid safety cell,"
+  ],
+  [
+   3.863,
+   5.325,
+   "so the cabin keeps its shape."
+  ]
+ ],
+ "s5": [
+  [
+   0.0,
+   0.806,
+   "And it's real."
+  ],
+  [
+   1.106,
+   2.228,
+   "In 2009,"
+  ],
+  [
+   2.388,
+   7.625,
+   "crash testers crashed a 1959 car and a 2009 car head-on,"
+  ],
+  [
+   7.785,
+   9.181,
+   "at 40 mph."
+  ],
+  [
+   9.481,
+   11.196,
+   "The old car's cabin caved in."
+  ],
+  [
+   11.496,
+   12.347,
+   "Rated poor,"
+  ],
+  [
+   12.507,
+   13.609,
+   "in every category."
+  ]
+ ],
+ "s6": [
+  [
+   0.0,
+   1.875,
+   "So a crumpled car isn't broken."
+  ],
+  [
+   2.175,
+   3.219,
+   "It did its job."
+  ],
+  [
+   3.519,
+   5.164,
+   "It's built like that for a reason."
+  ]
+ ],
+ "s7": [
+  [
+   0.0,
+   1.065,
+   "Old car or new?"
+  ],
+  [
+   1.365,
+   2.531,
+   "What year is yours?"
+  ],
+  [
+   2.831,
+   3.774,
+   "Comment the year!"
+  ],
+  [
+   4.074,
+   4.673,
+   "Next:"
+  ],
+  [
+   4.893,
+   6.173,
+   "why plane wings bend."
+  ]
+ ]
+}

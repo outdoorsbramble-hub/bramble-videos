@@ -421,3 +421,13 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - A slow topple (~8 s) keeps one disaster running but has no hard impact in the first second: next time pair it with an early mini-impact (something hits the ground
   at ~0.5–1 s) or start later in the fall.
 - ep17 kits listed in reviews.md (Crane with tip/fold/slew/blocks, Load, city street + building site set, see-saw overlay, wind arrows).
+
+## Updates 2026-12-24 (ep18)
+- Topic lever under test (IG stall since Tue in every slot and length): prefer things the viewer personally OWNS or uses daily (Monday's 1k+ reels were tyres, power
+  lines, concrete; the stalled ones were dams, chimneys, tankers, cranes). ep18 = their own car. Compare IG reach/avg watch at ≥36 h with ep13–ep17.
+- Comment ask under test: a personal one-number fact about the viewer's own thing ("What year is yours? Comment the year!").
+- A cut must never open on an empty set: if the hero object arrives from off screen, track it with the camera or start it in shot (ep18 round 1 had ~1.3 s and ~5 s
+  of empty floor while slow-mo cars were still out of frame). Check the first frame of EVERY scene in the dense sheet.
+- In a vertical frame the side of a big prop hides whatever is behind it: paint the visible sides too (ep18 barrier sides got chevrons so the impact reads at frame 0).
+- Engine: SFX `crunch` (car body crumpling) and `beep` (warning pips). ep18 kits listed in reviews.md (deformable Car with crush(c, cc) + x-ray cage, crash Dummy,
+  crash-test hall, forceGraph(), archive grain()).

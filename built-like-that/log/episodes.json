@@ -1,19 +1,522 @@
 [
- {"ep": 1, "slug": "ep01-plane-windows", "title": "Why are plane windows round?", "date": "2026-12-15", "slot": "B 19:00 (TikTok 06:26 accidental)", "buffer_asset": "6b20dd86d6931892e1e2ffee", "posts": {"youtube": "6b20dddfb81aed2a3461b50e", "instagram": "6b20dddfb81aed2a3461b50f", "tiktok": "6b20dd92dc6fd2a39f40781a"}},
- {"ep": 2, "slug": "ep02-manhole-covers", "title": "Why are manhole covers round?", "date": "2026-12-15", "slot": "lunch 12:30 (Tue)", "length_s": 65.8, "structure": "v2: crash at 1.5 s under the question -> rewind/replay narrated -> WAIT, HOW? diagonal -> lids really fly (blast) -> round lid CLANG lands, same width, lip, spin/flip/drop -> bonus x3 -> plot twist Reuleaux + circles easier to make -> callback 'remember that crash? this stops it' -> slogan -> question", "hook": "square 300 lb lid crashes down the shaft at 1.5 s (the exact failure roundness prevents)", "buffer_asset": "6b2111986fcaee55c61bc87a", "posts": {"youtube": "6b210d9c8c694ca81273d0a6", "tiktok": "6b210d9d8c694ca81273d260", "instagram": "6b210d9d86ed1d82475bbe79"}, "gate": {"hook": 8, "clarity": 8, "visuals": 8, "pacing": 8, "ending": 8, "accuracy": 10}, "version": 2, "buffer_asset_v1_replaced": "6b210d8f659acb5ec1dc36b3", "voice": "am_fenrir 1.12"},
- {"ep": 3, "slug": "ep03-tacoma-narrows", "title": "Why are big bridges so thick?", "date": "2026-12-16", "slot": "lunch 12:30 (Wed)", "length_s": 84.8, "structure": "v2: 3D driver's-eye hook + tear at 1.2 s -> crane to aerial -> question + date + place -> 3D galloping deck with cars -> 3D cut-away 25 ft truss plan squashed into 8 ft girders -> 3D aerial Nov 7: wind, cable band slip, bounce->twist -> 2D wind-test diagram: resonance? WRONG, flutter -> low 3D water-level view of the 11:02 collapse + splash -> 3D cut-away 33 ft open truss with wind through grates -> wind tunnel with 3D model -> split 3D callback 1940 vs 1950 -> slogan -> yes/no", "hook": "low-poly chase cam behind the real abandoned red car on the twisting road; road tears at 1.2 s, camera follows the car over the edge, splash ~2.3 s, crane up to the wreck", "buffer_asset": "6b2193c88208ab65234e1c1a", "posts": {"youtube": "6b213870b7759daa2b425715", "tiktok": "6b213870ca9abb0f9ab8987c", "instagram": "6b213871b7759daa2b425718"}, "gate": {"hook": 9, "clarity": 8, "visuals": 8, "pacing": 8, "ending": 7, "accuracy": 10}, "voice": "am_michael 1.10", "comment_question": "yes/no (have you felt a bridge move?)", "version": 5, "buffer_asset_v1_replaced": "6b213862b86d25ab738eab80", "style": "LOW-POLY 3D v2 (world kit: sea, hills+700 pines, mountains, clouds, boats, gulls, flags, debris; 1940s car model)", "buffer_asset_v2_replaced": "6b2155a60bd0ffefc8a38090", "buffer_asset_v3_replaced": "6b215af5324f66a45a5ee23b", "buffer_asset_v4_replaced": "6b218467d3084a4e546e7fb1"},
- {"ep": 4, "slug": "ep04-sun-kinks", "title": "Why do train tracks have gaps?", "date": "2026-12-16", "slot": "evening A 17:00 (Wed)", "length_s": 82.0, "structure": "rail-level hook: welded rail already bending in the heat, freight train charging at it, derails at 1.3 s -> aerial wreck + question (OLD: GAPS / NEW: NONE?) -> heat-vision rail + thermometer, 1 km = +12 mm/°C aerial, AIR 30 vs RAIL 50 -> old jointed line close-up, train clicking over joints, gaps close in heat -> top-down: no gap, rail snakes into a SUN KINK -> IT'S REAL date card (Kensington MD 2002, no train shown) -> NO GAPS welded rail, weld sparks, stretch + clamp, relaxed at 27°C -> cold pulls / hot pushes, sleepers+stones glow, white-paint trolley -> road bridge finger joint sliding with temperature, cars keep left -> callback wreck ✗ then healthy white rail + train ✓ slogan -> clickety-clack yes/no", "hook": "freight train vs heat-buckled rail, derailment at 1.3 s (schematic, no people)", "buffer_asset": "6b2264ff99f5d5783ecf986b", "posts": {"youtube": "6b22650e15afc7cfb0acef04", "tiktok": "6b22650eb300b6f9282a0f6a", "instagram": "6b22650e0a8d40d498cf3fc1"}, "gate": {"hook": 8, "clarity": 8, "visuals": 7, "pacing": 7, "ending": 7, "accuracy": 10}, "voice": "am_michael 1.10", "comment_question": "yes/no (ever heard the clickety-clack?)", "style": "LOW-POLY 3D, new dry-farmland world (Fields kit), freight train + railway kit, thermometer HUD device", "version": 1},
- {"ep": 5, "slug": "ep05-cooling-towers", "title": "Why are cooling towers this shape?", "date": "2026-12-17", "slot": "lunch 12:30 (Thu)", "length_s": 78.5, "structure": "canyon hook between front-row towers: back-row tower glows, windward face rips open 1.3 s, upper shell sinks into dust -> crane to aerial + question -> down-the-row domino of 3 collapses with TOWERS STANDING 8->5 counter + date card -> x-ray cut-away 5-inch wall, 115 m dimension -> orbit with hoops + pinched-waist profile (THIN BUT STIFF) -> WAIT: twisting straight rods become a hyperboloid -> top-down plan: wind squeezes through front row, whirlpools hit back row, 3 back-row towers fall -> gust chart HUD (1-min average vs gusts) -> slipform rebuild + extra-concrete cut-away -> callback X / calm evening all eight steaming check, slogan -> STEAM/SMOKE pick-one", "hook": "back-row cooling tower in an 85 mph gale tears open at 1.3 s and sinks into its own dust (schematic, no people)", "buffer_asset": "6b2291311caf2cada263b5fb", "posts": {"youtube": "6b2291408408ded525b60136", "tiktok": "6b22914014a35227cc71d8a1", "instagram": "6b22914114a35227cc71d8a2"}, "gate": {"hook": 8, "clarity": 8, "visuals": 8, "pacing": 7, "ending": 7, "accuracy": 10}, "voice": "am_michael 1.08", "comment_question": "pick-one debate (steam or smoke?)", "style": "LOW-POLY 3D, grey November industrial world (Fields pal + flat site), instanced cooling-tower kit, storm->calm sky", "version": 1},
- {"ep": 6, "slug": "ep06-tuned-mass-damper", "title": "Why is there a giant ball inside this skyscraper?", "date": "2026-12-17", "slot": "evening C 21:00 (Thu)", "length_s": 72.7, "structure": "INTERIOR hook in the damper hall (gold ball swinging past the railing, room rolling with the tower, rain on glass) -> wall fade + pull-out to the whole tower in the typhoon, top as x-ray glass -> Taipei / Aug 2015 / Typhoon Soudelor / 100+ mph cards -> back inside: 1 METRE measuring bar -> telephoto elevation: wind pushes, top leans, springs back (bent centreline) -> 0->508 m counter -> spirit-level TOP FLOORS bubble -> SEASICK -> x-ray: 41 plates stack with counter, 660 TONNES, pendulum -> WAIT: TOWER vs BALL opposite arrows -> side-by-side NO BALL / WITH BALL with energy bars, up to 40% less -> REMEMBER THIS? callback -> storm clears to dusk, slogan -> TERRIFYING/AWESOME pick-one", "hook": "660-tonne gold damper ball swinging inside Taipei 101 in Typhoon Soudelor, room rolling, city tilting behind the glass (motion, no collapse)", "buffer_asset": "6b23b6532e31024141713ef7", "posts": {"youtube": "6b23b66185b585f30fe757af", "tiktok": "6b23b66285b585f30fe757c5", "instagram": "6b23b662e686150189d56786"}, "gate": {"hook": 7, "clarity": 8, "visuals": 7, "pacing": 8, "ending": 7, "accuracy": 10}, "voice": "am_michael 1.08", "comment_question": "pick-one opinion (top floor in a typhoon: terrifying or awesome?)", "style": "LOW-POLY 3D, dusk storm city kit + stacked-section tower with bending sway, first interior set", "version": 1},
- {"ep": 7, "slug": "ep07-coned-wheels", "title": "Why are train wheels cones?", "date": "2026-12-20", "slot": "evening 19:00 (Sun)", "length_s": 77.4, "structure": "UNDERGROUND hook: flat-wheeled metro grinding round a tunnel bend toward camera, sparks at the outer flange from frame 0 -> macro under the bogie: flange on the rail, GRIND/SLIP/SCREAM, WHY? -> bright test-lab studio: one solid axle (axle glows, synced markers) -> top-down test curve: outer rail longer (traced arcs) -> chase: flat wheelset crabs, skids, sparks -> end-on: wheels MORPH flat->cone + 2D wheel cut-through, about 1 in 20 -> 2D cut-through of both wheels on their rails: axle drifts out, contact slides, axle tilts, FAT=BIG / THIN=SMALL circles -> one-turn circles inset -> chase: it steers itself -> top-down trace: back to the middle -> flange gap close-up -> IT'S REAL: BART tunnel, noise meter, 2016 slight taper, could be up to 50% quieter -> BUT WAIT: hunting (snaking trace, flange slams, CAN DERAIL) -> callback REMEMBER THIS? flat X vs cones tick, slogan -> end card: train's tail lights vanish round the bend, local-experience question", "hook": "metro with flat wheels grinding round a tight tunnel bend at the camera, spark fountain at the outer flange from frame 0 (tagged EFFECT EXAGGERATED)", "buffer_asset": "6b27d6ea437a3cfb8ff8d8fc", "posts": {"youtube": "6b27d6f9c7a6e541bd3a1505", "tiktok": "6b27d6f9544619e1600d9ee2", "instagram": "6b27d6fa8853afb10b33e388"}, "gate": {"hook": 7, "clarity": 8, "visuals": 7, "pacing": 7, "ending": 7, "accuracy": 10}, "voice": "am_michael 1.08", "comment_question": "local experience (which train screeches worst near you?)", "style": "LOW-POLY 3D, first underground set (dark curved tunnel, lamp pools, spark light) + bright grid-floor test-lab studio for the explanation; 2D cut-through diagrams; music mood tension", "version": 1},
- {"ep": 8, "slug": "ep08-tyre-grooves", "title": "Why do tyres have grooves?", "date": "2026-12-21", "slot": "lunch 12:30 (Mon)", "length_s": 75.3, "structure": "RAINY MOTORWAY hook: chase cam behind a red hatchback on smooth tyres hitting standing water at motorway speed, spray from frame 0, wheels turn at 0.5 s, car keeps going straight and yaws (SLIDING! 1.2 s) -> crane overhead: dashed straight path, nose pointing off it, WHEELS TURNED / CAR STRAIGHT ON, WHY? -> side-on road-level dolly on the front tyre over a blue water sheet: AQUAPLANING, NO CONTACT, SURFING ON WATER -> 2D cross-section: water can't escape, wedge grows, pressure arrows, LIFT -> grooved tyres: cyan jets out the back + white sheets sideways, footprint-from-below flow diagram, TENS OF LITRES / EVERY SECOND -> RACE TRACK (dry, sunny): slick close-up, NO GROOVES AT ALL, dry footprints slick vs grooved, MORE RUBBER = MORE GRIP, rain starts, SWAP to grooved wets -> GROOVED RUNWAY: generic jet landing roll in rain, 1960s, NASA LANGLEY, grooves cut across -> grooved highway section with traffic, WET-WEATHER CRASHES bar chart ABOUT -85% -> TYRE LAB: 3x hero tyre wears 8 mm -> 1.6 mm with a live depth gauge, spray shrinks -> callback: the slide (X) vs grooved car changing lane through the same water (tick), slogan -> 20p test close-up: seven-sided coin drops into the outer groove, band hidden (tick) -> tread wears, band showing, PASS or FAIL?", "hook": "smooth-tyred car aquaplaning at motorway speed in rain: spray from frame 0, sliding sideways by 1.5-2.5 s (SIMULATION)", "buffer_asset": "6b28fe26beb1e5d17c2070c2", "posts": {"youtube": "6b28fe33d1bdf9ff23b74a4b", "tiktok": "6b28fe342e8f3e01e015d51d", "instagram": "6b28fe3485f7f806491d9034"}, "gate": {"hook": 7, "clarity": 8, "visuals": 7, "pacing": 7, "ending": 7, "accuracy": 10}, "voice": "am_michael 1.08", "comment_question": "action + binary result (do the 20p test: pass or fail?)", "style": "LOW-POLY 3D, first rainy motorway set (wet asphalt, standing water, rain streaks, spray), race track + grooved runway + tyre lab sets; 2D wedge cross-section and footprint flow diagrams; music mood storm", "version": 1},
- {"ep": 9, "slug": "ep09-power-lines-sag", "title": "Why do power lines sag?", "date": "2026-12-21", "slot": "evening 17:00 (Mon)", "length_s": 69.7, "structure": "WINTER BLUE-HOUR hook: line strung TIGHT (gauge in the red, TOO TIGHT) snaps at 0.9 s with sparks + flash, halves whip down onto the snow -> REWIND: thermometer falls, METAL SHRINKS, pull arrows, gauge climbs, snaps again close-up -> SAG = ON PURPOSE: tight->droopy morph, LESS SAG = MORE PULL, cold lifts it a little, still safe -> ICE STORM set: icing close-up + icicles (ICE = WEIGHT), JANUARY 1998 / CANADA, freezing rain day counter, pylons crumple in a chain (~1,000 STEEL PYLONS DOWN, MILLIONS WITHOUT POWER, SOME FOR WEEKS) -> SUMMER DUSK set: MORE SAG?, HEAT STRETCHES, AUGUST 2003 / OHIO, current pulses, line droops into an overgrown tree: FLASH -> city lights go out in a wave (ABOUT 50 MILLION PEOPLE) -> 2D design diagram (coldest iciest night: pull safe; hottest day: clears the trees) -> callback same freezing night, droopy line holds, BUILT LIKE THAT -> end card orbit round a pylon: HOW MANY WIRES? comment the number, NEXT: concrete", "hook": "a tight power line snapping in a freezing night at 0.9 s (simulation), sparks and flash, halves falling to the snow", "buffer_asset": "6b29270a03b7637a7d558dcc", "posts": {"youtube": "6b29271d7c33a659f7833a35", "instagram": "6b29271dfef3598bb3e81366", "tiktok": null}, "note": "TikTok channel no longer connected in Buffer at publish time (list_channels shows only YouTube + Instagram); not posted to TikTok."},
- {"ep": 10, "slug": "ep10-concrete-steel", "title": "Why is concrete full of steel?", "date": "2026-12-21", "slot": "evening 21:00 (Mon)", "length_s": 71.7, "structure": "FIRST NORM EPISODE. SPRING STREAM hook: Norm (recurring character, mug in hand) walks onto a plain concrete footbridge, it cracks (CRACK! 0.55 s) and SNAPS into the stream at 0.88 s, he hops back onto the bank, mug dropped, splash (SIMULATION: A SLAB WITH NO STEEL) -> Norm peers at the halves: NORM'S BRIDGE / NO STEEL INSIDE -> materials LAB: squeeze test holds (meter full, HOLDS), pull test snaps at a tenth (SNAP!, ~10x WEAKER WHEN PULLED), Norm squints then flinches -> side-on simulation: WEIGHT, BENDS = PULLED, top SQUEEZED (green in), bottom STRETCHED (red out), camera dips under: THE CRACK STARTS UNDERNEATH, ALL AT ONCE (slab drops) -> formwork with steel bars at the bottom, concrete poured over; x-ray: CONCRETE: SQUEEZE / STEEL: STRETCH, NO CRACK; THE CLEVER BIT: heat panel, both bars grow ALMOST THE SAME, LOCKED TOGETHER -> sepia 1867 garden: A GARDENER!, 1867 FRANCE JOSEPH MONIER, x-ray planter with iron mesh, plain pot splits -> sunny Rome piazza: Pantheon crane, NO STEEL AT ALL, STOOD ~1,900 YEARS, cutaway with squeeze arrows round the dome, DOME: ALMOST ALL SQUEEZE / FLAT SLAB: NEEDS STEEL -> callback: Norm walks onto the reinforced bridge, x-ray bars, hops, IT HOLDS, thumbs up, BUILT LIKE THAT -> end card: Norm on the bridge, KNOCK ON THE NEAREST WALL: CONCRETE / BRICK / WOOD?, ONE WORD IN THE COMMENTS, NEXT: railway stones; camera ends on the hook framing (loop)", "hook": "Norm steps onto a plain concrete footbridge; it snaps into the stream under him at 0.88 s, he hops back (SIMULATION; never hurt)", "buffer_asset": "6b2950c906630953ba72a1e7", "posts": {"youtube": "6b2950d6c1e8351610c66830", "instagram": "6b2950d64dfb42af07093de7", "tiktok": null}, "gate": {"hook": 7, "clarity": 8, "visuals": 7, "pacing": 7, "ending": 7, "accuracy": 10}, "voice": "am_michael 1.08", "comment_question": "action + one-word result (knock on the nearest wall: concrete, brick or wood?)", "style": "LOW-POLY 3D + recurring character NORM (engine/lowpoly/norm.js); spring-morning stream with cottage, ducks, birds; materials lab; sepia 1860s garden; sunny Roman piazza with cutaway dome; music mood wonder", "note": "TikTok channel still not in Buffer (list_channels 21 Dec 15:45 shows only YouTube + Instagram); not posted to TikTok.", "version": 1},
- {"ep": 11, "slug": "ep11-railway-ballast", "title": "Why do train tracks sit on stones?", "date": "2026-12-22", "slot": "lunch 12:30 (Tue)", "length_s": 77.9, "version": 1, "voice": "am_michael 1.08", "buffer_asset": "6b2a4f51d42dce0655abdf32", "posts": {"youtube": "6b2a4f5b83c0b5e7d6ba9832", "instagram": "6b2a4f5c4574ea9215577bdd", "tiktok": "6b2a507b7397126ce61d1352"}, "person": {"seed": 37, "overrides": "ponytail (black), mustard coat over dark top, jeans, white trainers, dark skin (0x8a5a3c), 1.70 m, no glasses/beard/scarf"}, "hook": "a passer-by walks towards camera on the footpath as a regional train rolls along a track laid on wet ground (SIMULATION: no stones); sleepers plunge and squirt mud from 0.4 s, she is sprayed at 0.95 s and jumps back (never hurt); IT SINKS!", "comment_question": "GUESS test: posed at ~5 s ('where does the word ballast come from? answer at the end'), revealed at the end (ships) + 'comment your guess'", "structure": "AUTUMN BRANCH LINE after rain: train on a no-stone track, mud pumping spray hits a passer-by -> slow-motion side close-up: sleepers sink under each bogie, SQUIRT!, MUD PUMPING (a real fault on wet trackbeds) -> stones drop in: BALLAST + QUICK GUESS panel -> CUTAWAY DIORAMA (trackbed as a cake slice): train wheel -> rail -> sleeper -> stones -> ground, load fans widen (SAME WEIGHT, MUCH WIDER PATCH) -> JOB 2 WATER: rain drains through the gaps out to the sides vs NO STONES: soaks in, soil -> mud, track sinks -> same track, round pebbles vs sharp stones under a sideways shove (pebbles roll, track slides / sharp lock, track stays put) -> yellow tamping machine: tines plunge, squeeze, sunk sleeper lifted LEVEL AGAIN -> callback: same passer-by, train on ballast, nothing splashes, wave + thumbs up, BUILT LIKE THAT -> sepia 1800s quay: sailing ship with stones on deck, wagonway wagon of stones: A SHIP WORD!, EARLY WAGONWAYS TYNESIDE, DID YOU GUESS SHIPS? COMMENT YOUR GUESS, NEXT: plane window holes", "style": "LOW-POLY 3D, new person (person.js seed 37); autumn branch line (orange/red trees, puddles, light rain), cutaway diorama on a dark studio, sepia 1800s quay; music mood tension; new SFX squelch + gravel", "gate": {"hook": 8, "clarity": 8, "visuals": 7, "pacing": 7, "ending": 7, "accuracy": 10}, "note": "TikTok posted to Buffer's third channel (infiniteasmr_yt) on owner request 22 Dec 10:27: 'upload the TikTok for now, it's just a placeholder'."},
- {"ep": 12, "slug": "ep12-window-holes", "title": "Why do plane windows have tiny holes?", "date": "2026-12-22", "slot": "evening 17:00 (Tue)", "length_s": 80.0, "version": 1, "voice": "am_michael 1.08", "buffer_asset": "6b2a76f9d08cc8b0c839ab66", "posts": {"youtube": "6b2a77078c14d634a8692cbb", "instagram": "6b2a77077e85706dfd92337f", "tiktok": "6b2a7708567320170e7c0f9a"}, "person": {"seed": 12, "overrides": "older man, short grey hair, round glasses, no beard (beard mesh looked bad in close-up), light skin 0xf0c8a8, teal sweater, grey trousers, 1.78 m, SEATED (new seated() pose helper)"}, "hook": "window seat at 35,000 ft (SIMULATION): the outer pane of his window is already cracking at frame 0 (CRACK! on frame 0), crack runs to a full star with rings by 1.9 s; he jolts back with a shocked face, tea spills, then stares at it", "comment_question": "ACTION + literal two-word reply: 'Next flight, look for the hole at the bottom of your window. Found it? Comment FOUND IT'", "structure": "CABIN (new set: window row, seats, other passengers, cloud deck streaming past) hook -> EXTERIOR jet above clouds '35,000 FT' -> cabin 'HE'S FINE' -> exterior + real-event card (2 May 2018, Chicago->Newark, one cracked pane, landed early, cabin kept pressure) -> macro push into the hole -> NAVY STUDIO exploded view: 3 panes slide apart (scratch guard / middle + hole / outer = the real wall) -> air dots: dense cabin vs thin outside (<1/4 sea-level pressure), cabin pushes out, air flows in through the hole and fills the gap, same both sides, outer pane takes it all -> outer pane cracks, gap air escapes, middle pane takes over (green) -> cabin wall, two windows: NO HOLE fogs up vs HOLE stays clear -> callback in his seat: outer pane broke, spare held, logo slam -> sunset close-up of the hole: next flight find it, FOUND IT? -> exterior jet into the sunset, NEXT dams", "style": "LOW-POLY 3D; airliner cabin interior + exterior jet (ep08 kit) + dark navy exploded-view studio with grid floor and air molecules; music mood tension; new SFX glass + cabin; logo slam (owner default from ep12)", "gate": {"hook": 8, "clarity": 8, "visuals": 7, "pacing": 7, "ending": 7, "accuracy": 10}},
- {"ep": 13, "slug": "ep13-arch-dams", "title": "Why are giant dams curved?", "date": "2026-12-22", "slot": "evening 21:00 (Tue)", "length_s": 76.7, "version": 1, "voice": "am_michael 1.08", "buffer_asset": "6b2aa2af20cb9a5bf0f64913", "posts": {"youtube": "6b2aa2ccc1104e0a01e749a4", "instagram": "6b2aa2c3c2400027f5e594ac", "tiktok": "6b2aa2c4c1104e0a01e7475a"}, "person": {"seed": 71, "overrides": "young man, curly black hair, brown skin 0xb07850, cobalt jacket 0x3557c8 over white, khaki shorts, 1.76 m, phone (selfie), no glasses/beard"}, "hook": "selfie at a canyon-rim viewpoint; behind him a thin STRAIGHT dam (SIMULATION) is already cracked and spurting at frame 0 (CRACK!), bursts at 0.4 s (BOOM!), blocks + water blast down the canyon, he puts his hands on his head (never hurt)", "comment_question": "UNREVEALED GUESS: 'Malpasset was 1.5 m thick at the top. Guess how thick Hoover Dam is at the top. Comment a number!' Answer only in the YouTube description (about 14 m / 45 ft)", "structure": "NEW SET: desert red-rock canyon + turquoise lake. Selfie hook (straight wall bursts) -> wide crane over the flood (STRAIGHT WALL x) -> rewind: same wall morphs into an arch, push arrows, HOLDS -> he squints: WHAT CHANGED? -> PLAN VIEW from above: push on THE WHOLE WALL, BENDS LIKE A PLANK, back STRETCHED (red), CRACK! -> an ARCH BRIDGE standing over the gorge TIPS ON ITS SIDE and becomes the curved dam: push arrows, cyan flow round the curve INTO THE ROCK (glowing abutments), ALL SQUEEZED -> NIGHT, SCHEMATIC, NO PEOPLE: 2 DECEMBER 1959 MALPASSET DAM, FRANCE, a thin arch; the rock wedge under the left side slides out (THE ROCK GAVE WAY), arch breaks from that side, flood down the valley (TOWARDS FREJUS), quiet card MORE THAN 400 LIVES LOST -> day: STRONG ROCK ONLY -> STRAIGHT DAM grows into a stepped wedge (HOLDS BY WEIGHT, FAR MORE CONCRETE) -> morphs curved (HOOVER DAM-STYLE: BOTH, CURVED + HEAVY, 200 m THICK AT THE BASE) -> callback selfie, curved wall holds, thumbs up, BUILT LIKE THAT logo slam -> golden-hour end card: MALPASSET TOP 1.5 m, HOOVER DAM TOP ? m, COMMENT A NUMBER, NEXT: WHY DON'T LIFTS FALL?", "next": "Why don't lifts fall? (Otis safety brake, 1854)"},
- {"ep": 14, "slug": "ep14-lift-safety", "title": "Why don't lifts fall?", "date": "2026-12-23", "slot": "lunch 12:30 (Wed)", "length_s": 77.5, "version": 1, "voice": "am_michael 1.08", "buffer_asset": "6b2ba37a3ee53b524e6d0428", "posts": {"youtube": "6b2ba394b205fc5c2e386cda", "instagram": "6b2ba395d2c51bc3825aeb3e", "tiktok": "6b2ba395bb9e79a598e86254"}, "person": {"seed": 1401, "overrides": "woman, black hair in a bun, dark skin 0x7a4e32, glasses, rust coat 0xc8643a over cream, navy trousers, 1.68 m, coffee cup (lets go in the free fall; cup floats, then drops when the jaws bite)"}, "hook": "cutaway tower, she rides the lift at floor 40 with a coffee; every hoist rope already parting at frame 0 (flash + SNAP!), car drops from 0.1 s, safety jaws bite at 0.75 s (sparks, SCREECH!), STOPPED. by 1.6 s, hands on head; what-if made clear by the script ('Imagine every rope snaps'), drop kept short (~1.5 floors) for accuracy", "comment_question": "UNREVEALED NUMBER again: 'Guess how many steel ropes hold the lift you use every day. Comment a number!' Answer (4-8) only in the YouTube description", "structure": "NEW SET: dusk cutaway tower (shaft, rails, numbered floor plates, office floors). Hook -> slow-motion REPLAY from the safety gear (ropes above the car, her face at FLOOR 40, sparks at the jaws, STOPPED, WHAT GRABBED IT?) -> SEPIA 1854 New York Crystal Palace hall with a crowd: Otis on his platform tips his hat, rope CUT!, drops A FEW INCHES, STOPPED -> macro of the wagon spring held bowed by the rope; cut, it SNAPS OPEN, pawl ends LOCKED in the toothed rails -> machine room: governor spins with the car, 2.5 -> 3.1 m/s TOO FAST!, flyweights fly out, grip the 2ND ROPE -> at her car the SAFETY JAWS CLAMP -> wide x-ray: SEVERAL STEEL ROPES 1-6, FAR MORE THAN IT NEEDS -> NIGHT, CHICAGO 16 NOV 2018 (doors closed, no people): 1 OF 7 BROKE (red), THE OTHER 6 HELD (cyan), car lowered and stopped, ALL 6 PEOPLE SAFE -> pit: SHOCK ABSORBERS -> callback: snap again, JUST STOPS, she shrugs, logo slam -> pull back through the tower to the dusk skyline: HOW MANY ROPES? ? COMMENT A NUMBER, NEXT chimney spirals", "style": "LOW-POLY 3D; dusk cutaway building interior (new) + sepia 1854 exhibition hall (new) + night x-ray; music mood tension; new SFX snap + crowd; logo slam", "gate": {"hook": 8, "clarity": 8, "visuals": 7, "pacing": 8, "ending": 7, "accuracy": 10}},
- {"ep": 15, "slug": "ep15-chimney-spirals", "title": "Why do tall chimneys wear spirals?", "date": "2026-12-23", "slot": "evening 17:00 (Wed)", "length_s": 76.8, "version": 1, "voice": "am_michael 1.08", "buffer_asset": "6b2bc979d669ed4ee704dfac", "posts": {"youtube": "6b2bc989cdc497646c7f3ef5", "instagram": "6b2bc98acdc497646c7f3ef9", "tiktok": null}, "tiktok_note": "no TikTok channel in the Buffer org this run (placeholder infiniteasmr_yt also gone)", "person": {"seed": 1501, "overrides": "man, short black hair, light-tan skin 0xe8b894, red hoodie 0xb5302c, jeans, white trainers, 1.78 m, no glasses/beard; flying a kite"}, "hook": "breezy spring park beside a small works; he faces camera flying a kite; behind him a PLAIN steel chimney is already swinging side to side at frame 0 (CLANG!), buckles low at 0.5 s (BANG!), the top section topples sideways into the yard (CRASH + dust by ~2.3 s); he has let go of the kite line, hands on head (never hurt); what-if made clear by the script ('Imagine a plain steel chimney')", "comment_question": "UNREVEALED COUNT (new twist on the number guess): 'Count the fins: how many spirals wrap this chimney? Comment a number!' The fins are on screen (rewatch to count); the voice never says the number; answer (three) only in the YouTube description", "structure": "NEW SET: spring park + brick works + kite. Hook collapse -> REWIND high shot from downwind: kite streams at us, WIND arrows, NO STORM, chimney swings ACROSS (SWAY, SIDE TO SIDE!) -> LOOKING DOWN over the chimney top: Karman swirls peel off LEFT / RIGHT / LEFT, tug arrow, EACH SWIRL TUGS IT SIDEWAYS -> ground: ITS OWN RHYTHM, TUG arrows, sway meter climbs to red, trail of the top, LIKE PUSHING A SWING, HIGHER... AND HIGHER! -> IT'S REAL: snowy winter theme park, OHIO, USA · JANUARY 2002, a theme park shut for winter, three tall steel ride towers (no people), RIDE TOWER · 81 m, STEADY WIND, one swings and SNAPS, lies in the snow -> THE FIX? 1957 · CHRISTOPHER SCRUTON (NPL, UK) card, orbit as three spiral fins grow up the top half (SPIRAL FINS) -> slices: DIFFERENT HEIGHTS / DIFFERENT MOMENTS, swirls out of step, tug arrows opposite, THE TUGS CANCEL OUT, meter stays green -> twin comparison PLAIN swings / SPIRAL barely moves -> callback: hook framing, steady breeze, spiral chimney still, thumbs up (smooth chain from kite pose), logo slam -> orbit round the finned top: COUNT THE FINS, HOW MANY SPIRALS?, COMMENT A NUMBER, NEXT oil tankers", "style": "LOW-POLY 3D; bright spring day (new palette after ep14 dusk) + overhead plan view with 3D-anchored swirl lines + grey snowy winter reconstruction; music mood tension; new SFX aeolian; logo slam", "next": "Why do oil tankers have two hulls?", "gate": {"hook": 8, "clarity": 8, "visuals": 7, "pacing": 7, "ending": 7, "accuracy": 10}},
- {"ep": 16, "slug": "ep16-tanker-hulls", "title": "Why do oil tankers have two hulls?", "date": "2026-12-23", "slot": "evening 21:00 (Wed)", "length_s": 65.7, "version": 1, "voice": "am_michael 1.08", "buffer_asset": "6b2bf7ad68e82feabdfd9592", "posts": {"youtube": "6b2bf7bafed5c1156860af86", "instagram": "6b2bf7ba9bb41d32ab4254b4", "tiktok": null}, "tiktok_note": "no TikTok channel in the Buffer org (only YouTube + Instagram listed 23 Dec 15:42)", "person": {"seed": 1601, "overrides": "older woman, long grey hair, skin 0xd9a27c, teal raincoat 0x1f8a8a over cream, dark-green trousers, green wellies, orange scarf, 1.64 m"}, "hook": "cold sound at dawn, shingle beach; she stands facing camera (left third), behind her a single-hull tanker already grinding over a reef at frame 0 (CRUNCH!, white spray), black oil globs burst from its side from 0.25 s (OIL! at 0.75 s), hands on head; cut at 2.6 s to a close shot of the hull as the rock rips a jagged hole and the oil pours out; what-if made clear by the script ('Imagine a tanker with just one steel skin')", "comment_question": "UNREVEALED NUMBER: 'Guess: how wide is the gap between the two hulls? Comment a number, in metres!' Gap shown glowing with a ? bracket, never measured on screen; answer (up to ~2 m) only in the YouTube description", "structure": "NEW SET: a cold sound at dawn (shingle beach, pine headlands, snowy peaks, reef beacon, pier). Hook wide (tanker on the reef, spray, oil) -> close on the hull: ONE STEEL SKIN, RIIIP (jagged hole), OIL gushes, slick rolls towards camera -> NEXT MORNING: black wash and globs on the shingle, she steps back -> X-RAY CUTAWAY seen past her on the pier (transparent sea): LOOK INSIDE, ONE WALL OF STEEL, OIL right behind it, rock rises, RIP, oil pours out of the bottom and up to the surface, level drops, NOTHING HOLDS IT BACK -> second hull drops in, SECOND HULL, GAP, rock rips the outer skin only, sea floods the gap, OIL STAYS IN + tick -> IT'S REAL: night aerial, ALASKA · 24 MARCH 1989 / Prince William Sound, at night, generic tanker with mast lights on the reef (no name on hull, no people, no wildlife), SINGLE HULL, BLIGH REEF, 11 MILLION GALLONS OF OIL, slick spreading -> daylight beach: 1990 · US LAW / DOUBLE HULLS, a new green double-hull tanker passes, WORLDWIDE / SINGLE HULLS PHASED OUT -> pier: SINGLE HULL rip + pours (X), DOUBLE HULL rip + gap floods (tick) -> callback: sunny beach, same reef, the double-hull tanker scrapes: spray only, NO OIL, thumbs up, logo slam -> end card: push in on the glowing gap, HOW WIDE IS THE GAP?, COMMENT A NUMBER (METRES), NEXT cranes", "style": "LOW-POLY 3D; dawn sound palette (new), x-ray cutaway with a transparent sea (new device), night aerial for the real event; brand pill now 'BUILT LIKE THAT · #16' (series-number test); music mood tension; new SFX gush; logo slam", "next": "Why do cranes carry giant concrete blocks?", "gate": {"hook": 7, "clarity": 8, "visuals": 7, "pacing": 7, "ending": 7, "accuracy": 10}},
- {"ep": 17, "slug": "ep17-crane-counterweights", "title": "Why do cranes carry giant concrete blocks?", "date": "2026-12-24", "slot": "lunch 12:30 (Thu)", "length_s": 63.6, "version": 1, "voice": "am_michael 1.08", "buffer_asset": "6b2cf010a757e353b427b0e2", "posts": {"youtube": "6b2cf01bf3f624c49fd3e1d4", "instagram": "6b2cf01bf4651c6202eda9a8", "tiktok": null}, "tiktok_note": "no TikTok channel in the Buffer org (only YouTube + Instagram listed 24 Dec 09:45)", "person": {"seed": 1701, "overrides": "young woman, black ponytail, dark-brown skin 0x7a4e33, mustard jacket 0xd9a23a over white, black jeans, white trainers, 1.68 m, coffee cup"}, "hook": "low street-level camera on a sunny city pavement; she stands left with a coffee; behind the site fence a yellow tower crane with an EMPTY short arm (NO BLOCKS tag) is already leaning ~7 deg at frame 0 with steel beams hanging off the long arm (CREAK!, CRACK! as the base pad tears up at 0.35 s); it keeps tipping in one continuous shot (load THUD at ~4.5 s, jib CRASH at ~8 s, mast slams down), camera pans to the wreck in dust; she jumps back and drops her coffee (never hurt). What-if made clear by the script ('Imagine a tower crane without them')", "comment_question": "UNREVEALED NUMBER: 'Guess: how heavy are the blocks on a typical crane? Comment a number, in tonnes!' blocks glow on screen; answer (~20 tons, HowStuffWorks + ScienceABC) only in the YouTube description", "structure": "NEW SET: city street + building site (Heras fence, concrete frame going up, portacabins, instanced city). Hook one continuous topple shot -> SIDE-ON SEE-SAW (pivot triangle + beam overlay, blocks drop on one by one, BALANCED) -> LIVE PULL GAUGE while the trolley runs out (10/20/30/40 m ticks, red at 44 m, heavy load close in, ~10 t AT 30 m) -> LOAD LIMITER (gauge hits the red line, STOP, cab lamp flashes) -> DUSK weathervane (BRAKE OFF, top swings with the wind arrows) -> STORM, BRAKE LOCKED, shudder, X -> callback replay NO BLOCKS (fast) vs WITH BLOCKS standing, thumbs up, logo slam -> end card orbit on glowing blocks + NEXT", "music": "tension", "sfx_new": [], "sources": "episodes/ep17-crane-counterweights/sources.md", "gate": {"hook": 7, "clarity": 8, "visuals": 7, "pacing": 7, "ending": 7, "accuracy": 10}}
+ {
+  "ep": 1,
+  "slug": "ep01-plane-windows",
+  "title": "Why are plane windows round?",
+  "date": "2026-12-15",
+  "slot": "B 19:00 (TikTok 06:26 accidental)",
+  "buffer_asset": "6b20dd86d6931892e1e2ffee",
+  "posts": {
+   "youtube": "6b20dddfb81aed2a3461b50e",
+   "instagram": "6b20dddfb81aed2a3461b50f",
+   "tiktok": "6b20dd92dc6fd2a39f40781a"
+  }
+ },
+ {
+  "ep": 2,
+  "slug": "ep02-manhole-covers",
+  "title": "Why are manhole covers round?",
+  "date": "2026-12-15",
+  "slot": "lunch 12:30 (Tue)",
+  "length_s": 65.8,
+  "structure": "v2: crash at 1.5 s under the question -> rewind/replay narrated -> WAIT, HOW? diagonal -> lids really fly (blast) -> round lid CLANG lands, same width, lip, spin/flip/drop -> bonus x3 -> plot twist Reuleaux + circles easier to make -> callback 'remember that crash? this stops it' -> slogan -> question",
+  "hook": "square 300 lb lid crashes down the shaft at 1.5 s (the exact failure roundness prevents)",
+  "buffer_asset": "6b2111986fcaee55c61bc87a",
+  "posts": {
+   "youtube": "6b210d9c8c694ca81273d0a6",
+   "tiktok": "6b210d9d8c694ca81273d260",
+   "instagram": "6b210d9d86ed1d82475bbe79"
+  },
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 8,
+   "pacing": 8,
+   "ending": 8,
+   "accuracy": 10
+  },
+  "version": 2,
+  "buffer_asset_v1_replaced": "6b210d8f659acb5ec1dc36b3",
+  "voice": "am_fenrir 1.12"
+ },
+ {
+  "ep": 3,
+  "slug": "ep03-tacoma-narrows",
+  "title": "Why are big bridges so thick?",
+  "date": "2026-12-16",
+  "slot": "lunch 12:30 (Wed)",
+  "length_s": 84.8,
+  "structure": "v2: 3D driver's-eye hook + tear at 1.2 s -> crane to aerial -> question + date + place -> 3D galloping deck with cars -> 3D cut-away 25 ft truss plan squashed into 8 ft girders -> 3D aerial Nov 7: wind, cable band slip, bounce->twist -> 2D wind-test diagram: resonance? WRONG, flutter -> low 3D water-level view of the 11:02 collapse + splash -> 3D cut-away 33 ft open truss with wind through grates -> wind tunnel with 3D model -> split 3D callback 1940 vs 1950 -> slogan -> yes/no",
+  "hook": "low-poly chase cam behind the real abandoned red car on the twisting road; road tears at 1.2 s, camera follows the car over the edge, splash ~2.3 s, crane up to the wreck",
+  "buffer_asset": "6b2193c88208ab65234e1c1a",
+  "posts": {
+   "youtube": "6b213870b7759daa2b425715",
+   "tiktok": "6b213870ca9abb0f9ab8987c",
+   "instagram": "6b213871b7759daa2b425718"
+  },
+  "gate": {
+   "hook": 9,
+   "clarity": 8,
+   "visuals": 8,
+   "pacing": 8,
+   "ending": 7,
+   "accuracy": 10
+  },
+  "voice": "am_michael 1.10",
+  "comment_question": "yes/no (have you felt a bridge move?)",
+  "version": 5,
+  "buffer_asset_v1_replaced": "6b213862b86d25ab738eab80",
+  "style": "LOW-POLY 3D v2 (world kit: sea, hills+700 pines, mountains, clouds, boats, gulls, flags, debris; 1940s car model)",
+  "buffer_asset_v2_replaced": "6b2155a60bd0ffefc8a38090",
+  "buffer_asset_v3_replaced": "6b215af5324f66a45a5ee23b",
+  "buffer_asset_v4_replaced": "6b218467d3084a4e546e7fb1"
+ },
+ {
+  "ep": 4,
+  "slug": "ep04-sun-kinks",
+  "title": "Why do train tracks have gaps?",
+  "date": "2026-12-16",
+  "slot": "evening A 17:00 (Wed)",
+  "length_s": 82.0,
+  "structure": "rail-level hook: welded rail already bending in the heat, freight train charging at it, derails at 1.3 s -> aerial wreck + question (OLD: GAPS / NEW: NONE?) -> heat-vision rail + thermometer, 1 km = +12 mm/°C aerial, AIR 30 vs RAIL 50 -> old jointed line close-up, train clicking over joints, gaps close in heat -> top-down: no gap, rail snakes into a SUN KINK -> IT'S REAL date card (Kensington MD 2002, no train shown) -> NO GAPS welded rail, weld sparks, stretch + clamp, relaxed at 27°C -> cold pulls / hot pushes, sleepers+stones glow, white-paint trolley -> road bridge finger joint sliding with temperature, cars keep left -> callback wreck ✗ then healthy white rail + train ✓ slogan -> clickety-clack yes/no",
+  "hook": "freight train vs heat-buckled rail, derailment at 1.3 s (schematic, no people)",
+  "buffer_asset": "6b2264ff99f5d5783ecf986b",
+  "posts": {
+   "youtube": "6b22650e15afc7cfb0acef04",
+   "tiktok": "6b22650eb300b6f9282a0f6a",
+   "instagram": "6b22650e0a8d40d498cf3fc1"
+  },
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  },
+  "voice": "am_michael 1.10",
+  "comment_question": "yes/no (ever heard the clickety-clack?)",
+  "style": "LOW-POLY 3D, new dry-farmland world (Fields kit), freight train + railway kit, thermometer HUD device",
+  "version": 1
+ },
+ {
+  "ep": 5,
+  "slug": "ep05-cooling-towers",
+  "title": "Why are cooling towers this shape?",
+  "date": "2026-12-17",
+  "slot": "lunch 12:30 (Thu)",
+  "length_s": 78.5,
+  "structure": "canyon hook between front-row towers: back-row tower glows, windward face rips open 1.3 s, upper shell sinks into dust -> crane to aerial + question -> down-the-row domino of 3 collapses with TOWERS STANDING 8->5 counter + date card -> x-ray cut-away 5-inch wall, 115 m dimension -> orbit with hoops + pinched-waist profile (THIN BUT STIFF) -> WAIT: twisting straight rods become a hyperboloid -> top-down plan: wind squeezes through front row, whirlpools hit back row, 3 back-row towers fall -> gust chart HUD (1-min average vs gusts) -> slipform rebuild + extra-concrete cut-away -> callback X / calm evening all eight steaming check, slogan -> STEAM/SMOKE pick-one",
+  "hook": "back-row cooling tower in an 85 mph gale tears open at 1.3 s and sinks into its own dust (schematic, no people)",
+  "buffer_asset": "6b2291311caf2cada263b5fb",
+  "posts": {
+   "youtube": "6b2291408408ded525b60136",
+   "tiktok": "6b22914014a35227cc71d8a1",
+   "instagram": "6b22914114a35227cc71d8a2"
+  },
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 8,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  },
+  "voice": "am_michael 1.08",
+  "comment_question": "pick-one debate (steam or smoke?)",
+  "style": "LOW-POLY 3D, grey November industrial world (Fields pal + flat site), instanced cooling-tower kit, storm->calm sky",
+  "version": 1
+ },
+ {
+  "ep": 6,
+  "slug": "ep06-tuned-mass-damper",
+  "title": "Why is there a giant ball inside this skyscraper?",
+  "date": "2026-12-17",
+  "slot": "evening C 21:00 (Thu)",
+  "length_s": 72.7,
+  "structure": "INTERIOR hook in the damper hall (gold ball swinging past the railing, room rolling with the tower, rain on glass) -> wall fade + pull-out to the whole tower in the typhoon, top as x-ray glass -> Taipei / Aug 2015 / Typhoon Soudelor / 100+ mph cards -> back inside: 1 METRE measuring bar -> telephoto elevation: wind pushes, top leans, springs back (bent centreline) -> 0->508 m counter -> spirit-level TOP FLOORS bubble -> SEASICK -> x-ray: 41 plates stack with counter, 660 TONNES, pendulum -> WAIT: TOWER vs BALL opposite arrows -> side-by-side NO BALL / WITH BALL with energy bars, up to 40% less -> REMEMBER THIS? callback -> storm clears to dusk, slogan -> TERRIFYING/AWESOME pick-one",
+  "hook": "660-tonne gold damper ball swinging inside Taipei 101 in Typhoon Soudelor, room rolling, city tilting behind the glass (motion, no collapse)",
+  "buffer_asset": "6b23b6532e31024141713ef7",
+  "posts": {
+   "youtube": "6b23b66185b585f30fe757af",
+   "tiktok": "6b23b66285b585f30fe757c5",
+   "instagram": "6b23b662e686150189d56786"
+  },
+  "gate": {
+   "hook": 7,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 8,
+   "ending": 7,
+   "accuracy": 10
+  },
+  "voice": "am_michael 1.08",
+  "comment_question": "pick-one opinion (top floor in a typhoon: terrifying or awesome?)",
+  "style": "LOW-POLY 3D, dusk storm city kit + stacked-section tower with bending sway, first interior set",
+  "version": 1
+ },
+ {
+  "ep": 7,
+  "slug": "ep07-coned-wheels",
+  "title": "Why are train wheels cones?",
+  "date": "2026-12-20",
+  "slot": "evening 19:00 (Sun)",
+  "length_s": 77.4,
+  "structure": "UNDERGROUND hook: flat-wheeled metro grinding round a tunnel bend toward camera, sparks at the outer flange from frame 0 -> macro under the bogie: flange on the rail, GRIND/SLIP/SCREAM, WHY? -> bright test-lab studio: one solid axle (axle glows, synced markers) -> top-down test curve: outer rail longer (traced arcs) -> chase: flat wheelset crabs, skids, sparks -> end-on: wheels MORPH flat->cone + 2D wheel cut-through, about 1 in 20 -> 2D cut-through of both wheels on their rails: axle drifts out, contact slides, axle tilts, FAT=BIG / THIN=SMALL circles -> one-turn circles inset -> chase: it steers itself -> top-down trace: back to the middle -> flange gap close-up -> IT'S REAL: BART tunnel, noise meter, 2016 slight taper, could be up to 50% quieter -> BUT WAIT: hunting (snaking trace, flange slams, CAN DERAIL) -> callback REMEMBER THIS? flat X vs cones tick, slogan -> end card: train's tail lights vanish round the bend, local-experience question",
+  "hook": "metro with flat wheels grinding round a tight tunnel bend at the camera, spark fountain at the outer flange from frame 0 (tagged EFFECT EXAGGERATED)",
+  "buffer_asset": "6b27d6ea437a3cfb8ff8d8fc",
+  "posts": {
+   "youtube": "6b27d6f9c7a6e541bd3a1505",
+   "tiktok": "6b27d6f9544619e1600d9ee2",
+   "instagram": "6b27d6fa8853afb10b33e388"
+  },
+  "gate": {
+   "hook": 7,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  },
+  "voice": "am_michael 1.08",
+  "comment_question": "local experience (which train screeches worst near you?)",
+  "style": "LOW-POLY 3D, first underground set (dark curved tunnel, lamp pools, spark light) + bright grid-floor test-lab studio for the explanation; 2D cut-through diagrams; music mood tension",
+  "version": 1
+ },
+ {
+  "ep": 8,
+  "slug": "ep08-tyre-grooves",
+  "title": "Why do tyres have grooves?",
+  "date": "2026-12-21",
+  "slot": "lunch 12:30 (Mon)",
+  "length_s": 75.3,
+  "structure": "RAINY MOTORWAY hook: chase cam behind a red hatchback on smooth tyres hitting standing water at motorway speed, spray from frame 0, wheels turn at 0.5 s, car keeps going straight and yaws (SLIDING! 1.2 s) -> crane overhead: dashed straight path, nose pointing off it, WHEELS TURNED / CAR STRAIGHT ON, WHY? -> side-on road-level dolly on the front tyre over a blue water sheet: AQUAPLANING, NO CONTACT, SURFING ON WATER -> 2D cross-section: water can't escape, wedge grows, pressure arrows, LIFT -> grooved tyres: cyan jets out the back + white sheets sideways, footprint-from-below flow diagram, TENS OF LITRES / EVERY SECOND -> RACE TRACK (dry, sunny): slick close-up, NO GROOVES AT ALL, dry footprints slick vs grooved, MORE RUBBER = MORE GRIP, rain starts, SWAP to grooved wets -> GROOVED RUNWAY: generic jet landing roll in rain, 1960s, NASA LANGLEY, grooves cut across -> grooved highway section with traffic, WET-WEATHER CRASHES bar chart ABOUT -85% -> TYRE LAB: 3x hero tyre wears 8 mm -> 1.6 mm with a live depth gauge, spray shrinks -> callback: the slide (X) vs grooved car changing lane through the same water (tick), slogan -> 20p test close-up: seven-sided coin drops into the outer groove, band hidden (tick) -> tread wears, band showing, PASS or FAIL?",
+  "hook": "smooth-tyred car aquaplaning at motorway speed in rain: spray from frame 0, sliding sideways by 1.5-2.5 s (SIMULATION)",
+  "buffer_asset": "6b28fe26beb1e5d17c2070c2",
+  "posts": {
+   "youtube": "6b28fe33d1bdf9ff23b74a4b",
+   "tiktok": "6b28fe342e8f3e01e015d51d",
+   "instagram": "6b28fe3485f7f806491d9034"
+  },
+  "gate": {
+   "hook": 7,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  },
+  "voice": "am_michael 1.08",
+  "comment_question": "action + binary result (do the 20p test: pass or fail?)",
+  "style": "LOW-POLY 3D, first rainy motorway set (wet asphalt, standing water, rain streaks, spray), race track + grooved runway + tyre lab sets; 2D wedge cross-section and footprint flow diagrams; music mood storm",
+  "version": 1
+ },
+ {
+  "ep": 9,
+  "slug": "ep09-power-lines-sag",
+  "title": "Why do power lines sag?",
+  "date": "2026-12-21",
+  "slot": "evening 17:00 (Mon)",
+  "length_s": 69.7,
+  "structure": "WINTER BLUE-HOUR hook: line strung TIGHT (gauge in the red, TOO TIGHT) snaps at 0.9 s with sparks + flash, halves whip down onto the snow -> REWIND: thermometer falls, METAL SHRINKS, pull arrows, gauge climbs, snaps again close-up -> SAG = ON PURPOSE: tight->droopy morph, LESS SAG = MORE PULL, cold lifts it a little, still safe -> ICE STORM set: icing close-up + icicles (ICE = WEIGHT), JANUARY 1998 / CANADA, freezing rain day counter, pylons crumple in a chain (~1,000 STEEL PYLONS DOWN, MILLIONS WITHOUT POWER, SOME FOR WEEKS) -> SUMMER DUSK set: MORE SAG?, HEAT STRETCHES, AUGUST 2003 / OHIO, current pulses, line droops into an overgrown tree: FLASH -> city lights go out in a wave (ABOUT 50 MILLION PEOPLE) -> 2D design diagram (coldest iciest night: pull safe; hottest day: clears the trees) -> callback same freezing night, droopy line holds, BUILT LIKE THAT -> end card orbit round a pylon: HOW MANY WIRES? comment the number, NEXT: concrete",
+  "hook": "a tight power line snapping in a freezing night at 0.9 s (simulation), sparks and flash, halves falling to the snow",
+  "buffer_asset": "6b29270a03b7637a7d558dcc",
+  "posts": {
+   "youtube": "6b29271d7c33a659f7833a35",
+   "instagram": "6b29271dfef3598bb3e81366",
+   "tiktok": null
+  },
+  "note": "TikTok channel no longer connected in Buffer at publish time (list_channels shows only YouTube + Instagram); not posted to TikTok."
+ },
+ {
+  "ep": 10,
+  "slug": "ep10-concrete-steel",
+  "title": "Why is concrete full of steel?",
+  "date": "2026-12-21",
+  "slot": "evening 21:00 (Mon)",
+  "length_s": 71.7,
+  "structure": "FIRST NORM EPISODE. SPRING STREAM hook: Norm (recurring character, mug in hand) walks onto a plain concrete footbridge, it cracks (CRACK! 0.55 s) and SNAPS into the stream at 0.88 s, he hops back onto the bank, mug dropped, splash (SIMULATION: A SLAB WITH NO STEEL) -> Norm peers at the halves: NORM'S BRIDGE / NO STEEL INSIDE -> materials LAB: squeeze test holds (meter full, HOLDS), pull test snaps at a tenth (SNAP!, ~10x WEAKER WHEN PULLED), Norm squints then flinches -> side-on simulation: WEIGHT, BENDS = PULLED, top SQUEEZED (green in), bottom STRETCHED (red out), camera dips under: THE CRACK STARTS UNDERNEATH, ALL AT ONCE (slab drops) -> formwork with steel bars at the bottom, concrete poured over; x-ray: CONCRETE: SQUEEZE / STEEL: STRETCH, NO CRACK; THE CLEVER BIT: heat panel, both bars grow ALMOST THE SAME, LOCKED TOGETHER -> sepia 1867 garden: A GARDENER!, 1867 FRANCE JOSEPH MONIER, x-ray planter with iron mesh, plain pot splits -> sunny Rome piazza: Pantheon crane, NO STEEL AT ALL, STOOD ~1,900 YEARS, cutaway with squeeze arrows round the dome, DOME: ALMOST ALL SQUEEZE / FLAT SLAB: NEEDS STEEL -> callback: Norm walks onto the reinforced bridge, x-ray bars, hops, IT HOLDS, thumbs up, BUILT LIKE THAT -> end card: Norm on the bridge, KNOCK ON THE NEAREST WALL: CONCRETE / BRICK / WOOD?, ONE WORD IN THE COMMENTS, NEXT: railway stones; camera ends on the hook framing (loop)",
+  "hook": "Norm steps onto a plain concrete footbridge; it snaps into the stream under him at 0.88 s, he hops back (SIMULATION; never hurt)",
+  "buffer_asset": "6b2950c906630953ba72a1e7",
+  "posts": {
+   "youtube": "6b2950d6c1e8351610c66830",
+   "instagram": "6b2950d64dfb42af07093de7",
+   "tiktok": null
+  },
+  "gate": {
+   "hook": 7,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  },
+  "voice": "am_michael 1.08",
+  "comment_question": "action + one-word result (knock on the nearest wall: concrete, brick or wood?)",
+  "style": "LOW-POLY 3D + recurring character NORM (engine/lowpoly/norm.js); spring-morning stream with cottage, ducks, birds; materials lab; sepia 1860s garden; sunny Roman piazza with cutaway dome; music mood wonder",
+  "note": "TikTok channel still not in Buffer (list_channels 21 Dec 15:45 shows only YouTube + Instagram); not posted to TikTok.",
+  "version": 1
+ },
+ {
+  "ep": 11,
+  "slug": "ep11-railway-ballast",
+  "title": "Why do train tracks sit on stones?",
+  "date": "2026-12-22",
+  "slot": "lunch 12:30 (Tue)",
+  "length_s": 77.9,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2a4f51d42dce0655abdf32",
+  "posts": {
+   "youtube": "6b2a4f5b83c0b5e7d6ba9832",
+   "instagram": "6b2a4f5c4574ea9215577bdd",
+   "tiktok": "6b2a507b7397126ce61d1352"
+  },
+  "person": {
+   "seed": 37,
+   "overrides": "ponytail (black), mustard coat over dark top, jeans, white trainers, dark skin (0x8a5a3c), 1.70 m, no glasses/beard/scarf"
+  },
+  "hook": "a passer-by walks towards camera on the footpath as a regional train rolls along a track laid on wet ground (SIMULATION: no stones); sleepers plunge and squirt mud from 0.4 s, she is sprayed at 0.95 s and jumps back (never hurt); IT SINKS!",
+  "comment_question": "GUESS test: posed at ~5 s ('where does the word ballast come from? answer at the end'), revealed at the end (ships) + 'comment your guess'",
+  "structure": "AUTUMN BRANCH LINE after rain: train on a no-stone track, mud pumping spray hits a passer-by -> slow-motion side close-up: sleepers sink under each bogie, SQUIRT!, MUD PUMPING (a real fault on wet trackbeds) -> stones drop in: BALLAST + QUICK GUESS panel -> CUTAWAY DIORAMA (trackbed as a cake slice): train wheel -> rail -> sleeper -> stones -> ground, load fans widen (SAME WEIGHT, MUCH WIDER PATCH) -> JOB 2 WATER: rain drains through the gaps out to the sides vs NO STONES: soaks in, soil -> mud, track sinks -> same track, round pebbles vs sharp stones under a sideways shove (pebbles roll, track slides / sharp lock, track stays put) -> yellow tamping machine: tines plunge, squeeze, sunk sleeper lifted LEVEL AGAIN -> callback: same passer-by, train on ballast, nothing splashes, wave + thumbs up, BUILT LIKE THAT -> sepia 1800s quay: sailing ship with stones on deck, wagonway wagon of stones: A SHIP WORD!, EARLY WAGONWAYS TYNESIDE, DID YOU GUESS SHIPS? COMMENT YOUR GUESS, NEXT: plane window holes",
+  "style": "LOW-POLY 3D, new person (person.js seed 37); autumn branch line (orange/red trees, puddles, light rain), cutaway diorama on a dark studio, sepia 1800s quay; music mood tension; new SFX squelch + gravel",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  },
+  "note": "TikTok posted to Buffer's third channel (infiniteasmr_yt) on owner request 22 Dec 10:27: 'upload the TikTok for now, it's just a placeholder'."
+ },
+ {
+  "ep": 12,
+  "slug": "ep12-window-holes",
+  "title": "Why do plane windows have tiny holes?",
+  "date": "2026-12-22",
+  "slot": "evening 17:00 (Tue)",
+  "length_s": 80.0,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2a76f9d08cc8b0c839ab66",
+  "posts": {
+   "youtube": "6b2a77078c14d634a8692cbb",
+   "instagram": "6b2a77077e85706dfd92337f",
+   "tiktok": "6b2a7708567320170e7c0f9a"
+  },
+  "person": {
+   "seed": 12,
+   "overrides": "older man, short grey hair, round glasses, no beard (beard mesh looked bad in close-up), light skin 0xf0c8a8, teal sweater, grey trousers, 1.78 m, SEATED (new seated() pose helper)"
+  },
+  "hook": "window seat at 35,000 ft (SIMULATION): the outer pane of his window is already cracking at frame 0 (CRACK! on frame 0), crack runs to a full star with rings by 1.9 s; he jolts back with a shocked face, tea spills, then stares at it",
+  "comment_question": "ACTION + literal two-word reply: 'Next flight, look for the hole at the bottom of your window. Found it? Comment FOUND IT'",
+  "structure": "CABIN (new set: window row, seats, other passengers, cloud deck streaming past) hook -> EXTERIOR jet above clouds '35,000 FT' -> cabin 'HE'S FINE' -> exterior + real-event card (2 May 2018, Chicago->Newark, one cracked pane, landed early, cabin kept pressure) -> macro push into the hole -> NAVY STUDIO exploded view: 3 panes slide apart (scratch guard / middle + hole / outer = the real wall) -> air dots: dense cabin vs thin outside (<1/4 sea-level pressure), cabin pushes out, air flows in through the hole and fills the gap, same both sides, outer pane takes it all -> outer pane cracks, gap air escapes, middle pane takes over (green) -> cabin wall, two windows: NO HOLE fogs up vs HOLE stays clear -> callback in his seat: outer pane broke, spare held, logo slam -> sunset close-up of the hole: next flight find it, FOUND IT? -> exterior jet into the sunset, NEXT dams",
+  "style": "LOW-POLY 3D; airliner cabin interior + exterior jet (ep08 kit) + dark navy exploded-view studio with grid floor and air molecules; music mood tension; new SFX glass + cabin; logo slam (owner default from ep12)",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  }
+ },
+ {
+  "ep": 13,
+  "slug": "ep13-arch-dams",
+  "title": "Why are giant dams curved?",
+  "date": "2026-12-22",
+  "slot": "evening 21:00 (Tue)",
+  "length_s": 76.7,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2aa2af20cb9a5bf0f64913",
+  "posts": {
+   "youtube": "6b2aa2ccc1104e0a01e749a4",
+   "instagram": "6b2aa2c3c2400027f5e594ac",
+   "tiktok": "6b2aa2c4c1104e0a01e7475a"
+  },
+  "person": {
+   "seed": 71,
+   "overrides": "young man, curly black hair, brown skin 0xb07850, cobalt jacket 0x3557c8 over white, khaki shorts, 1.76 m, phone (selfie), no glasses/beard"
+  },
+  "hook": "selfie at a canyon-rim viewpoint; behind him a thin STRAIGHT dam (SIMULATION) is already cracked and spurting at frame 0 (CRACK!), bursts at 0.4 s (BOOM!), blocks + water blast down the canyon, he puts his hands on his head (never hurt)",
+  "comment_question": "UNREVEALED GUESS: 'Malpasset was 1.5 m thick at the top. Guess how thick Hoover Dam is at the top. Comment a number!' Answer only in the YouTube description (about 14 m / 45 ft)",
+  "structure": "NEW SET: desert red-rock canyon + turquoise lake. Selfie hook (straight wall bursts) -> wide crane over the flood (STRAIGHT WALL x) -> rewind: same wall morphs into an arch, push arrows, HOLDS -> he squints: WHAT CHANGED? -> PLAN VIEW from above: push on THE WHOLE WALL, BENDS LIKE A PLANK, back STRETCHED (red), CRACK! -> an ARCH BRIDGE standing over the gorge TIPS ON ITS SIDE and becomes the curved dam: push arrows, cyan flow round the curve INTO THE ROCK (glowing abutments), ALL SQUEEZED -> NIGHT, SCHEMATIC, NO PEOPLE: 2 DECEMBER 1959 MALPASSET DAM, FRANCE, a thin arch; the rock wedge under the left side slides out (THE ROCK GAVE WAY), arch breaks from that side, flood down the valley (TOWARDS FREJUS), quiet card MORE THAN 400 LIVES LOST -> day: STRONG ROCK ONLY -> STRAIGHT DAM grows into a stepped wedge (HOLDS BY WEIGHT, FAR MORE CONCRETE) -> morphs curved (HOOVER DAM-STYLE: BOTH, CURVED + HEAVY, 200 m THICK AT THE BASE) -> callback selfie, curved wall holds, thumbs up, BUILT LIKE THAT logo slam -> golden-hour end card: MALPASSET TOP 1.5 m, HOOVER DAM TOP ? m, COMMENT A NUMBER, NEXT: WHY DON'T LIFTS FALL?",
+  "next": "Why don't lifts fall? (Otis safety brake, 1854)"
+ },
+ {
+  "ep": 14,
+  "slug": "ep14-lift-safety",
+  "title": "Why don't lifts fall?",
+  "date": "2026-12-23",
+  "slot": "lunch 12:30 (Wed)",
+  "length_s": 77.5,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2ba37a3ee53b524e6d0428",
+  "posts": {
+   "youtube": "6b2ba394b205fc5c2e386cda",
+   "instagram": "6b2ba395d2c51bc3825aeb3e",
+   "tiktok": "6b2ba395bb9e79a598e86254"
+  },
+  "person": {
+   "seed": 1401,
+   "overrides": "woman, black hair in a bun, dark skin 0x7a4e32, glasses, rust coat 0xc8643a over cream, navy trousers, 1.68 m, coffee cup (lets go in the free fall; cup floats, then drops when the jaws bite)"
+  },
+  "hook": "cutaway tower, she rides the lift at floor 40 with a coffee; every hoist rope already parting at frame 0 (flash + SNAP!), car drops from 0.1 s, safety jaws bite at 0.75 s (sparks, SCREECH!), STOPPED. by 1.6 s, hands on head; what-if made clear by the script ('Imagine every rope snaps'), drop kept short (~1.5 floors) for accuracy",
+  "comment_question": "UNREVEALED NUMBER again: 'Guess how many steel ropes hold the lift you use every day. Comment a number!' Answer (4-8) only in the YouTube description",
+  "structure": "NEW SET: dusk cutaway tower (shaft, rails, numbered floor plates, office floors). Hook -> slow-motion REPLAY from the safety gear (ropes above the car, her face at FLOOR 40, sparks at the jaws, STOPPED, WHAT GRABBED IT?) -> SEPIA 1854 New York Crystal Palace hall with a crowd: Otis on his platform tips his hat, rope CUT!, drops A FEW INCHES, STOPPED -> macro of the wagon spring held bowed by the rope; cut, it SNAPS OPEN, pawl ends LOCKED in the toothed rails -> machine room: governor spins with the car, 2.5 -> 3.1 m/s TOO FAST!, flyweights fly out, grip the 2ND ROPE -> at her car the SAFETY JAWS CLAMP -> wide x-ray: SEVERAL STEEL ROPES 1-6, FAR MORE THAN IT NEEDS -> NIGHT, CHICAGO 16 NOV 2018 (doors closed, no people): 1 OF 7 BROKE (red), THE OTHER 6 HELD (cyan), car lowered and stopped, ALL 6 PEOPLE SAFE -> pit: SHOCK ABSORBERS -> callback: snap again, JUST STOPS, she shrugs, logo slam -> pull back through the tower to the dusk skyline: HOW MANY ROPES? ? COMMENT A NUMBER, NEXT chimney spirals",
+  "style": "LOW-POLY 3D; dusk cutaway building interior (new) + sepia 1854 exhibition hall (new) + night x-ray; music mood tension; new SFX snap + crowd; logo slam",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 8,
+   "ending": 7,
+   "accuracy": 10
+  }
+ },
+ {
+  "ep": 15,
+  "slug": "ep15-chimney-spirals",
+  "title": "Why do tall chimneys wear spirals?",
+  "date": "2026-12-23",
+  "slot": "evening 17:00 (Wed)",
+  "length_s": 76.8,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2bc979d669ed4ee704dfac",
+  "posts": {
+   "youtube": "6b2bc989cdc497646c7f3ef5",
+   "instagram": "6b2bc98acdc497646c7f3ef9",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org this run (placeholder infiniteasmr_yt also gone)",
+  "person": {
+   "seed": 1501,
+   "overrides": "man, short black hair, light-tan skin 0xe8b894, red hoodie 0xb5302c, jeans, white trainers, 1.78 m, no glasses/beard; flying a kite"
+  },
+  "hook": "breezy spring park beside a small works; he faces camera flying a kite; behind him a PLAIN steel chimney is already swinging side to side at frame 0 (CLANG!), buckles low at 0.5 s (BANG!), the top section topples sideways into the yard (CRASH + dust by ~2.3 s); he has let go of the kite line, hands on head (never hurt); what-if made clear by the script ('Imagine a plain steel chimney')",
+  "comment_question": "UNREVEALED COUNT (new twist on the number guess): 'Count the fins: how many spirals wrap this chimney? Comment a number!' The fins are on screen (rewatch to count); the voice never says the number; answer (three) only in the YouTube description",
+  "structure": "NEW SET: spring park + brick works + kite. Hook collapse -> REWIND high shot from downwind: kite streams at us, WIND arrows, NO STORM, chimney swings ACROSS (SWAY, SIDE TO SIDE!) -> LOOKING DOWN over the chimney top: Karman swirls peel off LEFT / RIGHT / LEFT, tug arrow, EACH SWIRL TUGS IT SIDEWAYS -> ground: ITS OWN RHYTHM, TUG arrows, sway meter climbs to red, trail of the top, LIKE PUSHING A SWING, HIGHER... AND HIGHER! -> IT'S REAL: snowy winter theme park, OHIO, USA · JANUARY 2002, a theme park shut for winter, three tall steel ride towers (no people), RIDE TOWER · 81 m, STEADY WIND, one swings and SNAPS, lies in the snow -> THE FIX? 1957 · CHRISTOPHER SCRUTON (NPL, UK) card, orbit as three spiral fins grow up the top half (SPIRAL FINS) -> slices: DIFFERENT HEIGHTS / DIFFERENT MOMENTS, swirls out of step, tug arrows opposite, THE TUGS CANCEL OUT, meter stays green -> twin comparison PLAIN swings / SPIRAL barely moves -> callback: hook framing, steady breeze, spiral chimney still, thumbs up (smooth chain from kite pose), logo slam -> orbit round the finned top: COUNT THE FINS, HOW MANY SPIRALS?, COMMENT A NUMBER, NEXT oil tankers",
+  "style": "LOW-POLY 3D; bright spring day (new palette after ep14 dusk) + overhead plan view with 3D-anchored swirl lines + grey snowy winter reconstruction; music mood tension; new SFX aeolian; logo slam",
+  "next": "Why do oil tankers have two hulls?",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  }
+ },
+ {
+  "ep": 16,
+  "slug": "ep16-tanker-hulls",
+  "title": "Why do oil tankers have two hulls?",
+  "date": "2026-12-23",
+  "slot": "evening 21:00 (Wed)",
+  "length_s": 65.7,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2bf7ad68e82feabdfd9592",
+  "posts": {
+   "youtube": "6b2bf7bafed5c1156860af86",
+   "instagram": "6b2bf7ba9bb41d32ab4254b4",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (only YouTube + Instagram listed 23 Dec 15:42)",
+  "person": {
+   "seed": 1601,
+   "overrides": "older woman, long grey hair, skin 0xd9a27c, teal raincoat 0x1f8a8a over cream, dark-green trousers, green wellies, orange scarf, 1.64 m"
+  },
+  "hook": "cold sound at dawn, shingle beach; she stands facing camera (left third), behind her a single-hull tanker already grinding over a reef at frame 0 (CRUNCH!, white spray), black oil globs burst from its side from 0.25 s (OIL! at 0.75 s), hands on head; cut at 2.6 s to a close shot of the hull as the rock rips a jagged hole and the oil pours out; what-if made clear by the script ('Imagine a tanker with just one steel skin')",
+  "comment_question": "UNREVEALED NUMBER: 'Guess: how wide is the gap between the two hulls? Comment a number, in metres!' Gap shown glowing with a ? bracket, never measured on screen; answer (up to ~2 m) only in the YouTube description",
+  "structure": "NEW SET: a cold sound at dawn (shingle beach, pine headlands, snowy peaks, reef beacon, pier). Hook wide (tanker on the reef, spray, oil) -> close on the hull: ONE STEEL SKIN, RIIIP (jagged hole), OIL gushes, slick rolls towards camera -> NEXT MORNING: black wash and globs on the shingle, she steps back -> X-RAY CUTAWAY seen past her on the pier (transparent sea): LOOK INSIDE, ONE WALL OF STEEL, OIL right behind it, rock rises, RIP, oil pours out of the bottom and up to the surface, level drops, NOTHING HOLDS IT BACK -> second hull drops in, SECOND HULL, GAP, rock rips the outer skin only, sea floods the gap, OIL STAYS IN + tick -> IT'S REAL: night aerial, ALASKA · 24 MARCH 1989 / Prince William Sound, at night, generic tanker with mast lights on the reef (no name on hull, no people, no wildlife), SINGLE HULL, BLIGH REEF, 11 MILLION GALLONS OF OIL, slick spreading -> daylight beach: 1990 · US LAW / DOUBLE HULLS, a new green double-hull tanker passes, WORLDWIDE / SINGLE HULLS PHASED OUT -> pier: SINGLE HULL rip + pours (X), DOUBLE HULL rip + gap floods (tick) -> callback: sunny beach, same reef, the double-hull tanker scrapes: spray only, NO OIL, thumbs up, logo slam -> end card: push in on the glowing gap, HOW WIDE IS THE GAP?, COMMENT A NUMBER (METRES), NEXT cranes",
+  "style": "LOW-POLY 3D; dawn sound palette (new), x-ray cutaway with a transparent sea (new device), night aerial for the real event; brand pill now 'BUILT LIKE THAT · #16' (series-number test); music mood tension; new SFX gush; logo slam",
+  "next": "Why do cranes carry giant concrete blocks?",
+  "gate": {
+   "hook": 7,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  }
+ },
+ {
+  "ep": 17,
+  "slug": "ep17-crane-counterweights",
+  "title": "Why do cranes carry giant concrete blocks?",
+  "date": "2026-12-24",
+  "slot": "lunch 12:30 (Thu)",
+  "length_s": 63.6,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2cf010a757e353b427b0e2",
+  "posts": {
+   "youtube": "6b2cf01bf3f624c49fd3e1d4",
+   "instagram": "6b2cf01bf4651c6202eda9a8",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (only YouTube + Instagram listed 24 Dec 09:45)",
+  "person": {
+   "seed": 1701,
+   "overrides": "young woman, black ponytail, dark-brown skin 0x7a4e33, mustard jacket 0xd9a23a over white, black jeans, white trainers, 1.68 m, coffee cup"
+  },
+  "hook": "low street-level camera on a sunny city pavement; she stands left with a coffee; behind the site fence a yellow tower crane with an EMPTY short arm (NO BLOCKS tag) is already leaning ~7 deg at frame 0 with steel beams hanging off the long arm (CREAK!, CRACK! as the base pad tears up at 0.35 s); it keeps tipping in one continuous shot (load THUD at ~4.5 s, jib CRASH at ~8 s, mast slams down), camera pans to the wreck in dust; she jumps back and drops her coffee (never hurt). What-if made clear by the script ('Imagine a tower crane without them')",
+  "comment_question": "UNREVEALED NUMBER: 'Guess: how heavy are the blocks on a typical crane? Comment a number, in tonnes!' blocks glow on screen; answer (~20 tons, HowStuffWorks + ScienceABC) only in the YouTube description",
+  "structure": "NEW SET: city street + building site (Heras fence, concrete frame going up, portacabins, instanced city). Hook one continuous topple shot -> SIDE-ON SEE-SAW (pivot triangle + beam overlay, blocks drop on one by one, BALANCED) -> LIVE PULL GAUGE while the trolley runs out (10/20/30/40 m ticks, red at 44 m, heavy load close in, ~10 t AT 30 m) -> LOAD LIMITER (gauge hits the red line, STOP, cab lamp flashes) -> DUSK weathervane (BRAKE OFF, top swings with the wind arrows) -> STORM, BRAKE LOCKED, shudder, X -> callback replay NO BLOCKS (fast) vs WITH BLOCKS standing, thumbs up, logo slam -> end card orbit on glowing blocks + NEXT",
+  "music": "tension",
+  "sfx_new": [],
+  "sources": "episodes/ep17-crane-counterweights/sources.md",
+  "gate": {
+   "hook": 7,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  }
+ },
+ {
+  "ep": 18,
+  "slug": "ep18-crumple-zones",
+  "title": "Why are cars built to crumple?",
+  "date": "2026-12-24",
+  "slot": "evening 17:00 (Thu, Christmas Eve)",
+  "length_s": 66.7,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2d1d8aa2e584b19b55941c",
+  "posts": {
+   "youtube": "6b2d1d96f3f624c49fe37134",
+   "instagram": "6b2d1d97f3f624c49fe37135",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (only YouTube + Instagram listed 24 Dec 12:44)",
+  "person": {
+   "seed": 1801,
+   "overrides": "middle-aged man, bald, glasses, pale skin 0xeac3a0, hi-vis yellow jacket 0xd4e43a over navy, navy trousers, 1.84 m, no mug (test engineer)"
+  },
+  "hook": "indoor crash-test hall; at frame 0 a grey car with NO crumple zone hits the chevron barrier at 40 mph (BANG on frame 0, impact at 0.03 s), stops dead and bounces back with no dent while the belted crash dummy whips forward; the engineer behind the lane jumps back (never hurt). What-if made clear by the script ('Imagine one built like a tank')",
+  "comment_question": "PERSONAL ONE-NUMBER: 'Old car or new? What year is yours? Comment the year!'",
+  "structure": "NEW SET: indoor crash-test hall. Hook impact -> slow-mo tracking replay (BUILT LIKE A TANK / NOT A DENT) -> window close-up, dummy whip (THE WHOLE HIT) -> chase cam behind the red crumple car, CRUNCH, CRUMPLE ZONE bracket, dummy just rocks (JUST A PUSH) -> LIVE FORCE GRAPH synced with replays (tank spike vs crumple hump, same area, 4x LONGER, 1/4 THE FORCE) -> X-RAY cyan safety cell + orange crumple zones -> archive grain SEPTEMBER 2009 head-on 1959 vs 2009 (high diagonal, replay from above, CABIN CAVED IN, POOR, IN EVERY CATEGORY) -> callback engineer thumbs up by the crumpled red car (CRUMPLED = JOB DONE, DUMMY OK) + logo slam -> end card orbit + NEXT plane wings",
+  "music": "tension",
+  "sfx_new": [
+   "crunch",
+   "beep"
+  ],
+  "sources": "episodes/ep18-crumple-zones/sources.md",
+  "gate": {
+   "hook": 7,
+   "clarity": 9,
+   "visuals": 7,
+   "pacing": 6,
+   "ending": 7,
+   "accuracy": 10
+  }
+ }
 ]

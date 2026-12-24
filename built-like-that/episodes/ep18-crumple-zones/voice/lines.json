@@ -1,0 +1,16 @@
+{
+ "h": "Why are cars built to crumple?",
+ "s1": "Imagine one built like a tank. Bang: not a dent! But the dummy inside takes the whole hit.",
+ "s2": "Now one built to crumple. Same wall, same speed. The front folds up, and the dummy just rocks forward.",
+ "s3": {
+  "cap": "Here's why. Stopping from 40 mph takes the same shove either way. The tank stops in an instant. Crumpling stretches the stop out. 4 times longer, and the force drops to a quarter!",
+  "say": "Here's why. Stopping from forty miles an hour takes the same shove either way. The tank stops in an instant. Crumpling stretches the stop out. Four times longer, and the force drops to a quarter!"
+ },
+ "s4": "But only the ends crumple. The middle is a rigid safety cell, so the cabin keeps its shape.",
+ "s5": {
+  "cap": "And it's real. In 2009, crash testers crashed a 1959 car and a 2009 car head-on, at 40 mph. The old car's cabin caved in. Rated poor, in every category.",
+  "say": "And it's real. In two thousand nine, crash testers crashed a nineteen fifty-nine car and a two thousand nine car head-on, at forty miles an hour. The old car's cabin caved in. Rated poor, in every category."
+ },
+ "s6": "So a crumpled car isn't broken. It did its job. It's built like that for a reason.",
+ "s7": "Old car or new? What year is yours? Comment the year! Next: why plane wings bend."
+}

@@ -191,6 +191,25 @@ def synth(kind):
         glug = np.sin(2 * np.pi * (70 + 25 * np.sin(ph)) * x) * (0.5 + 0.5 * np.sin(ph)) ** 3
         rush = noise(L, 18) - noise(L, 120) * 0.6
         return (glug / np.abs(glug).max() * 0.9 + rush / np.abs(rush).max() * 0.55) * env
+    if kind == "crunch":   # (ep18) a car body crumpling into a barrier: a heavy low impact, then a fast run of tearing metal crinkles and
+        # pops (sheet steel folding), a short metallic ring and tinkling bits, 1.6 s
+        L = int(1.6 * SR); x = np.arange(L) / SR
+        hit = np.sin(2 * np.pi * (55 + 40 * np.exp(-x * 20)) * x) * np.exp(-x * 7)
+        crink = np.zeros(L)
+        for j in range(70):
+            t0 = 0.01 + 0.55 * (j / 70) ** 1.3 + 0.01 * rng.random(); i0 = int(t0 * SR); m = int((0.004 + 0.012 * rng.random()) * SR)
+            if i0 + m < L: crink[i0:i0 + m] += rng.standard_normal(m) * np.hanning(m) * (1.0 - 0.6 * j / 70)
+        ring = np.sin(2 * np.pi * 820 * x) * np.sin(2 * np.pi * 1310 * x) * np.exp(-x * 5) * 0.25
+        tink = np.zeros(L)
+        for j in range(12):
+            i0 = int((0.35 + 1.0 * rng.random()) * SR); m = int(0.03 * SR)
+            if i0 + m < L: tink[i0:i0 + m] += np.sin(2 * np.pi * (2500 + 2500 * rng.random()) * np.arange(m) / SR) * np.exp(-np.arange(m) / SR * 120) * 0.3
+        return hit / np.abs(hit).max() + 0.9 * crink / max(1e-6, np.abs(crink).max()) + ring + tink
+    if kind == "beep":   # (ep18) test-hall warning beeps: three short 1 kHz pips, 0.9 s
+        L = int(0.9 * SR); x = np.arange(L) / SR; s = np.zeros(L)
+        for j in range(3):
+            a, b = int(j * 0.3 * SR), int((j * 0.3 + 0.12) * SR); s[a:b] = np.sin(2 * np.pi * 1000 * x[a:b]) * np.hanning(b - a) ** 0.3
+        return s
     raise ValueError(kind)
 
 def add(at, sig, g):

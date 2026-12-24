@@ -1,0 +1,14 @@
+Why are cars built to crumple? A car built like a tank stops dead, so everything inside takes the whole hit at once. A crumple zone folds up and stretches the stop out: four times longer means a quarter of the force. Only the ends crumple; the middle is a rigid safety cell that keeps its shape. In September 2009 crash testers crashed a 1959 car and a 2009 car head-on at 40 mph: the old car's cabin caved in and it was rated poor in every category.
+
+Old car or new? What year is yours? Comment the year.
+
+Next episode: why plane wings bend.
+
+Sources:
+- HowStuffWorks, How Crumple Zones Work: https://auto.howstuffworks.com/car-driving-safety/safety-regulatory-devices/crumple-zone.htm
+- Wikipedia, Crumple zone: https://en.wikipedia.org/wiki/Crumple_zone
+- IIHS Classroom, 1959 vs 2009 crash data: https://classroom.iihs.org/?p=5678
+- Open Culture, 1959 vs 2009 crash test: https://www.openculture.com/2016/03/a-hulking-1959-chevy-bel-air-crashes-into-a-small-2009-chevy-malibu.html
+- GM Authority, IIHS 50th anniversary crash test: https://gmauthority.com/blog/2009/09/iihs-celebrates-50th-anniversary-crashes-malibu-into-bel-air/
+
+#engineering #howthingswork #shorts #cars #carsafety
