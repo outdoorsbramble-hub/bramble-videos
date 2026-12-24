@@ -46,6 +46,19 @@ its bridge section was a tangent). Working guide from IG data: most stories fit 
    with rounded corners for the same reason? Tell me in the comments."), big "?" + COMMENT BELOW, then
    "NEXT: <next episode's question>" (must match the next topic in TOPICS.md).
 
+## OWNER DIRECTION 2026-12-24 evening (after ep19): MORE INTERESTING TOPICS + A PERSON ONLY IF THEY LOOK GOOD. Overrides topic and person rules below.
+Owner: "there's definitely a drop in how interesting the topics are. Why do plane wings bend? Everyone kind of knows they bend. Unlike the first one, why are
+plane windows round… The only other thing I've seen you add is a person, but they look really bad. You don't have to add one. If you do, make them look half
+decent or even nice to look at."
+- **Topic test (score it before the hook score):** "Would most viewers be surprised by the ANSWER, not just the picture?" A good topic has a hidden reason nobody
+  guesses (round windows = corners crack planes apart; round manhole lids can't fall in). Reject topics where the viewer already knows the gist (wings bend,
+  crumple zones crumple, cranes have counterweights). Write the one-line "huh, I never knew that" answer first; if it isn't surprising, pick another topic.
+  The promised NEXT teaser still gets made, but no new teaser may promise a topic that fails this test.
+- **Person optional.** Default from ep20: NO person, unless the person looks genuinely good. The current person.js figure (blocky faceted head, chunky hair
+  lumps, stiff limbs) does NOT pass, so either leave people out (tell the story with the object, the event, hands, silhouettes or a crowd at distance) or first
+  rebuild the person kit (smooth-shaded head with proper proportions, hair as one sculpted shape, clean simple face like good stylised 3D characters) and check
+  it in close-up stills before using it. Never show the current figure in close-up again. The "someone affected" idea (owner 2026-12-21) is now optional.
+
 ## OWNER DIRECTION 2026-12-22 night (after ep13): NO "SCHEMATIC" / "SIMULATION" / "NOT REAL" LABELS. Overrides every tag rule below.
 Owner: "remove the, like where you say schematic or not real, because obviously it's not." From ep14 on, draw NO disclaimer tags on screen: no SIMULATION,
 SCHEMATIC, NOT THE REAL …, NO PEOPLE SHOWN, NOT TO SCALE, EXAGGERATED, ENLARGED (the small grey `small(L, …)` pill at y≈1360). The cartoon style already

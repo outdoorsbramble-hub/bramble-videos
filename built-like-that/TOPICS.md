@@ -28,3 +28,14 @@ joints/sun-kinked rails, Ferrybridge towers, then the rest. Add new high-drama i
 Topic rule (2026-12-17, from IG data): prefer questions people already ask (famous curiosities, like manhole covers = only breakout so far) over questions
 that need setting up. Candidates to add: why are oil tankers double-hulled, why are stop signs octagons, why do bridges have expansion teeth (done-ish), why
 are escalator sides brushed, why do skyscrapers have 'missing' floors for wind.
+
+## Re-plan 2026-12-24 evening (owner: topics got less interesting; ep19 wings "everyone knows they bend")
+Test for every topic: is the ANSWER surprising? Ranked candidates (verify each with two sources before using; drop any that fail):
+1. Why does Japan's bullet train have such a long nose? (tunnel boom: early trains blasted a bang out of tunnel exits; nose reshaped, kingfisher-beak story)
+2. Why does this skyscraper have a giant hole at the top? (wind loads; Shanghai World Financial Center)
+3. Why does New York's Citicorp tower stand on stilts? (1978: a student's question exposed a wind flaw; welders secretly fixed it at night)
+4. Why do big ships have a bulge under the bow? (bulbous bow cancels the bow wave, cuts fuel)
+5. Why do grain silos have vents / blow-off roofs? (dust explosions)
+6. Why do some power-line wires have orange balls? (aircraft warning markers)
+7. Why do padlocks have a tiny hole at the bottom? (drainage / freezing)
+After ep20 (promised), pick from this list, strongest surprise first.
