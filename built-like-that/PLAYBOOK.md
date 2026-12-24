@@ -431,3 +431,12 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - In a vertical frame the side of a big prop hides whatever is behind it: paint the visible sides too (ep18 barrier sides got chevrons so the impact reads at frame 0).
 - Engine: SFX `crunch` (car body crumpling) and `beep` (warning pips). ep18 kits listed in reviews.md (deformable Car with crush(c, cc) + x-ray cage, crash Dummy,
   crash-test hall, forceGraph(), archive grain()).
+
+## Updates 2026-12-24 (ep19)
+- Bending/deforming objects: keep "exaggerated for clarity" BELOW any real figure quoted in the same video (ep19 round 1 showed turbulence bends bigger than
+  the 150 % test bend it then quoted; fixed). Make motion readable with speed (frequency) rather than size when the size is constrained by facts.
+- A famous clip/figure everyone repeats still needs two traceable sources: the 777 "broke at 154 %" wing test failed that check and was left out.
+- Comment ask under test: one-letter A/B split ("Window seat or aisle? Comment W or A!", buttons on screen). Compare with ep13 (number) and ep18 (year).
+- Music mood `storm` used for a weather hook (ep19); first non-tension mood since ep15 — compare.
+- Engine: SFX `bump` (turbulence jolt). ep19 kits (episodes/ep19-plane-wings/lowpoly/scene.js): bendable `Wing` + `Jet`, `flex()/bob()` turbulence,
+  window-seat wingView / head-on frontView cameras, static-test hangar with pull rods + tip ruler, crack2D(), whip(), upArrows().

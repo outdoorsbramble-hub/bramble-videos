@@ -518,5 +518,42 @@
    "ending": 7,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 19,
+  "slug": "ep19-plane-wings",
+  "title": "Why do plane wings bend?",
+  "date": "2026-12-24",
+  "slot": "evening 21:00 (Thu, Christmas Eve)",
+  "length_s": 64.7,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2d4523b82bb738b65e76aa",
+  "posts": {
+   "youtube": "6b2d452f780f48bf2a6bb115",
+   "instagram": "6b2d45309b795f9a8dadd60f",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 24 Dec 15:45 lists only YouTube + Instagram; the TikTok id returns 403)",
+  "person": {
+   "seed": 1901,
+   "overrides": "young man, curly black hair, brown skin 0xa86f48, purple hoodie 0x7a4f8a, jeans, white trainers, 1.80 m, cup; window seat"
+  },
+  "hook": "window-seat camera along the right wing above a cloud deck, turbulence: the wing is already bent up and whipping at frame 0 (BUMP! on frame 0, second bump at ~1 s); cut at 1.25 s to the cabin: he jolts, his drink jumps out of the cup (WHOA!). Real behaviour, bounce exaggerated for clarity but kept below the 2010 test's bend",
+  "comment_question": "A-OR-B SPLIT: 'Window seat or aisle? Comment W or A!' (W / A buttons on screen)",
+  "structure": "NEW SETS: sky above clouds (window-seat wing view + head-on flying view), cabin, dark static-test hangar. Hook wing whip -> cabin jolt -> 'diving board' tip close-up -> TERRIFYING? face -> MEANT TO BEND wide -> IMAGINE: A STIFF WING (wing turns grey, same gust, NOTHING GIVES, whole jet jolts) -> cabin SLAM (drink flies) -> root close-up STRAIN AT THE ROOT gauge -> CRACK + X -> head-on: GIANT SPRINGS, LIFT arrows, curves up, gust flex, JOLT IN THE CABIN gauge stays green, SAME TRICK AS A CRUMPLE ZONE (ep18 callback) -> cabin calm -> MARCH 2010 test rig: wings pulled up, ~25 FT (7.6 M) bracket, LOAD 150% gauge, IT HELD -> STIFF crack vs BENDY bounces back -> cabin callback sip + logo slam -> sunset W/A + NEXT fizzy bottles",
+  "music": "storm",
+  "sfx_new": [
+   "bump"
+  ],
+  "sources": "episodes/ep19-plane-wings/sources.md",
+  "gate": {
+   "hook": 7,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  }
  }
 ]

@@ -1037,3 +1037,55 @@ Engine improvements: mix_lowpoly.py gains `crunch` and `beep`. ep18 scene.js kit
 open near-side windows, crush(c, cc) = accordion crumple zone + cabin collapse, modern and 1950s-style profiles with fins and chrome bumpers, x-ray cage + zone overlay),
 `Dummy` (seated, belted crash dummy with target decals, pose(lean, whip)), crash-test hall set (chevron barrier, flood stands, high-speed cameras, beacon, lanes),
 `forceGraph()` (live force-time curves with equal-area shading, 4x LONGER / ¼ THE FORCE annotations), archive `grain()` overlay.
+
+## Account analysis 2026-12-24 15:45 (before ep19) — table in schedule.md
+Data: YouTube via Buffer still frozen at the 02:29 refresh (Windsor has no 203257); Instagram live via Windsor.
+1. **ep17's slow topple has the weakest Instagram watch of the week**: 13.0 s average watch (lowest of all 10 reels in the table) and 34.7 % skip at ~3 h. The
+   8-second lean confirms the ep17 note: a failure that takes seconds to arrive loses people. → APPLIED: ep19's frame 0 is already mid-whip (wing bent up,
+   BUMP! on frame 0) and the person is hit by 1.25 s (cabin jolt, drink jumps).
+2. **The Instagram stall is now 11 reels and every slot**; the only clear content split is still "things the viewer meets daily" (Mon: tyres, power lines,
+   concrete, all 1k+) vs "things watched from a distance". ep18 (own car) is the first test and isn't out yet. → APPLIED: ep19 is told from the viewer's own
+   seat ("next time YOUR wing wobbles"), a fear most flyers have actually felt, and it answers a question people already ask ("is the wing supposed to bend?").
+3. **Comments ≈ 0 whatever the ask; a split A/B that costs one letter is untested.** → APPLIED (test): "Window seat or aisle? Comment W or A!" with two big
+   buttons. Compare comments per 1k views with ep13 (unrevealed number, 2) and ep18 (year of your car).
+
+## ep19 Why do plane wings bend? (2026-12-24, for Thu 21:00)
+Promised by ep18's teaser. Hook score before writing: 7/10 — a wing visibly flapping outside your window is something many flyers have seen and feared, and
+the question is one people already search for. Most dramatic honest angle: real flex in turbulence in the hook (not a failure), then the "what if" stiff wing
+that slams the jolt into the cabin and cracks at the root (stopped at the crack: nobody hurt, no break-up, no crash implied), then the real 2010 test.
+I chose NOT to use the famous 1995 777 wing-break clip: the 154 % break figure couldn't be traced to Boeing/FAA (Migflug), so it fails the two-source rule.
+Structure deliberately unlike ep16–ep18 (dawn beach + x-ray hull; sunny street + see-saw + gauge; crash hall + force graph): sky above a cloud deck from a
+window-seat camera, a head-on flying view, a cabin interior with a seated passenger, a short dark static-test hangar, sunset end card. Callback line to ep18
+("like a crumple zone") to tie the series together.
+Person: personSpec(1901) — young man, curly black hair, brown skin, purple hoodie, jeans, white trainers, window seat with a cup. Unlike ep14–ep18.
+Quality gate (2 still rounds, a full render, the whole file at 0.5 s (dense), 1 fix round re-rendering 5 scenes, final file at 0.5 s to 5 s + every 3 s — all viewed):
+- Fixed before the full render: the window-seat camera looked down on a flat white wing that merged with the clouds → camera dropped to 1.3 m above the
+  wing so it reads as a long plank curving up to the winglet against the sky, clouds pushed 110 m down, wing paint a shade greyer; the "Terrifying?" close-up
+  showed the back of his head → camera now pushes in along the line to his face and he looks only half toward the window; the wing-root shot was an
+  unreadable grey blur → new camera behind/outboard looking at the root with the fuselage windows behind; head-on view too small → closer, at wing level;
+  the hangar's 25 FT bracket was off the left edge → camera shifted.
+- Fixed after the full render: the spilled drink rendered as big orange balls (and one near the lens in s2) → droplets halved in size and coffee-brown;
+  ACCURACY: the head-on gust bend (peak ~6.9 m on a 14.9 m model semi-span = 46 %) would have looked bigger than the 150 % test bend I quote (25 %) →
+  all turbulence bends cut so they peak at ≤ ~20 % of span (below the test bend), hook bounce made faster (1.4 Hz) instead of bigger so it still reads.
+- Thumbnail frame 0: "Why do plane wings BEND?" over the classic window-seat view of a wing curved up to its winglet, BUMP!, white whip marks. Reads; honest
+  weak spot: it's a bending wing, not a breaking one — the drama is the fear, not wreckage.
+- Drama by 1.5 s: BUMP! + whip at 0, second BUMP! at ~1 s, cabin jolt with the drink jumping at 1.25–1.5 s.
+- Motion check: the wing bends as one smooth cantilever curve (flat at the root, steepest at the tip), engines and winglets ride the bend; stiff wing stays
+  rigid while the whole jet jolts; the crack runs across the root and stops (no break-up); test-rig rods follow the wing up; the jet always flies nose-first.
+  Nothing passes through anything. Dead-ish stretch: the hangar scene's last ~4 s (bend complete, only the gauge filling).
+- Readability: text inside x 60–1000, y 150–1500; captions y≈1440, sources y≈1530.
+- Facts: every spoken/on-screen fact in sources.md with ≥2 sources (Boeing release, AIN, Migflug/14 CFR 25.303, Mental Floss, SlashGear, Airways). Left out:
+  777 154 % break, 787 "26 ft before failing" (contradicts Boeing), A350 17 ft, in-flight flex distances. Accuracy 10.
+- Monetisation checklist: 64.7 s ✓ (62–85); clearly distinct from ep16–ep18 ✓; original researched script, sources on screen + description ✓; generic
+  airliner with no livery or logos, synthesised music + SFX ✓; flags YT isAiGenerated false / IG unset ✓; TikTok: no channel to post to.
+- Audio: music mood `storm` (first non-tension mood since ep15) — new SFX `bump` (turbulence thump + tray rattle + air roar); −15.3 LUFS measured. Unheard by me.
+Scores: hook 7, clarity 8, visuals 7, pacing 7, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Probably, if I've ever flown: "is the wing meant to do that?" is a real worry, and the answer (springs, then a 25-foot test bend) pays it
+off fast. Honest weak spots: the hook is a wobble, not a collapse; the head-on bends are realistic and therefore subtle; the cabin camera crowds him against
+the window frame; the hangar is static once the bend is done.
+Defaults changed: none permanently. Tested: A/B one-letter comment ask (W or A); music mood storm; series callback line to the previous episode.
+Engine improvements: mix_lowpoly.py gains `bump`. ep19 scene.js kits: `Wing` (bendable airliner wing strip with set(D, stiff): cantilever bend, engine +
+winglet ride the curve, world(s, f) points for overlays), `Jet` (generic airliner with two bendable wings), `flex()`/`bob()` turbulence (damped wing ring
+after each bump + body bob), window-seat `wingView()` + head-on `frontView()` cameras, static-test hangar (gantry, pull rods via L.setRod, striped tip
+ruler, 25 FT bracket), `crack2D()` glowing root crack, `whip()` motion marks, `upArrows()` lift/gust arrows, cabin (from ep12) with seatbelt signs and a
+wing outside the windows.

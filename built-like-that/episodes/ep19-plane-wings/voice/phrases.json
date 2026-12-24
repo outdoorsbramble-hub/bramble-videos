@@ -1,0 +1,193 @@
+{
+ "h": [
+  [
+   0.0,
+   1.417,
+   "Why do plane wings bend?"
+  ]
+ ],
+ "s1": [
+  [
+   0.0,
+   0.918,
+   "Look at that wing,"
+  ],
+  [
+   1.078,
+   2.634,
+   "flapping like a diving board!"
+  ],
+  [
+   2.934,
+   3.752,
+   "Terrifying?"
+  ],
+  [
+   4.052,
+   5.463,
+   "It's actually meant to do that."
+  ]
+ ],
+ "s2": [
+  [
+   0.0,
+   1.652,
+   "Imagine a wing that couldn't bend."
+  ],
+  [
+   1.952,
+   3.128,
+   "The same bump hits,"
+  ],
+  [
+   3.288,
+   4.305,
+   "and nothing gives."
+  ],
+  [
+   4.605,
+   6.517,
+   "The whole jolt slams into the cabin."
+  ],
+  [
+   6.817,
+   8.575,
+   "And the strain piles up at the root,"
+  ],
+  [
+   8.735,
+   9.703,
+   "until it cracks."
+  ]
+ ],
+ "s3": [
+  [
+   0.0,
+   2.24,
+   "So wings are built like giant springs."
+  ],
+  [
+   2.54,
+   3.215,
+   "In flight,"
+  ],
+  [
+   3.375,
+   4.815,
+   "they hold the whole plane up,"
+  ],
+  [
+   4.975,
+   6.099,
+   "so they curve upward."
+  ],
+  [
+   6.399,
+   7.251,
+   "A gust hits,"
+  ],
+  [
+   7.411,
+   8.467,
+   "the wing flexes,"
+  ],
+  [
+   8.627,
+   9.68,
+   "and soaks up the hit,"
+  ],
+  [
+   9.84,
+   11.028,
+   "like a crumple zone,"
+  ],
+  [
+   11.188,
+   12.32,
+   "before it reaches you."
+  ]
+ ],
+ "s4": [
+  [
+   0.0,
+   1.261,
+   "And they can bend a lot."
+  ],
+  [
+   1.561,
+   2.463,
+   "In 2010,"
+  ],
+  [
+   2.623,
+   6.631,
+   "engineers bent a brand-new airliner's wings upward in a test rig:"
+  ],
+  [
+   6.851,
+   8.206,
+   "about 25 feet!"
+  ],
+  [
+   8.506,
+   12.424,
+   "That's 150% of the worst forces it should ever see."
+  ],
+  [
+   12.724,
+   13.437,
+   "And it held."
+  ]
+ ],
+ "s5": [
+  [
+   0.0,
+   1.188,
+   "A stiff wing cracks."
+  ],
+  [
+   1.488,
+   3.079,
+   "A bendy wing bounces back."
+  ]
+ ],
+ "s6": [
+  [
+   0.0,
+   1.766,
+   "So next time your wing wobbles,"
+  ],
+  [
+   1.926,
+   2.585,
+   "relax."
+  ],
+  [
+   2.885,
+   4.53,
+   "It's built like that for a reason."
+  ]
+ ],
+ "s7": [
+  [
+   0.0,
+   1.327,
+   "Window seat or aisle?"
+  ],
+  [
+   1.627,
+   2.945,
+   "Comment W or A!"
+  ],
+  [
+   3.245,
+   3.844,
+   "Next:"
+  ],
+  [
+   4.064,
+   6.557,
+   "why fizzy drink bottles have bumpy bottoms."
+  ]
+ ]
+}

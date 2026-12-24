@@ -210,6 +210,15 @@ def synth(kind):
         for j in range(3):
             a, b = int(j * 0.3 * SR), int((j * 0.3 + 0.12) * SR); s[a:b] = np.sin(2 * np.pi * 1000 * x[a:b]) * np.hanning(b - a) ** 0.3
         return s
+    if kind == "bump":   # (ep19) airliner turbulence jolt: a deep body thump with a rattle of trays/bins and a short air-roar swell, 1.2 s
+        L = int(1.2 * SR); x = np.arange(L) / SR
+        thump = np.sin(2 * np.pi * (48 + 30 * np.exp(-x * 15)) * x) * np.exp(-x * 6)
+        rat = np.zeros(L)
+        for j in range(40):
+            i0 = int((0.02 + 0.45 * rng.random()) * SR); m = int((0.003 + 0.008 * rng.random()) * SR)
+            if i0 + m < L: rat[i0:i0 + m] += np.sin(2 * np.pi * (900 + 1600 * rng.random()) * np.arange(m) / SR) * np.hanning(m) * (1 - x[i0])
+        roar = noise(L, 60) * np.exp(-((x - 0.25) / 0.25) ** 2)
+        return thump / np.abs(thump).max() + 0.45 * rat / max(1e-6, np.abs(rat).max()) + 0.5 * roar / np.abs(roar).max()
     raise ValueError(kind)
 
 def add(at, sig, g):

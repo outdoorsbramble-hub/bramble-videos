@@ -1,0 +1,15 @@
+Why do plane wings bend? Because they're built like giant springs: in flight they hold the whole plane up, and when a gust hits, the wing flexes and soaks up the hit before it reaches the cabin. A wing that couldn't bend would pass every jolt straight into the cabin and pile the strain up at its root. In March 2010, engineers bent a brand-new airliner's wings (Boeing's 787) upward by about 25 feet in a test rig: 150% of the worst forces it should ever see. And it held.
+
+Window seat or aisle? Comment W or A.
+
+Next episode: why fizzy drink bottles have bumpy bottoms.
+
+Sources:
+- Boeing, Boeing Completes Ultimate Load Wing Test on 787 (28 Mar 2010): https://boeing.mediaroom.com/2010-03-28-Boeing-Completes-Ultimate-Load-Wing-Test-on-787
+- AIN, Boeing completes ultimate-load wing test on 787: https://ainonline.com/aviation-news/air-transport/2010-03-29/boeing-completes-ultimate-load-wing-test-787
+- Migflug, Ultimate Load Test (FAA 14 CFR 25.303): https://migflug.com/afterburner/ultimate-load-test-static-test-wing-limit-load-boeing-airbus/
+- Mental Floss, Why airplane wings wobble in turbulence: https://www.mentalfloss.com/transportation/planes-airports/science-behind-why-airplane-wings-wobble-turbulence
+- SlashGear, Why do airplane wings bend: https://www.slashgear.com/1921313/why-do-airplane-wings-bend-so-much-and-how-far-can-they-go-commercial-jet
+- Airways Magazine, How aircraft are built to bend: https://airwaysmag.com/new-post/how-aircraft-are-built-to-bend
+
+#engineering #howthingswork #shorts #aviation #planes
