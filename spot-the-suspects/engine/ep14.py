@@ -29,7 +29,10 @@ R_START = [OFF]
 for _l in R_LEN[:3]:
     R_START.append(R_START[-1] + _l + REV_LEN)
 R_END = [s + l for s, l in zip(R_START, R_LEN)]
-R_CAM = [(540, 1170, 1.0)] * 4      # fixed full frame; the world is built at the final on-screen size
+ZOOM = 1.1                           # owner, 24 Dec 2026: "zoom in a little bit" -> fixed camera 10% closer than U = 1.01
+CAM_TOP = 400                        # world y shown just under the header (screen y 330); trims ~70 px top and ~75 px bottom
+CAM = (540, CAM_TOP + (1170 - 330) / ZOOM, ZOOM)
+R_CAM = [CAM] * 4                    # fixed for the whole game: no zooming between rounds
 R_LABEL = ["ROUND 1 OF 3", "ROUND 2 OF 3", "ROUND 3 + BONUS", "BONUS!"]
 R_FIND = ["FIND BARNEY!", "FIND MARGE!", "FIND REDBEARD!", "SPOT SQUAWK TOO?"]
 R_NARR = ['r1', 'r2', 'r3', None]
@@ -101,7 +104,7 @@ def round_of(t):
     return 3
 
 def game_cam(t):
-    return (540, 1170, 1.0)
+    return CAM
 
 def _old_game_cam(t):
     i = round_of(t)
@@ -258,8 +261,9 @@ def scene_game(ctx, t):
             if lab > 0:
                 nm = CREW4[i][0].upper()
                 ty_ = sy + rr + 48 if sy < 1500 else sy - rr - 48
-                ctx.save(); ctx.translate(sx, ty_); ctx.scale(lab, lab)
                 tw = len(nm) * 32 + 70
+                lx_ = min(max(sx, tw / 2 + 12), W - tw / 2 - 12)
+                ctx.save(); ctx.translate(lx_, ty_); ctx.scale(lab, lab)
                 rrect(ctx, -tw / 2, -36, tw, 72, 36); fill_stroke(ctx, YEL, 5)
                 text(ctx, nm, 0, 0, 46, INK); ctx.restore()
         found = max(0.0, rt - 0.3)
@@ -404,11 +408,23 @@ for _i, (_k, _txt) in enumerate(zip(R_FOUND, ["There's Barney, in the penguin qu
                                             "Redbeard, munching a banana by the gorillas!", "Did you spot Squawk? He grabbed the doubloon!"])):
     CAPS.append((VT[_k], VT[_k] + D[_k] + 0.15, _txt, 1845))
 
+def cap_y(t):
+    """Captions sit at y 470, but move to the bottom when a reveal ring is near the top so they never cover it."""
+    if t < OFF:
+        return 1420
+    i = round_of(t)
+    if t >= R_END[i] - 0.05:
+        cx, cy, z = clamp_cam(*game_cam(t))
+        x, y, r = spot(i, t)
+        if 1170 + (y - cy) * z < 760:
+            return 1800
+    return 470
+
 def draw_caps(ctx, t):
     for t0, t1, s_, y in CAPS:
         if s_ and t0 - 0.05 <= t <= t1:
             a = min(1, (t - t0 + 0.05) / 0.12, (t1 - t) / 0.12)
-            caption(ctx, s_, (1420 if t < OFF else 470), max(0, a))
+            caption(ctx, s_, cap_y(t), max(0, a))
 
 def render_frame(t):
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)

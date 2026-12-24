@@ -50,7 +50,7 @@ Final scoreboard after E7: SLY FAMILY 6 - 1 OFFICER PIP, "CASE CLOSED". MAP PIEC
 
 **Done so far:** S2E1 The Zoo (published 2026-12-24 18:00 UK, YouTube hciKQ61hql0). Scoreboard after E1: **PIRATES 1 - 0 PIP**, **DOUBLOONS 1 / 6**. Pip wears an "S1 CHAMP" rosette on the scoreboard. In the E1 jeep scene Squawk said "Shiny! Shiny!", Redbeard spotted the picture on the back, Barney read it: "A snowflake... the next one is at the ice rink!"
 
-**Next (S2E2 The Ice Rink):** Marge gets the doubloon (frozen in the ice by the hockey goal), Squawk steals a skater's glittery hairclip. Round order must differ from E1's Barney / Marge / Redbeard (e.g. Redbeard, Barney, Marge). Round 1 intro: "The snowflake on the doubloon led the pirates to the ice rink!" Scoreboard goes to PIRATES 2 - 0 PIP, DOUBLOONS 2 / 6.
+**Next (S2E2 The Ice Rink):** use the closer camera (`ZOOM = 1.1`, owner's request after S2E1). Lay out the rink so the suspects stay inside world x 60 to 1020 and y 400 to 1840. Marge gets the doubloon (frozen in the ice by the hockey goal), Squawk steals a skater's glittery hairclip. Round order must differ from E1's Barney / Marge / Redbeard (e.g. Redbeard, Barney, Marge). Round 1 intro: "The snowflake on the doubloon led the pirates to the ice rink!" Scoreboard goes to PIRATES 2 - 0 PIP, DOUBLOONS 2 / 6.
 
 **Story logic:** E1 opens with Redbeard unrolling an old note: "Goldtooth's six doubloons... the first is at the zoo!" (the narrator says it in round 1's intro, kept under about 6 s). Nobody knows a location until a doubloon shows it on screen. Pip appears in every scene (on duty with a coffee or a magnifier), then gives chase in the outro.
 

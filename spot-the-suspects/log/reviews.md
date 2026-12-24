@@ -44,4 +44,4 @@ Lifetime views per episode: E1 1176, E2 6, E3 474, E4 1259, E5 1113, E6 55 (E6 i
 - *Sound:* synthesised birdsong, an elephant trumpet on each spray, gorilla chest drums, penguin splashes, parrot squawks, monkey chatter, jeep horns. No voice overlaps; peak −0.8 dB, mean −16.9 dB. I can't listen to it, so the balance is unverified by ear.
 - *Weak spots:* the outro characters are small in the chase and gag shots, and the monkey on the gate in the escape shot is a crude silhouette.
 - *Improvement for next time:* add an occlusion check for the round-3 suspect. Render the scene with and without the suspect and measure how many of their pixels are visible at the reveal, so nobody is more than about half hidden. Also make Marge's look-alikes closer: red bandanas with white spots, no eye patch.
-
+- *Owner feedback (24 Dec, after watching S2E1):* still a bit far out, zoom in a little, for future episodes (no remake). Done in the engine: fixed camera `ZOOM = 1.1` on top of `U = 1.01` in `ep14.py`, with the caption and reveal-label fixes that keep rings uncovered. See PLAYBOOK section 2.

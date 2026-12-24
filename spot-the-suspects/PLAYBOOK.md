@@ -47,6 +47,11 @@ The folder `spot-the-suspects/` belongs only to this channel. Never touch Brambl
   - Add near-miss look-alikes for every suspect.
 - **The camera is fixed for the whole game.** No zooming in or out, and every suspect stays in frame the whole time. Reveals dim the scene and circle the suspect in place.
 - **Zoom level:** people at `U = 1.01`, the same as S1E5 and S1E6. The owner said S1E4 (`U = 0.92`) was eye-straining and asked for about 10% closer, keeping the density. Keep `U = 1.01` with 250 to 350 people.
+- **Camera zoom 1.1 (owner, 24 Dec 2026, after S2E1):** "zoom in a little bit, it's still a bit far out", for future episodes. Keep building the scene with people at `U = 1.01` (the playbook and task wording still hold), but show it through the fixed camera at `ZOOM = 1.1`. `ep14.py` does this with `CAM = (540, CAM_TOP + 840 / ZOOM, ZOOM)` and `CAM_TOP = 400`, so on screen people are about 10% bigger. The camera shows world x 49 to 1031 and world y 400 to 1845, so:
+  - keep every suspect and bonus spot inside that area, at least 60 px from the side edges
+  - keep anything important out of y < 400 (the top of the enclosures) and y > 1845
+  - the camera never moves during the game.
+  `cap_y()` moves captions to the bottom when a reveal ring is near the top, and reveal labels are clamped inside the frame.
 
 ### Rounds
 
