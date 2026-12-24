@@ -17,9 +17,9 @@ st=S.OfflineTts(S.OfflineTtsConfig(model=S.OfflineTtsModelConfig(num_threads=2,s
 os.makedirs(EP+'/audio',exist_ok=True); P=EP+'/audio/dur.json'; out=json.load(open(P)) if os.path.exists(P) else {}
 for k,tx in json.load(open(EP+'/lines.json')).items():
     if sys.argv[2:] and k not in sys.argv[2:]: continue
-    tx,sp=(tx,1.15) if isinstance(tx,str) else tx; best=None
+    tx,sp=(tx,.95) if isinstance(tx,str) else tx; best=None
     for q in range(5):
-        g=S.GenerationConfig(); g.sid=5; g.num_steps=20; g.speed=sp; g.extra={'lang':'en','seed':str(q+1)}
+        g=S.GenerationConfig(); g.sid=int(os.environ.get('TM_SID',1)); g.num_steps=20; g.speed=sp; g.extra={'lang':'en','seed':str(q+1)}
         a=st.generate(tx,g); x=np.asarray(a.samples,np.float32); sr=a.sample_rate; x,_=librosa.effects.trim(x,top_db=50)
         f,_,_=librosa.pyin(x.astype(float),fmin=65,fmax=500,sr=sr); f=f[~np.isnan(f)]; sd=float((12*np.log2(f/np.median(f))).std()); h=hear(x,sr); ok=''.join(norm(h))==''.join(norm(tx))
         if best is None or (ok,sd)>best[:2]: best=(ok,sd,x,h)

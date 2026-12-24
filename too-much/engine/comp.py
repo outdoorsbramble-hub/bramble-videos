@@ -1,6 +1,7 @@
 """Captions + title + sound -> finished mp4.  python comp.py EPDIR [t ...]   (times = test stills into st/)
 EPDIR/episode.json: {"slug","word":"WATER","END":31.0,"title_until":2.9,"VO":{"n1":0.2,...},"captions":{"n2":["chunk","chunk"],...},"sources":[[start,end,"Source: ..."]]}
-Caption chunks are spread over the line by length, snapped to the pauses that voice.py measured. CAPITALS are shown in yellow."""
+Caption chunks are spread over the line by length, snapped to the pauses that voice.py measured. CAPITALS are shown in yellow.
+Amount counter: "counter":[[start,end,"5 GLASSES","in one hour"],...] stays at the top of the screen for that step. Add "caption_y":390 to put captions just under it (default 1290, lower third)."""
 import cv2,numpy as np,json,subprocess,sys,os
 from PIL import Image,ImageDraw,ImageFont
 EP=os.path.abspath(sys.argv[1]); ENG=os.path.dirname(os.path.abspath(__file__)); W,H=1080,1920
@@ -43,14 +44,25 @@ def title(word):
         y+=f.size*.5; d.text((W/2,y+10),tx,font=f,fill=(30,18,60,255),stroke_width=17,stroke_fill=(30,18,60,255),anchor='mm'); d.text((W/2,y),tx,font=f,fill=col,stroke_width=14,stroke_fill=(30,18,60,255),anchor='mm'); y+=f.size*.5+22
     return np.array(im)
 
+def counter(big,small):
+    im=Image.new('RGBA',(W,260),(0,0,0,0)); d=ImageDraw.Draw(im); y=85
+    for tx,sz,col in ((big,124,(255,214,40,255)),(small,54,(255,255,255,255))):
+        if not tx: continue
+        f=ImageFont.truetype(ENG+'/fonts/BowlbyOne.ttf',sz)
+        while f.getlength(tx)>940: f=ImageFont.truetype(ENG+'/fonts/BowlbyOne.ttf',f.size-4)
+        d.text((W/2,y),tx,font=f,fill=col,stroke_width=14,stroke_fill=(30,18,60,255),anchor='mm'); y+=112
+    return np.array(im)
+CY=J.get('caption_y',1290); CN=[(a,b,counter(x,y)) for a,b,x,y in J.get('counter',[])]
 TI=title(J['word']); CI={c[2]:cap(c[2]) for c in caps}; SI={s[2]:src(s[2]) for s in J['sources']}; LAST=round(J['END']*12)-1
 def frame(t,still=False):
     n=min(LAST,int(t*12+1e-6)); p=f'{EP}/fr/f{n:04d}.jpg'
     if still and not os.path.exists(p): p=f'{EP}/st/f{n:04d}.jpg'
     im=cv2.resize(cv2.imread(p),(W,H),interpolation=cv2.INTER_LANCZOS4); im=cv2.addWeighted(im,1.35,cv2.GaussianBlur(im,(0,0),2),-.35,0)
     if t<J['title_until']: over(im,TI,150,1+.02*np.sin(t*5))
+    for a,b,ci in CN:
+        if a<=t<b: q=min(1,(t-a)/.2); over(im,ci,130,1+.18*np.sin(np.pi*q))
     for a,b,tx in caps:
-        if a<=t<b: q=min(1,(t-a)/.13); over(im,CI[tx],1290,.75+.25*q+.1*np.sin(np.pi*q))
+        if a<=t<b: q=min(1,(t-a)/.13); over(im,CI[tx],CY,.75+.25*q+.1*np.sin(np.pi*q))
     for a,b,tx in J['sources']:
         if a<=t<b: over(im,SI[tx],1500)
     return im

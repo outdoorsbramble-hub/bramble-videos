@@ -13,6 +13,10 @@ YouTube Shorts channel. Each episode answers **"What happens if you have TOO MUC
 - First thing on screen AND first words spoken, from frame 0: "What happens if you have too much ___?"
 - Only things a person really can have too much of (water, screen time, walking…). Not silly ones like bunnies.
 - No character dialogue; narrator only. No Kokoro voice. Words must be pronounced properly.
+- **THE CLIMB (24 Dec, every episode):** go up slowly through amounts, small to silly: "One glass? You're fine. Five glasses? Still okay..." About 5 steps, in order, never random jumps between amounts, same unit and same time span throughout.
+- **SHOW THE AMOUNT:** a counter stays at the top for the whole step ("5 GLASSES / in one hour") AND exactly that many real things are on screen (5 glasses means 5 glasses you can count).
+- **SLOW DOWN:** one idea per shot, 4-7 s a shot, one thing moving at a time, a pause after each amount before the next. If in doubt, take something out.
+- **Lively storyteller narrator** that suits clay animation, not a flat explainer voice.
 - Dramatic: Benny is really, visibly affected. Open with a glimpse of what actually happens.
 - Different scenes, not one room. Benny doesn't have to be in every shot.
 - Not nerdy: simple words, no lecture, at most 2-3 facts. Must not look like everybody else's explainer.
@@ -25,11 +29,13 @@ Never: drugs, alcohol, medicines or overdoses, dieting/not eating/bingeing/weigh
 ## Making an episode
 1. `bash too-much/engine/setup.sh` (about 5 min). Work in `/home/claude/ep/` (outside the repo). `PY=/home/claude/tm-venv/bin/python`, `E=/home/claude/bramble-videos/too-much/engine`.
 2. Research: two independent good sources per fact (health bodies, journals, universities), opened this run. No source, no fact.
-3. Script: 7-9 short lines, 26-34 s total. Shape that works: question + glimpse of the disaster → normal amount is lovely → a bit more, first funny symptom → a lot more, big physical gag → the surprising inside-the-body or science moment → the extreme → Benny's punchline, ideally cutting back to the opening shot so it loops. Vary it so episodes don't feel like a template.
-4. `lines.json` → `python3 $E/voice.py .` Every line must print OK (speech recognition heard it right). If CHECK, read what was heard: a number or spelling difference is fine, a wrong word means reword the line. Per-line speed: `["text",1.1]`.
+3. Script: 9-11 short lines, about 45-55 s total, with real gaps between steps. Shape: question + glimpse of the disaster → **1** (fine, lovely) → **a few** (still okay, first small symptom) → **more** (body struggling, look inside) → **a lot** (real trouble) → **silly amount** (big physical gag, "nobody do this") → how rare it is → punchline. Worked example, water, all in one hour: 1 glass, 5, 10, 20, 50.
+   Never give the exact amount that kills or a target to try. Every step's claim needs sources. Work out the amounts that fit the topic (hours for screen time, miles for walking).
+   Showing it: keep one display that fills up through the episode (a stepped stand, a shelf, a stack) so viewers see the pile grow; Benny behind or above it, belly and face clear. Straws keep his face visible when he drinks. Cut away to other places between steps so it isn't one room.
+4. `lines.json` → `python3 $E/voice.py .` Every line must print OK (speech recognition heard it right). If CHECK, read what was heard: a number or spelling difference is fine, a wrong word means reword the line. Default speed is 0.95 (slow). Per-line speed: `["text",0.9]`. Narrator: voice 1 (lively woman, option A sent to the owner 24 Dec) until he picks; another voice with `TM_SID=6` (B, deep deadpan man) or `TM_SID=0` (C, softer woman). If FEEDBACK.md names one, make it the default in voice.py. Never use voice 5 again.
 5. `shots.py`: a line `SH={'s1':(0,2.9),...}` and one builder per shot returning `f(t,k)` (t = episode seconds). See `episodes/ep01-banana/shots.py` for full examples (kitchen, belly, 400-banana physics burial, heart character, bedroom, exploding house). It uses the names already imported by render.py.
 6. **Test stills first**: `$PY $E/render.py . s3 6.1 7.4`, then `python3 $E/sheet.py s.jpg st/*.jpg` and LOOK. Check 2-3 stills of every shot before the full render: nothing covering Benny's face, title/captions clear, scene lit, hands right.
-7. Full render: `nohup $PY $E/render.py . > r.log 2>&1 &` then poll with `sleep 580` in the foreground. 12-25 s a frame, 12 fps, so 1.3-2.5 h. It resumes if re-run and skips finished frames. If the first frames take over 25 s, set `TM_SCALE=0.85`. Never end the turn while it renders.
+7. Full render: `nohup $PY $E/render.py . > r.log 2>&1 &` then poll with `sleep 580` in the foreground. 12-25 s a frame, 12 fps, so 1.3-2.5 h for 32 s of video and up to 4 h for 55 s; start early. It resumes if re-run and skips finished frames. If the first frames take over 25 s, set `TM_SCALE=0.85`. Never end the turn while it renders.
 8. `mix.py` (copy the pattern below), `episode.json` (format in comp.py), `python3 $E/comp.py . 0 1 2.5 …` for stills, then `python3 $E/comp.py .`
 9. `python3 $E/voice.py . hear`: every word must survive the mix.
 10. Quality gate below, then upload, then log.
@@ -46,11 +52,13 @@ Never: drugs, alcohol, medicines or overdoses, dieting/not eating/bingeing/weigh
 - To redo part of a shot: delete those frames in fr/ and run render.py again; it matches because the random seed is fixed. Only edit a shot's code when no render of that shot is running.
 - Two foreground sleeps sent in the same turn run at the same time, so send one per turn.
 - Windsor's YouTube quota resets at 08:00 UK: before that, analytics and uploads may be refused, so retry after 08:00.
+- Counter: in episode.json, `"counter":[[3.3,9.0,"1 GLASS",""],[9.0,20.5,"5 GLASSES","in one hour"]]` and `"caption_y":390`; then keep faces between 30 % and 65 % of the height.
+- Calm movement: wobble speeds of 2-5 (`math.sin(t*3)`), not the 9-24 used in ep01 and ep02.
 - Physics: rigid bodies work (s4 in ep01).
 - Sound: `from sound import *; S=Mix(END,VO,EP)`; `S.fx(t,plop(),.4)`; effects: click pop thud plop munch whoosh rewind heart flush rumble tick boing groan burp slide spray(d) fall(d) squeak gulp quack; music `S.m(0,sting([48,55,60]))`, `S.sec(a,b,'bounce'|'tip'|'panic',semitones)`; `S.write()`.
 
 ## Self-critique (the owner specifically asked for this)
-**Before uploading**, pull frames from the finished file (every 0.5 s for the first 4 s, then every 1.5 s), look at them, and score 1-10 in `log/reviews.md`: hook in the first second; clear with the sound off; is Benny affected; funny; variety of scenes; movement (any shot where nothing changes for 1 s?); clean image (nothing hiding faces, no clipping, readable text); facts right; would I stop scrolling? Hook must be ≥ 7 and facts 10, nothing else under 6. Otherwise fix the weakest shot and re-render just that one (max 2 rounds).
+**Before uploading**, pull frames from the finished file (every 0.5 s for the first 4 s, then every 1.5 s), look at them, and score 1-10 in `log/reviews.md`: hook in the first second; clear with the sound off; is Benny affected; funny; variety of scenes; pace (calm and easy to follow? is only one thing happening at a time? no dead shots either); the climb (is every amount in order, on the counter and countable on screen?); clean image (nothing hiding faces, no clipping, readable text); facts right; would I stop scrolling? Hook must be ≥ 7 and facts 10, nothing else under 6. Otherwise fix the weakest shot and re-render just that one (max 2 rounds).
 **Be a harsh critic, not a salesman.** Name the worst shot and why. Compare with the last episode: is it actually better?
 **Every run improves something**: take one item off the "Fix next" list in `log/reviews.md`, do it, tick it off, add what you noticed.
 **Analytics**: before choosing a topic, read Windsor `get_data` (youtube, 252156; get_fields first): views, average view %, likes, subscribers per video. YouTube lags 1-3 days. Don't draw conclusions from fewer than ~5 videos.

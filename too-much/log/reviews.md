@@ -1,6 +1,7 @@
 # Self-reviews
 
 ## Fix next (take at least one per episode)
+- [ ] **OWNER, first priority, next episode:** the climb (1, a few, more, a lot, silly), counter on screen plus a countable real amount, slower pace, new narrator
 - [ ] Drinking/eating shots: the cup hides half his face, and ep02 does the same sip twice (s3 and s10). Show it from the side, or with a straw
 - [ ] Calm shots are still the slowest: give every "normal amount" and "it's rare" moment its own gag
 - [ ] Captions sit on top of props low in the frame (skull's eyes, floating duck): keep the joke above 65% of the height
