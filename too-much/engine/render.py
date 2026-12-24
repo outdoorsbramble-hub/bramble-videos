@@ -6,6 +6,7 @@ EP=os.path.abspath(sys.argv[1]); ENG=os.path.dirname(os.path.abspath(__file__));
 if len(sys.argv)==2:
     src=open(EP+'/shots.py').read(); ns={}; line=[l for l in src.split('\n') if l.startswith('SH=')][0]; exec(line,ns)
     os.makedirs(EP+'/fr',exist_ok=True)
+    os.environ.setdefault('PYTHONHASHSEED','0')   # same lumps every run, so re-rendered frames match
     for sh in ns['SH']: subprocess.run([sys.executable,__file__,EP,sh],check=True)
     sys.exit()
 from kit import *; reset()

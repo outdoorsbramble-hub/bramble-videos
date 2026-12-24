@@ -2,7 +2,6 @@
 Every fact still needs researching. The notes are ideas, not checked facts.
 Alternate the type: don't do two food or two body episodes in a row.
 
-- [ ] WATER (body): cells swelling like balloons, Benny swelling and sloshing
 - [ ] SCREEN TIME (everyday): eyes, blinking, the outside world going on without him
 - [ ] WALKING (body): blisters, shoes wearing out, crossing a country
 - [ ] SUGAR (food)
@@ -24,3 +23,4 @@ Alternate the type: don't do two food or two body episodes in a row.
 - [ ] KNUCKLE CRACKING (everyday): maybe nothing happens, which is a fun twist
 - [ ] LAUGHING (feelings)
 - [x] BANANA (food): ep01
+- [x] WATER (body): ep02

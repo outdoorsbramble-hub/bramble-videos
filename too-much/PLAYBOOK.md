@@ -40,8 +40,14 @@ Never: drugs, alcohol, medicines or overdoses, dieting/not eating/bingeing/weigh
 - Timing: `kf(t,(t0,v0),(t1,v1)…)` eased values or tuples, `pick(t,(t0,'a'),…)` switches, `back(x)` pop-in, `ease(x)`. Work in shot time: `t-=SH['s3'][0]`.
 - Sets: `kitchen()`, `bedroom()`, `h,roof=house()` (night street). Build at least one NEW set each episode and add good ones to sets.py.
 - Clay parts: `ball, rbox, Tube(...).update(points), num('400','#3b3fd1',1.5)` (3D clay numbers), `clay(name,hex)`, `gloss(name,hex,rough,emission)`, `area(loc,look,size,power,colour)`, `world(colour,strength)`, `camera(lens,fstop)`, `camset(cam,loc,look,focus)`. Items: `IT={m.name:m for m in make_items()}`; `inst(IT['mug'],loc,rot,scale)`: donut pizza burger ice note pad clock mug duck gift bunny lolly ball phone banana carrot coin.
+- More sets (ep02): `park()`, `track()` (stadium crowd, bunting), `inside()` (body cavern), `signs,doors=loos()` (three portable toilets at sunset).
+- `from critters import *` (ep02): `Face` (eyes, brows, mouths to stick on anything), `Kidney` (arms, hard hat, sunglasses, bucket), `Blob` (giant water-balloon body), `Sea`, `Jets(b.head)` (water out of his ears), `Drops`, `cup_meshes()`. Put clay numbers on a sign board (`rbox`) so they stay readable.
+- Mouth `scream` needs `cheek` about 1.0 or below 1.1, or above 1.5; in between, the cheek pokes through the mouth.
+- To redo part of a shot: delete those frames in fr/ and run render.py again; it matches because the random seed is fixed. Only edit a shot's code when no render of that shot is running.
+- Two foreground sleeps sent in the same turn run at the same time, so send one per turn.
+- Windsor's YouTube quota resets at 08:00 UK: before that, analytics and uploads may be refused, so retry after 08:00.
 - Physics: rigid bodies work (s4 in ep01).
-- Sound: `from sound import *; S=Mix(END,VO,EP)`; `S.fx(t,plop(),.4)`; effects: click pop thud plop munch whoosh rewind heart flush rumble tick boing groan burp slide; music `S.m(0,sting([48,55,60]))`, `S.sec(a,b,'bounce'|'tip'|'panic',semitones)`; `S.write()`.
+- Sound: `from sound import *; S=Mix(END,VO,EP)`; `S.fx(t,plop(),.4)`; effects: click pop thud plop munch whoosh rewind heart flush rumble tick boing groan burp slide spray(d) fall(d) squeak gulp quack; music `S.m(0,sting([48,55,60]))`, `S.sec(a,b,'bounce'|'tip'|'panic',semitones)`; `S.write()`.
 
 ## Self-critique (the owner specifically asked for this)
 **Before uploading**, pull frames from the finished file (every 0.5 s for the first 4 s, then every 1.5 s), look at them, and score 1-10 in `log/reviews.md`: hook in the first second; clear with the sound off; is Benny affected; funny; variety of scenes; movement (any shot where nothing changes for 1 s?); clean image (nothing hiding faces, no clipping, readable text); facts right; would I stop scrolling? Hook must be ≥ 7 and facts 10, nothing else under 6. Otherwise fix the weakest shot and re-render just that one (max 2 rounds).

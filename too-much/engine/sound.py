@@ -65,6 +65,12 @@ def groan(d,f0=70): t=np.arange(int(d*SR))/SR; f=f0*(1+.35*np.sin(2*np.pi*2.3*t)
 def burp(d=.42): t=np.arange(int(d*SR))/SR; f=105-35*t/d+8*rng.standard_normal(1)[0]; g=(sg.sawtooth(2*np.pi*np.cumsum(f*(1+.06*np.sign(np.sin(2*np.pi*33*t))))/SR)*(.55+.45*np.sign(np.sin(2*np.pi*36*t)))).astype(np.float32); return bp(g,120,1500)*np.sin(np.pi*np.minimum(1,t/d*1.02)).astype(np.float32)**.4*2
 def slide(a,b,d): t=np.arange(int(d*SR))/SR; f=a*(b/a)**(t/d); return (np.sin(2*np.pi*np.cumsum(f)/SR+.8*np.sin(2*np.pi*6*t))*np.sin(np.pi*t/d)**.6).astype(np.float32)
 
+def spray(d,g=1.): x=rng.standard_normal(int(d*SR)).astype(np.float32); t=np.arange(len(x))/SR; return bp(x,900,6500)*(.7+.3*np.sin(2*np.pi*11*t))*np.minimum(1,t/.04)*np.minimum(1,(d-t)/.08)*g
+def fall(d): x=rng.standard_normal(int(d*SR)).astype(np.float32); t=np.arange(len(x))/SR; return (bp(x,150,1400)+.4*bp(x,1500,5000))*(.85+.15*np.sin(2*np.pi*4*t))*np.minimum(1,t/.05)*np.minimum(1,(d-t)/.08)
+def squeak(f=700,d=.22): t=np.arange(int(d*SR))/SR; p=np.cumsum(f*(1+.5*t/d+.06*np.sin(2*np.pi*31*t)))/SR; return (np.sign(np.sin(2*np.pi*p))*.25+np.sin(2*np.pi*p)*.5).astype(np.float32)*np.sin(np.pi*t/d).astype(np.float32)
+def gulp(): return np.concatenate([slide(190,420,.07),slide(420,150,.09)])
+def quack(f=330,d=.2): t=np.arange(int(d*SR))/SR; p=np.cumsum(f*(1.15-.35*t/d))/SR; return bp(sg.sawtooth(2*np.pi*p).astype(np.float32),500,3200)*np.sin(np.pi*t/d).astype(np.float32)**.5*2.2
+
 class Mix:
     def __init__(s,END,VO,EP):
         s.n=int(END*SR); s.EP=EP; s.v,s.s,s.mu=[np.zeros(s.n,np.float32) for _ in range(3)]

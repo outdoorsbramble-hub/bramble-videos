@@ -132,3 +132,54 @@ def bedroom():
     # window+moon
     rbox('wf',(2.4,.2,2.6),M('white','#f7f3ea'),None,(2.1,2.9,6.0)); rbox('wg',(2,.12,2.2),gloss('nsky','#1b2a66',.4,.5),None,(2.1,2.8,6.0),lmp=0); ball('mn',(.5,.1,.5),gloss('moon','#fff0c2',.6,2),None,(2.4,2.7,6.4)); rbox('b1',(.12,.16,2.3),M('white','#f7f3ea'),None,(2.1,2.7,6)); rbox('b2',(2.1,.16,.12),M('white','#f7f3ea'),None,(2.1,2.7,6))
     world('#3a4a9a',.55); area((4,-5,7),(0,0,3),3,650,(.6,.72,1)); area((2.6,-1.6,3.6),(2.4,0,2.2),1,120,(1,.85,.5)); area((-4.5,-6,4),(-.6,0,3),2.5,620,(1,.8,.58))
+def clouds(ps,y=20,col='#ffffff'):
+    m=gloss('cloudw'+col,col,.8,.45)
+    for x,z,s in ps:
+        for i,(dx,dz,r) in enumerate(((-1.1,0,.7),(-.35,.35,.95),(.5,.25,.85),(1.2,0,.6),(.1,-.1,.9))): ball('cl',(r*s,.5*s,r*s*.85),m,None,(x+dx*s,y,z+dz*s),lmp=.06,seg=28)
+def tree(x,y,s=1.,col='#3f9a4c'):
+    t=Tube('trk',.28*s,clay('trunk','#8a5630'),None,n=3,radii=[1.3,1,.9]); t.update([(x,y,0),(x+.05*s,y,1.4*s),(x,y,2.8*s)])
+    for dx,dy,dz,r in((0,0,3.7,1.25),(-.8,-.1,3.1,.85),(.8,-.1,3.2,.9),(.1,-.5,3.0,.8)): ball('leaf',r*s,clay('leaf'+col,col,bump=.9),None,(x+dx*s,y+dy*s,dz*s),lmp=.08,seg=36)
+def park():
+    'sunny park: lawn, hills, trees, bench. Room for Benny at the origin'
+    M=clay; rbox('lawn',(40,24,.4),M('lawnd','#5fb548',scale=.5,bump=.9),None,(0,4,-.2),bev=.1)
+    for x,y,rx,rz,c in((-7,15,9,4.2,'#79c65a'),(6,17,10,5.2,'#5fb04e'),(0,20,12,3.6,'#8fd36b')): ball('hill',(rx,3,rz),M('h'+c,c,scale=.5,bump=.8),None,(x,y,-.4),lmp=.03,seg=48)
+    tree(-4.6,6,1.35); tree(4.9,7.5,1.5,'#2f8a55'); tree(-2.2,11,.9,'#58a83e')
+    r=random.Random(7)
+    for i in range(26):
+        x,y=r.uniform(-5,5),r.uniform(-4.5,5)
+        if abs(x)<2.6 and y<3: continue
+        for a in range(5): ball('pt',(.09,.09,.05),M(('fa','fb','fc')[i%3],('#ff7fb0','#fff6e0','#ffd23c')[i%3]),None,(x+.11*math.cos(a*1.257),y+.11*math.sin(a*1.257),.12),seg=10)
+        ball('ptc',.06,M('fcen','#f2a11f'),None,(x,y,.15),seg=8)
+    ball('sun',1.5,gloss('sunb','#ffd84a',.6,1.6),None,(4.6,19,14.8),lmp=.03); clouds([(-3.8,13.2,1.25),(3.2,9.6,.9)])
+    world('#3ba6f5',.62); area((-5,-8,9),(0,0,2.4),3,1080,(1,.88,.7)); area((6,-7,5),(0,0,2.5),5,260,(.85,.9,1)); area((2,6,8),(0,0,3),3,450,(1,.95,.85))
+def track():
+    'athletics track with a crowd and bunting; Benny at the origin on the red lanes'
+    M=clay; rbox('trk',(30,14,.3),M('trk','#d2573c',scale=.6,bump=.7),None,(0,-1,-.15),bev=.05); rbox('inf',(30,5,.3),M('lawnd','#5fb548',scale=.5,bump=.9),None,(0,8.4,-.14),bev=.05)
+    for y in(-5,-2.4,.6,3.4,5.7): rbox('ln',(30,.13,.05),M('white','#f7f3ea'),None,(0,y,.02),bev=.02,sub=1)
+    cols=['#ffd23c','#3fb7f0','#ff7fb0','#5ddb6a','#ff8a3a','#8a62e0']; r=random.Random(4)
+    for row in range(5):
+        rbox('st',(18,1.3,1.3),M('stand','#7f8fb5'),None,(0,11.6+row*1.25,.8+row*1.15),bev=.08)
+        for i in range(13):
+            x=-7.2+i*1.2+(row%2)*.5; c=r.choice(cols); ball('cb',(.38,.3,.45),M('cr'+c,c),None,(x,11.3+row*1.25,1.7+row*1.15),seg=16); ball('ch',.3,M('sk%d'%(i%3),('#f2b48c','#8a5432','#d99a6b')[i%3]),None,(x,11.25+row*1.25,2.35+row*1.15),seg=16)
+    rbox('bk',(20,.4,3),M('bk','#3d5aa8'),None,(0,18.4,8),bev=.1)
+    pts=[(-6+i*.75,6.5,8.4-.9*math.sin(math.pi*((i*.75)%4)/4)) for i in range(17)]; t=Tube('bun',.04,M('white','#f7f3ea'),None,n=17); t.update(pts)
+    for i,p in enumerate(pts): c=cols[i%6]; mesh('flag',[(p[0]-.27,p[1],p[2]),(p[0]+.27,p[1],p[2]),(p[0],p[1],p[2]-.62),(p[0]-.27,p[1]+.06,p[2]),(p[0]+.27,p[1]+.06,p[2]),(p[0],p[1]+.06,p[2]-.62)],[(0,2,1),(3,4,5),(0,1,4,3),(1,2,5,4),(2,0,3,5)],M('cr'+c,c),smooth=False)
+    clouds([(-3.5,15.5,1.1),(3.6,17,1.3)],y=24); world('#3ba6f5',.62); area((-5,-8,9),(0,0,2.4),3,1080,(1,.88,.7)); area((6,-7,5),(0,0,2.5),5,260,(.85,.9,1)); area((2,6,9),(0,0,3),3,500,(1,.95,.85))
+def inside(col='#e8737a'):
+    'inside the body: pink cavern with ribs. Things stand around (0,0,2-4)'
+    M=clay; rbox('bk',(18,.6,22),M('flesh',col,scale=.6,bump=.8),None,(0,4.6,6),lmp=.2)
+    for i in range(7):
+        for sx in(-1,1): t=Tube('rib',.33,M('rib','#fbe3cf'),None,n=4,radii=[.8,1,1,.7]); z=.4+i*1.7; t.update([(sx*.9,4.2,z+.4),(sx*2.6,3.8,z+.6),(sx*4.3,2.4,z+.1),(sx*5.1,-.2,z-.7)])
+    t=Tube('spine',.5,M('rib','#fbe3cf'),None,n=3); t.update([(0,4.3,-3),(0,4.4,5),(0,4.3,13)])
+    world('#ff9aa0',.5); area((-4,-6,9),(0,0,3.5),3,1100,(1,.82,.7)); area((5,-5,3),(0,0,3),4,480,(1,.66,.68)); area((0,2.5,9.5),(0,0,4),3,420,(1,.75,.6))
+def loos():
+    'row of three portable toilets at sunset; returns ([IN USE signs],[doors]); swing a door open with rotation_euler.z=-1.6 (hinge on its left, loos are solid: put a dark panel at y=2.08 behind it)'
+    M=clay; rbox('lawn',(40,24,.4),M('lawne','#5a8f45',scale=.5,bump=.9),None,(0,4,-.2),bev=.1); rbox('pth',(9,6,.12),M('path','#d9b98a'),None,(0,-1.5,.03)); signs=[];doors=[]; body=('#1f9f8c','#2c8fd1','#1f9f8c')
+    for i,x in enumerate((-2.4,0,2.4)):
+        g=empty('loo',None,(x,3.2,0)); c=body[i]; rbox('lb',(2.25,2.2,6.0),M('lo'+c,c),g,(0,0,3.05),bev=.14); rbox('lr',(2.36,2.4,.5),M('white','#f7f3ea'),g,(0,0,6.2),bev=.22,seg=6); ball('vent',(.18,.18,.4),M('white','#f7f3ea'),g,(.7,.3,6.6))
+        d=empty('ld',g,(-.92,-1.12,0)); rbox('dr',(1.85,.16,5.1),M('ld'+c,('#36c0aa','#56b2ee','#36c0aa')[i]),d,(.92,0,2.85),bev=.07); rbox('hn',(.12,.18,.5),M('dk','#23243a'),d,(1.6,-.12,2.7),bev=.05,sub=1)
+        for k in range(3): rbox('vt',(1.1,.08,.1),M('lo'+c,c),d,(.92,-.08,.8+.26*k),bev=.03,sub=1)
+        s=empty('sg',d,(.92,-.12,5.0)); rbox('sp',(1.4,.12,.62),M('red','#d8352e'),s,(0,0,0),bev=.05); n=num('IN USE','#fff8ea',.36,s); n.location=(0,-.08,0); signs.append(s); doors.append(d)
+    for x,c in((-6,'#c0713f'),(6,'#b8623f')): tree(x,9,1.6,c)
+    clouds([(-3.6,12.5,1.2),(3.4,10.6,1.)],col='#ffd9c2'); ball('sun',2.3,gloss('sunl','#ffb03a',.6,1.8),None,(.6,22,11.6),lmp=.03)
+    world('#ff6a5e',.75); area((-5,-8,8),(0,0,2.6),3,850,(1,.84,.62)); area((6,-7,5),(0,0,3),4,380,(.82,.74,1)); area((0,-3,10),(0,2,4),3,380,(1,.85,.7)); return signs,doors
