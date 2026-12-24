@@ -1,10 +1,10 @@
 import numpy as np, json, soundfile as sf
 from scipy.signal import butter, sosfilt, resample_poly
 
-SR = 48000; T = 43.2; N = int(SR * T)
-rng = np.random.default_rng(17)
-SC = {'hook': (0, 5.8), 'march': (5.8, 9.6), 'myth': (9.6, 15.3), 'sirius': (15.3, 22.4), 'find': (22.4, 30.8), 'still': (30.8, 37.1), 'end': (37.1, 43.2)}
-VO = {'hook': 0.2, 'march': 5.9, 'myth': 9.7, 'sirius': 15.4, 'find': 22.5, 'still': 30.9, 'end': 37.2}
+SR = 48000; T = 44.0; N = int(SR * T)
+rng = np.random.default_rng(19)
+SC = {'hook': (0, 5.3), 'myth': (5.3, 12.6), 'why': (12.6, 21.1), 'gag': (21.1, 24.9), 'fix': (24.9, 33.6), 'vent': (33.6, 37.3), 'end': (37.3, 44.0)}
+VO = {'hook': 0.2, 'myth': 5.4, 'why': 12.7, 'gag': 21.5, 'fix': 25.0, 'vent': 33.7, 'end': 37.4}
 music = np.zeros((N, 2)); sfx = np.zeros((N, 2)); voice = np.zeros((N, 2)); amb = np.zeros((N, 2))
 
 def tt(d): return np.arange(int(d * SR)) / SR
@@ -28,7 +28,7 @@ n = rng.standard_normal((N, 2)); brown = np.cumsum(n, axis=0); brown -= lp(brown
 t = np.arange(N) / SR
 gust = 0.6 + 0.4 * np.sin(2 * np.pi * 0.13 * t + 1) * np.sin(2 * np.pi * 0.05 * t)
 wind = lp(brown, 900) * 1.4 * gust[:, None]
-wg = gain_curve({'hook': 0.16, 'march': 0.14, 'myth': 0.12, 'sirius': 0.14, 'find': 0.12, 'still': 0.12, 'end': 0.06})
+wg = gain_curve({'hook': 0.2, 'myth': 0.1, 'why': 0.16, 'gag': 0.16, 'fix': 0.08, 'vent': 0.12, 'end': 0.12})
 amb += wind * wg[:, None]
 # ---------- sfx ----------
 def crunch(t0, g=0.3, d=0.12, f=2500, pan=0.0):
@@ -126,39 +126,33 @@ def ignite(t0, g=0.25):
 def snore(t0, g=0.06):
     tw = tt(1.1); s_ = lp(rng.standard_normal(len(tw)), 500) * np.sin(np.pi * tw / 1.1) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 28 * tw)); add(sfx, s_, t0, g, -0.2)
 def puff(t0, g=0.1): tw = tt(0.5); add(sfx, bp(rng.standard_normal(len(tw)), 300, 1800) * np.sin(np.pi * tw / 0.5) ** 2, t0, g)
-# hook: phone low-battery beeps, power-down, distant owl, Sirius shimmer
-blip(0.95, 1250, 0.12); blip(1.12, 1250, 0.12); sweep(1.3, 0.45, 900, 150, 0.09); blip(0.4, 740, 0.08); owl(1.9, 0.05, -0.6)
-whoosh(2.55, 0.5, 0.1)
-for k in range(6): plink(3.3 + k * 0.13, 2600 + 300 * (k % 3), 0.05, 0.4)
-blip(3.5, 880, 0.1)
-# march: crunchy steps, NOPE chip, the leash yank (boing + scuffle), ?!
-a = SC['march'][0]; YK = 1.75
-for k in range(6): crunch(a + 0.2 + k * 0.27, 0.22, 0.1, 2800, 0.2 * (-1) ** k)
-blip(a + 0.7, 700, 0.1); sweep(a + YK - 0.02, 0.28, 260, 900, 0.12); thud(a + YK, 0.3, 90); whoosh(a + YK, 0.35, 0.12)
-crunch(a + YK + 0.15, 0.3, 0.15, 2500); crunch(a + YK + 0.35, 0.25, 0.12, 2500); blip(a + YK + 1.1, 1180, 0.12)
-# myth: happy Biscuit, steps back, MYTH stamp, chips, 48th
-a = SC['myth'][0]; blip(a + 0.15, 990, 0.1); sniff(a + 0.5, 0.07)
-for k in range(6): crunch(a + 1.0 + k * 0.27, 0.18, 0.1, 2800, -0.1 * (-1) ** k)
-thud(a + 1.0, 0.35, 70); buzz(a + 1.05, 0.07); blip(a + 1.6, 820, 0.1); ding(a + 3.4, 0.11)
-# sirius: twinkle, labels, overhead map arrow, WRONG WAY
-a = SC['sirius'][0]
-for k in range(16): plink(a + 0.2 + k * 0.2, 2400 + 700 * rng.random(), 0.035, rng.uniform(-0.5, 0.5))
-blip(a + 0.3, 880, 0.1); blip(a + 1.0, 990, 0.1); blip(a + 2.0, 760, 0.09); whoosh(a + 3.45, 0.5, 0.1)
-scrape(a + 3.7, 0.9, 0.05, (600, 2400)); blip(a + 4.0, 660, 0.1); blip(a + 4.6, 990, 0.1); thud(a + 5.5, 0.3, 70); buzz(a + 5.55, 0.08)
-# find: lines drawn star to star, pointer rings, five ticks up to Polaris
-a = SC['find'][0]
-for k in range(7): plink(a + 0.3 + k * 0.19, 1300 + k * 110, 0.06, 0.2)
-blip(a + 0.9, 880, 0.1); blip(a + 2.9, 1046, 0.09); blip(a + 3.1, 1175, 0.09); whoosh(a + 2.75, 0.45, 0.08); whoosh(a + 5.55, 0.45, 0.08)
-for i, tk in enumerate([5.85, 6.2, 6.5, 6.85, 7.25]): plink(a + tk, 1046 * 2 ** (i / 6), 0.1)
-blip(a + 5.9, 990, 0.09); ding(a + 7.45, 0.13)
-# still: timelapse swirl, NORTH stamp, steps + paws setting off
-a = SC['still'][0]; sweep(a + 0.1, 2.8, 180, 520, 0.05); scrape(a + 0.2, 2.6, 0.03, (3000, 8000)); blip(a + 0.1, 880, 0.09); blip(a + 1.2, 760, 0.09)
-thud(a + 3.9, 0.3, 70); ding(a + 3.95, 0.12); bark(a + 4.2, 0.18)
-for k in range(4): crunch(a + 5.25 + k * 0.27, 0.18, 0.1, 2800)
-# end: campfire crackle, steps in, Biscuit flops down, question chips
-a = SC['end'][0]; crackle(a, T, 0.06); ignite(a, 0.12)
-for k in range(7): crunch(a + 0.1 + k * 0.29, 0.16, 0.1, 2800, 0.15 * (-1) ** k)
-ding(a + 0.5, 0.12); thud(a + 1.95, 0.25, 60); puff(a + 2.1, 0.07); blip(a + 3.1, 880, 0.12); blip(a + 3.6, 990, 0.12); blip(a + 4.4, 1100, 0.1)
+def flap(t0, d=0.9, g=0.2):   # husky shake: fast fur flaps
+    tw = tt(d); s_ = bp(rng.standard_normal(len(tw)), 400, 2500) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 14 * tw))) * np.sin(np.pi * tw / d) ** 0.7; add(sfx, s_, t0, g, -0.2)
+# hook: shivering, chattering teeth, wind, steam
+chatter(0.3, 5.2, 0.045); puff(1.2, 0.06); puff(3.0, 0.06); blip(0.35, 990, 0.09); whoosh(2.65, 0.5, 0.1); blip(3.0, 760, 0.1)
+# myth: rewind to the morning, thumbs-up, MYTH stamp, the climb (steps + heavy breathing)
+a = SC['myth'][0]; rewindfx(a, 0.7, 0.22); chirp(a + 0.6, 0.05, 0.5); blip(a + 0.95, 1180, 0.1); blip(a + 1.3, 880, 0.09); blip(a + 2.8, 990, 0.1)
+thud(a + 4.25, 0.35, 70); buzz(a + 4.3, 0.08)
+for k in range(9): crunch(a + 4.45 + k * 0.32, 0.2, 0.1, 2800, 0.2 * (-1) ** k)
+for k in range(4): puff(a + 4.6 + k * 0.7, 0.08)
+blip(a + 4.9, 820, 0.09); blip(a + 6.0, 700, 0.1); bubbles(a + 6.0, a + 6.5, 0.05)
+# why: air pockets fill with water, heat arrows, 25x
+a = SC['why'][0]; chatter(a + 0.1, a + 8.4, 0.03); blip(a + 0.2, 880, 0.08); blip(a + 0.6, 990, 0.08); bubbles(a + 1.3, a + 3.6, 0.08, 18); blip(a + 2.45, 660, 0.1)
+whoosh(a + 3.95, 0.45, 0.1); scrape(a + 4.2, 1.6, 0.04, (500, 2000)); ding(a + 5.1, 0.13); thud(a + 5.1, 0.2, 80)
+# gag: Biscuit stands, shakes, the powder hits Bramble, '...'
+a = SC['gag'][0]; blip(a + 0.4, 990, 0.09); crunch(a + 0.5, 0.15, 0.12, 2500); flap(a + 1.35, 0.95, 0.22); whoosh(a + 1.45, 0.5, 0.14)
+crunch(a + 1.55, 0.25, 0.2, 3500); crunch(a + 1.7, 0.2, 0.15, 3500); blip(a + 2.75, 520, 0.1); bark(a + 2.4, 0.15)
+# fix: TRY TWO, three layers pop on (whoosh + rising notes)
+a = SC['fix'][0]; thud(a + 0.1, 0.3, 70); ding(a + 0.15, 0.1)
+for i, s0 in enumerate([1.45, 4.7, 6.5]): whoosh(a + s0 - 0.25, 0.35, 0.13); plink(a + s0, 1046 * 2 ** (i * 4 / 12), 0.12); blip(a + s0 + 0.05, 880 + i * 110, 0.08)
+blip(a + 7.6, 520, 0.1); buzz(a + 7.62, 0.06)
+# vent: steps up the trail, pulling the fleece off, steps on
+a = SC['vent'][0]; blip(a + 0.1, 880, 0.09)
+for k in range(5): crunch(a + 0.1 + k * 0.3, 0.18, 0.1, 2800, 0.15 * (-1) ** k)
+rustle(a + 1.5, 0.9, 0.16); blip(a + 1.4, 990, 0.09)
+for k in range(4): crunch(a + 2.5 + k * 0.3, 0.18, 0.1, 2800, 0.15 * (-1) ** k)
+# end: summit, DRY + WARM, happy Biscuit, question chips
+a = SC['end'][0]; ding(a + 0.5, 0.13); thud(a + 0.5, 0.25, 70); whoosh(a + 3.55, 0.45, 0.08); bark(a + 3.9, 0.16); blip(a + 3.65, 880, 0.11); blip(a + 5.2, 990, 0.1); chirp(a + 1.6, 0.04, -0.5)
 
 # ---------- music ----------
 def note(f): return 440 * 2 ** ((f - 69) / 12)
@@ -181,7 +175,7 @@ def loop(t0, t1, chords, arp, gain=1.0, oct_=0, bpm=96):
         tc += beat * 4; i += 1
 AM = [[45, 52, 57, 60], [41, 48, 53, 57], [43, 50, 55, 59], [40, 47, 52, 56]]; AMa = [[69, 72, 76, 81], [65, 69, 72, 77], [67, 71, 74, 79], [64, 68, 71, 76]]
 CM = [[48, 55, 60, 64], [45, 52, 57, 60], [41, 48, 53, 57], [43, 50, 55, 59]]; CMa = [[72, 76, 79, 84], [69, 72, 76, 81], [65, 69, 72, 77], [67, 71, 74, 79]]
-loop(0.0, 15.3, AM, AMa, 0.75, 0, 88); loop(15.3, 30.8, AM, AMa, 0.85, 0, 100); loop(30.8, T, CM, CMa, 1.0, 0, 96)
+loop(0.0, 12.6, AM, AMa, 0.75, 0, 88); loop(12.6, 24.9, AM, AMa, 0.85, 0, 96); loop(24.9, T, CM, CMa, 1.0, 0, 100)
 # ---------- voice ----------
 for k, t0 in VO.items():
     a_, sr = sf.read(f'v_{k}.wav'); a_ = resample_poly(a_, SR, sr); add(voice, a_, t0, 1.0)
@@ -190,7 +184,7 @@ vl = np.abs(voice[:, 0]); env_v = lp(np.convolve(vl, np.ones(4800) / 4800, mode=
 duck = 1 - 0.6 * np.clip(env_v / 0.04, 0, 1)
 mix = voice * 1.25 + sfx + (music * 1.0 + amb) * duck[:, None]
 mix = np.tanh(mix * 1.1) / np.tanh(1.1)
-fade = np.ones(N); fl = int(0.6 * SR); fade[-fl:] = np.linspace(1, 0, fl); mix *= fade[:, None]
+fade = np.ones(N); fl = int(0.25 * SR); fade[-fl:] = np.linspace(1, 0, fl); mix *= fade[:, None]
 mix *= 0.89 / np.abs(mix).max()
 sf.write('mix.wav', mix.astype(np.float32), SR)
 print('ok', np.abs(mix).max())

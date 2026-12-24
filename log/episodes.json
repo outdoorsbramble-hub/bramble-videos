@@ -213,5 +213,32 @@
    "https://science.nasa.gov/solar-system/skywatching/night-sky-network/what-is-the-north-star-and-how-do-you-find-it/"
   ],
   "experiment": "1) best format so far (myth vs fact: ep03 54.6 %, ep05 83 %) wrapped in the owner's story-with-stakes structure (stakes in second 1: PHONE DEAD / CAMP IS NORTH; payoff BACK AT CAMP); 2) second navigation topic after ep05's 870-view day 1, to test whether navigation myths beat snow-camp topics. New frozen-marsh + real night-sky location. Slot A (21:00 UK Wed)."
+ },
+ {
+  "number": 9,
+  "slug": "ep09-cotton-hoodie",
+  "title": "Cotton Hoodie on a Winter Climb? Biscuit Was Fine 🥶 #shorts",
+  "topic": "Cotton in the cold (myth: a thick cotton hoodie is warm): wet cotton loses insulation; layer base/mid/shell; start cold, vent before you sweat",
+  "video_id": "S60Xvacgymw",
+  "url": "https://youtu.be/S60Xvacgymw",
+  "date": "2026-12-24",
+  "publish_at": "2026-12-24T23:00:00Z",
+  "length_s": 44.0,
+  "format": "myth vs fact inside a story with stakes (cold open: soaked + shivering at the summit; flashback to the morning; gag: Biscuit shakes snow onto him; try two with layers; loop ending on the summit)",
+  "facts": [
+   "Cotton soaks up water and takes forever to dry; no cotton in any winter layer (REI; Harvard Health: 'it stays wet')",
+   "Wet cotton stops insulating because its air pockets fill with water (SectionHiker)",
+   "Water conducts heat away from the body ~25x faster than air (Princeton Outdoor Action)",
+   "Base layer (synthetic or merino) keeps skin dry, mid layer (fleece/puffy) retains warmth, shell shields from wind and snow (REI; Harvard Health)",
+   "Remove the insulating layer the minute you start to sweat; 'be bold, start cold' (REI; Advnture)"
+  ],
+  "sources": [
+   "https://www.rei.com/learn/expert-advice/how-to-dress-in-cold-weather.html",
+   "https://www.health.harvard.edu/exercise-and-fitness/no-excuses-how-to-layer-up-for-walking-in-the-winter",
+   "https://sectionhiker.com/why-does-cotton-kill/",
+   "https://princeton.edu/~oa/safety/hypocold",
+   "https://advnture.com/features/be-bold-start-cold"
+  ],
+  "experiment": "1) topic taken from a viewer comment on ep07 (layers), back in the snowy family; 2) no separate end card: the comment question sits on the summit payoff shot, last shot mirrors the first for a clean loop, audio fade 0.25 s"
  }
 ]

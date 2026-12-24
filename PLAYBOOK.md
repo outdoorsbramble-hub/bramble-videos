@@ -169,6 +169,9 @@ description. Avoid medical treatment instructions, weapons, and anything that co
   `sky8` real stars (`STAR.Polaris/Dubhe/Merak/.../Sirius`), `starPos(name)`, `azAlt(az, alt)`, `skyTurn(ang)` timelapse about Polaris, `twinkle()`,
   `phone` + `holdPhone(p, on)`, `placeM/dogM`, cameras `camDir(pos, dir)` / `mixDir(from, star, point, w)`, overlays `projV`, `ring`, `seg`, `dipper()`,
   `battery()`, `compassN()`. North is -z, east +x.
+- **Summit-hill kit + wardrobe (ep09)**: `hillBase('hill'|'hillAM', focus)`, `hillH(x,z)`, `trailX(z)`, trailhead `TH9`, `placeH/dogH`, `pine9()`;
+  `outfit(p, 'plaid'|'hoodie'|'base'|'fleece', wet 0..1, tiedFleece)` (reset to plaid every frame by `kitHide9`), `hug(p)`, `shiver(p, k, t)`,
+  `snowHat/snowArm`; overlays `fabric()`, `heatArrows()`, `thermoIcon()`. Summit = origin, valley/south = +z.
 - Each frame: `hideAll()` then `S[scene](u, t)` (u = seconds into scene, t = global), then `OV[scene](u)`,
   captions from `VO` automatically (`HIL` words in yellow), white flash at scene starts.
 - Overlay helpers: `txt(text,x,y,size,fill,opts)`, `chip(text,x,y,size,bg,fg,{scale,rot})`, `pop(dt)`, `proj(vec3)`.

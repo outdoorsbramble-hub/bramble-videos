@@ -3,6 +3,10 @@ After every upload: an honest critique of the episode, analytics vs prediction o
 improvements to make. At least one engine improvement per run when practical.
 
 ## Engine improvement backlog (top = next)
+-3. **ep09 findings**: the warm `hill` mood turns the summit snow beige/sand-coloured (reads like a desert in wides): cool the hemi ground + fog and
+   keep the warm light on faces only. Garment changes are instant swaps with a squash; a real pull-over (fleece lifting over the head) would read
+   better. Walking on the slope: boots sink into the uphill side (tilt the root/ankles to the ground normal). The 8.5 s diagram scene has a static
+   hugging Bramble behind it: give the character something to do under long overlays. Breath puffs still sit on the beard as a white ball (#6).
 -2. **ep08 findings**: sky stars read small on a phone (Sirius ~30 px, Dipper stars ~15 px) and my label rings sit on top of them: draw stars as
    glow sprites whose size holds with fov, and keep rings outside the star. Four sky-only shots (~11 s) with no character in frame: next sky
    episode, keep Bramble/Biscuit silhouettes in the bottom of sky shots. The leash-yank gag reads weakly (small lean, half from behind):
@@ -25,6 +29,13 @@ improvements to make. At least one engine improvement per run when practical.
 7. Moss patches are still chunky "leaves" up close: a fuzzier moss (many tiny flat quads or a noise texture) would read better.
 8. Big physical events read small in wide portrait shots (ep06's snow dump lands low in frame, half under the caption band): add a quick insert/close-up camera for impacts.
 9. Bramble's crouch hides his legs/feet in a dark lump at the bottom; a kneel pose (one knee down) would read better side-on.
+Done: **ep09**: summit-hill location kit (`hill`, `hillH()` summit plateau + 16 m slope to a valley floor, rock on steep faces, trodden trail
+`trailX(z)`, frozen river at z≈66, 120 snowy `pine9()` trees, 26 distant peaks, summit rocks + stone cairn, trailhead `TH9` with signpost and log bench),
+moods `hill` (late-afternoon summit) / `hillAM` (bright morning), `hillBase/placeH/dogH`; **wardrobe system** `outfit(p, 'plaid'|'hoodie'|'base'|'fleece',
+wet, tied)`: swaps the jacket material on torso + sleeves, cotton hoodie with hood, kangaroo pocket and drawstrings that darkens as it soaks
+plus sweat patches, navy base layer, orange fleece (zip), fleece tied round the waist; poses `hug()` (arms wrapped, cold) and `shiver()`
+(body tremble + teeth chatter); `snowHat`/`snowArm` (snow dumped on him); overlay helpers `fabric()` (magnified cotton whose air pockets fill with
+water), `heatArrows()`, `thermoIcon()`.
 Done: **ep08**: frozen-marsh location kit (`marsh`, `marshH()` flat clearing rising to low hills, glossy frozen pond `PO` with drifted patches,
 reed/cattail clumps, `birch()` trees with dark marks and bare twigs placed outside two sky windows so the N-NE and SE sky stay open, far `spruce()`
 silhouettes, snow-capped rocks, fallen birch log); real night sky (`sky8`: Polaris at 40°, Big Dipper (72 % size) + Kochab/Pherkad, Sirius with
@@ -257,3 +268,26 @@ a portrait frame (5x pointer ratio kept); noted in the description. Sound: steps
 fire crackle; -14.4 LUFS. Camera: 15 set-ups in 43.2 s (face close-up, over-shoulder to Sirius, side tracking, profile yank, dog close-up,
 two-shot, sky shots, top-down map, timelapse, front medium, camp wide, campfire medium).
 Next: keep a character in every sky shot; build the stumble properly (anticipation, bigger fall, front 3/4); glow-sprite stars.
+
+## ep09 — Cotton Hoodie on a Winter Climb? Biscuit Was Fine (S60Xvacgymw, 44.0 s, publishes Thu 24 Dec 23:00 UK)
+Watched 12 frames of the final file + 4 contact sheets.
+- **Hook**: frame 1 is a medium on Bramble soaked, hugging himself, shivering, steam coming off him, "SOAKED IN SWEAT / ON A FROZEN PEAK", Biscuit
+  named on screen in the first second. Clear stakes. Weakness: the wet hoodie reads as "dark grey hoodie" more than "soaked" on a phone; the steam does
+  most of the work.
+- **Story**: cold open → flashback to the morning (thumbs-up, MYTH!) → the climb soaks him → why → gag → try two → vent → back at the summit dry. It's
+  a clean loop (first and last shots share the summit framing). The open question ("what went wrong?") is answered at ~11 s, earlier than ideal; the
+  second open thread ("will he get warm?") carries the rest.
+- **Pacing**: no dead seconds in the VO, but the why scene is 8.5 s of diagram over a static hugging Bramble: the likeliest drop point. The fix scene's
+  three layer pops keep it moving.
+- **Facts**: 5 facts, 5 sources found this run (REI, Harvard Health, SectionHiker, Princeton Outdoor Action, Advnture), all in the description.
+  The 25x figure is said as "about twenty-five times" and shown as "~25×".
+- **Captions/overlays**: readable, inside the safe area. The layer list (1 BASE / 2 MID / 3 SHELL) is the clearest teaching overlay so far.
+- **Camera**: 13 set-ups, mediums at ~5 m after a first pass that was far too close (3.5 m filled the frame with his torso: fixed before render).
+  Low 3/4 for the gag, arc in the fix, a rear 3/4 over the valley at the end.
+- **Lighting**: the morning trailhead looks crisp and wintry; the late-afternoon summit makes the snow beige (see backlog -3).
+- **Animation**: hug and shiver read well; thumbs-up OK; Biscuit's shake reads thanks to the powder burst and SHAKE SHAKE text but is small in
+  frame; the fleece pull-off is an arms-up pose with an instant swap. Feet sink a little on the slope.
+- **Sound**: teeth chatter + wind under the hook, rewind on the flashback, fur flaps for the shake, rising plinks for each layer. Loudness -14.3 LUFS.
+- **Prediction**: reach close to ep06 (snowy family + viewer-requested topic); average view % 60–70 %, a dip around 13–21 s (diagram), a smaller
+  drop in the last 10 % than ep06 (0.49 → 0.30) because there is no end card.
+- **Next**: cool the summit mood; give the character an action under long diagrams (or cut the diagram to ≤6 s); film the gag closer.

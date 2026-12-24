@@ -5,7 +5,7 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - ✅ ep01 Snow cave — forgot to mark the roof — mark the roof / vent / cold sink
 - ✅ ep06 Fire on snow — fire built straight on snow sinks and drowns; snowy branch overhead — bare ground or a raft of wet logs; look up first
 - ✅ ep03 Water from snow (myth vs fact) — Bramble eats snow — melt it in a pot, splash of water first, boil
-- Cotton in the cold — sweaty cotton layer makes Bramble freeze — layering, wool/synthetics, vent before you sweat
+- ✅ ep09 Cotton in the cold — sweaty cotton hoodie makes Bramble freeze — layering, wool/synthetics, vent before you sweat
 - Quinzhee (snow-pile hut) — hollows it out too soon, it slumps — wait for the snow to settle/harden (sinter)
 - ✅ ep02 Ice safety on a frozen lake — checked once at the shore, Biscuit refuses near a stream inlet — check often, avoid inlets, white ice = double
 - ✅ ep04 Lost at dusk (Would you survive? quiz) — hurries on / keeps searching / shouts — STOP, stay put at nightfall, 3 whistle blasts, bright marker
@@ -31,3 +31,6 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Quinzhee vs tent at -15: which is warmer? (needs a source on snow-shelter temperatures)
 - Southern Cross navigation (NASA: no bright south pole star) — for southern-hemisphere viewers; needs its own source on the method
 - Myth vs fact: 'the moon/sun rises exactly in the east' — seasonal shift (needs an astronomy source)
+
+- Wet socks / sweaty feet follow-up to ep09 (vapor barrier? needs a solid source) — or 'down jacket gets wet' myth (REI: down is 'not so great if it gets wet')
+- Hand warmth myth: mittens vs gloves (needs a source)
