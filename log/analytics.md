@@ -164,3 +164,31 @@ Windsor data 12-14 → 12-20 (lag ~3 days; ep05's first day is in, nothing yet f
   Kept from ep05: ~40 s target (43.2 s), Biscuit named on screen in the first second. End card shortened to the last 3 s with the payoff
   (camp, Biscuit by the fire) still on screen under it, to soften the last-7 % drop. New location: frozen marsh with birches under a real
   December evening sky (Sirius SE, Big Dipper NNE, Polaris). Slot: Wed 21:00 UK (slot A).
+
+## 2026-12-24 — ep09 run (10:23 UK)
+Windsor account changed to **251835** (owner's new login, 12-23); `account_name` check returned "Bramble Outdoors". Data 12-14 → 12-21
+(lag ~3 days; ep06's first day is in, nothing yet for ep07 12-22 or ep08 12-23):
+| video | publish (UK) | views | engaged | avg view % | avg dur | likes | first-day views |
+|---|---|---|---|---|---|---|---|
+| ep01 snow cave (66 s) | Mon 22:50 | 171 | 75 | 39.9 % | 30.4 s | 4 | 96 |
+| ep02 thin ice (60 s) | Tue 19:30 | 447 | 273 | 49.6 % | 34.5 s | 5 | — |
+| ep03 eating snow (54 s, myth vs fact) | Wed ~11:30 | 1,223 | 603 | 54.6 % | 32.8 s | 11 | — |
+| ep04 lost at dusk (59 s, quiz) | Thu 23:00 | 60 | 21 | 73.8 % | 48.6 s | 0 | 25 |
+| ep05 moss myth (40 s, myth vs fact) | Sun 20:00 | 881 | 374 | 82.6 % | 42.2 s | 8 | 870 |
+| **ep06 fire on snow (37 s, goes wrong → fix)** | Mon 21:00 (slot A) | **1,035** | 510 | 68.6 % | 29.2 s | 6 | **1,035** |
+- **ep06 has the best first day yet (1,035 views, 510 engaged)**, all on publish day (12-21), like ep05. Snowy winter-camp topic + cold open on
+  the failure worked. Second day not in yet.
+- ep06 retention (36.8 s): starts 1.25 (rewatches), 1.18 at 10 % (3.7 s), **0.91 at 20 % (7.4 s)** while the melt is explained, 0.76 at 30 %
+  (11 s, the cut to "try two"), then a slow slide to 0.49 at 90 % and **0.30 at 100 %**: the 8 s end card (28.8–36.8 s) again loses the last viewers.
+  relative_retention_performance rises from 0.42 early to 0.72 at the end: the back half holds better than similar Shorts, the first 10 s is where we lose people.
+- Slot test so far: slot A (Mon 21:00) 1,035 first-day views vs the only earlier slot-B weekday (ep04 Thu 23:00) 25. ep04 was also the weak quiz format,
+  so this is not a fair comparison; ep07 (Tue 23:00, slot B) lands in the next pull and is the real test.
+- Comments: a viewer on ep07 shared a cold night in a cheap bag and added "be sure you have plenty of layers ... easier to shed a layer than want
+  to put on something you don't have". First topic request-ish comment → today's episode is about layering. (ep05: one "first" comment.) Not replied to.
+- **Changes tested in ep09 (max two):**
+  1. **Topic from a viewer comment** (layers / cotton), kept in the snowy family that gave ep03/ep06 their reach. If it beats ep08 (navigation), that supports
+     "snow-camp skills > navigation" and "answer comments".
+  2. **No separate end card**: the comment question rides on the payoff shot at the summit (action keeps going, no fade to black, audio fade cut to
+     0.25 s), and the last shot mirrors the first (same summit framing) so the loop is seamless. Aimed at the 0.49 → 0.30 drop in the last 10 %.
+  Kept: myth vs fact inside a story with stakes (2 of 2 myth episodes did well), cold open on the problem (soaked + shivering in frame 1), ~44 s.
+  Slot: Thu 23:00 UK (slot B of the 12-21 plan; Christmas Eve, 6 pm ET).

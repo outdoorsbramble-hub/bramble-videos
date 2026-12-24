@@ -6,8 +6,10 @@ based on the analytics. Every scheduled run follows the steps below. Work end to
 the owner is usually not watching. Write your reasoning into `log/analytics.md` so the owner can follow it.
 
 ## Fixed facts
-- YouTube channel: **Bramble Outdoors**, Windsor.ai YouTube account id **203015** (connector `youtube`).
-  Only ever upload to 203015. Re-check with `get_connectors` if an upload fails.
+- YouTube channel: **Bramble Outdoors**, Windsor.ai YouTube account id **251835** (connector `youtube`; the owner moved to a
+  new Windsor login on 2026-12-23, the old id 203015 no longer works). Only ever upload to 251835. Before every upload run
+  `get_data` (connector youtube, accounts ["251835"], field `account_name`) and check it says "Bramble Outdoors"; if not, or the
+  account is missing, do not upload anywhere: stop and tell the owner.
 - Video hosting for Windsor: this repo. Windsor's `youtube_upload_video` needs a public URL, so push the mp4 to
   `videos/` and pass `https://raw.githubusercontent.com/outdoorsbramble-hub/bramble-videos/main/videos/<file>.mp4`.
   After the upload succeeds, `git rm` the mp4 and push again (keeps clones small). Thumbs stay in `thumbs/`.
@@ -66,7 +68,7 @@ description. Avoid medical treatment instructions, weapons, and anything that co
 
 ## Each run, in order
 1. **Setup**: `bash tools/setup.sh`. Read `log/episodes.json`, the end of `log/analytics.md`, `TOPICS.md`.
-2. **Analyse** (Windsor `get_data`, connector `youtube`, accounts ["203015"]; call `get_fields` if a field errors):
+2. **Analyse** (Windsor `get_data`, connector `youtube`, accounts ["251835"]; call `get_fields` if a field errors):
    - Per video since launch: `video, video_title, views, engaged_views, average_view_duration,
      average_view_percentage, likes, shares, comments, subscribers_gained`, date_from = channel launch (2026-12-14).
    - Retention curve for the latest 1–3 videos older than 2 days: `elapsed_video_time_ratio,
@@ -102,7 +104,7 @@ description. Avoid medical treatment instructions, weapons, and anything that co
      `bash <repo>/tools/finish.sh $W "$W/epNN-slug.mp4"`. Check 6–8 frames of the final file.
    - Thumbnail (16:9 1280x720, big 2–3 word text): adapt `window.renderThumb` in `main.js`, `node brand.mjs thumb`.
 6. **Upload**: copy mp4 to `videos/`, thumb to `thumbs/`, commit, push (`git -c push.negotiate=true push`),
-   check the raw URL returns 200, then Windsor `youtube_upload_video`: account 203015, `privacy_status` "private"
+   check the raw URL returns 200, then Windsor `youtube_upload_video`: account 251835, `privacy_status` "private"
    with `publish_at` = the slot time (ISO 8601 with offset, e.g. 2026-12-16T00:30:00+00:00) so YouTube publishes
    it exactly at the slot; if the slot is less than 15 minutes away, use `privacy_status` public and no publish_at.
    **Since the 2026-12-17 revision** (log/schedule.md): US audience (61 %) → the daily slot is a US-evening time
