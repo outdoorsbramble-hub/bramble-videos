@@ -260,6 +260,16 @@ export class Engine {
   brand() { const n = this.data.cfg.epno, s = n ? `BUILT LIKE THAT · #${n}` : 'BUILT LIKE THAT'; this.font(26, 'JetBrains Mono', 800);
     const w = this.ctx.measureText(s).width; this.tag(s, 78 + w / 2, 112, 26, '#ffffff', 0.9, 'rgba(10,18,28,0.55)'); }
 
+  // (ep17) live horizontal gauge (e.g. PULL ON THE TOWER): v 0..1 green -> yellow -> red, red limit line at `red`; panel centred at y
+  gauge(v, a = 1, label = 'LEVEL', red = 0.82, y = 520) {
+    if (a <= 0) return; const c = this.ctx, x0 = 140, x1 = 940, h = 46; c.save(); c.globalAlpha = a;
+    c.fillStyle = 'rgba(10,18,28,0.78)'; c.beginPath(); c.roundRect(x0 - 20, y - 70, x1 - x0 + 40, h + 96, 18); c.fill();
+    const vv = clamp(v), col = vv < 0.55 ? '#5fe08a' : vv < red ? '#ffd23f' : '#ff5a4a'; c.fillStyle = 'rgba(255,255,255,0.12)'; c.beginPath(); c.roundRect(x0, y, x1 - x0, h, 10); c.fill();
+    c.fillStyle = col; c.beginPath(); c.roundRect(x0, y, Math.max(12, (x1 - x0) * vv), h, 10); c.fill();
+    c.strokeStyle = '#ff5a4a'; c.lineWidth = 6; c.beginPath(); c.moveTo(x0 + (x1 - x0) * red, y - 10); c.lineTo(x0 + (x1 - x0) * red, y + h + 10); c.stroke(); c.restore();
+    this.text(label, 540, y - 22, 36, '#ffffff', a, 'center', 'JetBrains Mono', 6);
+  }
+
   // ---------- frame ----------
   frame(key, t, SCENES, SRC) {
     const overlay = SCENES[key](this, t, this.T[key]);   // scene moves the world + camera, returns a 2D overlay fn

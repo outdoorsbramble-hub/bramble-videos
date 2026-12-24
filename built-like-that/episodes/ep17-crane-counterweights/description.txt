@@ -1,0 +1,15 @@
+Why do cranes carry giant concrete blocks? A tower crane is a giant see-saw: the load pulls the long arm down, and the concrete blocks on the short arm pull back the other way. The further out the load goes, the harder it pulls, so a load limiter stops the trolley before it goes too far. And when the crane is left for the night, the brake comes off so the whole top can spin with the wind like a weathervane.
+
+Guess: how heavy are the blocks on a typical crane? Comment a number in tonnes. (Answer: about 20 tons on a typical tower crane, per HowStuffWorks and ScienceABC; bigger cranes carry more.)
+
+Next episode: why cars are built to crumple.
+
+Sources:
+- HowStuffWorks, How Tower Cranes Work: https://science.howstuffworks.com/transport/engines-equipment/tower-crane.htm
+- ScienceABC, How do tower cranes work: https://www.scienceabc.com/innovation/how-do-tower-cranes-work
+- Heavy Equipment College, How do tower cranes work: https://heavyequipmentcollege.edu/how-do-tower-cranes-work/
+- Maxim Crane, Tower cranes: types, parts and how they work: https://www.maximcrane.com/blog/everything-you-need-to-know-about-tower-cranes/
+- HSE, Tower crane slew brakes (safety alert): https://www.hse.gov.uk/safetybulletins/tower-crane-slew-brakes.htm
+- HSE Research Report RR1172, tower crane slewing brakes: https://www.hse.gov.uk/research/rrhtm/rr1172.htm
+
+#engineering #howthingswork #shorts #cranes #construction

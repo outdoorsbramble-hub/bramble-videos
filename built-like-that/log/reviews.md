@@ -939,3 +939,56 @@ Engine improvements: lib.js `brand()` shows `CONFIG.epno` ("BUILT LIKE THAT · #
 gains `gush`. ep16 scene.js kits: `Tanker` (crude tanker with deck pipes, accommodation block, night lights, `hole(u)` torn side plating), `Cutaway` (sliced hull,
 single/double, droppable inner hull, oil level, flooding gap, rising reef rock), `Slick` (faceted oil sheet with a ragged front, degenerate when off), `Blobs`
 (instanced glob emitter on paths: oil, foam, fish), `hookShip()` (slide-and-stop on a reef keyed to a hull point), dawn sound set (shingle beach, headlands, beacon, pier).
+
+## Account analysis 2026-12-24 09:45 (before ep17) — table in schedule.md
+Data: YouTube via Buffer (metrics refreshed 24 Dec 02:29; Windsor still has no 203257); Instagram live via Windsor (builtlikethat_ig).
+1. **Cutting length did not rescue Instagram.** ep16 (65.7 s, shortest since ep02) sits at 141 views / 15.1 s avg watch / 32.6 % skip at ~12.5 h — the same stall
+   (140–300 views) as every reel since Tuesday at 77–80 s, in all three slots. Avg watch as a share of length rose a little (23 % vs ~20 %), views didn't. So the
+   Tue–Thu stall is not length and not the slot. Remaining suspects: content (Monday's three were everyday-object failures) or account-level distribution after
+   a burst of 3/day from a 3-follower account. I can't separate those yet; flagging it to the owner honestly. Keeping ~64 s (no harm seen) but no longer
+   treating length as the lever.
+2. **YouTube: the most violent on-screen failure wins.** At the same age (~13–19 h) ep13 (dam bursting behind a selfie) had 1,283 views and 56 likes; ep14
+   (lift drop, 1,033 / 31) and ep15 (chimney, 1,092 / 27) are 15–20 % lower. The big, whole-structure collapse in frame beat the contained failures.
+   → APPLIED: ep17's hook is a whole tower crane going over, in one continuous shot with the person in frame, from frame 0 (already leaning) to the crash at ~8 s,
+   then the camera follows it down to the wreck.
+3. **Comment asks: the unrevealed number worked once (ep13: 2) then 0 on ep14–ep16.** Not a reliable lever. Kept for ep17 (cheap; blocks glow on screen while asked),
+   but next episode should test something new (e.g. a pinned-style "A or B?" that splits people), and judge on YouTube where comments exist at all.
+New device tested on ep17 (from my own review, not the data): a LIVE GAUGE that climbs on screen while the trolley runs out (number/level changing in real time
+as a retention hook in the explanation), and a "wait, what?" twist at ~45 s (cranes are left free to spin in the wind at night).
+
+## ep17 Why do cranes carry giant concrete blocks? (2026-12-24, for Thu 12:30)
+Promised by ep16's teaser. Hook score before writing: 7/10 — "the blocks on a crane" is something everyone has seen and few can explain, and a whole tower crane
+going over behind someone is about as big a failure as a street scene allows. Most dramatic angle: one continuous shot, crane already leaning at frame 0 with an
+EMPTY short arm (the thumbnail answers "what's missing?"). No real accident used (none needed, and real crane collapses involve deaths); the hook is a clear "imagine".
+"Wait, what?" turn at ~38 s is real and sourced twice (HSE): a crane left for the night has its slew brake released so the top weathervanes; locked, a storm can bring it down.
+Structure deliberately unlike ep14–ep16 (cutaway lift tower; park + top-down swirls; dawn beach + x-ray hull): a sunny city street from a low pavement camera, a side-on
+see-saw diagram drawn over the real crane, a LIVE GAUGE (new device) that climbs as the trolley runs out, a dusk/storm weathervane sequence, a fast replay callback.
+Person: personSpec(1701) — young woman, black ponytail, dark-brown skin, mustard jacket, black jeans, white trainers, coffee. Unlike ep14 (bun, glasses, rust coat),
+ep15 (man, red hoodie), ep16 (older woman, grey hair, teal raincoat).
+Quality gate (2 still rounds framed with proj.mjs, a full render, the whole file at 0.5 s (dense) + 0.5 s/3 s sheets, 1 fix round (6 scenes re-rendered) + an end-card
+fix, final file re-checked at 0.5 s to 5 s + every 3 s — all viewed):
+- Fixed before the full render: a row of buildings sat between the side camera and the crane; the person filled half the frame and hid the crane base → moved back;
+  crane lean at frame 0 too small to read (4°) → 7.5° with a faster early lean and a bouncing jib; snowy mountains read as a white cone behind the crane → removed.
+- Fixed after the full render: the jib's crash happened off-frame right → the camera now pans with the fall to the wreck; LOAD/BLOCKS labels collided with captions →
+  arrows and labels above the objects; NIGHT and BRAKE OFF, BRAKE OFF and FREE TO SPIN overlapped → staggered; the gauge flickered yellow/red at STOP → pinned at the
+  limit; NEXT text sat on the glowing (orange) blocks → moved to the top after the comment ask fades.
+- Thumbnail frame 0: "Why do cranes carry CONCRETE BLOCKS?" over a leaning yellow crane, NO BLOCKS tag on the empty short arm, CREAK!, her with coffee on the left. Reads.
+- Drama by 1.5 s: yes but measured — CREAK at 0, CRACK + base tearing up at 0.35 s, jib bouncing, load swinging, lean 7.5° → ~11°. The big moment (jib hits the ground) is
+  at ~8 s, with THUD of the load at ~4.5 s. Honest weak spot: the first 3 s are a slow, creaking lean, not a crash.
+- Motion check: the crane tips about the front edge of its pad (pad lifts out of the ground), the load lands and stays, the jib folds on its pin so its tip never goes through
+  the ground, the mast comes down after it; coffee falls to the pavement and stays; the trolley only moves along the jib; the weathervaning top turns about the mast.
+- Readability: text inside x 60–1000, y 150–1500; captions y≈1440, sources y≈1530. Person's torso is behind the captions in the street shots (face clear).
+- Facts: every spoken/on-screen fact in sources.md with ≥2 sources (HowStuffWorks, ScienceABC, Heavy Equipment College, Maxim Crane, HSE alert, HSE RR1172). Kept
+  conservative: "one typical crane: about 10 tonnes, 30 metres out" (the 300 t-m example in two sources); left out 18 t max / 182 t pad (one source each). Accuracy 10.
+- Monetisation checklist: 63.6 s ✓ (62–85); clearly distinct from ep14–ep16 ✓; original researched script, sources on screen + description ✓; generic crane, no logos or
+  brand colours of real manufacturers, synthesised music + SFX ✓; flags YT isAiGenerated false / IG unset ✓; TikTok: no channel to post to.
+- Audio: music mood tension; existing SFX only (creak, crack, gravel, thud, crash, clank, roll, wind, slam). Integrated loudness −15.4 LUFS measured. Unheard by me.
+Scores: hook 7, clarity 8, visuals 7, pacing 7, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Probably: a whole tower crane leaning over a street is unusual and the empty arm + title makes the question obvious. Not as instant as a crash on
+frame 0 — the topple takes 8 s, which I chose to keep one continuous disaster on screen (lesson 2), but it trades away a hard first-second impact.
+Defaults changed: none permanently. Tested: live on-screen gauge as the explanation device; a "wait, what?" twist late (~38 s) as a second re-hook.
+Engine improvements: lib.js `L.gauge(v, a, label, red, y)` (live horizontal meter with red limit line, from ep17). ep17 scene.js kits: `Crane` (lattice tower crane: pad,
+mast, slewing head, cab with warning lamp, apex + live tie rods, triangular jib with trolley, counter-jib with winch and droppable concrete blocks, aviation lights; pose:
+yaw, theta = tip about the pad edge, slew, droop, fold = jib hinge, d, blocks fractional = dropping in, sway), `Load` (beam bundle on a hook block with slings + cable,
+layers), `hookPose()` (inverted-pendulum style topple with jib fold so the tip stays on the ground, deterministic landing scan for the load), city street + building
+site set (pavement, Heras fence, concrete frame going up, portacabins, instanced city with a window texture), windArrows(), pivotTri()/beam() see-saw overlay.

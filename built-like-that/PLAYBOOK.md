@@ -412,3 +412,12 @@ under-performing, try a new one. Write every change + reason in log/schedule.md.
 One episode per run, max three posts per day (owner, 2026-12-21), ≥4 h apart. Account 203257 only. Accurate, sourced facts; when unsure, leave it out.
 Never depict or name real private people; historic accidents shown schematically and respectfully.
 No copyrighted characters, logos or other channels' content. Every episode clearly different.
+
+## Updates 2026-12-24 (ep17)
+- Length is NOT the Instagram lever (ep16 at 65.7 s stalled like the 77–80 s reels). Keep ~63–70 s because it costs nothing, but look elsewhere (content type, account-level).
+- YouTube rewards the biggest whole-structure failure in frame (ep13 dam burst > ep14 lift / ep15 chimney at the same age): prefer hooks where the WHOLE thing goes.
+- New explainer device: `L.gauge(v, a, label, red, y)` (lib.js) — a live meter that climbs while the mechanism works (ep17 PULL ON THE TOWER). Use for any "more X =
+  more Y" explanation instead of a static diagram.
+- A slow topple (~8 s) keeps one disaster running but has no hard impact in the first second: next time pair it with an early mini-impact (something hits the ground
+  at ~0.5–1 s) or start later in the fall.
+- ep17 kits listed in reviews.md (Crane with tip/fold/slew/blocks, Load, city street + building site set, see-saw overlay, wind arrows).

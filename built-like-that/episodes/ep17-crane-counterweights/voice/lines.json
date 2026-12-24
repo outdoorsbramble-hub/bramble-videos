@@ -1,0 +1,13 @@
+{
+ "h": "Why do cranes carry giant concrete blocks?",
+ "s1": "Imagine a tower crane without them. Nothing balances the long arm, and over it goes!",
+ "s2": "A crane is a giant see-saw. The load hangs on the long arm. The concrete blocks sit on the short arm, and pull back the other way.",
+ "s3": {
+  "cap": "But here's the catch: the further out the load goes, the harder it pulls. So it lifts its heaviest loads near the tower. One typical crane: about 10 tonnes, 30 metres out.",
+  "say": "But here's the catch: the further out the load goes, the harder it pulls. So it lifts its heaviest loads near the tower. One typical crane: about ten tonnes, thirty metres out."
+ },
+ "s4": "A load limiter watches that pull, and stops the trolley before it goes too far.",
+ "s5": "And when the crane's left for the night? The brake comes off, and the whole top spins free in the wind, like a weathervane! Lock it in a storm, and the wind could bring it down.",
+ "s6": "No blocks: it tips. With them: it stands. It's built like that for a reason.",
+ "s7": "Guess: how heavy are the blocks on a typical crane? Comment a number, in tonnes! Next: why cars are built to crumple."
+}
