@@ -627,5 +627,41 @@
    "ending": 7,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 22,
+  "slug": "ep22-citicorp-stilts",
+  "title": "Why does this skyscraper stand on stilts?",
+  "date": "2026-12-25",
+  "slot": "evening 21:00 (Fri, Christmas Day)",
+  "length_s": 81.1,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2e983ac070b81a60d2c79f",
+  "posts": {
+   "youtube": "6b2e984e6a8dfd2bf7d79baa",
+   "instagram": "6b2e984e73b72b98a4bda173",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 25 Dec 15:42 lists only YouTube + Instagram)",
+  "person": null,
+  "person_note": "NO PERSON (owner default). Story told by the tower, a church, bolts in a magnifier, a map and a wind-tunnel model.",
+  "hook": "NIGHT STORM, low camera at the stilts: frame 0 = lightning + the tower already bending in a corner-on hurricane while a magnifier shows bolts shearing out of a joint (SNAP!), more pings at 0.55/1.1/1.6 s; s1 pulls back as joints tear and the tower leans ('Picture a hurricane...'), then REWIND to upright: '1978, its own engineer worked out this could really happen'. Clearly a what-if; NIST twist later",
+  "comment_question": "UNREVEALED NUMBER GUESS (answer only in the YouTube description): 'How tall is it, in feet? Comment your number!' (? FT bracket). Answer 915 ft",
+  "structure": "NEW LOOK: h/s1 night storm Midtown, bending tower via world-space shader + bolt magnifier -> s2 rewind + 1978 stamp -> s3 day: under the stilts, the church alone on its corner, the tower drops down over it on four mid-side legs (orange), plan inset -> s4 x-ray: V braces with load dots -> s5 plan inset face-on -> corner-on wind; gauge +40%; magnifier weld -> bolts; gauge +160% -> s6 dusk storm, city power cut, sway damper OFF, 16-square calendar, ABOUT 1 IN 16 YEARS -> s7 night x-ray, welding sparks at joints, moon, magnifier cover plate welded on, 0->200 joints -> s8 schematic east-coast map: Hurricane Ella heads for New York, turns out to sea; SECRET UNTIL 1995 -> s9 wind-tunnel lab, model on a turntable, streamlines, face-on vs corner-on load bars (NIST twist) -> s10 golden hour crane up from the church, logo slam -> s11 end card ? FT + NEXT grain silos",
+  "music": "storm",
+  "sfx_new": [
+   "ping",
+   "thunder"
+  ],
+  "sources": "episodes/ep22-citicorp-stilts/sources.md",
+  "gate": {
+   "hook": 7,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  }
  }
 ]

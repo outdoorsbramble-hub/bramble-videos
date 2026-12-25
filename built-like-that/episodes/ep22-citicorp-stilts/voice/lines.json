@@ -1,0 +1,29 @@
+{
+ "h": "Why does this skyscraper stand on stilts?",
+ "s1": "Picture a hurricane hitting it corner-on. Bolts snap. Joints tear. The tower starts to lean.",
+ "s2": {
+  "cap": "In 1978, its own engineer worked out this could really happen.",
+  "say": "In nineteen seventy-eight, its own engineer worked out this could really happen."
+ },
+ "s3": "First, the stilts. A church owned this corner and wouldn't sell. So the tower stepped over it, on four legs in the middle of each side.",
+ "s4": "V-shaped braces carry the weight down to those legs.",
+ "s5": {
+  "cap": "Then a student asked about wind hitting the corners. The engineer checked: some braces took 40% more. And builders had swapped welds for cheaper bolts. At those joints: 160%.",
+  "say": "Then a student asked about wind hitting the corners. The engineer checked: some braces took forty percent more. And builders had swapped welds for cheaper bolts. At those joints: a hundred and sixty percent."
+ },
+ "s6": {
+  "cap": "If the power failed and the sway damper stopped, a storm that strong came about once every 16 years.",
+  "say": "If the power failed and the sway damper stopped, a storm that strong came about once every sixteen years."
+ },
+ "s7": {
+  "cap": "So, in secret, welders worked every night, welding 2-inch steel plates over 200 joints.",
+  "say": "So, in secret, welders worked every night, welding two-inch steel plates over two hundred joints."
+ },
+ "s8": {
+  "cap": "Then that September, Hurricane Ella headed for New York, and turned out to sea. The public found out in 1995.",
+  "say": "Then that September, Hurricane Ella headed for New York, and turned out to sea. The public found out in nineteen ninety-five."
+ },
+ "s9": "The twist? Decades later, government engineers tested a similar tower: corner winds may never have been the worst case.",
+ "s10": "Stilts for a church. Plates for a storm. It's built like that for a reason.",
+ "s11": "Guess: how tall is it, in feet? Comment your number! Next: why do grain silos explode?"
+}

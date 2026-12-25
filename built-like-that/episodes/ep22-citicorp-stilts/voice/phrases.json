@@ -1,0 +1,236 @@
+{
+ "h": [
+  [
+   0.0,
+   2.223,
+   "Why does this skyscraper stand on stilts?"
+  ]
+ ],
+ "s1": [
+  [
+   0.0,
+   2.002,
+   "Picture a hurricane hitting it corner-on."
+  ],
+  [
+   2.302,
+   3.188,
+   "Bolts snap."
+  ],
+  [
+   3.488,
+   4.319,
+   "Joints tear."
+  ],
+  [
+   4.619,
+   6.017,
+   "The tower starts to lean."
+  ]
+ ],
+ "s2": [
+  [
+   0.0,
+   1.325,
+   "In 1978,"
+  ],
+  [
+   1.485,
+   4.267,
+   "its own engineer worked out this could really happen."
+  ]
+ ],
+ "s3": [
+  [
+   0.0,
+   0.545,
+   "First,"
+  ],
+  [
+   0.705,
+   1.47,
+   "the stilts."
+  ],
+  [
+   1.77,
+   3.857,
+   "A church owned this corner and wouldn't sell."
+  ],
+  [
+   4.157,
+   5.537,
+   "So the tower stepped over it,"
+  ],
+  [
+   5.697,
+   7.813,
+   "on four legs in the middle of each side."
+  ]
+ ],
+ "s4": [
+  [
+   0.0,
+   3.028,
+   "V-shaped braces carry the weight down to those legs."
+  ]
+ ],
+ "s5": [
+  [
+   0.0,
+   2.602,
+   "Then a student asked about wind hitting the corners."
+  ],
+  [
+   2.902,
+   4.036,
+   "The engineer checked:"
+  ],
+  [
+   4.256,
+   6.283,
+   "some braces took 40% more."
+  ],
+  [
+   6.583,
+   9.144,
+   "And builders had swapped welds for cheaper bolts."
+  ],
+  [
+   9.444,
+   10.496,
+   "At those joints:"
+  ],
+  [
+   10.716,
+   12.233,
+   "160%."
+  ]
+ ],
+ "s6": [
+  [
+   0.0,
+   2.58,
+   "If the power failed and the sway damper stopped,"
+  ],
+  [
+   2.74,
+   5.97,
+   "a storm that strong came about once every 16 years."
+  ]
+ ],
+ "s7": [
+  [
+   0.0,
+   0.494,
+   "So,"
+  ],
+  [
+   0.654,
+   1.389,
+   "in secret,"
+  ],
+  [
+   1.549,
+   2.976,
+   "welders worked every night,"
+  ],
+  [
+   3.136,
+   6.042,
+   "welding 2-inch steel plates over 200 joints."
+  ]
+ ],
+ "s8": [
+  [
+   0.0,
+   1.082,
+   "Then that September,"
+  ],
+  [
+   1.242,
+   3.222,
+   "Hurricane Ella headed for New York,"
+  ],
+  [
+   3.382,
+   4.441,
+   "and turned out to sea."
+  ],
+  [
+   4.741,
+   7.295,
+   "The public found out in 1995."
+  ]
+ ],
+ "s9": [
+  [
+   0.0,
+   0.71,
+   "The twist?"
+  ],
+  [
+   1.01,
+   1.932,
+   "Decades later,"
+  ],
+  [
+   2.092,
+   4.811,
+   "government engineers tested a similar tower:"
+  ],
+  [
+   5.031,
+   7.63,
+   "corner winds may never have been the worst case."
+  ]
+ ],
+ "s10": [
+  [
+   0.0,
+   1.141,
+   "Stilts for a church."
+  ],
+  [
+   1.441,
+   2.541,
+   "Plates for a storm."
+  ],
+  [
+   2.841,
+   4.486,
+   "It's built like that for a reason."
+  ]
+ ],
+ "s11": [
+  [
+   0.0,
+   0.513,
+   "Guess:"
+  ],
+  [
+   0.733,
+   1.632,
+   "how tall is it,"
+  ],
+  [
+   1.792,
+   2.483,
+   "in feet?"
+  ],
+  [
+   2.783,
+   3.823,
+   "Comment your number!"
+  ],
+  [
+   4.123,
+   4.722,
+   "Next:"
+  ],
+  [
+   4.942,
+   6.798,
+   "why do grain silos explode?"
+  ]
+ ]
+}

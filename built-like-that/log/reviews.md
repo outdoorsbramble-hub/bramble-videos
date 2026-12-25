@@ -1189,3 +1189,53 @@ blunt to beak, vertex-coloured windows/stripe/cockpit, bogies, bellows, pantogra
 (flock that scatters from the trees), `Kingfisher` (10x-scale low-poly bird with dive pose), valley terrain with a portal cutting + village + paddy colours,
 cake-slice mountain cutaway with strata texture and a pressure-wave slab (sharp vs soft textures), `graph()` (live pressure-vs-time curves), 2D ground ring
 drawn on the terrain (`s2`).
+
+## Account analysis 2026-12-25 15:45 (before ep22) — table in schedule.md
+Data: YouTube via Buffer (no refresh since 06:47); Instagram live via Windsor.
+1. **ep20 fizzy bottles is an Instagram breakout: 1,387 views / 1,238 reach in ~3 h, skip rate 18 % (best ever; the run was 28–48 %), average watch 30.2 s (best
+   since ep10).** It was a lunch post on the third day of 3/day, so the 13-reel stall was not frequency or an account-level penalty. What it did differently: an
+   everyday hand-sized object filling the frame, the failure already bursting at frame 0, and a chain of hits about every second for 10 s (POP, POP, POP).
+   → APPLIED: frame 0 = a bolt already shearing out of a joint in a big magnifier (SNAP!) with lightning, then pings at 0.55, 1.1 and 1.6 s, then more bolts,
+   a CRACK and the lean in s1 — a hit roughly every second for the first 8 s. The magnifier gives the same "small object fills the frame" read inside a big story.
+2. **Skip rate tracks how obvious the frame-0 failure is** (confirmed again: 18 % burst chain vs 43–47 % bends/dents). The ep22 topic is a near-miss (nothing really
+   broke), so the hook is a clearly framed "picture this" what-if with real-looking bolts breaking, and the script says plainly that it never happened (rewind + NIST twist).
+3. **Comments: only unrevealed number guesses work on YouTube** (ep13 2, ep17 1). → APPLIED: "How tall is it, in feet?" with a ? FT bracket; answer only in the description.
+
+## ep22 Why does this skyscraper stand on stilts? (2026-12-25, for Fri 21:00)
+Promised by ep21's teaser. Topic surprise test: pass ("a church wouldn't sell its corner, so the tower stands on legs over it" + "it was secretly re-welded at night
+before a hurricane"). Hook score before writing: 8/10 — a skyscraper bending in a hurricane with bolts shearing is high drama; it's a what-if, so it's framed as one.
+Structure deliberately unlike ep19–ep21 (sky + cabin, kitchen macro, valley + train): a NEW LOOK — night storm city with rain and lightning, a 2D magnifier on a
+bolted joint, an x-ray of the braces, a rewind, a schematic hurricane map, a wind-tunnel lab. No person. Music mood `storm`.
+Quality gate (1 stills round of 22 key frames + 1 fix round, full render, the whole file at 0.5 s (dense), 2 fix rounds re-rendering s3 and s4, final file at
+0.5 s to 5 s + every 3 s — all viewed):
+- Fixed before the full render: the hook camera was so close the stilts were hidden behind the caption zone (pulled back so legs + church sit above the captions);
+  park trees in front of the hook camera hid the legs (removed along the camera line); map land polygon was self-intersecting (a thin sliver); +160% was red on
+  red braces (now yellow, outlined); s7 sparks crashed on negative frame times (index wrap).
+- Fixed after the full render: s3's key beat ("four legs in the middle of each side") had the legs down in the caption zone with four overlapping LEG tags → camera
+  lowered and closer, church framed between two orange legs, two tags; s4 legs also in the caption zone → lowered; load dots on the far face drew over a building
+  in front (2D overlay ignores occlusion) → near face only. ACCURACY: "carry the WHOLE tower / ALL THE LOAD → 4 LEGS" overstated it (the tower also has a central
+  core) → re-voiced "carry the weight down to those legs", tag WEIGHT → THE LEGS.
+- Thumbnail frame 0: "Why does this skyscraper STAND ON STILTS?" over a night storm, lightning, the tower on its legs with the church underneath, a magnifier with a
+  bolt shearing out and SNAP!. Reads; the bend itself is subtle in frame 0 (the magnifier carries the drama).
+- Drama by 1.5 s: SNAP at 0 with lightning, PING at 1.1 s, a fourth bolt at 1.6 s.
+- Motion check: the tower bends as one cantilever (legs fixed, crown and braces ride the same curve via the shader); bolts fly out and fall; the tower drops onto
+  its legs around the church without clipping; the hurricane moves along a continuous track. Weak spots: s3's empty-corner shot (~2.5 s, slow camera + tags), the
+  lab model is static for the first 2 s (streamlines move), distant city windows shimmer as noise at night.
+- Readability: all text inside x 60–1000, y 150–1500; captions y≈1440; sources y≈1530.
+- Facts: every spoken/on-screen fact in sources.md with ≥2 sources (PBS Building Big, Wikipedia, Engineers Ireland, NIST blog, J. Struct. Eng. 2019). Hedged: the
+  1-in-16 figure is stated with its condition (power out + damper stopped); the NIST twist says "may never have been the worst case" (study of a similar tower).
+  Left out: students' names (private people), damper weight (sources disagree), stilt height (one source). Accuracy 10.
+- Monetisation checklist: 81.1 s ✓ (62–85; long but no filler — 12 beats); clearly distinct from ep19–ep21 ✓; original researched script, sources on screen +
+  description ✓; generic tower, no logos or company name on screen, synthesised music + SFX ✓; flags YT isAiGenerated false / IG unset ✓; TikTok: no channel.
+- Audio: music `storm`, new SFX `ping` (bolt shearing) and `thunder`; −15.3 LUFS measured. Unheard by me.
+Scores: hook 7, clarity 8, visuals 7, pacing 7, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Probably: lightning, a skyscraper and bolts popping out is a strong first second, and "a church wouldn't sell" is a real "huh". Honest weak
+spots: at 81 s it's the longest since ep07 (the story has 12 beats; I chose not to cut the NIST twist because it keeps the hook honest); the lean in frame 0 is
+small; night city textures shimmer.
+Defaults changed: none permanently. Tested: a near-miss story told as a framed what-if + rewind; world-space bend shader; a 2D magnifier as the "hand-sized
+object" inside a big-structure story (ep20's IG lesson).
+Engine improvements: mix_lowpoly.py gains `ping` (bolt shearing) and `thunder`. ep22 scene.js kits: `bendMat()` (bends any material as a cantilever in world space
+in the vertex shader — tower, crown and braces bend together with no geometry rebuild; `bent(p)` gives the matching point for 2D overlays), low-poly Midtown city
+(instanced towers with window + lit-window emissive textures, day/dusk/storm/night/gold modes with power-cut dimming), x-ray facade mode with stacked chevron
+braces, `joint()` 2D magnifier (bolts shear and fly, joint tears, weld bead ↔ bolts, cover plate welded on with a running bead), `plan()` inset with wind angle,
+`lightning()`, camera-following rain, schematic east-coast hurricane map with a moving spiral, wind-tunnel lab with turntable model and streamlines.

@@ -474,3 +474,13 @@ No copyrighted characters, logos or other channels' content. Every episode clear
   first row of houses (|z| < ~18 when houses start at |z| = 24).
 - Engine: SFX `boom` (tunnel boom) and `rush` (train pass-by). ep21 kits (episodes/ep21-bullet-train-nose/lowpoly/scene.js): morphing `Train`, `Boom` blast dome,
   `Birds` scatter, `Kingfisher`, valley + portal + village, cake-slice mountain cutaway with a pressure-wave slab, `graph()` live curves, terrain ground ring.
+
+## Updates 2026-12-25 (ep22)
+- ep20 (fizzy bottles) broke out on Instagram (1.4k in 3 h, skip 18 %, avg watch 30 s) as the third post of a 3/day day: the IG stall was content, not frequency
+  or the account. Keep the recipe: a hand-sized object filling (part of) the frame, failure already bursting at frame 0, a new hit about every second for ~10 s.
+  For big-structure stories, a 2D magnifier on the small part that fails (ep22 `joint()`: bolts shearing) gives the same read.
+- Near-miss stories (nothing actually broke): frame the hook as "Picture…", then REWIND to normal and give the real story; keep any later expert doubt in (ep22 NIST).
+- 2D overlays ignore occlusion: don't draw flow dots/labels on parts of a model that something else hides from the camera.
+- "Carries the whole/all the load" claims need a source that says exactly that (ep22 tower also has a core): say "the weight" or name the path.
+- Engine: `bendMat(m)` (ep22 scene.js) bends any material as a cantilever in world space in the vertex shader (shared uniforms; shadows stay unbent); SFX `ping`
+  (bolt shearing) and `thunder`. ep22 kits listed in reviews.md (Midtown city with day/dusk/storm/night modes, x-ray chevron braces, joint magnifier, hurricane map, lab).

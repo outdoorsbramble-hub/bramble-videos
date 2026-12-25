@@ -1,0 +1,14 @@
+Why does this skyscraper stand on stilts? New York's Citicorp Center (59 storeys, 1977) had to be built over a church that owned its corner, so the tower stands on four giant legs in the middle of each side, with one corner hanging over the church and V-shaped braces carrying the load down. In 1978 a student's question about wind hitting the corners made its engineer re-check: some braces took 40% more force, and because welds had been swapped for cheaper bolts, those joints took 160% more. With the power out and its sway damper stopped, a storm that strong came about once every 16 years. Welders secretly worked through the night, welding 2-inch steel plates over about 200 joints, while Hurricane Ella headed for New York and then turned out to sea. The public found out in 1995. The twist: a later NIST study of a similar tower found corner winds may never have been the worst case.
+
+Quick guess: how tall is it, in feet? Comment your number! (Answer: 915 feet.)
+
+Next episode: why do grain silos explode?
+
+Sources:
+- PBS Building Big, Citicorp Center: https://www.pbs.org/wgbh/buildingbig/wonder/structure/citicorp.html
+- Wikipedia, Citicorp Center engineering crisis: https://en.wikipedia.org/wiki/Citicorp_Center_engineering_crisis
+- Engineers Ireland, Citicorp Center tower: how failure was averted: https://www.engineersireland.ie/Engineers-Journal/Civil/citicorp-center-tower-how-failure-was-averted
+- NIST Taking Measure, Blown Away: revisiting a famous engineering case: https://www.nist.gov/blogs/taking-measure/blown-away-revisiting-famous-engineering-case
+- Park, Duthinh, Simiu & Yeo (2019), Journal of Structural Engineering, wind effects on a tall building with mid-side base columns: https://pmc.ncbi.nlm.nih.gov/articles/PMC7909585
+
+#engineering #howthingswork #shorts #skyscraper #newyork

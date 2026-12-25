@@ -2,7 +2,7 @@
     python3 ../../engine/lowpoly/mix_lowpoly.py            -> mix.wav
 Reads timing.json (written by render.js: frame-rounded scene lengths, LEAD, and SFX cues from CONFIG.sfx) and
 voice/v_<key>.wav. Before ep04 every episode copied a mix.py that imported timings from the old 2D render.py.
-SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin, torrent, snap, crowd, aeolian, pop, hiss (ep20) (all synthesised, no samples, no copyright).
+SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin, torrent, snap, crowd, aeolian, pop, hiss (ep20), boom, rush (ep21), ping, thunder (ep22) (all synthesised, no samples, no copyright).
 (ep05) wind = 2.6 s gust swell of band-limited noise; rumble = 3.5 s low collapse roar with crackle.
 (ep06) rain = 6 s bed of hiss with random drop ticks on glass; whoosh = 0.9 s rising swish for fast camera moves.
 (ep09) hum = 4 s overhead-line mains buzz with corona crackle; zap = 1.6 s electric arc / flashover (crack, stuttering buzz, crackle).
@@ -247,6 +247,17 @@ def synth(kind):
         whump = np.sin(2 * np.pi * 55 * x) * np.exp(-((x - 0.78) / 0.06) ** 2) * 0.8
         hum = 0.15 * np.sin(2 * np.pi * (330 - 90 * np.tanh((x - 0.8) * 6)) * x) * env
         return roar / max(1e-6, np.abs(roar).max()) + whump + hum
+    if kind == "ping":   # (ep22) a steel bolt shearing: hard click, a high bright metallic ring that wobbles, a tiny tumbling rattle, 0.9 s
+        L = int(0.9 * SR); x = np.arange(L) / SR
+        click = (noise(L, 1) - noise(L, 5)) * np.exp(-x * 120) * 3
+        ring = sum(a * np.sin(2 * np.pi * f * x * (1 + 0.004 * np.sin(2 * np.pi * 9 * x))) * np.exp(-x * d) for f, a, d in ((2150, 1, 5), (3530, 0.6, 7), (5170, 0.35, 9)))
+        rat = np.convolve((rng.random(L) > 0.9975) * rng.standard_normal(L), np.exp(-np.arange(60) / 8), "same") * (x > 0.25) * np.exp(-(x - 0.25) * 5)
+        return click + 0.8 * ring + 0.8 * rat
+    if kind == "thunder":   # (ep22) close thunder: sharp crack, then a long low rolling rumble that swells and fades, 3.2 s
+        L = int(3.2 * SR); x = np.arange(L) / SR
+        crack = (noise(L, 1) - noise(L, 6)) * np.exp(-x * 25) * 2
+        roll = noise(L, 300) * (0.6 + 0.4 * np.sin(2 * np.pi * 1.7 * x + 1)) * np.minimum(1, x / 0.25) * np.exp(-x * 0.9)
+        return crack / max(1e-6, np.abs(crack).max()) * 0.7 + roll / max(1e-6, np.abs(roll).max())
     raise ValueError(kind)
 
 def add(at, sig, g):

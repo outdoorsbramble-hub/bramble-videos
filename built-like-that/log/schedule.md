@@ -633,3 +633,27 @@ YouTube subscribers: not readable (Windsor has no 203257; Buffer gives none; las
   views will be lower). Early tier: ~16/500 subs, ~17.2k / 3M, public uploads 20/3 ✓. From 1 Feb 2027 new applicants need 20M / 90 d. Only a breakout moves this.
 - TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
 - Instagram: ~8.5k views across 20 reels, 3 followers. No UK Reels payout; audience building only.
+
+## 2026-12-25 15:41 run — ep22 Citicorp stilts → Fri 25 Dec 21:00 (owner's evening slot, Christmas Day)
+- Slot check (Buffer list_posts 15:43 UK): only ep21 scheduled (17:00, YT + IG). Earliest open slot ≥2 h away and <30 h = today 21:00 (5 h 17 min away;
+  17:00 → 21:00 = 4 h ✓; before 23:00 ✓). Filled with ep22 (scheduled 16:22; YT 6b2e984e6a8dfd2bf7d79baa, IG 6b2e984e73b72b98a4bda173, asset 6b2e983ac070b81a60d2c79f —
+  commit-SHA raw URL worked first time, 85 MB file). Next: Sat 26 Dec 12:30 (tomorrow's 09:41 run → ep23 grain silos).
+- TIMING/FREQUENCY: no nudge. The only fresh evidence is ep20 (12:30 lunch) breaking out on Instagram at ~3 h, which points at content, not slot; YouTube metrics
+  still haven't refreshed since 06:47. 3/day honest flag updated: the Instagram stall was NOT frequency — the third post of a 3/day day just hit 1.4k in 3 h.
+- CHANNELS: Buffer lists only YouTube + Instagram (the TikTok id 403s). No TikTok post; Creator Rewards progress stays at zero until a Built Like That TikTok is connected.
+
+### Analytics snapshot 2026-12-25 15:45 UK (YouTube: Buffer, still last refreshed 06:47; IG: Windsor builtlikethat_ig live + Buffer 13:30)
+| ep | slot | YT views (06:47) | YT likes | IG views | IG reach | IG skip | IG avg watch |
+|---|---|---|---|---|---|---|---|
+| 17 crane blocks | Thu 12:30 | 1,207 | 18 | 151 | 145 | 36.1 % | 13.9 s |
+| 18 crumple zones | Thu 17:00 | 960 | 19 | 128 | 115 | 47.4 % | 16.7 s |
+| 19 plane wings | Thu 21:00 | 512 | 12 | 161 | 146 | 42.6 % | 13.7 s |
+| 20 fizzy bottles | Fri 12:30 | not refreshed | – | **1,387 (~3 h)** | **1,238** | **18.0 %** | **30.2 s** |
+| 21 bullet-train nose | Fri 17:00 | scheduled | – | scheduled | – | – | – |
+YouTube subscribers: not readable (Windsor has no 203257; Buffer gives none; last read ~16 on 23 Dec). Instagram followers: 3 (last read).
+
+### Monetisation progress (2026-12-25 15:45)
+- YouTube YPP: ~16 / 1,000 subs (last read 23 Dec); ~17.2k / 10M qualified Shorts views in 90 days (Buffer sum, no refresh since 06:47; engaged views lower).
+  Early tier: ~16/500 subs, ~17.2k / 3M, public uploads 20/3 ✓. From 1 Feb 2027 new applicants need 20M / 90 d.
+- TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
+- Instagram: ~9.9k views across 20 published reels (ep20 alone 1.4k in 3 h), 3 followers. No UK Reels payout; audience building only.
