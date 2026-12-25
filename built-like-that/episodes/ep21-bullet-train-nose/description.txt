@@ -1,0 +1,17 @@
+Why do bullet trains have such long noses? As Japan's bullet trains got faster, tunnels started to go BOOM: the nose rams the air into a pressure wave that races ahead at the speed of sound and bursts out of the far end, loud enough to hear 400 m away. What matters is how suddenly the air is squeezed, so engineer and birdwatcher Eiji Nakatsu copied the kingfisher, which dives into water with barely a splash. The 1997 500 Series got a long beak of a nose: a far weaker boom, about 10% faster, on less power.
+
+Quick guess: how many times denser is water than air? Comment your number! (Answer: about 800 times.)
+
+Next episode: why does this skyscraper stand on stilts?
+
+Sources:
+- JRPass, Why do Shinkansen have such long noses?: https://www.jrpass.com/blog/why-do-shinkansen-have-such-long-noses-the-design-story
+- Trellis (GreenBiz), How one engineer's birdwatching made Japan's bullet train better: https://trellis.net/article/how-one-engineers-birdwatching-made-japans-bullet-train-better
+- Gigazine, The leading car of the Shinkansen changed shape to counter "tunnel don": https://gigazine.net/gsc_news/en/20171110-shinkansen-500-series-biomimetics
+- Wikipedia, 500 Series Shinkansen: https://en.wikipedia.org/wiki/500_Series_Shinkansen
+- Wikipedia, Tunnel boom: https://en.wikipedia.org/wiki/Tunnel_boom
+- RTRI Quarterly Report 64(2), nose shapes and micro-pressure waves: https://www.jstage.jst.go.jp/article/rtriqr/64/2/64_135/_article
+- Wikipedia, Density of air: https://en.wikipedia.org/wiki/Density_of_air
+- The Weather Prediction, Comparing the density of air to water: https://www.theweatherprediction.com/habyhints/216/
+
+#engineering #howthingswork #shorts #bullettrain #biomimicry

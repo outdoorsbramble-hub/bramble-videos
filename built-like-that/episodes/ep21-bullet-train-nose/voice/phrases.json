@@ -1,0 +1,217 @@
+{
+ "h": [
+  [
+   0.0,
+   2.388,
+   "Why do bullet trains have such long noses?"
+  ]
+ ],
+ "s1": [
+  [
+   0.0,
+   0.525,
+   "Boom!"
+  ],
+  [
+   0.825,
+   2.013,
+   "That came out of a tunnel,"
+  ],
+  [
+   2.173,
+   3.159,
+   "before the train."
+  ]
+ ],
+ "s2": [
+  [
+   0.0,
+   1.659,
+   "As bullet trains got faster,"
+  ],
+  [
+   1.819,
+   3.738,
+   "Japan's tunnels started doing this,"
+  ],
+  [
+   3.898,
+   6.316,
+   "loud enough to hear 400 metres away."
+  ]
+ ],
+ "s3": [
+  [
+   0.0,
+   0.748,
+   "The cause?"
+  ],
+  [
+   1.048,
+   2.294,
+   "The nose is a piston."
+  ],
+  [
+   2.594,
+   4.621,
+   "It rams the air into a pressure wave,"
+  ],
+  [
+   4.781,
+   6.869,
+   "that races ahead at the speed of sound,"
+  ],
+  [
+   7.029,
+   8.484,
+   "and bursts out the far end."
+  ]
+ ],
+ "s4": [
+  [
+   0.0,
+   1.195,
+   "Here's the weird part:"
+  ],
+  [
+   1.415,
+   2.633,
+   "it's not how much air."
+  ],
+  [
+   2.933,
+   3.954,
+   "It's how suddenly."
+  ],
+  [
+   4.254,
+   6.183,
+   "A blunt nose slams it all at once."
+  ]
+ ],
+ "s5": [
+  [
+   0.0,
+   1.677,
+   "The fix came from a birdwatcher."
+  ],
+  [
+   1.977,
+   6.951,
+   "Engineer Eiji Nakatsu saw the kingfisher dive into water with barely a splash,"
+  ],
+  [
+   7.111,
+   8.158,
+   "thanks to its long,"
+  ],
+  [
+   8.318,
+   9.183,
+   "pointed beak."
+  ]
+ ],
+ "s6": [
+  [
+   0.0,
+   1.371,
+   "So the train got a beak."
+  ],
+  [
+   1.671,
+   3.002,
+   "1997:"
+  ],
+  [
+   3.222,
+   4.616,
+   "the 500 Series,"
+  ],
+  [
+   4.776,
+   6.559,
+   "300 km/h."
+  ],
+  [
+   6.859,
+   9.137,
+   "The long nose squeezes the air bit by bit,"
+  ],
+  [
+   9.297,
+   10.817,
+   "so the boom is far weaker."
+  ],
+  [
+   11.117,
+   12.094,
+   "And it was faster,"
+  ],
+  [
+   12.254,
+   13.174,
+   "on less power."
+  ]
+ ],
+ "s7": [
+  [
+   0.0,
+   0.871,
+   "Blunt nose:"
+  ],
+  [
+   1.091,
+   2.097,
+   "one big slam."
+  ],
+  [
+   2.397,
+   3.163,
+   "Long beak:"
+  ],
+  [
+   3.383,
+   4.473,
+   "a gentle squeeze."
+  ]
+ ],
+ "s8": [
+  [
+   0.0,
+   1.457,
+   "That nose isn't for looks."
+  ],
+  [
+   1.757,
+   3.402,
+   "It's built like that for a reason."
+  ]
+ ],
+ "s9": [
+  [
+   0.0,
+   0.715,
+   "Quick guess:"
+  ],
+  [
+   0.935,
+   3.115,
+   "how many times denser is water than air?"
+  ],
+  [
+   3.415,
+   4.455,
+   "Comment your number!"
+  ],
+  [
+   4.755,
+   5.354,
+   "Next:"
+  ],
+  [
+   5.574,
+   7.796,
+   "why does this skyscraper stand on stilts?"
+  ]
+ ]
+}

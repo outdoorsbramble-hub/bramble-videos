@@ -591,5 +591,41 @@
    "ending": 7,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 21,
+  "slug": "ep21-bullet-train-nose",
+  "title": "Why do bullet trains have such long noses?",
+  "date": "2026-12-25",
+  "slot": "teatime 17:00 (Fri, Christmas Day)",
+  "length_s": 73.3,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2e6d78c7a9572452024a2c",
+  "posts": {
+   "youtube": "6b2e6d882b0a871074d2258c",
+   "instagram": "6b2e6d8920526577bb5a23ba",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 25 Dec 12:42 lists only YouTube + Instagram)",
+  "person": null,
+  "person_note": "NO PERSON (owner default since 24 Dec). Story told by the train, the tunnel, a village and a kingfisher.",
+  "hook": "VALLEY: frame 0 = the tunnel BOOM already bursting out of the portal (shock dome, ground ring, dust, BOOM!, birds scatter, trees whip, foreground houses rattle) with no train in sight; valley echo boom at 1.5 s; voice 'Boom! That came out of a tunnel, before the train' and the train bursts out ~5.7 s. Real phenomenon (tunnel boom), schematic, no people",
+  "comment_question": "UNREVEALED NUMBER GUESS (answer only in the YouTube description): 'How many times denser is water than air? Comment your number!' (#? button). Answer ~800",
+  "structure": "NEW SETS: h/s1 valley portal boom + train emerges -> s2 train rushes past low, then aerial down the valley: BOOM + orange sound ring growing to 400 m over the village -> s3 CUTAWAY mountain sliced like a cake: blunt train rams in (piston), glowing orange pressure wave races ahead (speed of sound) and bursts out the far portal -> s4 nose meets the air at the mouth, graph PRESSURE AT THE EXIT: sharp step, SUDDEN = BOOM, SLAM! -> s5 POND: kingfisher on a branch (Eiji Nakatsu, engineer + birdwatcher) dives with barely a splash vs a round stone SPLASH; close-up LONG, POINTED BEAK -> s6 nose morphs blunt -> beak live, 1997 / 500 SERIES / 300 km/h; cutaway with a soft blue spread-out wave, small puff; beak train out of the portal ~10% faster, ~15% less power -> s7 exit portal: blunt BOOM vs beak whoosh, graph builds both curves (same height, different steepness) -> s8 beak train slides out, logo slam -> s9 pond end card: water vs air guess + NEXT skyscraper on stilts",
+  "music": "wonder",
+  "sfx_new": [
+   "boom",
+   "rush"
+  ],
+  "sources": "episodes/ep21-bullet-train-nose/sources.md",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 8,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  }
  }
 ]

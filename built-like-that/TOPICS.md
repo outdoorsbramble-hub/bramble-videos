@@ -23,6 +23,7 @@ joints/sun-kinked rails, Ferrybridge towers, then the rest. Add new high-drama i
 - [x] ep18 Why are cars built to crumple? (crash hall: a 'tank' car with no crumple zone hits the wall, not a dent but the dummy takes the whole hit [what if]; red car folds, dummy rocks; live force graph spike vs hump, 4x longer = 1/4 force; rigid safety cell, ends crumple; Sept 2009 IIHS 1959 vs 2009 head-on 40 mph, old cabin caved in, poor in every category; comment the year of your car) — scheduled 2026-12-24 17:00
 - [x] ep19 Why do plane wings bend? (window-seat wing whipping in turbulence, cabin jolt; 'imagine a stiff wing': jolt slams into the cabin, strain at the root, CRACK [what if]; giant springs: lift holds the plane up so wings curve up, gust flexes + soaks it up, like a crumple zone; March 2010 test rig ~25 ft / 7.6 m at 150% of the worst expected, it held; window or aisle) — scheduled 2026-12-24 21:00
 - [x] ep20 Why do fizzy bottles have bumpy bottoms? (NO PERSON, kitchen counter macro: row of flat bottoms POP + topple [what if]; sealed fizz ≈ a car tyre or more (2.5–4 bar vs 2–2.8), hotter = higher; flat base everts into a dome (DuPont 1973 patent); round = strongest; early plastic bottles round + glued-on base cup; feet grown out of a dome, straps between take the push; count your bottle's feet) — scheduled 2026-12-25 12:30
+- [x] ep21 Why do bullet trains have such long noses? (NO PERSON: valley tunnel BOOMs before the train; nose = piston, pressure wave at the speed of sound bursts out the far portal, heard ~400 m; cutaway mountain; it's how SUDDEN not how much (pressure gradient); Eiji Nakatsu birdwatcher, kingfisher dives with barely a splash; 500 Series 1997 300 km/h, ~10% faster, ~15% less power; water ~800x denser than air guess) — scheduled 2026-12-25 17:00
 - [ ] ep15+ Why are pencils hexagonal? (round ones roll off the desk) — weakest hook on the list; only if a dramatic angle turns up
 
 Topic rule (2026-12-17, from IG data): prefer questions people already ask (famous curiosities, like manhole covers = only breakout so far) over questions
@@ -31,7 +32,8 @@ are escalator sides brushed, why do skyscrapers have 'missing' floors for wind.
 
 ## Re-plan 2026-12-24 evening (owner: topics got less interesting; ep19 wings "everyone knows they bend")
 Test for every topic: is the ANSWER surprising? Ranked candidates (verify each with two sources before using; drop any that fail):
-1. Why does Japan's bullet train have such a long nose? (tunnel boom: early trains blasted a bang out of tunnel exits; nose reshaped, kingfisher-beak story) — PROMISED by ep20's teaser (ep21)
+1. ~~Why does Japan's bullet train have such a long nose?~~ DONE ep21 (25 Dec 17:00)
+1b. Why does New York's Citicorp tower stand on stilts? — PROMISED by ep21's teaser (ep22). Surprise answer to verify: a church owned the corner and the tower was built over/around it on four mid-side columns; 1978 a student's question exposed the quartering-wind flaw, welders reinforced the joints at night before a hurricane season. Verify every fact with two sources; find the most dramatic honest angle (the 'what if' storm).
 2. Why does this skyscraper have a giant hole at the top? (wind loads; Shanghai World Financial Center)
 3. Why does New York's Citicorp tower stand on stilts? (1978: a student's question exposed a wind flaw; welders secretly fixed it at night)
 4. Why do big ships have a bulge under the bow? (bulbous bow cancels the bow wave, cuts fuel)

@@ -232,6 +232,21 @@ def synth(kind):
             i0 = int(1.55 * rng.random() * SR); m = int(0.004 * SR)
             if i0 + m < L: tk[i0:i0 + m] += np.sin(2 * np.pi * (3000 + 3000 * rng.random()) * np.arange(m) / SR) * np.hanning(m)
         return (0.6 * h / np.abs(h).max() + 0.5 * tk / max(1e-6, np.abs(tk).max())) * np.sin(np.pi * x / 1.6) ** 1.2
+    if kind == "boom":   # (ep21) tunnel boom: a sharp pressure crack with a deep low-frequency thump (~25-40 Hz), a window/door rattle and a valley echo, 2.2 s
+        L = int(2.2 * SR); x = np.arange(L) / SR
+        crack = (noise(L, 1) - noise(L, 6)) * np.exp(-x * 60) * 2.5
+        thump = np.sin(2 * np.pi * (48 - 20 * np.minimum(x, 0.8)) * x) * np.exp(-x * 3.2) * 1.6
+        body = noise(L, 300) * np.exp(-x * 4) * 3.0
+        rattle = (noise(L, 3) - noise(L, 12)) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 23 * x))) * np.exp(-((x - 0.35) / 0.25) ** 2) * 0.7
+        echo = np.zeros(L); d = int(0.55 * SR); echo[d:] = (crack[:L - d] * 0.3 + thump[:L - d] * 0.35)
+        return crack + thump + body / max(1e-6, np.abs(body).max()) * 0.8 + rattle + echo
+    if kind == "rush":   # (ep21) a high-speed train passing close: rising roar to a peak with a pressure 'whump' as the nose goes by, then a falling hiss, 2.4 s
+        L = int(2.4 * SR); x = np.arange(L) / SR
+        env = np.exp(-((x - 0.8) / 0.45) ** 2) + 0.5 * np.exp(-np.maximum(0, x - 0.8) * 1.8) * (x > 0.8)
+        roar = (noise(L, 25) * 1.5 + (noise(L, 2) - noise(L, 8)) * 0.6) * env
+        whump = np.sin(2 * np.pi * 55 * x) * np.exp(-((x - 0.78) / 0.06) ** 2) * 0.8
+        hum = 0.15 * np.sin(2 * np.pi * (330 - 90 * np.tanh((x - 0.8) * 6)) * x) * env
+        return roar / max(1e-6, np.abs(roar).max()) + whump + hum
     raise ValueError(kind)
 
 def add(at, sig, g):

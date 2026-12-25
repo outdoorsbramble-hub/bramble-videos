@@ -1136,3 +1136,56 @@ Defaults changed: NO PERSON by default (owner direction, first episode). Tested:
 Engine improvements: mix_lowpoly.py gains `pop` and `hiss`. ep20 scene.js kits: `Bottle` (PET bottle mesh rebuilt each frame from a profile with a morphable base:
 bulge/round/petaloid feet; liquid + bubbles inside; label; minY() keeps any tilt resting on the surface), `topple()` pop–wobble–fall timeline, kitchen counter set
 (wood top, tiled wall with window, garden, kettle steam, fruit bowl, plant), round pressure `dial()`, `thermo()`, `heatLines()`, `pushArrows()`, `burst()` shock lines.
+
+## Account analysis 2026-12-25 12:45 (before ep21) — table in schedule.md
+Data: YouTube via Buffer (no refresh since 06:47, so the same numbers as the 09:41 run); Instagram live via Windsor (moved only a few views since 09:45).
+1. **The last two Instagram skip rates are the worst of the run (ep18 47.8 %, ep19 43.1 %) and both hooks were "something bends/dents" rather than "something
+   bursts"; the bursts (ep10 slab, ep11 mud spray, ep13 dam) sit at 28 %.** → APPLIED: frame 0 = a blast already bursting out of the tunnel (shock dome, ground
+   ring, dust, BOOM!) with an echo boom at 1.5 s, a second BOOM on the first spoken word (3.1 s) and the train bursting out at ~5.7 s.
+2. **YouTube's first wave is flat at ~1.0–1.3k whatever the slot or topic; the two duds (ep16 tankers 527 at 34 h, ep19 wings 512 at 10 h) were the two least
+   surprising answers.** → APPLIED: owner's surprise test — the answer here ("the long nose is there to stop a BOOM, and it was copied from a bird") is not
+   something most viewers would guess; a mystery hook ("before the train") the explanation has to pay off.
+3. **Only unrevealed number guesses have produced YouTube comments (ep13 2, ep17 1).** → APPLIED: "How many times denser is water than air? Comment your number!"
+   with the answer only in the description.
+
+## ep21 Why do bullet trains have such long noses? (2026-12-25, for Fri 17:00)
+Promised by ep20's teaser. Topic surprise test: pass ("it's to stop tunnels going BOOM" + "copied from a kingfisher's beak"). Hook score before writing: 8/10 — a
+tunnel firing a boom out BEFORE the train arrives is a genuine "wait, why?" moment, and it's the real reason (tunnel boom). Structure deliberately unlike
+ep18–ep20 (crash hall, sky + cabin, kitchen counter macro): three new sets — a Japanese-style valley with a portal, paddy fields and a village; a mountain
+sliced open like a cake to show the wave racing through the tunnel; a reed pond with a low-poly kingfisher. No person (owner default). Music mood `wonder`.
+Quality gate (1 stills round of 19 key frames + 2 fix rounds of stills, full render, the whole file at 0.5 s (dense), 1 fix round re-rendering 8 of 10 scenes,
+final file at 0.5 s to 5 s + every 3 s — all viewed):
+- Fixed before the full render: the tunnel's black arch plane was single-sided and facing inward (portal looked hollow/grey); the kingfisher was parented to the
+  pond group and given world coordinates (rendered 6 km away — invisible); the s2 aerial missed the portal (camera moved to look back up the valley so the boom
+  and the 400 m ring are both in frame); cutaway cameras too high (the tunnel was a thin strip under a wall of rock) → lower and closer; the boom's ground ring
+  swept under the camera as a white band → fades by 0.9 s; dust puffs trailing the train looked like grey boxes → removed; s6 close camera too close.
+- Fixed after the full render (dense sheet): a 4 s near-empty stretch at 22.5–28.5 s (static exit shot, then an empty tunnel mouth while the nose was still
+  off-screen) → s3 tail trimmed 0.35 s and the s4 camera now tracks the approaching nose from frame 0; the stone splash never showed (the cut to the beak close-up
+  came first) → stone earlier, close-up later; two shots had a house roof filling half the frame (s6 side shot, s8 slogan shot) → cameras moved clear of the
+  village; hook had a 1.5 s lull → a valley-echo boom at 1.5 s ("boom…"); part of the nose rendered with a hole from one angle (mixed face winding) → DoubleSide.
+- Thumbnail frame 0: "Why do bullet trains have SUCH LONG NOSES?" over a tunnel portal with a blast dome bursting out, shock rings, BOOM!, village roofs in the
+  foreground. Reads as "something exploded out of that tunnel".
+- Drama by 1.5 s: BOOM at 0, dome + dust by 0.5 s, echo boom at 1.5 s.
+- Motion check: the train always runs nose-first along the rails and only appears once it is through the portal's black arch; the wave always runs ahead of the
+  nose and stops at the far portal; the kingfisher dives head-first along its path into the water; the stone falls straight into its splash. Nothing clips.
+  Honest weak spots: the cutaway is a diagram (strata section) rather than a beautiful shot; s6's first cutaway second is mostly rock before the nose enters.
+- Readability: all text inside x 60–1000, y 150–1500; captions y≈1440; sources y≈1530.
+- Facts: every spoken/on-screen fact in sources.md with ≥2 sources (JRPass, Trellis/GreenBiz, Gigazine, Wikipedia 500 Series + Tunnel boom, RTRI Quarterly Report;
+  density: Wikipedia + theweatherprediction.com). The graph shows the same final pressure for both noses with different steepness, matching "not how much air,
+  how suddenly" (RTRI: noses are optimised to cut the maximum pressure gradient). Left out: nose lengths (one source), the owl pantograph (tangent), tunnel hoods
+  (cut for length), dB figures. Accuracy 10.
+- Monetisation checklist: 73.3 s ✓ (62–85); clearly distinct from ep18–ep20 ✓ (three new sets, new devices: sound ring on a map, cake-slice cutaway, a bird);
+  original researched script, sources on screen + description ✓; generic white train with no operator livery or logo, synthesised music + SFX ✓; flags YT
+  isAiGenerated false / IG unset ✓; TikTok: no channel.
+- Audio: music `wonder`, new SFX `boom` (tunnel boom: crack + low thump + rattle + valley echo) and `rush` (train pass-by); −15.3 LUFS measured. Unheard by me.
+Scores: hook 8, clarity 8, visuals 8, pacing 7, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Yes, I think so: a tunnel going BOOM with nothing coming out of it is a proper mystery, and the kingfisher payoff is a real "huh".
+Honest weak spots: 73 s is above the ~64–70 s default (199 words); the cutaway scenes are diagrammatic and the strata wall dominates some frames; the end card
+returns to the pond, not the train.
+Defaults changed: none permanently. Tested: a mystery hook ("before the train") the explanation pays off; music mood `wonder`; a live pressure graph comparing
+two curves of the same height (how SUDDEN, not how much).
+Engine improvements: mix_lowpoly.py gains `boom` and `rush`. ep21 scene.js kits: `Train` (superellipse-section bullet train with a nose that morphs live from
+blunt to beak, vertex-coloured windows/stripe/cockpit, bogies, bellows, pantograph), `Boom` (shock dome + ground ring bursting from any point), `Birds`
+(flock that scatters from the trees), `Kingfisher` (10x-scale low-poly bird with dive pose), valley terrain with a portal cutting + village + paddy colours,
+cake-slice mountain cutaway with strata texture and a pressure-wave slab (sharp vs soft textures), `graph()` (live pressure-vs-time curves), 2D ground ring
+drawn on the terrain (`s2`).

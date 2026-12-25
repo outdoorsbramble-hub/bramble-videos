@@ -463,3 +463,14 @@ No copyrighted characters, logos or other channels' content. Every episode clear
   (Euler 'XYZ' in three.js applies Z, then Y, then X).
 - Buffer upload: if the commit-SHA raw URL returns 503, use the /main/ raw URL (worked 25 Dec); direct PUT to uploads.buffer.com is blocked in this sandbox.
 - Engine: SFX `pop` (plastic snap) and `hiss` (carbonation). Music mood `bright` first used (ep20) — compare.
+
+## Updates 2026-12-25 (ep21)
+- Mystery hook that works without a person: the EFFECT arrives before the cause (the tunnel booms before the train). Show the effect at frame 0, hold the cause
+  back ~5 s, and let the explanation pay it off. Compare IG skip rate and YouTube 48 h views with ep18–ep20.
+- Parenting gotcha: an object added to an offset set group takes LOCAL coordinates (ep21's kingfisher vanished 6 km away). Put movable heroes in L.scene, or
+  convert with group.worldToLocal.
+- Single-sided planes (black tunnel mouths, signs) must be DoubleSide or face the camera; check with a still from the outside.
+- Big sets with a village: check every camera against nearby houses (two shots had a roof filling half the frame); keep cameras between the track and the
+  first row of houses (|z| < ~18 when houses start at |z| = 24).
+- Engine: SFX `boom` (tunnel boom) and `rush` (train pass-by). ep21 kits (episodes/ep21-bullet-train-nose/lowpoly/scene.js): morphing `Train`, `Boom` blast dome,
+  `Birds` scatter, `Kingfisher`, valley + portal + village, cake-slice mountain cutaway with a pressure-wave slab, `graph()` live curves, terrain ground ring.
