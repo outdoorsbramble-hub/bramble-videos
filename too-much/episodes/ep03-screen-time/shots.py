@@ -16,7 +16,7 @@ def s2():
     L=lounge(True); IT=items(); litter(IT); b=Benny(); q=SquareEyes(b); cam=camera(48,3.6)
     def f(t,k):
         T=t-SH['s2'][0]; glow(L,t); hit=1.5; w=math.sin(t*3); on=T<hit+.05
-        l0,r0=(-1.15,-1.0,2.35),(1.15,-1.0,2.35); lu,ru=(-.5,-1.35,3.42),(.5,-1.35,3.42); ll,rr=(-1.35,-.95,2.75),(1.35,-.95,2.75)
+        l0,r0=(-1.15,-1.0,2.35),(1.15,-1.0,2.35); lu,ru=(-.42,-1.4,3.62),(.42,-1.4,3.62); ll,rr=(-1.35,-.95,2.75),(1.35,-.95,2.75)
         b.pose(**SIT,lean=.04,lh=kf(T,(0,l0),(1.0,l0),(1.25,(-1.1,-1.6,3.1)),(hit,lu),(hit+.25,lu),(hit+.55,ll)),rh=kf(T,(0,r0),(1.0,r0),(1.25,(1.1,-1.6,3.1)),(hit,ru),(hit+.25,ru),(hit+.55,rr)),mouth=pick(T,(0,'grit'),(1.1,'small'),(hit+.3,'o'),(2.15,'small')),brow=(-.8,-.8) if T<2.1 else (.7,-1),browh=.18 if on else .1,eye=1.22 if on else 1.1,pup=.6 if on else .85,lid=(1,1) if hit<T<hit+.42 or 2.0<T<2.1 else (0,0),look=kf(T,(0,(0,0)),(hit+.4,(0,0)),(2.1,(0,.0)),(2.25,(-.9,-.1)),(2.6,(-.9,-.1)),(2.75,(0,0))),hair=.45,head=(0,kf(T,(0,0.),(2.1,0.),(2.3,.13)),0),sq=1-.06*math.exp(-((T-hit-.05)/.1)**2),k=k)
         v=1.5/1.22*(1+.04*w) if T<hit else 0; q.update((v,v),(0,0)); z=ease(T/3.1); camset(cam,(-.5+.5*z,-11.9+.7*z,3.8),(0,0,4.0),(0,-1,3.6))
     return f
@@ -69,13 +69,13 @@ def s6():
 def s7():
     busstop(); IT=items(); b=Benny(); b.root.location=(-.55,-.6,.2); ph=phonein(IT,.95); ph.parent=b.root; C_=Clocks(6,row(6,-2.75,.2,.69,0),.61); dk=inst(IT['duck'],(1.95,-.9,.95),(0,0,.5),1.3); W_=weight(); W_.parent=b.root; sw=[ball('sw',(.08,.06,.12),W2(),b.head,seg=12,lmp=0) for _ in range(4)]; cam=camera(48,4); dust=[ball('du',.14,clay('dus','#e8dcc8'),None,seg=12) for _ in range(10)]
     def f(t,k):
-        T=t-SH['s7'][0]; hit=3.05; C_.update(9,0); b.root.rotation_euler=(0,0,1.0); q=max(0,T-hit); on=T>hit; tr=.018*math.sin(k*2.7)*on; dn=kf(T,(0,0.),(hit,0.),(hit+.12,.42),(hit+.3,.3),(hit+.6,.36)); hz=1.0-dn*.95
-        tilt=kf(T,(0,.55),(.9,.95),(hit,.95),(hit+.12,1.15),(hit+.5,1.05)); lookdown(b,T,tilt,hz+tr*.5,k,lean=.16*on,sq=1-.12*math.exp(-q*4)*on,mouth='small' if not on else 'grit',cheek=1.0+.1*on,brow=(-1,-1) if on else (-.5,-.5),lid=(.3,.3) if not on else (0,0),eye=1.+.25*on,pup=1-.35*on,look=(0,-.6) if T<hit+.5 or T>4.9 else (0,.75),lf=(-.3-.18*on,-.05,.2),rf=(.3+.18*on,-.05,.2),knee=.25+.1*on,hair=.35*math.exp(-q*3)*on)
-        ph.location=(0,-1.45,hz+.95+tr); ph.rotation_euler=(-.55,0,math.pi); rest=hz+2.5; W_.location=(0,-.5,kf(T,(hit-.3,rest+9),(hit,rest),e=lambda x:x*x) if T<hit else rest+tr); W_.rotation_euler=(.1*on,.06*on,-.92); show(W_,T>hit-.3)
-        for i,o in enumerate(sw): u=(T*.9+i*.25)%1; sx=(-1,1)[i%2]; o.location=(sx*(1.05+.5*u),-.4,.6+.5*u-1.3*u*u); o.hide_render=not T>hit+.4
+        T=t-SH['s7'][0]; hit=3.05; C_.update(9,0); q=max(0,T-hit); tu=ease((T-hit-.45)/.4); st=math.sin((T-hit)*5.2)*tu; b.root.rotation_euler=(0,0,1.0-.98*tu+.05*st); b.root.location=(-.55+.25*tu+.10*st,-.6,.2); on=T>hit; tr=.018*math.sin(k*2.7)*on; dn=kf(T,(0,0.),(hit,0.),(hit+.12,.42),(hit+.3,.3),(hit+.6,.36)); hz=1.0-dn*.95
+        tilt=kf(T,(0,.42),(1.0,.72),(1.5,.72),(2.5,.98),(hit,.98),(hit+.12,1.15),(hit+.45,1.05),(hit+.85,.3)); lookdown(b,T,tilt,hz+tr*.5,k,lean=.16*on,sq=1-.12*math.exp(-q*4)*on,mouth='small' if not on else 'grit',cheek=1.0+.12*on,brow=(-1,-1) if on else (-.5,-.5),lid=(.3,.3) if not on else (0,0),eye=1.+.25*on,pup=1-.35*on,look=(0,-.6) if T<hit+.5 else kf(T,(hit+.6,(0,0)),(hit+1.3,(0,0)),(hit+1.5,(0,.7)),(hit+1.9,(0,.7)),(hit+2.1,(0,0))),twist=.05*st,lh=(-.36-.75*tu,-1.3+.5*tu,hz+.62-.05*tu),rh=(.36+.46*tu,-1.3,hz+.62-.33*tu),lf=(-.3-.18*on,-.05,.2),rf=(.3+.18*on,-.05,.2),knee=.25+.1*on,hair=.35*math.exp(-q*3)*on)
+        ph.location=(.86*tu,-1.45,hz+.95-.33*tu+tr); ph.rotation_euler=(-.55,0,math.pi-.3*tu);  rest=hz+2.5+.36*tu; W_.location=(0,-.5,kf(T,(hit-.3,rest+9),(hit,rest),e=lambda x:x*x) if T<hit else rest+tr); W_.rotation_euler=(.1*on,.06*on+.07*st,-.92+.95*tu); show(W_,T>hit-.3)
+        for i,o in enumerate(sw): u=(T*.9+i*.25)%1; sx=(-1,1)[i%2]; o.location=(sx*(1.05+.5*u),-.6,.6+.5*u-1.3*u*u); o.hide_render=not T>hit+.4
         for i,o in enumerate(dust): u=q/.6; a=i*.628; o.location=(-.55+math.cos(a)*(.7+1.2*ease(u)),-.6+math.sin(a)*(.6+.8*ease(u)),.35+.3*u); o.hide_render=not(on and u<1); o.scale=(max(.01,1.3*(1-u)),)*3
         dk.location=(1.95,-.9,.95+.35*math.sin(math.pi*min(1,q/.3))*on); dk.rotation_euler=(0,0,.5 if not on else -.15); s=.12*math.exp(-q*7)*math.sin(q*40)*on
-        z=ease(T/5.6); camset(cam,(.5-.6*z,-13.4+.9*z,2.7+s),(0,0,3.3+s),(-.2,-1,2.6))
+        z=ease(T/5.6); camset(cam,(.5-.6*z,-13.4+.9*z,2.7+s),(0,0,3.3+.3*tu+s),(-.2,-1,2.6))
     return f
 def s8():
     dreamland(); b=Benny(); P=Phone(); IT=items(); ph=phonein(IT,.85); M=clay
