@@ -555,5 +555,41 @@
    "ending": 7,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 20,
+  "slug": "ep20-fizzy-bottles",
+  "title": "Why do fizzy bottles have bumpy bottoms?",
+  "date": "2026-12-25",
+  "slot": "lunch 12:30 (Fri, Christmas Day)",
+  "length_s": 73.9,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2e428e37cd74197965ea0e",
+  "posts": {
+   "youtube": "6b2e429e1444d0e1aa3e6c1c",
+   "instagram": "6b2e429e20526577bb4b00f5",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 25 Dec 09:42 lists only YouTube + Instagram)",
+  "person": null,
+  "person_note": "NO PERSON (owner 2026-12-24: only if they look good; current kit doesn't pass). Story told by the objects alone.",
+  "hook": "kitchen counter at bottle height, a row of flat-bottomed fizzy bottles ('Imagine they were flat'): frame 0 = the nearest base already snapping out into a dome (POP! + shock lines), it rocks and topples back; second POP at 1.05 s, third at 2.05 s; s1 close-up: the middle bottle creaks and trembles, POP on the word, rocks, goes over; the last two pop on 'next one' / 'next'. Real failure mode (eversion, DuPont patent), drama exaggerated",
+  "comment_question": "PHYSICAL ACTION + NUMBER on the viewer's own object: 'Grab a fizzy bottle and count its feet. Comment the number!' (#? button)",
+  "structure": "NEW SET: sunny kitchen counter macro (tiled wall, window onto a garden, kettle steam, fruit bowl), no person. Hook pop chain -> s1 close-up pop + chain -> s2 one sealed bottle, x-ray push arrows, two round pressure DIALS (car tyre ~2-2.8 bar vs fizzy ~2.5-4 bar), sun heats it, needle climbs, thermometer -> s3 base close-up: arrows press, flat bends, POP into a dome, arrows normal to the dome, ROUND = STRONGEST circle -> s4 early round-bottom bottle rocks like an egg and falls over, rights itself, black base cup slides under, GLUED-ON BASE CUP -> s5 bottle lifts and tilts to show its base, dome morphs into five feet (live morph), feet ringed, straps arrows, A DOME IN DISGUISE -> s6 flat pops and topples vs bumpy stands firm in the sun (X / tick) -> s7 row of bumpy bottles, logo slam -> s8 HOW MANY FEET? #? + NEXT bullet train",
+  "music": "bright (first use)",
+  "sfx_new": [
+   "pop",
+   "hiss"
+  ],
+  "sources": "episodes/ep20-fizzy-bottles/sources.md",
+  "gate": {
+   "hook": 7,
+   "clarity": 9,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  }
  }
 ]

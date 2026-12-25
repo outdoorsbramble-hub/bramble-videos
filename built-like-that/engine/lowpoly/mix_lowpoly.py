@@ -2,7 +2,7 @@
     python3 ../../engine/lowpoly/mix_lowpoly.py            -> mix.wav
 Reads timing.json (written by render.js: frame-rounded scene lengths, LEAD, and SFX cues from CONFIG.sfx) and
 voice/v_<key>.wav. Before ep04 every episode copied a mix.py that imported timings from the old 2D render.py.
-SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin, torrent, snap, crowd, aeolian (all synthesised, no samples, no copyright).
+SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin, torrent, snap, crowd, aeolian, pop, hiss (ep20) (all synthesised, no samples, no copyright).
 (ep05) wind = 2.6 s gust swell of band-limited noise; rumble = 3.5 s low collapse roar with crackle.
 (ep06) rain = 6 s bed of hiss with random drop ticks on glass; whoosh = 0.9 s rising swish for fast camera moves.
 (ep09) hum = 4 s overhead-line mains buzz with corona crackle; zap = 1.6 s electric arc / flashover (crack, stuttering buzz, crackle).
@@ -219,6 +219,19 @@ def synth(kind):
             if i0 + m < L: rat[i0:i0 + m] += np.sin(2 * np.pi * (900 + 1600 * rng.random()) * np.arange(m) / SR) * np.hanning(m) * (1 - x[i0])
         roar = noise(L, 60) * np.exp(-((x - 0.25) / 0.25) ** 2)
         return thump / np.abs(thump).max() + 0.45 * rat / max(1e-6, np.abs(rat).max()) + 0.5 * roar / np.abs(roar).max()
+    if kind == "pop":   # (ep20) a plastic bottle base snapping outward: hollow low thunk + a bright plastic click + short rattle, 0.6 s
+        L = int(0.6 * SR); x = np.arange(L) / SR
+        thunk = np.sin(2 * np.pi * (140 + 160 * np.exp(-x * 40)) * x) * np.exp(-x * 14)
+        click = noise(L, 2) * np.exp(-x * 90)
+        ring = (np.sin(2 * np.pi * 1450 * x) + 0.6 * np.sin(2 * np.pi * 2380 * x)) * np.exp(-x * 30) * 0.3
+        return thunk / np.abs(thunk).max() + 0.7 * click / np.abs(click).max() + ring
+    if kind == "hiss":   # (ep20) carbonation: soft high hiss with tiny bubble ticks, 1.6 s
+        L = int(1.6 * SR); x = np.arange(L) / SR
+        h = noise(L, 2) - noise(L, 9); tk = np.zeros(L)
+        for j in range(120):
+            i0 = int(1.55 * rng.random() * SR); m = int(0.004 * SR)
+            if i0 + m < L: tk[i0:i0 + m] += np.sin(2 * np.pi * (3000 + 3000 * rng.random()) * np.arange(m) / SR) * np.hanning(m)
+        return (0.6 * h / np.abs(h).max() + 0.5 * tk / max(1e-6, np.abs(tk).max())) * np.sin(np.pi * x / 1.6) ** 1.2
     raise ValueError(kind)
 
 def add(at, sig, g):

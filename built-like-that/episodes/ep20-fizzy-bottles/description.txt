@@ -1,0 +1,16 @@
+Why do fizzy bottles have bumpy bottoms? A sealed fizzy drink pushes out about as hard as a car tyre (often more, and more again on a hot day). That push hits every bit of the base, and a flat bottom can't hold it: it bends out until it pops into a dome, and the bottle can't stand. The strongest shape against pressure is round, so the first plastic fizzy bottles had a round bottom with a separate cup glued on underneath. Then engineers kept the dome and grew feet out of it: little bumps to stand on, with curved straps between them that take the push. A dome in disguise.
+
+Grab a fizzy bottle and count its feet: comment the number!
+
+Next episode: why Japan's bullet train has such a long nose.
+
+Sources:
+- ChemEd X, What is the pressure inside a bottle of soda?: https://www.chemedx.org/blog/what-pressure-inside-bottle-soda
+- The Physics Factbook, Pressure in a can of soda: https://hypertextbook.com/facts/2000/SeemaMeraj.shtml
+- RAC, How to convert bar to PSI (tyre pressures): https://www.rac.co.uk/drive/advice/tyres/how-to-convert-bar-to-psi
+- Indiana Public Media, A Moment of Science: Bottle of pop: https://www.ipm.org/show/amomentofscience/2019-09-12/bottle-of-pop
+- US patent 3,727,783 (DuPont, 1973), Noneverting bottom for thermoplastic bottles: https://patents.google.com/patent/US3727783A
+- US patent 5,988,416, Footed container and base therefor: https://patents.google.com/patent/US5988416
+- Wikipedia, Two-liter bottle: https://en.wikipedia.org/wiki/Two-liter_bottle
+
+#engineering #howthingswork #shorts #science #packaging

@@ -1089,3 +1089,50 @@ winglet ride the curve, world(s, f) points for overlays), `Jet` (generic airline
 after each bump + body bob), window-seat `wingView()` + head-on `frontView()` cameras, static-test hangar (gantry, pull rods via L.setRod, striped tip
 ruler, 25 FT bracket), `crack2D()` glowing root crack, `whip()` motion marks, `upArrows()` lift/gust arrows, cabin (from ep12) with seatbelt signs and a
 wing outside the windows.
+
+## Account analysis 2026-12-25 09:45 (before ep20) — table in schedule.md
+Data: YouTube via Buffer (fresh, 06:47 refresh); Instagram live via Windsor.
+1. **Instagram skip rate follows how obvious the failure is at frame 0.** The two newest reels have the highest skips of the run (ep18 crumple 47.8 %, ep19 wings
+   43.0 %), next to ep12 (42.7 %, a hairline crack). The lowest skips are the hooks where something big visibly breaks on frame 0 (ep10 slab snap 28.2 %, ep11
+   mud spray 28.3 %, ep13 dam burst 28.8 %). A stop or a wobble isn't read as "something happened". → APPLIED: frame 0 = a base already snapping out with POP! and
+   shock lines, then a chain (POPs at 1.05 s and 2.05 s, then three more in s1) so there's a new hit every ~1 s for the first 10 s.
+2. **"Things you own" did not rescue Instagram** (ep18 own car: 127 views, worst skip of the run). The IG stall (≈120–220 per reel) is now 13 reels long in every
+   slot, length and topic type, so it looks account-level; I'll stop steering topics by IG and judge content on YouTube + IG skip/avg watch. YouTube's ceiling
+   (~1.0–1.3k in the first wave) holds in every slot, including Christmas Eve; the one real dud is ep16 tankers (527 at 34 h), a distant ship hook.
+   → APPLIED: the hero object is hand-sized and fills the frame (kitchen counter at bottle height), and the topic passes the owner's surprise test
+   ("a sealed fizzy drink pushes as hard as a car tyre"; "the feet are a dome in disguise").
+3. **Comments: only number guesses have ever produced YouTube comments** (ep13 2, ep17 1; year-of-your-car and W/A got 0). → APPLIED: a number the viewer gets by
+   doing something with an object in their own kitchen ("count its feet, comment the number").
+
+## ep20 Why do fizzy bottles have bumpy bottoms? (2026-12-25, for Fri 12:30)
+Promised by ep19's teaser. Topic surprise test (owner 24 Dec): "huh" answers = a sealed bottle holds car-tyre pressure, and the feet are a dome in disguise (most
+people guess "to stand up" or "decoration"). Hook score before writing: 7/10 — a row of bottles bursting their bottoms out and toppling like skittles is instantly
+readable and odd; not a "whole structure collapses" disaster, but a real failure mode (flat PET bases evert under pressure: DuPont patent US3727783).
+Structure deliberately unlike ep17–ep19 (street + see-saw + gauge; crash hall + force graph; sky + cabin + test hangar): NO PERSON (owner's new default), a
+sunny kitchen counter filmed at bottle height like a miniature world, a live-morphing bottle base (flat → bulge → round → five feet), round pressure dials,
+an "egg can't stand" history beat with a base cup sliding under. Music mood `bright` (first use).
+Quality gate (2 still rounds, full render, the whole file at 0.5 s (dense), 1 fix round re-rendering h + s1 and s4, final file at 0.5 s to 5 s + every 3 s — all viewed):
+- Fixed before the full render: every camera was ~2x too close (bottles filled the frame, bases cut off) → pulled back to ~1 m for whole bottles, 0.45 m for base
+  close-ups; bubbles too big → smaller; the egg-bottle fell straight at the lens → it now rocks and falls sideways; the inspection shot swung the bottle out of
+  frame (tilt applied before spin) → spin about its own axis first, then tilt (Euler order XYZ); two tags overlapping in s5; FLAT/BUMPY labels sat on the caption.
+- Fixed after the full render: a ~3 s lull at 2.1–5 s (two bottles down, then "Imagine they were flat" over a still close-up) → a third POP at 2.05 s in the hook,
+  hook tail trimmed 0.6 s, and the close-up bottle now creaks and trembles for 1.5 s before its pop; ACCURACY wording: "an extra part on every bottle" →
+  "an extra part to make and glue" (Wikipedia says MOST early two-litres had the cup).
+- Thumbnail frame 0: "Why do fizzy bottles have BUMPY BOTTOMS?" over a row of fizzy bottles, the nearest with its base bulging, POP! and shock lines. Reads.
+- Drama by 1.5 s: POP at 0 (topples by 1.0 s), second POP at 1.05 s.
+- Motion check: bottles always rest ON the counter (lowest point solved every frame from the tilted shape), topple about their base, never through each other or
+  the counter; the base morph is continuous; the cup slides in, the bottle lowers into it without clipping. Dead-ish stretch: start of s5 (~1 s standing).
+- Readability: text within x 60–1000, y 150–1500; captions y≈1440, sources y≈1530; one tag (SEALED = PUSHING OUT) sits on the bottle label briefly.
+- Facts: every spoken/on-screen fact in sources.md with ≥2 sources (ChemEd X, Physics Factbook, RAC, IPM, DuPont patent US3727783, US patent 5988416, Wikipedia).
+  Kept conservative: "as hard as a car tyre, sometimes harder" (2.5–4 bar vs 2–2.8 bar), no burst figures, no brands, the topple chain is a clear "imagine". Accuracy 10.
+- Monetisation checklist: 73.9 s ✓ (62–85); clearly distinct from ep17–ep19 ✓ (no person, new set, new devices); original researched script, sources on screen +
+  description ✓; generic bottles with an invented bubble label, no logos, synthesised music + SFX ✓; flags YT isAiGenerated false / IG unset ✓; TikTok: no channel.
+- Audio: music `bright`, new SFX `pop` (plastic base snapping) and `hiss` (carbonation); −15.6 LUFS measured; gaps ~11 dB under speech. Unheard by me.
+Scores: hook 7, clarity 9, visuals 7, pacing 7, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Probably: POP + a bottle bursting its bottom out is odd enough to make you look, and everyone has the object in their fridge.
+Honest weak spots: it's a small-object hook, not a disaster; the liquid reads cola-brown rather than orange; 73.9 s is above the ~64–70 s default (196 words);
+the end card is a static row; the kitchen is plain compared with the outdoor sets.
+Defaults changed: NO PERSON by default (owner direction, first episode). Tested: physical-action number ask; music mood bright; small-object macro set.
+Engine improvements: mix_lowpoly.py gains `pop` and `hiss`. ep20 scene.js kits: `Bottle` (PET bottle mesh rebuilt each frame from a profile with a morphable base:
+bulge/round/petaloid feet; liquid + bubbles inside; label; minY() keeps any tilt resting on the surface), `topple()` pop–wobble–fall timeline, kitchen counter set
+(wood top, tiled wall with window, garden, kettle steam, fruit bowl, plant), round pressure `dial()`, `thermo()`, `heatLines()`, `pushArrows()`, `burst()` shock lines.

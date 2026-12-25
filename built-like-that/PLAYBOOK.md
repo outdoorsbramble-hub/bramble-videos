@@ -453,3 +453,13 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - Music mood `storm` used for a weather hook (ep19); first non-tension mood since ep15 — compare.
 - Engine: SFX `bump` (turbulence jolt). ep19 kits (episodes/ep19-plane-wings/lowpoly/scene.js): bendable `Wing` + `Jet`, `flex()/bob()` turbulence,
   window-seat wingView / head-on frontView cameras, static-test hangar with pull rods + tip ruler, crack2D(), whip(), upArrows().
+
+## Updates 2026-12-25 (ep20)
+- No person by default (owner 24 Dec) works: a hand-sized object filling the frame carries the story. Kitchen counter macro set + morphing `Bottle` kit in
+  episodes/ep20-fizzy-bottles/lowpoly/scene.js (any profile-based object: cans, jars, tanks; base shape morphs live).
+- IG skip rate tracks how obvious the frame-0 failure is (28 % for snaps/bursts vs 43–48 % for stops/wobbles): frame 0 must show something visibly breaking, and
+  keep a new hit roughly every second through the first ~10 s (ep20: a chain of POPs). Check the dense sheet for any 2 s+ gap in the first 10 s.
+- Tilted objects resting on a surface: solve the lowest point every frame (Bottle.minY) instead of hand-placing; spin about the object's own axis BEFORE tilting
+  (Euler 'XYZ' in three.js applies Z, then Y, then X).
+- Buffer upload: if the commit-SHA raw URL returns 503, use the /main/ raw URL (worked 25 Dec); direct PUT to uploads.buffer.com is blocked in this sandbox.
+- Engine: SFX `pop` (plastic snap) and `hiss` (carbonation). Music mood `bright` first used (ep20) — compare.
