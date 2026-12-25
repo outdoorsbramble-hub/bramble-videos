@@ -647,6 +647,16 @@ def person(ctx, x, y, u, f, t=0.0, pose='stand', view='front', walk=None, sid=0,
         else:
             seg2(ctx, hip, kn, ft, dim(legc), lw_leg)
         foot(ctx, ft[0], ft[1] + 0.6, (skin if f.get('barefoot') else shoes), side, facing, lift, sd + 4 + k)
+        if f.get('skates'):
+            # ice skates (S2E2): a boot cuff and a silver blade under each foot
+            bc = f.get('skatec', hx('#f8f9fa'))
+            ctx.rectangle(ft[0] - 2.6, ft[1] - 4.2, 5.2, 3.6); ctx.set_source_rgb(*bc); ctx.fill()
+            if side:
+                ctx.move_to(ft[0] - 4.5, ft[1] + 3.4); ctx.line_to(ft[0] + facing * 6.5, ft[1] + 3.4)
+                ctx.line_to(ft[0] + facing * 7.5, ft[1] + 2.2)
+            else:
+                ctx.move_to(ft[0], ft[1] + 2.0); ctx.line_to(ft[0], ft[1] + 4.2)
+            ctx.set_source_rgb(*hx('#6c757d')); ctx.set_line_width(1.3); ctx.stroke()
     # draw order
     if side:
         far_leg = leg_draw[1]; near_leg = leg_draw[0]

@@ -1,0 +1,18 @@
+"""Occlusion check: what share of each suspect's pixels is visible at its reveal (and mid-round)."""
+import sys, numpy as np, cairocffi as cairo
+import ep15, rink as A
+def img():
+    s = cairo.ImageSurface(cairo.FORMAT_RGB24, 1080, 1920); A.scene_rink(cairo.Context(s), T)
+    return np.ndarray((1920, 1080, 4), np.uint8, s.get_data())[:, :, :3].astype(int).copy()
+for name, ts in (('redbeard', (8, 16.9)), ('barney', (25, 31.3)), ('marge', (36, 40, 43.7)), ('squawk', (40, 46.1))):
+    for T in ts:
+        A.CFG['skip'] = None; A.CFG['only'] = None; full = img()
+        A.CFG['skip'] = name; nos = img()
+        A.CFG['skip'] = None; A.CFG['only'] = name; alone = img()
+        A.CFG['only'] = None; A.CFG['skip'] = name; A.CFG['only'] = None
+        A.CFG['skip'] = None
+        A.CFG['only'] = 'x' if False else None
+        # ground only = alone with suspect skipped
+        A.CFG['only'] = name; A.CFG['skip'] = name; gnd = img(); A.CFG['only'] = None; A.CFG['skip'] = None
+        own = (np.abs(alone - gnd).sum(2) > 30).sum(); vis = (np.abs(full - nos).sum(2) > 30).sum()
+        print(name, T, own, vis, round(vis / max(1, own), 2))

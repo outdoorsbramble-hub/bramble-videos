@@ -81,6 +81,9 @@ The engine is the S1E6 build, plus the S1E7 finale files (`museum.py`, `ep13.py`
 - `audio14.py`, `render14.py`, `preview14.py`
 - `pirate.py`: the pirate accessories, props, parrot, doubloon and animals, hooked into `rig.py` and `overhead2.py`
 - `crew2.py`: REDBEARD, MARGE, BARNEY and PIP
+- **S2E2 (the ice rink) added:** `rink.py`, `ep15.py`, `cine15.py` (rink chase, the ice-machine snowman gag, snowy night escape and ride, `snow()`, `resurf_side()`), `audio15.py` (skate swishes, sleigh bells, ice chips), `render15.py`, `preview15.py`, `zcrop3.py`. `rig.py` draws ice skates when a figure has `skates=True`; `pirate.py` has `doubloon(pic='fish')`, `hairclip()` and `parrot(has='clip')`. **Start S2E3 from these files.**
+- **Occlusion check:** `python3 occl.py` (edit the module, suspect names and times) renders each suspect's frame with and without the suspect and prints the share of its pixels that are visible. The scene module supports this through `CFG['skip']` and `CFG['only']`. Keep every suspect at least 50 % visible at the reveal.
+- **Series 2 voices (used in S2E2):** Marge bf_emma 1.0; Redbeard bm_george 0.95; Barney af_sky 1.15 pitched up with `resample_poly(a, 100, 119)`; Squawk af_sky 1.3 pitched with `resample_poly(a, 100, 125)`; extras bf_isabella 1.05. Keep the hook under about 1.95 s (it starts at 0.12 s and round 1's line starts at 2.15 s).
 
 Check the suspects up close with `zcrop2.py 16.9:0,31.3:1,43.7:2,46.9:3 out.png`, which crops around `ep.spot(i, t)`. `crop.py <t> x:y,x:y out.png` renders 2× zoomed 300 px crops of the scene to check suspects up close. Several file names are historical:
 

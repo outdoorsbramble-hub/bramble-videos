@@ -165,6 +165,20 @@ def doubloon(c, x, y, r, t=0.0, pic=None, glow=0.0, a=1.0):
             ang = q * math.pi / 3
             c.move_to(0, 0); c.line_to(r * 0.6 * math.cos(ang), r * 0.6 * math.sin(ang))
         c.stroke()
+    elif pic == 'fish':
+        # S2E2 clue: a fish (leads to the aquarium)
+        c.save(); c.scale(r, r)
+        c.move_to(-0.42, 0); c.curve_to(-0.25, -0.32, 0.2, -0.34, 0.38, 0); c.curve_to(0.2, 0.34, -0.25, 0.32, -0.42, 0)
+        c.close_path(); c.set_source_rgba(*hx('#48cae4'), a); c.fill_preserve()
+        c.set_source_rgba(*hx('#0077b6'), a); c.set_line_width(0.05); c.stroke()
+        c.move_to(0.36, 0); c.line_to(0.6, -0.22); c.line_to(0.6, 0.22); c.close_path()
+        c.set_source_rgba(*hx('#0077b6'), a); c.fill()
+        c.arc(-0.24, -0.05, 0.06, 0, 6.3); c.set_source_rgba(1, 1, 1, a); c.fill()
+        c.arc(-0.24, -0.05, 0.03, 0, 6.3); c.set_source_rgba(0, 0, 0, a); c.fill()
+        for q in range(3):
+            c.new_sub_path(); c.arc(-0.5 - q * 0.04, -0.3 - q * 0.14, 0.04 + q * 0.015, 0, 6.3)
+        c.set_source_rgba(1, 1, 1, a * 0.9); c.set_line_width(0.03); c.stroke()
+        c.restore()
     else:
         # a stamped skull and crossbones
         c.set_source_rgba(*GOLD_D, a); c.set_line_width(lw)
@@ -201,7 +215,9 @@ def parrot(c, x, y, s, t, mode='perch', facing=1, has=False, col=None, sd=0):
         c.arc(2.9, hy - 1.1, 0.75, 0, 6.3); c.set_source_rgb(*INKC); c.fill()
         c.move_to(-1.5, 0); c.line_to(-2, 1.5); c.move_to(1.5, 0); c.line_to(2, 1.5)
         c.set_source_rgb(*hx('#6c757d')); c.set_line_width(1.1); c.stroke()
-        if has:
+        if has == 'clip':
+            hairclip(c, 9.5, hy + 2.5, 1.0, t)
+        elif has:
             doubloon(c, 9.5, hy + 2.5, 2.8, t)
     else:
         fl = math.sin(t * 22 + sd)
@@ -214,8 +230,21 @@ def parrot(c, x, y, s, t, mode='perch', facing=1, has=False, col=None, sd=0):
         shape(c, [(10.5, -6.5), (14.5, -4.5), (11, -2.5)], p['beak'], sd + 6, 0.1, 1.0)
         c.arc(8.6, -6.2, 1.4, 0, 6.3); c.set_source_rgb(1, 1, 1); c.fill()
         c.arc(8.9, -6.1, 0.7, 0, 6.3); c.set_source_rgb(*INKC); c.fill()
-        if has:
+        if has == 'clip':
+            hairclip(c, 15, -3, 1.0, t)
+        elif has:
             doubloon(c, 15, -3, 2.8, t)
+    c.restore()
+
+def hairclip(c, x, y, s, t=0.0):
+    """S2E2: a skater's glittery pink hairclip (Squawk's loot)."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    c.move_to(-3.2, -1.4); c.line_to(3.2, -1.4); c.line_to(2.6, 1.4); c.line_to(-2.6, 1.4); c.close_path()
+    c.set_source_rgb(*hx('#ff4fa3')); c.fill_preserve(); c.set_source_rgb(*INKC); c.set_line_width(0.5); c.stroke()
+    for q in range(3):
+        k = 0.5 + 0.5 * math.sin(t * 9 + q * 2.1)
+        c.new_sub_path(); c.arc(-1.8 + q * 1.8, 0, 0.45 + 0.35 * k, 0, 6.3)
+    c.set_source_rgb(1, 1, 0.85); c.fill()
     c.restore()
 
 def pigeon(c, x, y, s, t, sd=0, facing=1):
