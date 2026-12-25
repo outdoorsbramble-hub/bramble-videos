@@ -1,0 +1,150 @@
+{
+ "slug": "ep03-screen-time",
+ "word": "SCREEN TIME",
+ "END": 59.8,
+ "title_until": 2.9,
+ "caption_y": 390,
+ "counter": [
+  [
+   6.0,
+   10.2,
+   "1 HOUR",
+   "a day"
+  ],
+  [
+   10.2,
+   19.4,
+   "3 HOURS",
+   "a day"
+  ],
+  [
+   19.4,
+   28.3,
+   "6 HOURS",
+   "a day"
+  ],
+  [
+   28.3,
+   33.3,
+   "12 HOURS",
+   "a day"
+  ],
+  [
+   33.3,
+   47.8,
+   "24 HOURS",
+   "a day"
+  ],
+  [
+   56.6,
+   59.8,
+   "? HOURS",
+   "you, today"
+  ]
+ ],
+ "VO": {
+  "n1": 0.05,
+  "n2": 3.1,
+  "n3": 6.4,
+  "n4": 10.6,
+  "n5": 15.35,
+  "n6": 19.8,
+  "n7": 22.8,
+  "n8": 28.8,
+  "n9": 34.0,
+  "n10": 37.4,
+  "n11": 48.1,
+  "n12": 53.05,
+  "n13": 57.05
+ },
+ "captions": {
+  "n2": [
+   "NOT square eyes.",
+   "It's WEIRDER than that."
+  ],
+  "n3": [
+   "One hour a day?",
+   "Lovely. You're FINE."
+  ],
+  "n4": [
+   "Three hours?",
+   "Still okay.",
+   "But your eyes",
+   "are getting DRY."
+  ],
+  "n5": [
+   "Staring at a screen,",
+   "you BLINK about",
+   "HALF as often."
+  ],
+  "n6": [
+   "Six hours?",
+   "Now your NECK joins in."
+  ],
+  "n7": [
+   "Looking right down",
+   "at a phone",
+   "can load it like a",
+   "27 kilo WEIGHT."
+  ],
+  "n8": [
+   "Twelve hours?",
+   "Now it's EATING",
+   "your SLEEP."
+  ],
+  "n9": [
+   "Twenty-four hours?",
+   "That's NO SLEEP at all."
+  ],
+  "n10": [
+   "So your brain starts",
+   "taking NAPS",
+   "without asking.",
+   "A few seconds each,",
+   "with your eyes",
+   "still OPEN."
+  ],
+  "n11": [
+   "The GOOD news?",
+   "Eye doctors say",
+   "screens WON'T damage",
+   "your eyes for good."
+  ],
+  "n12": [
+   "Every 20 minutes,",
+   "look at something",
+   "FAR AWAY."
+  ],
+  "n13": [
+   "So... how long have YOU",
+   "been on this one?"
+  ]
+ },
+ "sources": [
+  [
+   15.5,
+   19.2,
+   "Sources: American Academy of Ophthalmology, Univ. of Utah"
+  ],
+  [
+   24.5,
+   28.1,
+   "Sources: Hansraj 2014 (spine model), J Spine Surgery 2025"
+  ],
+  [
+   30.6,
+   33.1,
+   "Sources: JAMA Network Open 2025, Frontiers 2025"
+  ],
+  [
+   41.0,
+   44.3,
+   "Sources: CDC, Cleveland Clinic"
+  ],
+  [
+   49.5,
+   52.6,
+   "Sources: American Academy of Ophthalmology, Univ. of Utah"
+  ]
+ ]
+}

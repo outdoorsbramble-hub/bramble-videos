@@ -1,5 +1,5 @@
 from kit import *
-SK='#f2b48c'
+SK='#f0a578'
 def hsurf(x,z,r=(1.08,1.0,1.0),push=0.):
     "point on the front of the head ellipsoid at x,z (front = -y)"
     q=max(.02,1-(x/r[0])**2-(z/r[2])**2); y=-r[1]*math.sqrt(q)
@@ -40,7 +40,7 @@ class Benny:
             p=empty('pp',e); ball('pu',(.115,.045,.125),dark,p,(0,-.265,0),seg=20,lmp=0); ball('sh',(.035,.02,.035),gloss('shine','#ffffff',.1,1.5),p,(.045,-.31,.05),seg=10,lmp=0)
             l=empty('lid',e); 
             def cap(q,): return Vector((q.x,q.y,max(q.z,0)))
-            ball('lidm',(.345,.305,.375),skin,l,seg=32,lmp=.01,shape=cap)
+            ball('lidm',(.345,.338,.375),skin,l,seg=32,lmp=.01,shape=cap)
             s.eyes.append(e); s.pup.append(p); s.lid.append(l)
         s.brow=[Tube('brow',.062,hair,s.head,n=3,radii=[.7,1.1,.7]) for _ in(0,1)]
         # hair: twisted clay rolls
