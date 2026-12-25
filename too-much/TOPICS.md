@@ -2,7 +2,6 @@
 Every fact still needs researching. The notes are ideas, not checked facts.
 Alternate the type: don't do two food or two body episodes in a row.
 
-- [ ] SCREEN TIME (everyday): eyes, blinking, the outside world going on without him
 - [ ] WALKING (body): blisters, shoes wearing out, crossing a country
 - [ ] SUGAR (food)
 - [ ] SLEEP (body): can you oversleep?
@@ -24,3 +23,4 @@ Alternate the type: don't do two food or two body episodes in a row.
 - [ ] LAUGHING (feelings)
 - [x] BANANA (food): ep01
 - [x] WATER (body): ep02
+- [x] SCREEN TIME (everyday): ep03. Left out on purpose: "blue light keeps you awake" (Stanford says the evidence isn't there for adults)

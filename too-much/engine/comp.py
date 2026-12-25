@@ -1,7 +1,7 @@
 """Captions + title + sound -> finished mp4.  python comp.py EPDIR [t ...]   (times = test stills into st/)
 EPDIR/episode.json: {"slug","word":"WATER","END":31.0,"title_until":2.9,"VO":{"n1":0.2,...},"captions":{"n2":["chunk","chunk"],...},"sources":[[start,end,"Source: ..."]]}
 Caption chunks are spread over the line by length, snapped to the pauses that voice.py measured. CAPITALS are shown in yellow.
-Amount counter: "counter":[[start,end,"5 GLASSES","in one hour"],...] stays at the top of the screen for that step. Add "caption_y":390 to put captions just under it (default 1290, lower third)."""
+Amount counter: "counter":[[start,end,"5 GLASSES","in one hour"],...] stays at the top of the screen for that step. Add "caption_y":390 to put captions just under it (default 1290, lower third), and "source_y":1405 to lift the source text off props low in the frame."""
 import cv2,numpy as np,json,subprocess,sys,os
 from PIL import Image,ImageDraw,ImageFont
 EP=os.path.abspath(sys.argv[1]); ENG=os.path.dirname(os.path.abspath(__file__)); W,H=1080,1920
@@ -64,7 +64,7 @@ def frame(t,still=False):
     for a,b,tx in caps:
         if a<=t<b: q=min(1,(t-a)/.13); over(im,CI[tx],CY,.75+.25*q+.1*np.sin(np.pi*q))
     for a,b,tx in J['sources']:
-        if a<=t<b: over(im,SI[tx],1500)
+        if a<=t<b: over(im,SI[tx],J.get('source_y',1500))
     return im
 if len(sys.argv)>2:
     os.makedirs(EP+'/st',exist_ok=True)
@@ -72,6 +72,6 @@ if len(sys.argv)>2:
     sys.exit()
 miss=[i for i in range(LAST+1) if not os.path.exists(f'{EP}/fr/f{i:04d}.jpg')]; assert not miss,f'missing frames {miss[:9]}'
 out=f"{EP}/too-much-{J['slug']}.mp4"
-p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-i',EP+'/mixn.wav','-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',EP+'/tmp.mp4'],stdin=subprocess.PIPE)
+p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-i',EP+'/mixn.wav','-c:v','libx264','-preset','fast','-crf',str(J.get('crf',22)),'-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',EP+'/tmp.mp4'],stdin=subprocess.PIPE)
 for i in range(round(J['END']*24)): p.stdin.write(frame(i/24).tobytes())
 p.stdin.close(); assert p.wait()==0; os.replace(EP+'/tmp.mp4',out); print(out,os.path.getsize(out)//2**20,'MB')

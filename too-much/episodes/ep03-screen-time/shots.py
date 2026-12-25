@@ -188,9 +188,9 @@ def boat():
 def s13():
     seaside(); IT=items(); b=Benny(); bt=boat(); dk=inst(IT['duck'],(.75,-.25,.95),(0,0,.1),1.25); dk.parent=bt; ph=phonein(IT,.95); ph.parent=b.root; cam=camera(46,9)
     def f(t,k):
-        T=t-SH['s13'][0]; w=math.sin(T*2.4); up=ease((T-.75)/.35); tr=ease((T-.55)/.5); tn=kf(T,(0,.55),(.55,.55),(1.05,1.95)); lh=kf(T,(0,(-.36,-1.3,1.62)),(.45,(-.36,-1.3,1.62)),(.95,(-.95,-.55,1.25))); b.root.location=(-1.15,-1.2,0); b.root.rotation_euler=(0,0,tn)
-        b.pose(hip=(0,0,1.0),lh=lh,rh=kf(T,(0,(.36,-1.3,1.62)),(.55,(.36,-1.3,1.62)),(.8,(.95,-1.0,1.9)),(1.15,(.5,-1.2,3.38))),head=(kf(T,(0,.45),(.5,.45),(.9,-.05)),.04*w,-.2*tr),mouth='small' if T<.6 else 'grin',look=(0,-.6) if T<.55 else (.2,.1),lid=(.35,.35) if T<.5 else (0,0),hair=.1+.08*w*tr,sq=1+.012*w,k=k,browh=.08*tr)
-        wp=kf(T,(1.9,0.),(2.2,1.),(3.7,1.)); bt.location=(1.0+.3*T,19,-2.6+.12*math.sin(T*2.2)); bt.rotation_euler=(0,.07*math.sin(T*2.2+1),0); bt.scale=(1.35,)*3; dk.rotation_euler=(0,.22*math.sin(T*9)*wp,.1); dk.location=(.75,-.25,.95+.3*abs(math.sin(T*9))*wp); q=ease((T-.45)/.5); ph.location=(lh[0]+.36*(1-q),lh[1]-.12-.1*q,lh[2]+.36-.5*q); ph.rotation_euler=(-.55*(1-q)+1.3*q,0,math.pi)
+        T=t-SH['s13'][0]; w=math.sin(T*2.4); up=ease((T-.75)/.35); tr=ease((T-.55)/.5); tn=kf(T,(0,.55),(.55,.55),(1.05,.92)); rh=kf(T,(0,(.36,-1.3,1.62)),(.45,(.36,-1.3,1.62)),(.95,(.9,-.75,1.25))); b.root.location=(-1.15+.33*tr,-1.2,0); b.root.rotation_euler=(0,0,tn)
+        b.pose(hip=(0,0,1.0),rh=rh,lh=kf(T,(0,(-.36,-1.3,1.62)),(.55,(-.36,-1.3,1.62)),(.8,(-1.1,-1.1,2.2)),(1.15,(-.85,-1.1,3.45)),(1.9,(-.85,-1.1,3.45)),(2.1,(-1.6,-.5,3.5)),(9,(-1.6,-.5,3.5))),head=(kf(T,(0,.45),(.5,.45),(.9,-.05)),.04*w,.38*tr),mouth='small' if T<.6 else 'grin',look=(0,-.6) if T<.55 else (.55,-.05),lhr=(0,.45*math.sin((T-2.1)*10)*(T>2.1),0),lid=(.35,.35) if T<.5 else (0,0),hair=.1+.08*w*tr,sq=1+.012*w,k=k,browh=.08*tr)
+        wp=kf(T,(1.9,0.),(2.2,1.),(3.7,1.)); b.root.location.x+=.12*math.sin((T-2.1)*5)*(T>2.1)*.4; bt.location=(1.0+.3*T,19,-2.6+.12*math.sin(T*2.2)); bt.rotation_euler=(0,.07*math.sin(T*2.2+1),0); bt.scale=(1.35,)*3; dk.rotation_euler=(0,.22*math.sin(T*9)*wp,.1); dk.location=(.75,-.25,.95+.3*abs(math.sin(T*9))*wp); q=ease((T-.45)/.5); ph.location=(rh[0]-.36*(1-q),rh[1]-.12-.1*q,rh[2]+.36-.5*q); ph.rotation_euler=(-.55*(1-q)+1.3*q,0,math.pi)
         z=ease(T/3.8); camset(cam,(.4-.2*z,-14.0+1.1*z,3.9),(.35,0,2.95),(0,-1,3.0) if T<1.2 else (.5,4,2.0))
     return f
 def s14():
