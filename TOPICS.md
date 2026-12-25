@@ -9,7 +9,7 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Quinzhee (snow-pile hut) — hollows it out too soon, it slumps — wait for the snow to settle/harden (sinter)
 - ✅ ep02 Ice safety on a frozen lake — checked once at the shore, Biscuit refuses near a stream inlet — check often, avoid inlets, white ice = double
 - ✅ ep04 Lost at dusk (Would you survive? quiz) — hurries on / keeps searching / shouts — STOP, stay put at nightfall, 3 whistle blasts, bright marker
-- Tracking animals in snow — misreads which way the tracks go — read toe direction and gait
+- ✅ ep10 Tracking animals in snow (fox vs dog) — Bramble follows the neat straight trail, finds a fox — fox = one straight line of single prints, narrow diamond print; dog = zigzag, rounder bigger prints
 - Tarp shelter in wind — tarp pitched facing the wind flaps all night — low end into the wind, taut ridgeline
 - Keeping boots and feet warm — sleeps with wet boots outside, they freeze — boots in a bag inside the sleeping bag
 - ✅ ep07 Sleeping warm — sleeps straight on the snow — insulated pad underneath matters more than the bag on top (R 5+, stack pads)
@@ -34,3 +34,5 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 
 - Wet socks / sweaty feet follow-up to ep09 (vapor barrier? needs a solid source) — or 'down jacket gets wet' myth (REI: down is 'not so great if it gets wet')
 - Hand warmth myth: mittens vs gloves (needs a source)
+
+- Tracking follow-ups (if ep10 does well): which way did it go? (toe direction, snow kicked forward); hare vs rabbit bounding prints; deer heart-shaped tracks; cat vs dog (claws show or not, FWS)

@@ -240,5 +240,29 @@
    "https://advnture.com/features/be-bold-start-cold"
   ],
   "experiment": "1) topic taken from a viewer comment on ep07 (layers), back in the snowy family; 2) no separate end card: the comment question sits on the summit payoff shot, last shot mirrors the first for a clean loop, audio fade 0.25 s"
+ },
+ {
+  "number": 10,
+  "slug": "ep10-fox-tracks",
+  "title": "Two Trails Left Camp… Which One Is Biscuit's? 🦊 #shorts",
+  "topic": "Animal tracks in snow: fox vs dog",
+  "format": "myth vs fact inside a story with stakes (Biscuit missing; viewer question A or B in the first 3 s, answered at the end; fox reveal gag)",
+  "video_id": "PeIZEjdCaEg",
+  "url": "https://youtu.be/PeIZEjdCaEg",
+  "date": "2026-12-25",
+  "publish_at": "2026-12-25T22:00:00Z",
+  "slot": "Fri 22:00 UK (5 pm ET)",
+  "length_s": 39.6,
+  "facts": [
+   "A fox's rear foot lands on the spot the front foot just left, giving a straight line of tracks like a cat's (FMR)",
+   "Foxes tend to travel in straight lines; dogs move much more erratically (Woodland Trust); dogs zigzag in play (USFWS)",
+   "Fox tracks are narrower with toes closer together, a diamond shape; dog tracks are rounder, larger prints likely a dog's (Woodland Trust)"
+  ],
+  "sources": [
+   "https://fmr.org/news/2016/12/16/red-fox-two-paws-one-print",
+   "https://woodlandtrust.org.uk/blog/2022/01/animal-tracks-snow-print-identification/",
+   "https://www.fws.gov/refuges/features/snow-tracks.html"
+  ],
+  "experiment": "new topic family (animal tracking) + viewer-participation hook (WHICH TRAIL IS BISCUIT'S? A/B by 2.3 s) aimed at the 0-10 s drop seen in ep06/ep07"
  }
 ]

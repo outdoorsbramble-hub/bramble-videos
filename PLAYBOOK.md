@@ -172,6 +172,10 @@ description. Avoid medical treatment instructions, weapons, and anything that co
 - **Summit-hill kit + wardrobe (ep09)**: `hillBase('hill'|'hillAM', focus)`, `hillH(x,z)`, `trailX(z)`, trailhead `TH9`, `placeH/dogH`, `pine9()`;
   `outfit(p, 'plaid'|'hoodie'|'base'|'fleece', wet 0..1, tiedFleece)` (reset to plaid every frame by `kitHide9`), `hug(p)`, `shiver(p, k, t)`,
   `snowHat/snowArm`; overlays `fabric()`, `heatArrows()`, `thermoIcon()`. Summit = origin, valley/south = +z.
+- **Woodland + tracks kit (ep10)**: `woodBase('woodSun', focus)`, `woodH(x,z)`, `placeW/dogW/foxW`, camp props (`T10` tent, `FR10`, `BED`), `creekZ(x)`;
+  trails `polyline(fn, n)` + `atLen(pl, d)` → {p, tg, n, ry}; prints `printsAlong()` → `printMesh(kind, list, size)` → `showPrints(m, d1, d0)`
+  (kinds 'fox'/'dog'/'boot', drawn by `drawPaw()`, also usable on the 2D overlay via `paw2D()`), `groove()`; `fox` = `makeFox()`; poses `kneelK(p,k)`,
+  `crouchK(p,k)`, `sitFall(p,k)`; `sausages`/`sausageSwing()`; overlay `badge('A', x, y, r, col)`, `dashShape()`. audio.py: `yip()`, `jingle()`.
 - Each frame: `hideAll()` then `S[scene](u, t)` (u = seconds into scene, t = global), then `OV[scene](u)`,
   captions from `VO` automatically (`HIL` words in yellow), white flash at scene starts.
 - Overlay helpers: `txt(text,x,y,size,fill,opts)`, `chip(text,x,y,size,bg,fg,{scale,rot})`, `pop(dt)`, `proj(vec3)`.

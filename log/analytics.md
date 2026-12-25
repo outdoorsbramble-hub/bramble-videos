@@ -192,3 +192,32 @@ Windsor account changed to **251835** (owner's new login, 12-23); `account_name`
      0.25 s), and the last shot mirrors the first (same summit framing) so the loop is seamless. Aimed at the 0.49 → 0.30 drop in the last 10 %.
   Kept: myth vs fact inside a story with stakes (2 of 2 myth episodes did well), cold open on the problem (soaked + shivering in frame 1), ~44 s.
   Slot: Thu 23:00 UK (slot B of the 12-21 plan; Christmas Eve, 6 pm ET).
+
+## 2026-12-25 — ep10 run (10:23 UK)
+`account_name` for Windsor 251835 = "Bramble Outdoors" (checked before upload). Data 12-14 → 12-22 (lag ~3 days; ep07's first day is in, ep08/ep09 not yet):
+| video | publish (UK) | views | engaged | avg view % | avg dur | likes | first-day views |
+|---|---|---|---|---|---|---|---|
+| ep01 snow cave (66 s) | Mon 22:50 | 171 | 75 | 39.9 % | 30.4 s | 4 | 96 |
+| ep02 thin ice (60 s) | Tue 19:30 | 447 | 273 | 49.6 % | 34.5 s | 5 | — |
+| ep03 eating snow (54 s, myth vs fact) | Wed ~11:30 | 1,223 | 603 | 54.6 % | 32.8 s | 11 | — |
+| ep04 lost at dusk (59 s, quiz) | Thu 23:00 | 60 | 21 | 73.8 % | 48.6 s | 0 | 25 |
+| ep05 moss myth (40 s, myth vs fact) | Sun 20:00 | 889 | 381 | 82.0 % | 41.7 s | 8 | 870 |
+| **ep06 fire on snow (37 s, goes wrong → fix)** | Mon 21:00 (A) | **1,217** | **617** | **91.7 %** | 37.2 s | 7 | 1,035 |
+| ep07 cold ground (44 s, story + night clock) | Tue 23:00 (B) | 242 | 113 | 59.4 % | 28.7 s | 2 | 242 |
+- **ep06 is now the channel's best video** (1,217 views, 617 engaged, 91.7 % average view percentage; +182 views on day 2).
+- **ep07 (slot B, Tue 23:00) took 242 first-day views vs ep06's 1,035 (slot A, Mon 21:00).** Both were snowy winter-camp topics, similar length.
+  Second weekday B-slot data point to go low (ep04: 25). 2 of 2 now favour 21:00 over 23:00, but ep07 also had a weaker first 10 s (below), so slot
+  and hook are confounded. Verdict after ep08 (A) vs ep09 (B) arrive; leaning to 21:00 UK for weekdays in the next plan.
+- ep07 retention (43.6 s): 1.06 at 10 % (4.4 s), then **falls to 0.65 by 23 % (10 s)**, flat ~0.53 from 45 % to 75 %, 0.46 at 90 %, 0.31 at the end.
+  relative_retention_performance 0.21–0.25 in the first 30 % (well below similar Shorts), 0.55–0.58 in the back half. Same pattern as ep06: **the first
+  10 s is where we lose people**; the back half is fine. ep07 opened on a slow night-clock set-up before anything happened.
+- Countries since launch: US 1,721 (60 %), Germany 644 (22 %), UK 321 (11 %), then Philippines, Poland, Romania, Indonesia, Canada, Australia (< 2 % each).
+- Comments: no new ones since the 12-24 run (ep05 "first", ep07 layering tip). Not replied to.
+- **Changes tested in ep10 (max two):**
+  1. **New topic family: animal tracking** (fox vs dog prints), with the owner's "Biscuit goes missing" stakes. First non-survival-skill nature topic; if it
+     holds up against the snow-camp episodes, tracking/nature-ID becomes a second lane.
+  2. **Viewer-participation hook aimed at the 0–10 s drop**: frame 1 = "BISCUIT IS GONE!", then by 2.3 s a wide of two trails labelled A and B with
+     "WHICH TRAIL IS BISCUIT'S?", answered at the end ("Did you pick the right trail? A or B"). The question is set before the 4-s mark and the first
+     action (Bramble choosing a trail) starts at 6.6 s, so viewers have a reason to stay through the first 10 s.
+  Kept: myth vs fact inside a story (MYTH! stamp on the fox reveal), one slapstick beat (fox pops up nose to nose, Bramble falls on his bum), ~40 s (39.6 s),
+  no separate end card (question rides on the reunion hug). New location: snowy woodland clearing at sunrise with a frozen creek. Slot: Fri 22:00 UK.

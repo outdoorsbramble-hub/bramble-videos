@@ -3,6 +3,10 @@ After every upload: an honest critique of the episode, analytics vs prediction o
 improvements to make. At least one engine improvement per run when practical.
 
 ## Engine improvement backlog (top = next)
+-4. **ep10 findings**: the hook crane starts tight on Bramble's back (2.3–4 s) so the two trails only read from ~4.5 s: start the reveal wide/high and push in
+   instead. Biscuit's jump-hug overlaps Bramble by ~50 % (staging check flags it): stage reunions side-on with a gap, or give Biscuit a proper rear-up
+   pivot at the hind feet. Paw prints only read within ~12 m (stylised 2× real size already); in wides the groove ribbon does the work. Kneel reads as a
+   crouch from the front (film it side-on). The fox is Biscuit's rig re-coloured: a slimmer body and pointed muzzle mesh would sell "fox" faster.
 -3. **ep09 findings**: the warm `hill` mood turns the summit snow beige/sand-coloured (reads like a desert in wides): cool the hemi ground + fog and
    keep the warm light on faces only. Garment changes are instant swaps with a squash; a real pull-over (fleece lifting over the head) would read
    better. Walking on the slope: boots sink into the uphill side (tilt the root/ankles to the ground normal). The 8.5 s diagram scene has a static
@@ -29,6 +33,14 @@ improvements to make. At least one engine improvement per run when practical.
 7. Moss patches are still chunky "leaves" up close: a fuzzier moss (many tiny flat quads or a noise texture) would read better.
 8. Big physical events read small in wide portrait shots (ep06's snow dump lands low in frame, half under the caption band): add a quick insert/close-up camera for impacts.
 9. Bramble's crouch hides his legs/feet in a dark lump at the bottom; a kneel pose (one knee down) would read better side-on.
+Done: **ep10**: persistent **print system** (backlog #4): `drawPaw(ctx, x, y, s, 'fox'|'dog'|'boot')` draws the print shapes once into soft canvas
+textures and onto 2D overlays, `printsAlong(polyline, step, side, {double, jit, turn})` lays a trail (fox: single near-perfect line; dog: paired,
+wandering, double-registered), `printMesh()` = one InstancedMesh per trail, `showPrints(m, d1, d0)` reveals prints by distance (footprints appear
+behind a walker), `groove()` trodden ribbon so trails read in wides; trail helpers `polyline(fn, n)` / `atLen(pl, d)` (point, tangent, normal, ry).
+**Fox** character `makeFox()` (Biscuit's rig re-coloured + re-proportioned, `foxW`, `foxReset`). New poses `kneel/kneelK` (one knee down, backlog #9),
+`crouchK` (blendable crouch), `sitFall(p, k)` (crouch → sat in the snow, legs out, hands behind). Woodland-clearing location kit `wood` (`woodH()`,
+sunrise mood `woodSun` with a cool hemi so snow stays white, frozen creek, 150 pines/birches kept off the trails, bushes/stumps/rocks, camp with tent +
+fairy lights, cold fire ring, dog bed), `sausages` + `sausageSwing()` on Biscuit, `jingle()` sleigh bells in audio.py.
 Done: **ep09**: summit-hill location kit (`hill`, `hillH()` summit plateau + 16 m slope to a valley floor, rock on steep faces, trodden trail
 `trailX(z)`, frozen river at z≈66, 120 snowy `pine9()` trees, 26 distant peaks, summit rocks + stone cairn, trailhead `TH9` with signpost and log bench),
 moods `hill` (late-afternoon summit) / `hillAM` (bright morning), `hillBase/placeH/dogH`; **wardrobe system** `outfit(p, 'plaid'|'hoodie'|'base'|'fleece',
@@ -291,3 +303,22 @@ Watched 12 frames of the final file + 4 contact sheets.
 - **Prediction**: reach close to ep06 (snowy family + viewer-requested topic); average view % 60–70 %, a dip around 13–21 s (diagram), a smaller
   drop in the last 10 % than ep06 (0.49 → 0.30) because there is no end card.
 - **Next**: cool the summit mood; give the character an action under long diagrams (or cut the diagram to ≤6 s); film the gag closer.
+
+## ep10 — Two Trails Left Camp… Which One Is Biscuit's? (fox vs dog tracks, 39.6 s, PeIZEjdCaEg, publishes Fri 25 Dec 22:00 UK)
+- **Hook**: frame 1 = worried Bramble + "BISCUIT IS GONE!" (works as a cover). The A/B question lands at 2.3 s, but the crane starts tight on his back,
+  so the trails and the B badge only read from ~4 s. Should have opened the wide higher. Prediction: better 0–10 s hold than ep07 (question to answer).
+- **Story/pacing**: clear stakes → wrong choice → fox gag → lesson → right choice → reunion. Weak spot: 6.6–11.6 s is 5 s of walking before the fox
+  appears (two shots, chips, but no event); next time cut the walk to ~3 s and get to the reveal by 9 s.
+- **Facts**: three, all from this run's sources (FMR, Woodland Trust, USFWS), shown with clear diagrams (back paw dropping into the front print, one-line
+  trail, diamond vs round print). Good teaching density for 40 s.
+- **Gag**: fox popping up nose to nose behind the log + Bramble falling on his bum + glasses fogging from the fox's breath reads well in the side shot.
+  The powder burst is a few big translucent hexes close to camera; acceptable, not pretty.
+- **Animation**: fox trot reads (black socks, big brush); walk/jog cycles fine; Biscuit's jump-hug is a tangle (overlap ~50 %), kneel looks like a crouch.
+- **Camera**: 15 set-ups, 3+ sizes, high overhead on the zigzag jog is the best shot of the episode. Two shots needed 3–4 still passes to stop props
+  (log, bushes, the big spruce) blocking the action: new props near the action need a quick collision/occlusion check (backlog #2 again).
+- **Lighting**: sunrise key from the east with a cool sky fill keeps the snow white (ep09's beige-snow issue fixed); some mid shots are flat white.
+- **Captions**: readable; words pop from 40 % scale so first frames of a chunk look small (fine in motion).
+- **Sound**: wind + birds, footsteps, fox yip, whump on the fall, paw plinks, sleigh bells over the warm C-major end (Christmas Day release).
+- **Older episodes**: ep06 now 1,217 views / 91.7 % avg view (best). ep07 242 first-day views, retention drop 1.06 → 0.65 between 4 s and 10 s,
+  matching my ep07 note that the night-clock open was slow. ep08/ep09 data not in yet.
+- **Next**: start the reveal wide; reach the first event by ~8 s; stage reunions side-on; if tracking does well, a "which way did it go?" follow-up.
