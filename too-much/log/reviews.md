@@ -1,6 +1,7 @@
 # Self-reviews
 
 ## Fix next (take at least one per episode)
+- [ ] **FIRST, from the owner (26 Dec): natural question, half the video on literally way too much, step-by-step detail of what really happens, only facts worth telling a friend, no unexplained jokes.** See the playbook rules dated 26 Dec
 - [ ] **26 flags is not really countable** (two rows of 13 going away from us, ep04). For any amount between 12 and 50 use a grid seen from slightly above, like the 100 flags
 - [ ] The last three seconds of a joke ending are nearly still (ep04, 54-56 s). Let something small and new happen there (the sheep walks off, the sign falls)
 - [ ] Captions sit at 23-29 % of the height: test a still at the most dramatic moment of every shot WITH captions on. The ep04 stairs scream was hidden and had to be re-rendered
@@ -36,6 +37,12 @@
 - Windsor's quota was still used up at 08:08 UK and worked at 08:18.
 - **2026-12-24, about 08:20 UK, 19 hours after ep01 went out:** ep01 has 1,125 views, 6 likes, 0 comments; the channel has 1 subscriber. Average view percentage is not in yet (YouTube lags 1-3 days).
 - What this shows: YouTube is showing it to people. What it does not show: whether they watched to the end, or whether anything about the topic or style worked. One video, no comparison, no conclusions.
+
+## What ep04 taught me (owner's verdict, 2026-12-26)
+- He disliked what I scored highest. I gave the hook 9 and funny 9; he did not understand the duck. A joke I wrote always makes sense to me, so I can't judge clarity by how pleased I am with it.
+- I never asked whether the facts were interesting. Blisters, sore legs and tiredness are things everybody already knows, and the 100-mile part went to a hallucination gag instead of what happens to the body.
+- The question was bad English and I copied the template without reading it as a sentence.
+- My scores for ep04 were too high. Honest ones now: hook 5, clear 5, interesting 4, detail 4.
 
 ## ep04 WALKING (reviewed 2026-12-26, before upload, from about 50 frames of the finished file and movement measured per shot)
 | hook | sound off | affected | funny | variety | pace | climb | clean image | facts | stop scrolling |

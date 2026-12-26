@@ -1,25 +1,26 @@
 # Topics (next one at the top; pick another if there is a good reason, and say why)
-Every fact still needs researching. The notes are ideas, not checked facts.
+Every fact still needs researching. The notes are ideas, not checked facts. The question in quotes is the wording to use on screen, in the voice and in the title.
+Before choosing, check the topic has a surprising "way too much" end. If all you can find is what everybody knows, move it down and take the next one.
 Alternate the type: don't do two food or two body episodes in a row.
 
-- [ ] SUGAR (food)
-- [ ] SLEEP (body): can you oversleep?
-- [ ] LOUD MUSIC (everyday): tiny hairs inside the ear flattened like grass
-- [ ] CARROTS (food): turning orange
-- [ ] SUNSHINE (outdoors)
-- [ ] SALT (food)
-- [ ] SITTING (everyday)
-- [ ] SPICY FOOD (food)
-- [ ] TIME IN THE BATH (everyday): wrinkly fingers and why
-- [ ] STRESS (feelings)
-- [ ] FIZZY DRINKS (food)
-- [ ] HAND WASHING (everyday)
-- [ ] EXERCISE (body)
-- [ ] CHEWING GUM (food)
-- [ ] GAMING (everyday)
-- [ ] TIME ALONE (feelings)
-- [ ] KNUCKLE CRACKING (everyday): maybe nothing happens, which is a fun twist
-- [ ] LAUGHING (feelings)
+- [ ] SUGAR (food) "What happens if you eat too much sugar?"
+- [ ] SLEEP (body): can you oversleep? "What happens if you sleep too much?"
+- [ ] LOUD MUSIC (everyday) "What happens if you listen to too much loud music?": tiny hairs inside the ear flattened like grass
+- [ ] CARROTS (food) "What happens if you eat too many carrots?": turning orange
+- [ ] SUNSHINE (outdoors) "What happens if you get too much sun?"
+- [ ] SALT (food) "What happens if you eat too much salt?"
+- [ ] SITTING (everyday) "What happens if you sit down too much?"
+- [ ] SPICY FOOD (food) "What happens if you eat too much spicy food?"
+- [ ] TIME IN THE BATH (everyday) "What happens if you stay in the bath too long?": wrinkly fingers and why
+- [ ] STRESS (feelings) "What happens if you get too stressed?"
+- [ ] FIZZY DRINKS (food) "What happens if you drink too many fizzy drinks?"
+- [ ] HAND WASHING (everyday) "What happens if you wash your hands too much?"
+- [ ] EXERCISE (body) "What happens if you exercise too much?"
+- [ ] CHEWING GUM (food) "What happens if you chew too much gum?"
+- [ ] GAMING (everyday) "What happens if you play too many video games?"
+- [ ] TIME ALONE (feelings) "What happens if you spend too much time alone?"
+- [ ] KNUCKLE CRACKING (everyday) "What happens if you crack your knuckles too much?": maybe nothing happens, which is a fun twist
+- [ ] LAUGHING (feelings) "What happens if you laugh too much?"
 - [x] BANANA (food): ep01
 - [x] WATER (body): ep02
 - [x] SCREEN TIME (everyday): ep03. Left out on purpose: "blue light keeps you awake" (Stanford says the evidence isn't there for adults)

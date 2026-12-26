@@ -1,5 +1,5 @@
 """Captions + title + sound -> finished mp4.  python comp.py EPDIR [t ...]   (times = test stills into st/)
-EPDIR/episode.json: {"slug","word":"WATER","END":31.0,"title_until":2.9,"VO":{"n1":0.2,...},"captions":{"n2":["chunk","chunk"],...},"sources":[[start,end,"Source: ..."]]}
+EPDIR/episode.json: {"slug","word":"WATER","END":31.0,"title_until":2.9,"VO":{"n1":0.2,...},"title":["What happens if you","WALK","TOO MUCH?"] (the question split over three lines, always natural English), "captions":{"n2":["chunk","chunk"],...},"sources":[[start,end,"Source: ..."]]}
 Caption chunks are spread over the line by length, snapped to the pauses that voice.py measured. CAPITALS are shown in yellow.
 Amount counter: "counter":[[start,end,"5 GLASSES","in one hour"],...] stays at the top of the screen for that step. Add "caption_y":390 to put captions just under it (default 1290, lower third), and "source_y":1405 to lift the source text off props low in the frame (or a 4th value on one source line, for that line only)."""
 import cv2,numpy as np,json,subprocess,sys,os
@@ -37,8 +37,9 @@ def over(fr,im,y,s=1.):
     if s!=1.: M=cv2.getRotationMatrix2D((W/2,im.shape[0]/2),0,s); im=cv2.warpAffine(im,M,(W,im.shape[0]))
     a=im[...,3:]/255.; h=im.shape[0]; fr[y:y+h]=(fr[y:y+h]*(1-a)+im[...,2::-1]*a).astype(np.uint8)
 def title(word):
+    L=J.get('title') or ['What happens if you have','TOO MUCH',word+'?']   # old episodes only have word
     im=Image.new('RGBA',(W,640),(0,0,0,0)); d=ImageDraw.Draw(im); y=80
-    for tx,sz,col in (('What happens if you have',70,(255,255,255,255)),('TOO MUCH',150,(255,214,40,255)),(word+'?',150,(255,82,60,255))):
+    for tx,sz,col in ((L[0],70,(255,255,255,255)),(L[1],150,(255,214,40,255)),(L[2],150,(255,82,60,255))):
         f=ImageFont.truetype(ENG+'/fonts/BowlbyOne.ttf',sz)
         while f.getlength(tx)>960: f=ImageFont.truetype(ENG+'/fonts/BowlbyOne.ttf',f.size-4)
         y+=f.size*.5; d.text((W/2,y+10),tx,font=f,fill=(30,18,60,255),stroke_width=17,stroke_fill=(30,18,60,255),anchor='mm'); d.text((W/2,y),tx,font=f,fill=col,stroke_width=14,stroke_fill=(30,18,60,255),anchor='mm'); y+=f.size*.5+22
