@@ -1,0 +1,20 @@
+Why do coins have ridges on the edge? When coins were made of real silver, people shaved slivers off the edges ("clipping"), melted the shavings down and still spent the coins at full value. By the late 1600s most of England's old hand-struck silver was clipped, and clipping was high treason, punishable by death. From 1662 England made coins by machine with ridged (milled) edges, so any clip shows at once, and after Isaac Newton joined the Royal Mint in 1696 the old clipped coins were swapped for new ones. Today's coins aren't silver, but the ridges stayed, and they help blind and visually impaired people tell coins apart by touch.
+
+Guess: how many ridges are on a US quarter? Comment your number! (Answer: 119. A dime has 118.)
+
+Next episode: why jeans have tiny metal studs.
+
+Sources:
+- Royal Mint Museum, Charles II (machine-made coins from 1662, milling against clipping): https://www.royalmintmuseum.org.uk/journal/british-monarchs/charles-ii/
+- Royal Mint, The Milled Edge Motif: https://886.royalmint.com/blogs/the-journal/the-milled-edge-motif
+- Royal Mint, Clipping and counterfeiting cases from the Old Bailey: https://www.royalmint.com/globalassets/the-royal-mint/pdf/clipping-and-counterfeiting-cases-from-the-old-bailey.pdf
+- APS News, Newton at the Mint: https://www.aps.org/publications/apsnews/201103/physicshistory.cfm
+- Newton Project (Oxford), Newton at the Mint: https://newtonandthemint.history.ox.ac.uk/newtons-london/newton-at-the-mint
+- Newton Project (Oxford), The Great Recoinage: https://newtonandthemint.history.ox.ac.uk/great-recoinage/the-great-recoinage
+- Wikipedia, Great Recoinage of 1696: https://en.wikipedia.org/wiki/Great_Recoinage_of_1696
+- Britannia Coin Company, Coin clipping and the Great Recoinage: https://britanniacoincompany.com/blog/coin-clipping-the-great-recoinage-of-1696/
+- Mental Floss, Why do coins have ridges?: https://www.mentalfloss.com/article/28044/how-many-ridges-are-quarter-and-why-are-they-there-first-place
+- Reader's Digest, Why coins have ridged edges: https://www.rd.com/article/why-coins-have-ridged-edges/
+- Wikipedia, Reeding: https://en.wikipedia.org/wiki/Reeding
+
+#engineering #howthingswork #shorts #coins #history

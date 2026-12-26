@@ -1351,3 +1351,59 @@ pin stacks that can split, helical springs, latch, water that rises / freezes bo
 frost, a key that slides in / jams / turns, optional drain hole), garden-gate hasp + staple, `sky()` time-of-day presets (dawn/dusk/night/day with stars, moon
 and lit house windows), `clock()` HUD with a REWIND mode, `thermo()` with a 0 °C line, rain streaks, drips that run down a shackle or fall from a hole, oil
 can + spray mist, `crack()` 2D growing crack lines.
+
+## Account analysis 2026-12-26 15:50 (before ep25) — table in schedule.md
+Data: YouTube via Buffer (still from 26 Dec 11:24, no newer refresh); Instagram via Windsor builtlikethat_ig (cache) + Buffer (12:30). Windsor has no Built Like
+That YouTube.
+1. **A constant stream of hits fixes the skip rate even on a big structure, but reach still follows the everyday object.** ep23 (grain silos, a new BOOM every
+   ~0.5 s) has a 22.1 % IG skip rate at ~3 h — second only to ep20's 18 % and far better than every other big-structure reel (36–48 %) — yet only 240 views at 3 h,
+   where ep20 (fizzy bottle) had 1.4k at the same age. So: the hit-every-half-second opening is how to keep people past 3 s; the hand-sized object people own is
+   what makes Instagram push it. → APPLIED: a coin (in everyone's pocket) filling the frame with a SNIP every 0.55 s for the first ~9 s (10 snips).
+2. **Famous curiosities beat set-up questions** (manhole covers on day 1, fizzy bottles, padlock holes; YouTube's best like rates come from questions people
+   already wonder about: ep21 3.9 %). "Why do coins have ridges?" is one of the most-asked everyday curiosities, so the title asks it word for word, and the
+   surprise ("people shaved silver off them, and it was treason") is the payoff. → APPLIED.
+3. **Comments are still ~0.** The only asks that ever produced YouTube comments were unrevealed number guesses (ep13). Counting asks (ep15, ep20, ep24 pending)
+   got nothing. → APPLIED: back to an unrevealed number guess ("how many ridges on a US quarter?", answer 119 in the description only). If ep24's count ask also
+   gets 0, count asks are retired.
+Timing: no nudge (Friday's 21:00 reel is our second-best on Instagram; YouTube slots level).
+
+## ep25 Why do coins have ridges on the edge? (2026-12-26, for Sat 21:00)
+Promised by ep24's teaser. Topic surprise test: pass ("ridges were anti-theft: people shaved slivers of silver off coins and it was high treason; a ridged edge
+shows any shave"). Hook score before writing: 7/10 — real practice (clipping) shown on an invented coin, close and physical with a hit every 0.55 s, but a
+snip is smaller than ep20's bursting bottles. Structure deliberately unlike ep22–ep24 (night storm city, golden silo terminal, frosty gate with time-lapse): a
+dark CANDLELIT 1600s WORKBENCH (first warm interior), then a mint with a screw press and furnace, then a daylight kitchen table; a crime-story arc
+(the crime → how bad it got → the punishment → the fix → the fix tested → today). No person. Music `tension`.
+Quality gate (4 rounds of key stills, full render, the whole file at 0.5 s (dense), 1 fix round re-rendering s1/s2/s9 + check stills, final file at 0.5 s to
+5 s + every 3 s — all viewed):
+- Fixed before the full render: the hook coin overfilled the frame and the shears were off screen → camera pulled back and centred, the coin now turns so each
+  bite comes to the front where the blades cut; shears were dark sticks → lighter steel blades with red handles; the shears' tangent ignored the coin's
+  rotation (fixed in Shears.place); the crucible was smaller than a sliver → scaled 1.6x, slivers shrink as they drop in, molten level raised; the ingot pour
+  hid behind the pot → pot tips sideways into a mould beside it; scale, kitchen coins, comparison and furnace shots all cropped → re-framed (wider fov for the
+  comparison, smaller coins); the spread of clipped coins cluttered the warrant shot → hidden there.
+- Fixed after the full render: the end-card coin filled the whole frame → camera pulled back so it spins on the table beside the candle; the top-view
+  "clipping" shot was ~3.5 s of a still coin → it now turns slowly under the dashed outline; the clipped coin landed in the heap 2 s before the cut → lands later.
+- Thumbnail frame 0: "Why do coins have RIDGES?" over a big silver coin with one bite already gone, shears closing on its front edge. Reads.
+- Drama by 1.5 s: SNIPs at 0.05, 0.6 and 1.15 s with slivers flying; snips continue to ~5 s, crucible by ~6 s, coin flipped into the heap ~8 s.
+- Motion check: shears close on the coin edge and the chord cut appears at that frame; slivers arc to the pile and stay; the ridged coin's ridges disappear
+  exactly along the cut; press ram and screw move together; ejected coin lands on the tray; the spinning coin stays on the table. Weak spots: a flying sliver
+  reads as a dark blade for a frame or two; the furnace chute coins are small; the crucible coals are chunky.
+- Readability: all text inside x 60–1000, y 150–1500; captions y≈1440; sources y≈1530 (as every episode).
+- Facts: every spoken/on-screen fact in sources.md with ≥2 sources (Royal Mint Museum, Royal Mint, Royal Mint Old Bailey cases PDF, APS News, Newton Project
+  Oxford x2, Wikipedia x2, Britannia Coin Co, Mental Floss, Reader's Digest). Kept Newton to "joined the Royal Mint" (Warden 1696) because Reader's Digest's
+  "Newton introduced milled edges" contradicts the Royal Mint Museum's 1662 date. Left out: a "half their weight" figure, Newton in disguise (one source
+  each), DECUS ET TUTAMEN (cut for length). Coin designs are original (a BUILT LIKE THAT legend round a crowned shield; generic "1" and "10" modern coins).
+  Accuracy 10.
+- Monetisation checklist: 71.3 s ✓ (62–85; a little over the ~64–70 s default because the story has six beats); clearly distinct from ep22–ep24 ✓; original
+  researched script, sources on screen + description ✓; no logos, no real coin designs, synthesised music + SFX ✓; flags YT isAiGenerated false / IG unset ✓;
+  TikTok: no channel.
+- Audio: music `tension`, new SFX `snip` (shears biting metal) and `clink` (coins on a pile); −15.4 LUFS integrated, −1.2 dB peak on the final file. Unheard.
+Scores: hook 7, clarity 8, visuals 7, pacing 7, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Probably: it's a question everyone has wondered about, and shears chewing a silver coin is an instant "wait, why?"; the treason turn at
+~25 s is a good re-hook.
+Honest weak spots: a snip is a small event next to ep20's popping bottles; 71 s is a few seconds over the default; candlelit scenes are dark-ish on phones.
+Defaults changed: none permanently. Tested: a warm candlelit interior palette (first in the channel), a crime-story arc, and coins turning to bring each bite to
+the cutting point; back to the unrevealed-number comment ask.
+Engine improvements: mix_lowpoly.py gains `snip` and `clink`. ep25 scene.js kits: procedural `Coin` (any radius, plain or reeded edge, straight chord bites that
+wipe out ridges, canvas face designs old/new/copper/nickel), `sliverGeo`, `Shears` (tin snips that cut along a coin's chord, scale with the coin), `snipState()`
+choreography (open/move/close between bites + bite list), candle with flicker + snuff smoke + dust motes, crucible on a brazier with molten pour + ingot,
+balance scale, parchment warrant, 1600s screw press with swinging arm, mint furnace with chute + coin stacks, light presets candle/dark/mint/day.

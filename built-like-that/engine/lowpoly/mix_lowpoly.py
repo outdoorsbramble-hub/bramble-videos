@@ -2,7 +2,7 @@
     python3 ../../engine/lowpoly/mix_lowpoly.py            -> mix.wav
 Reads timing.json (written by render.js: frame-rounded scene lengths, LEAD, and SFX cues from CONFIG.sfx) and
 voice/v_<key>.wav. Before ep04 every episode copied a mix.py that imported timings from the old 2D render.py.
-SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin, torrent, snap, crowd, aeolian, pop, hiss (ep20), boom, rush (ep21), ping, thunder (ep22), whoomph (ep23), ice, click (ep24) (all synthesised, no samples, no copyright).
+SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin, torrent, snap, crowd, aeolian, pop, hiss (ep20), boom, rush (ep21), ping, thunder (ep22), whoomph (ep23), ice, click (ep24), snip, clink (ep25) (all synthesised, no samples, no copyright).
 (ep05) wind = 2.6 s gust swell of band-limited noise; rumble = 3.5 s low collapse roar with crackle.
 (ep06) rain = 6 s bed of hiss with random drop ticks on glass; whoosh = 0.9 s rising swish for fast camera moves.
 (ep09) hum = 4 s overhead-line mains buzz with corona crackle; zap = 1.6 s electric arc / flashover (crack, stuttering buzz, crackle).
@@ -278,6 +278,18 @@ def synth(kind):
         thump = np.sin(2 * np.pi * (62 - 30 * np.minimum(x, 0.6)) * x) * np.exp(-x * 4) * 1.4
         crackle = np.convolve((rng.random(L) > 0.996) * rng.standard_normal(L), np.exp(-np.arange(90) / 12), "same") * np.exp(-x * 1.5) * (x > 0.12)
         return roar / max(1e-6, np.abs(roar).max()) + thump + 0.9 * crackle
+    if kind == "snip":   # (ep25) metal shears cutting through a coin: a short scraping 'shk' of blade on blade, a hard metallic bite and a tiny ring, 0.45 s
+        L = int(0.45 * SR); x = np.arange(L) / SR
+        scrape = (noise(L, 2) - noise(L, 9)) * np.minimum(1, x / 0.02) * np.exp(-x * 30) * (1 + 0.6 * np.sin(2 * np.pi * 90 * x))
+        bite = (x >= 0.045) * (noise(L, 1) - noise(L, 3)) * np.exp(-np.clip(x - 0.045, 0, None) * 90) * 2.2
+        ring = (x >= 0.045) * sum(np.sin(2 * np.pi * f * np.clip(x - 0.045, 0, None)) * np.exp(-np.clip(x - 0.045, 0, None) * d) for f, d in ((3700, 22), (5300, 30))) * 0.3
+        return scrape / max(1e-6, np.abs(scrape).max()) * 0.8 + bite + ring
+    if kind == "clink":   # (ep25) silver coins dropping on a pile: several bright inharmonic metallic tings with tiny rattles, 0.9 s
+        L = int(0.9 * SR); x = np.arange(L) / SR; y = np.zeros(L)
+        for j, (t0, f) in enumerate(((0.0, 4200), (0.07, 5100), (0.16, 3600), (0.27, 4700), (0.4, 5600))):
+            u = np.clip(x - t0, 0, None); on = x >= t0
+            y += on * (0.9 ** j) * (sum(np.sin(2 * np.pi * f * r * u) * np.exp(-u * (14 + 6 * i)) for i, r in enumerate((1, 1.51, 2.27))) * 0.5 + (noise(L, 1) - noise(L, 4)) * np.exp(-u * 160))
+        return y
     raise ValueError(kind)
 
 def add(at, sig, g):

@@ -510,3 +510,12 @@ No copyrighted characters, logos or other channels' content. Every episode clear
   tell "how it got like this" as one night.
 - Engine: SFX `ice` (ice cracking) and `click` (lock opening). ep24 kits listed in reviews.md (Padlock with x-ray/pins/springs/latch/water→ice/rust/key/drain,
   hasp + staple, rain, drips, oil can + mist, crack()).
+
+## Updates 2026-12-26 (ep25)
+- IG skip rate follows the hit rate in the first seconds even for big structures (ep23 silo chain: 22 % skip), but reach still follows the everyday object
+  (ep23 240 views at 3 h vs ep20 1.4k): combine both — an object people own + a new hit every ~0.5 s for the first ~9 s (ep25: SNIP x10).
+- Comment ask default is back to an UNREVEALED NUMBER GUESS with the answer only in the YouTube description (only format that ever got YouTube comments).
+- To keep the cutting point in frame when a tool works its way round an object, turn the object to bring each spot to the tool (ep25 coin turns between snips).
+- Fix for Shears-style props placed relative to a rotated object: use the angle in WORLD space (local angle minus the object's rotation.y) for the tool's direction.
+- Engine: SFX `snip` (shears biting metal) and `clink` (coins on a pile). ep25 kits listed in reviews.md (procedural Coin with reeded edge + chord bites, Shears,
+  snipState, candle/crucible/scale/warrant/screw press/furnace, candle/dark/mint/day light presets).

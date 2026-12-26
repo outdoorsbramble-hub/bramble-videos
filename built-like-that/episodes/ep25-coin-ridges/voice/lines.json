@@ -1,0 +1,15 @@
+{
+ "h": "Why do coins have ridges on the edge?",
+ "s1": "Watch. A sliver off every coin. Melt the shavings, and spend the coins like nothing happened!",
+ "s2": "It's called clipping. Coins were real silver, worth the metal in them, so every shaving was free money.",
+ "s3": {"cap": "By the late 1600s, most of England's old silver coins were clipped. Lighter and lighter, worth less and less. And clipping was high treason. You could be put to death.",
+        "say": "By the late sixteen hundreds, most of England's old silver coins were clipped. Lighter and lighter, worth less and less. And clipping was high treason. You could be put to death."},
+ "s4": {"cap": "The problem? A plain edge hides a trim. So from 1662, England made coins by machine, with ridges all around the edge.",
+        "say": "The problem? A plain edge hides a trim. So from sixteen sixty-two, England made coins by machine, with ridges all around the edge."},
+ "s5": "Now try clipping one. The ridges vanish, and everyone can see it!",
+ "s6": {"cap": "In 1696, Isaac Newton joined the Royal Mint, and the clipped old coins were swapped for ridged ones.",
+        "say": "In sixteen ninety-six, Isaac Newton joined the Royal Mint, and the clipped old coins were swapped for ridged ones."},
+ "s7": "Today, coins aren't silver. But the ridges stayed, and they help blind people tell coins apart by touch.",
+ "s8": "A plain edge hides the cut. Ridges give it away. It's built like that for a reason.",
+ "s9": "Guess: how many ridges are on a US quarter? Comment your number! Next: why jeans have tiny metal studs."
+}

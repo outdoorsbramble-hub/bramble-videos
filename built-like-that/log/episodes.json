@@ -734,5 +734,41 @@
    "ending": 7,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 25,
+  "slug": "ep25-coin-ridges",
+  "title": "Why do coins have ridges on the edge?",
+  "date": "2026-12-26",
+  "slot": "evening 21:00 (Sat, Boxing Day)",
+  "length_s": 71.3,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2fe93e060acb19829b0130",
+  "posts": {
+   "youtube": "6b2fe95208ffecf39e882a58",
+   "instagram": "6b2fe95308ffecf39e882a59",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 26 Dec 15:44 lists only YouTube + Instagram)",
+  "person": null,
+  "person_note": "NO PERSON (owner default). Told by hand-sized objects: a silver coin on a candlelit 1600s workbench, tin shears, slivers.",
+  "hook": "REAL PRACTICE shown on an invented coin design: frame 0 = tin shears biting a sliver off a silver coin by candlelight (one bite already taken), SNIP every 0.55 s for ~9 s (10 snips), the coin turns between snips, slivers fly into a glittering pile; title 'Why do coins have RIDGES?'",
+  "comment_question": "UNREVEALED NUMBER GUESS (back to the only format that ever produced YouTube comments, ep13): 'Guess: how many ridges are on a US quarter? Comment your number!' (#? panel). Answer 119 only in the YouTube description",
+  "structure": "NEW LOOK: h/s1 candlelit workbench macro, shears SNIP slivers off a coin (10 snips), slivers into a glowing crucible, clipped coin flipped into a heap ('spend it like nothing happened') -> s2 top view with dashed original edge (CLIPPING), REAL SILVER glint, crucible pours a FREE SILVER ingot -> s3 spread of clipped coins (ENGLAND, LATE 1600s), balance scale FULL vs CLIPPED (clipped side rises), WORTH LESS bar, HIGH TREASON stamp on a warrant, candle snuffed (PUNISHABLE BY DEATH) -> s4 plain-edge coin trimmed (SPOT THE CUT?) -> 1662 card, screw press strikes twice (CLANK), macro of new ridged coins -> s5 shears clip a ridged coin, ridges vanish, SPOTTED -> s6 1696 card, ISAAC NEWTON / WARDEN OF THE ROYAL MINT, clipped coins slide into a mint furnace, ridged coins stack -> s7 daylight kitchen table: copper smooth coin vs ridged nickel coin, touch ripples -> s8 plain vs ridged clipped side by side (CUT HIDDEN / CUT SHOWS), logo slam -> s9 ridged coin spinning on its edge, guess panel, NEXT jeans",
+  "music": "tension",
+  "sfx_new": [
+   "snip",
+   "clink"
+  ],
+  "sources": "episodes/ep25-coin-ridges/sources.md",
+  "gate": {
+   "hook": 7,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  }
  }
 ]
