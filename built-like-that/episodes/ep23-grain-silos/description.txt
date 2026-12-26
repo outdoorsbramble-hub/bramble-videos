@@ -1,0 +1,17 @@
+Why do grain silos explode? They're full of food, but moving grain throws up a fine dust that hangs in the air. A pile of flour barely burns; a cloud of it burns all at once. Sealed inside a concrete silo, that pressure has nowhere to go. Many blasts start in the bucket elevator with a hot bearing or a spark, and the first small blast shakes loose dust from every ledge for a far worse second one. That's what happened at Westwego, Louisiana, on 22 December 1977: dozens of silos lost their tops, the main tower fell, and 36 people died. Today, fans pull the dust away, sensors watch the bearings for heat, and explosion vents, panels built to be the weakest part, burst first so the blast escapes into the sky instead of through the walls.
+
+Quick guess: how thick can dust get before the rules say clean it? Comment in millimetres! (Answer: under the US OSHA grain-handling rule, cleaning must start once dust passes 1/8 inch, about 3 mm, in key areas.)
+
+Next episode: why do padlocks have a tiny hole?
+
+Sources:
+- Oklahoma State University Extension, Preventing Grain Dust Explosions: https://extension.okstate.edu/fact-sheets/preventing-grain-dust-explosions-2
+- University of Arkansas Extension, FSA1092 Grain dust explosions: https://www.uaex.uada.edu/publications/pdf/FSA_1092.pdf
+- 64 Parishes, Westwego Continental Grain Elevator Explosion: https://64parishes.org/entry/westwego-continental-grain-elevator-explosion
+- WWL-TV, 40 years ago: Continental Grain elevator explosion: https://wwltv.com/article/news/local/40-years-ago-today-continental-grain-elevator-explosion/289-501695152
+- Dust Safety Science, Continental Grain dust explosion: https://dustsafetyscience.com/continental-grain-dust-explosion/
+- e2g, The science and engineering of explosion venting: https://e2g.com/?p=31036
+- Wikipedia, Explosion vent: https://en.wikipedia.org/wiki/Explosion_vent
+- OSHA standard interpretation (1/8 inch dust in priority areas): https://www.osha.gov/laws-regs/standardinterpretations/1990-06-02
+
+#engineering #howthingswork #shorts #grainsilo #science

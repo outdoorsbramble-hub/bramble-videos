@@ -94,7 +94,9 @@ def make_music(total, starts, order, voice, mood="tension", seed=7):
                 v = np.sin(2 * np.pi * (52 + 90 * np.exp(-x * 30)) * x) * np.exp(-x * 11) * (0.6 if kind == "k2" else 1)
                 out[a:a + l] += 0.28 * v * lay["drums"][a:a + l]
             else:
-                l = min(int(0.06 * SR), n - a); w = rng.standard_normal(l); w = w - _lp(w, 6)
+                l = min(int(0.06 * SR), n - a)
+                if l < 64: continue   # (ep23 fix) a hat in the last few samples crashed _lp (output longer than input)
+                w = rng.standard_normal(l); w = w - _lp(w, 6)
                 out[a:a + l] += (0.05 if kind == "h" else 0.025) * w * np.exp(-np.arange(l) / SR * 70) * lay["drums"][a:a + l]
     # hook impact on frame 0 + riser into the slogan scene + stop-and-hit on the slogan line
     def hit(at, g):

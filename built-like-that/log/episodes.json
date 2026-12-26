@@ -663,5 +663,40 @@
    "ending": 7,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 23,
+  "slug": "ep23-grain-silos",
+  "title": "Why do grain silos explode?",
+  "date": "2026-12-26",
+  "slot": "lunch 12:30 (Sat, Boxing Day)",
+  "length_s": 75.0,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2f9358065091f2aa001377",
+  "posts": {
+   "youtube": "6b2f93789150bd720aa1b36b",
+   "instagram": "6b2f93796a8dfd2bf72a51d8",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 26 Dec 09:42 lists only YouTube + Instagram)",
+  "person": null,
+  "person_note": "NO PERSON (owner default). Told by the silos, a cutaway, a bucket elevator, a gallery tunnel and a two-silo test.",
+  "hook": "GOLDEN HOUR grain terminal: frame 0 = the nearest silo's roof already blowing off in a fireball (BOOM!), then a new BOOM every ~0.5 s as the blast chains silo to silo along the gallery to the headhouse (h + s1, ~6 s). Generic terminal, no date/place (not presented as a real event)",
+  "comment_question": "UNREVEALED NUMBER GUESS: 'How thick can dust get before the rules say clean it? Guess in millimetres!' (2D dust-on-a-ledge panel with ruler, layer builds up). Answer in description: 1/8 inch ~3 mm (OSHA)",
+  "structure": "NEW LOOK: h/s1 golden-hour terminal on a river, chain of silo blasts + crane up to smoke over everything, FULL OF FOOD / NOT FUEL x / NOT GAS x / JUST GRAIN -> s2 half-cutaway silo: grain pours, dust fills the air -> s3 2D magnifier: pile barely burns vs cloud burns all at once (flash) -> s4 cutaway ignites, PRESSURE gauge to red, walls crack -> s5 cut-open bucket elevator, bearing glows, thermometer, SPARK -> s6 conveyor gallery tunnel: small blast far away, shock lifts dust off every ledge, blast 2 races at camera, whiteout -> s7 DUSK aftermath (schematic, no people): topless silos, headhouse fallen, smoke; 22 DECEMBER 1977 / WESTWEGO, LOUISIANA / DOZENS OF SILOS / MAIN TOWER FELL / 36 PEOPLE DIED -> s8 day: duct + cyclone (FANS: DUST OUT), HEAT SENSORS -> s9 vent panels close-up, then NO VENTS vs VENTS: panels burst first and flame goes up, unvented walls burst -> s10 golden hero shot across the river + logo slam -> s11 ? mm dust panel + NEXT padlocks",
+  "music": "tension",
+  "sfx_new": [
+   "whoomph"
+  ],
+  "sources": "episodes/ep23-grain-silos/sources.md",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  }
  }
 ]

@@ -1,0 +1,231 @@
+{
+ "h": [
+  [
+   0.0,
+   1.856,
+   "Why do grain silos explode?"
+  ]
+ ],
+ "s1": [
+  [
+   0.0,
+   1.073,
+   "They're full of food."
+  ],
+  [
+   1.373,
+   2.15,
+   "Not fuel."
+  ],
+  [
+   2.45,
+   3.245,
+   "Not gas."
+  ],
+  [
+   3.545,
+   4.403,
+   "Just grain."
+  ]
+ ],
+ "s2": [
+  [
+   0.0,
+   0.776,
+   "The culprit?"
+  ],
+  [
+   1.076,
+   1.615,
+   "Dust."
+  ],
+  [
+   1.915,
+   3.949,
+   "Moving grain throws up a fine dust,"
+  ],
+  [
+   4.109,
+   5.295,
+   "and it hangs in the air."
+  ]
+ ],
+ "s3": [
+  [
+   0.0,
+   1.784,
+   "A pile of flour barely burns."
+  ],
+  [
+   2.084,
+   3.884,
+   "A cloud of it burns all at once,"
+  ],
+  [
+   4.044,
+   5.127,
+   "in a split second."
+  ]
+ ],
+ "s4": [
+  [
+   0.0,
+   1.911,
+   "Seal that inside a concrete tube,"
+  ],
+  [
+   2.071,
+   3.85,
+   "and the pressure has nowhere to go."
+  ]
+ ],
+ "s5": [
+  [
+   0.0,
+   2.274,
+   "Many blasts start in the bucket elevator."
+  ],
+  [
+   2.574,
+   4.819,
+   "One hot bearing or a spark is enough."
+  ]
+ ],
+ "s6": [
+  [
+   0.0,
+   0.931,
+   "The cruel part?"
+  ],
+  [
+   1.231,
+   2.662,
+   "The first blast is small."
+  ],
+  [
+   2.962,
+   5.073,
+   "But it shakes loose dust from every ledge,"
+  ],
+  [
+   5.233,
+   7.182,
+   "and the second blast is far worse."
+  ]
+ ],
+ "s7": [
+  [
+   0.0,
+   1.732,
+   "That's what happened in Louisiana,"
+  ],
+  [
+   1.892,
+   4.924,
+   "on 22 December 1977."
+  ],
+  [
+   5.224,
+   7.08,
+   "Dozens of silos lost their tops,"
+  ],
+  [
+   7.24,
+   8.338,
+   "the main tower fell,"
+  ],
+  [
+   8.498,
+   10.119,
+   "and 36 people died."
+  ]
+ ],
+ "s8": [
+  [
+   0.0,
+   1.27,
+   "So now they fight back."
+  ],
+  [
+   1.57,
+   3.05,
+   "Fans suck the dust away,"
+  ],
+  [
+   3.21,
+   5.233,
+   "and sensors watch the bearings for heat."
+  ]
+ ],
+ "s9": [
+  [
+   0.0,
+   0.827,
+   "And on top:"
+  ],
+  [
+   1.047,
+   2.838,
+   "panels built to be the weakest part."
+  ],
+  [
+   3.138,
+   4.347,
+   "If it ever goes off,"
+  ],
+  [
+   4.507,
+   5.512,
+   "they burst first,"
+  ],
+  [
+   5.672,
+   7.479,
+   "and the blast escapes into the sky,"
+  ],
+  [
+   7.639,
+   8.843,
+   "not through the walls."
+  ]
+ ],
+ "s10": [
+  [
+   0.0,
+   0.853,
+   "A weak spot,"
+  ],
+  [
+   1.013,
+   1.802,
+   "on purpose."
+  ],
+  [
+   2.103,
+   3.747,
+   "It's built like that for a reason."
+  ]
+ ],
+ "s11": [
+  [
+   0.0,
+   2.626,
+   "How thick can dust get before the rules say clean it?"
+  ],
+  [
+   2.926,
+   4.09,
+   "Guess in millimetres!"
+  ],
+  [
+   4.39,
+   4.99,
+   "Next:"
+  ],
+  [
+   5.21,
+   7.125,
+   "why do padlocks have a tiny hole?"
+  ]
+ ]
+}

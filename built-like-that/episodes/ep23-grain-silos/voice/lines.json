@@ -1,0 +1,20 @@
+{
+ "h": "Why do grain silos explode?",
+ "s1": "They're full of food. Not fuel. Not gas. Just grain.",
+ "s2": "The culprit? Dust. Moving grain throws up a fine dust, and it hangs in the air.",
+ "s3": "A pile of flour barely burns. A cloud of it burns all at once, in a split second.",
+ "s4": "Seal that inside a concrete tube, and the pressure has nowhere to go.",
+ "s5": "Many blasts start in the bucket elevator. One hot bearing or a spark is enough.",
+ "s6": "The cruel part? The first blast is small. But it shakes loose dust from every ledge, and the second blast is far worse.",
+ "s7": {
+  "cap": "That's what happened in Louisiana, on 22 December 1977. Dozens of silos lost their tops, the main tower fell, and 36 people died.",
+  "say": "That's what happened in Louisiana, on December the twenty-second nineteen seventy-seven. Dozens of silos lost their tops, the main tower fell, and thirty-six people died."
+ },
+ "s8": "So now they fight back. Fans suck the dust away, and sensors watch the bearings for heat.",
+ "s9": "And on top: panels built to be the weakest part. If it ever goes off, they burst first, and the blast escapes into the sky, not through the walls.",
+ "s10": "A weak spot, on purpose. It's built like that for a reason.",
+ "s11": {
+  "cap": "How thick can dust get before the rules say clean it? Guess in millimetres! Next: why do padlocks have a tiny hole?",
+  "say": "How thick can dust get before the rules say clean it? Guess in millimetres! Next: why do padlocks have a tiny hole?"
+ }
+}

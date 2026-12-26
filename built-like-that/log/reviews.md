@@ -1239,3 +1239,58 @@ in the vertex shader — tower, crown and braces bend together with no geometry 
 (instanced towers with window + lit-window emissive textures, day/dusk/storm/night/gold modes with power-cut dimming), x-ray facade mode with stacked chevron
 braces, `joint()` 2D magnifier (bolts shear and fly, joint tears, weld bead ↔ bolts, cover plate welded on with a running bead), `plan()` inset with wind angle,
 `lightning()`, camera-following rain, schematic east-coast hurricane map with a moving spiral, wind-tunnel lab with turntable model and streamlines.
+
+## Account analysis 2026-12-26 09:45 (before ep23) — table in schedule.md
+Data: Instagram live via Windsor (builtlikethat_ig) + Buffer IG metrics (23:28); YouTube via Buffer, which has NOT refreshed YouTube since 25 Dec 06:47 (ep20–ep22
+show 0 views), so YouTube can't be judged for the last three episodes.
+1. **ep22 Citicorp is the second Instagram breakout in a row-of-three: 1,188 views / 1,059 reach at ~12 h, skip 25.9 %, avg watch 25.7 s, 14 likes.** ep20 is at
+   1,397 (skip 18.3 %, 30.3 s). ep21 bullet train, between them, stalled at 246 (skip 39.6 %). What ep20 and ep22 share and ep21 lacks: a CLOSE, obvious object
+   physically breaking at frame 0 (bottle base POPs; a bolt SNAPs out in a magnifier), then a new hit about every second. ep21's frame 0 was a distant tunnel mouth
+   with a blast dome: an effect with no broken thing in it. → APPLIED: frame 0 = a silo roof already blowing off in a fireball in the middle of the frame, then a
+   new BOOM about every 0.5 s as the blast chains silo to silo down the row to the headhouse (h + s1, ~6 s of one disaster).
+2. **Slot is not the lever on Instagram:** the breakouts went out at 12:30 (ep20) and 21:00 (ep22); the 17:00 post between them stalled. Keep the owner's three
+   slots, no nudge. 3/day is not hurting Instagram (two 1k+ reels on one 3-post day).
+3. **Comments:** still only unrevealed number guesses have ever produced YouTube comments (ep13 2, ep17 1); IG comments on ep11 only. → APPLIED: an unrevealed
+   millimetre guess ("how thick can dust get before the rules say clean it?"), answer only in the description.
+
+## ep23 Why do grain silos explode? (2026-12-26, for Sat 12:30)
+Promised by ep22's teaser. Topic surprise test: pass ("silos full of FOOD blow up — the dust in the air burns all at once, and the first blast shakes loose a worse
+second one" + "they're built with panels meant to break first"). Hook score before writing: 8/10 — a row of silos blowing their roofs off one after another is a big,
+whole-structure failure (ep17 YouTube lesson) with a new hit every half second (ep20/ep22 IG lesson). Structure deliberately unlike ep20–ep22 (kitchen macro, valley +
+train, night storm city): a GOLDEN-HOUR grain terminal on a river in wheat country, a half-cutaway silo, a cut-open bucket elevator, a conveyor-gallery tunnel
+(first time the camera goes INSIDE a structure for the failure), a dusk aftermath and a two-silo side-by-side test. No person. Music `tension`.
+Quality gate (1 stills round of 21 key frames + 2 fix rounds of stills, full render, the whole file at 0.5 s (dense), 1 fix round re-rendering s6 and s11 + a still
+check, final file at 0.5 s to 5 s + every 3 s — all viewed):
+- Fixed before the full render: hook camera too close (silos filled the frame, the first fireball half off-screen left) → pulled back and aimed so frame 0's fireball
+  sits mid-frame; cutaway pile invisible (half-cone back faces culled) → DoubleSide; bucket elevator showed no buckets (InstancedMesh frustum-culled by its bounding
+  sphere at the ground) → frustumCulled false + lighter casing; cutaway silo framed too tight (pile under the captions) → camera back; s10 hero too close; s11 3D
+  ledge macro unreadable → a clear 2D dust-on-a-ledge panel with a ruler.
+- Fixed after the full render: s6 opened on ~1.7 s of empty tunnel before blast 1 → blast 1 now on "The cruel part?" so the shock clears every ledge before blast 2
+  (matches "shakes loose dust from every ledge"); s11 CTA panel was static for ~4 s → the dust layer now builds up while the question is asked (and a commented-out
+  fill call drew it as a dark wedge — caught in the check still, fixed). Engine: music.py crashed on a hi-hat in the last few samples → guarded.
+- Thumbnail frame 0: "Why do grain silos EXPLODE?" over a golden wheat-country terminal, the nearest silo's roof blowing off in a fireball, BOOM!. Reads instantly.
+- Drama by 1.5 s: BOOMs at 0, 0.5, 1.0 and 1.45 s marching down the row; the headhouse goes at 3.75 s.
+- Motion check: lids fly up and away from the row and fall; fireballs grow then turn to rising smoke; buckets run up one side and down the other round the pulleys;
+  the gallery shock front travels from the far end to the camera and each ledge's dust lifts as it passes; the vent panels hinge up from their outer edges; nothing
+  clips. Weak spots: the cutaway's "fire" is a flat orange volume; s7 is a slow 11 s hold (deliberately quiet for the deaths, captions + tags move every ~2 s);
+  s8's fan arrows are small.
+- Readability: all text inside x 60–1000, y 150–1500; captions y≈1440; sources y≈1530.
+- Facts: every spoken/on-screen fact in sources.md with ≥2 sources (OSU Extension, U. of Arkansas Extension, 64 Parishes, WWL-TV, Dust Safety Science, e2g,
+  Wikipedia, OSHA). "Many blasts start in the bucket elevator" (UAEX says "most", OSU "many" → used the weaker word). Westwego shown schematically with no people
+  and the date card; the hook terminal carries no date or place. Left out: Galveston's toll (only a combined figure found), pressure numbers (one source), the
+  exact silo count (one source). Accuracy 10.
+- Monetisation checklist: 75.0 s ✓ (62–85); clearly distinct from ep20–ep22 ✓ (new palette, interior tunnel, side-by-side test, chain-reaction hook); original
+  researched script, sources on screen + description ✓; generic terminal with no company names or logos, synthesised music + SFX ✓; flags YT isAiGenerated false /
+  IG unset ✓; TikTok: no channel.
+- Audio: music `tension`, new SFX `whoomph` (dust deflagration: swelling roar + chest thump + crackle) layered with `boom` on the chain; −15.4 LUFS measured. Unheard.
+Scores: hook 8, clarity 8, visuals 7, pacing 7, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Yes: silos popping their roofs off one after another is an instant "what?!", and "it's the flour dust" is a genuine surprise.
+Honest weak spots: 75 s is over the ~64–70 s default (196 words, 12 beats); s7's long quiet hold may cost retention but it's the respectful choice; the cutaway
+fire is plain.
+Defaults changed: none permanently. Tested: a CHAIN-REACTION hook (a new boom every 0.5 s across a whole structure); camera inside the structure for the key
+mechanism (gallery tunnel); golden-hour palette for the first time.
+Engine improvements: world.js gains `Fireballs` (reusable blast fireballs that swell, rise, fade into lingering smoke; `fire: false` = smoke-only columns);
+mix_lowpoly.py gains `whoomph`; music.py end-of-track hi-hat crash fixed. ep23 scene.js kits: silo terminal (two rows of silos with flying lids + scorched rims,
+gallery, headhouse that can collapse into rubble, bucket-elevator casing, dust cyclone + duct, river + quay + barge + lorries), half-cutaway silo with instanced
+floating dust, rising fire volume and growing grain pile, cut-open bucket elevator (buckets on a belt loop round head/boot pulleys, glowing bearing), conveyor
+gallery tunnel (ledges with dust layers lifted by a travelling shock front), vented-vs-unvented silo pair with hinged vent panels, 2D thermometer, padlock icon.

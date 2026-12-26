@@ -2,7 +2,7 @@
     python3 ../../engine/lowpoly/mix_lowpoly.py            -> mix.wav
 Reads timing.json (written by render.js: frame-rounded scene lengths, LEAD, and SFX cues from CONFIG.sfx) and
 voice/v_<key>.wav. Before ep04 every episode copied a mix.py that imported timings from the old 2D render.py.
-SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin, torrent, snap, crowd, aeolian, pop, hiss (ep20), boom, rush (ep21), ping, thunder (ep22) (all synthesised, no samples, no copyright).
+SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin, torrent, snap, crowd, aeolian, pop, hiss (ep20), boom, rush (ep21), ping, thunder (ep22), whoomph (ep23) (all synthesised, no samples, no copyright).
 (ep05) wind = 2.6 s gust swell of band-limited noise; rumble = 3.5 s low collapse roar with crackle.
 (ep06) rain = 6 s bed of hiss with random drop ticks on glass; whoosh = 0.9 s rising swish for fast camera moves.
 (ep09) hum = 4 s overhead-line mains buzz with corona crackle; zap = 1.6 s electric arc / flashover (crack, stuttering buzz, crackle).
@@ -258,6 +258,13 @@ def synth(kind):
         crack = (noise(L, 1) - noise(L, 6)) * np.exp(-x * 25) * 2
         roll = noise(L, 300) * (0.6 + 0.4 * np.sin(2 * np.pi * 1.7 * x + 1)) * np.minimum(1, x / 0.25) * np.exp(-x * 0.9)
         return crack / max(1e-6, np.abs(crack).max()) * 0.7 + roll / max(1e-6, np.abs(roll).max())
+    if kind == "whoomph":   # (ep23) dust deflagration / fireball: fast-swelling roar (not a sharp crack), a deep chest thump, then a crackling burn-off and a low tail, 2.4 s
+        L = int(2.4 * SR); x = np.arange(L) / SR
+        env = np.minimum(1, x / 0.07) * np.exp(-np.maximum(0, x - 0.07) * 2.2)
+        roar = (noise(L, 18) * 1.4 + noise(L, 120) * 2.2) * env
+        thump = np.sin(2 * np.pi * (62 - 30 * np.minimum(x, 0.6)) * x) * np.exp(-x * 4) * 1.4
+        crackle = np.convolve((rng.random(L) > 0.996) * rng.standard_normal(L), np.exp(-np.arange(90) / 12), "same") * np.exp(-x * 1.5) * (x > 0.12)
+        return roar / max(1e-6, np.abs(roar).max()) + thump + 0.9 * crackle
     raise ValueError(kind)
 
 def add(at, sig, g):

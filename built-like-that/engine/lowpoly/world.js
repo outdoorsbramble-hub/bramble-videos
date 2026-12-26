@@ -353,3 +353,39 @@ export class Sparks {
     this.m.instanceMatrix.needsUpdate = true;
   }
 }
+
+// (ep23) Fireballs: dust-explosion / blast fireballs that swell in ~0.25 s, rise and fade, leaving dark smoke that keeps rising and spreading.
+// const fb = new Fireballs(scene); fb.reset(); fb.add(pos, t0, size, { smoke: 6, up: 1 }); fb.update(t). Pure basic materials (no lights) so it is
+// cheap in SwiftShader; deterministic in t (any frame can be rendered alone). `size` ~ fireball radius in metres. { fire: false } = smoke only
+// (lingering smoke columns: add a run of smoke-only entries with staggered t0).
+export class Fireballs {
+  constructor(scene, n = 14, smokeN = 140) {
+    const g = new THREE.IcosahedronGeometry(1, 1);
+    this.f = []; for (let i = 0; i < n * 3; i++) { const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: [0xfff1a8, 0xffb23f, 0xff6a1f][i % 3], transparent: true, opacity: 1, depthWrite: false, fog: false })); m.visible = false; m.renderOrder = 5; scene.add(m); this.f.push(m); }
+    this.s = []; for (let i = 0; i < smokeN; i++) { const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: i % 2 ? 0x3a3631 : 0x57514a, flatShading: true, transparent: true, opacity: 0.8, roughness: 1, depthWrite: false })); m.visible = false; scene.add(m); this.s.push(m); }
+    this.list = [];
+  }
+  reset() { this.list = []; }
+  add(p, t0, size = 4, o = {}) { this.list.push({ p: p.clone(), t0, size, fire: o.fire ?? true, smoke: o.smoke ?? 6, up: o.up ?? 1, life: o.life ?? 1.3, smokeLife: o.smokeLife ?? 5 }); }
+  update(t) {
+    let fi = 0, si = 0; const h = (i, k) => (((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1) + 1) % 1;
+    this.list.forEach((b, bi) => {
+      const u = t - b.t0;
+      for (let k = 0; k < 3 && fi < this.f.length; k++, fi++) {
+        const m = this.f[fi]; if (u < 0 || u > b.life || !b.fire) { m.visible = false; continue; }
+        const grow = 1 - Math.pow(1 - clamp(u / 0.28), 3), fade = 1 - clamp((u - b.life * 0.35) / (b.life * 0.65));
+        const r = b.size * grow * [0.62, 0.85, 1.0][k] * (1 + 0.25 * u);
+        m.visible = true; m.position.set(b.p.x + (h(bi, k) - 0.5) * b.size * 0.4, b.p.y + b.size * 0.3 * k * grow + b.up * 6 * u * u, b.p.z + (h(bi, k + 5) - 0.5) * b.size * 0.4);
+        m.scale.set(r, r * (0.9 + 0.2 * k), r); m.rotation.set(u * 2 + k, u * 1.3, 0); m.material.opacity = fade * (k === 0 ? 1 : 0.9);
+      }
+      for (let k = 0; k < b.smoke && si < this.s.length; k++, si++) {
+        const m = this.s[si], us = u - 0.15 - k * 0.12; if (us < 0 || us > b.smokeLife) { m.visible = false; continue; }
+        const a = h(bi, k + 11) * 6.283, sp = b.size * (0.15 + 0.25 * h(bi, k + 3));
+        m.visible = true; m.position.set(b.p.x + Math.cos(a) * sp * (1 + us), b.p.y + b.size * 0.5 + b.up * (3.5 + b.size * 0.5) * us, b.p.z + Math.sin(a) * sp * (1 + us));
+        const r = b.size * (0.5 + 0.35 * us) * (0.7 + 0.5 * h(bi, k + 7)); m.scale.set(r, r * 0.8, r); m.material.opacity = 0.75 * (1 - us / b.smokeLife) * clamp(us / 0.3);
+      }
+    });
+    for (; fi < this.f.length; fi++) this.f[fi].visible = false;
+    for (; si < this.s.length; si++) this.s[si].visible = false;
+  }
+}

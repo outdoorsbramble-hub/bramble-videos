@@ -484,3 +484,15 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - "Carries the whole/all the load" claims need a source that says exactly that (ep22 tower also has a core): say "the weight" or name the path.
 - Engine: `bendMat(m)` (ep22 scene.js) bends any material as a cantilever in world space in the vertex shader (shared uniforms; shadows stay unbent); SFX `ping`
   (bolt shearing) and `thunder`. ep22 kits listed in reviews.md (Midtown city with day/dusk/storm/night modes, x-ray chevron braces, joint magnifier, hurricane map, lab).
+
+## Updates 2026-12-26 (ep23)
+- IG lesson confirmed (ep20 1.4k / ep22 1.2k vs ep21 246): frame 0 needs a CLOSE, obvious thing physically breaking; a distant "effect" (ep21 tunnel boom dome)
+  doesn't stop the scroll. ep23 tests a chain reaction (a new BOOM every ~0.5 s across a whole structure). Compare skip rate with ep20/ep22.
+- Slot is not the Instagram lever (breakouts at 12:30 and 21:00, stall at 17:00): keep the owner's slots.
+- Buffer stopped refreshing YouTube metrics after 25 Dec 06:47 (new Shorts read 0): note it and judge YouTube when it refreshes; don't read zeros as flops.
+- InstancedMesh children of an offset group get frustum-culled by the geometry's bounding sphere at the group origin: set `frustumCulled = false` (ep23 buckets
+  vanished). Half-cut shapes (thetaLength = PI cones/cylinders) need DoubleSide or the cut half is invisible from the front.
+- Never put a `//` comment in the middle of a one-line JS statement chain when patching by script: it silently comments out the rest of the line (ep23 s11).
+- Engine: `Fireballs` in world.js (import { Fireballs } from '/engine/lowpoly/world.js'): fb.reset(); fb.add(pos, t0, size, { smoke, up, life, smokeLife, fire });
+  fb.update(t) — blasts that swell, rise and fade into smoke; { fire: false } entries with staggered t0 make lingering smoke columns. SFX `whoomph` (dust/gas
+  deflagration). ep23 kits listed in reviews.md (silo terminal, cutaway silo with dust, bucket elevator, gallery tunnel with shock front, vent-panel test).
