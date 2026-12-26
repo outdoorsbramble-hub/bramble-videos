@@ -2,7 +2,6 @@
 Every fact still needs researching. The notes are ideas, not checked facts.
 Alternate the type: don't do two food or two body episodes in a row.
 
-- [ ] WALKING (body): blisters, shoes wearing out, crossing a country
 - [ ] SUGAR (food)
 - [ ] SLEEP (body): can you oversleep?
 - [ ] LOUD MUSIC (everyday): tiny hairs inside the ear flattened like grass
@@ -24,3 +23,4 @@ Alternate the type: don't do two food or two body episodes in a row.
 - [x] BANANA (food): ep01
 - [x] WATER (body): ep02
 - [x] SCREEN TIME (everyday): ep03. Left out on purpose: "blue light keeps you awake" (Stanford says the evidence isn't there for adults)
+- [x] WALKING (body): ep04. Next should not be a body one, so SUGAR is right. Left out on purpose: shoes wearing out (no room), "most people need to walk more" (in the description instead, WHO: 31 % of adults move too little)

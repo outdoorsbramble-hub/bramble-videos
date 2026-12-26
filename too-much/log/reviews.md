@@ -1,12 +1,17 @@
 # Self-reviews
 
 ## Fix next (take at least one per episode)
-- [ ] **The "Benny turned away" problem:** both weak first drafts in ep03 (weight, seaside) hid his face. In any side or back view keep the turn under about 1.0 and test a still at the END of the move, not only the start
-- [ ] The 24-hour close-up (37-44 s) is the stillest stretch of ep03: seven seconds on one framing. Next time cut to a second angle or place between two halves of a long line
-- [ ] The counted clocks sit low (73-95 % of the height), where YouTube's own title and buttons can cover them. Try stacking the amount at mid-height beside Benny
-- [ ] Use something other than clocks for the amount next time, and don't reuse the lounge, desert, bus stop, dreamland, dawn or seaside sets next episode
-- [ ] Benny has one held phone pose in five shots of ep03: give him more things to do with his hands
-- [ ] 60 s is nearly double ep02. If average view percentage is poor, aim for 45-50 s with the same calm pace
+- [ ] **26 flags is not really countable** (two rows of 13 going away from us, ep04). For any amount between 12 and 50 use a grid seen from slightly above, like the 100 flags
+- [ ] The last three seconds of a joke ending are nearly still (ep04, 54-56 s). Let something small and new happen there (the sheep walks off, the sign falls)
+- [ ] Captions sit at 23-29 % of the height: test a still at the most dramatic moment of every shot WITH captions on. The ep04 stairs scream was hidden and had to be re-rendered
+- [ ] Don't open two episodes in a row with "that's not real / not what you think". Next hook should be a different kind of glimpse
+- [ ] Next episode: nothing from the ep04 sets (moor, lane, forest, shoe, mountain, finish, stairs, garden), and no giant duck
+- [x] Benny turned away: ep04 keeps him facing us in every shot
+- [x] Still stretches: longest single framing in ep04 is 6 s, and something new happens in it every second or two
+- [x] The amount sat too low: flags now stand beside or behind him, mostly between 28 and 60 % of the height
+- [x] Something other than clocks for the amount, and no ep03 sets (ep04: mile flags, 8 new places)
+- [x] More for Benny's hands (ep04: walking stick, holding his foot, banister, waving, riding)
+- [x] Shorter than ep03: 56 s against 60 s. Still over the 45-50 s aim
 - [x] The climb, counter, countable amount, slower pace, new narrator (ep03: 1, 3, 6, 12, 24 hours, one clock per hour)
 - [x] Drinking/eating shots with the cup over his face: ep03 tosses popcorn instead, face clear
 - [x] Calm moments get their own gag (ep03: popcorn on the duck, eyeball in the paddling pool)
@@ -22,11 +27,28 @@
 - [x] Clay numbers stay clear of other objects: now on their own sign board (ep02)
 
 ## Numbers
+- **2026-12-26, about 08:10 UK:** ep01 BANANA (3 days) 1,306 views, 8 likes. ep02 WATER (37 hours) 11 views, 1 like. **ep03 SCREEN TIME (13 hours) 1,182 views, 6 likes.** 0 comments on all three. Channel 2 subscribers, both gained from ep01.
+- **First watch data, ep01 only: average view 84 % (YouTube says 31 s on average).** Of 1,125 counted views, 378 were "engaged" (about a third stayed past the first moments). Nothing yet for ep02 or ep03.
+- What this shows: the 60-second ep03 was shown to about as many people as ep01, so ep02's 11 views look like a one-off, not the 7pm slot or the channel. The people who stay on ep01 watch most of it. What it does not show: why ep02 was missed, or whether ep03 held people. Three videos, so no conclusions about topics or length.
+- Watch for next: engaged views as a share of views. If about two thirds keep swiping away early, the first second is the thing to work on.
 - **2026-12-25, about 12:05 UK:** ep01 BANANA (47 hours old) 1,306 views, 8 likes, 0 comments. **ep02 WATER (17 hours old) 2 views, 1 like, 0 comments.** Channel 2 subscribers. Average view percentage still not available for either.
 - What this shows: YouTube has hardly shown ep02 to anyone; ep01 had 1,125 views at a similar age (19 hours). Windsor says it is public. What it does not show: why. Two views say nothing about whether people like the video. Possible reasons, none checked: Christmas Eve at 7pm, a slow start, the scheduled release, or luck with ep01. Check ep02 and ep03 first thing next run; if ep03 also sits near zero, tell the owner and suggest trying a different time.
 - Windsor's quota was still used up at 08:08 UK and worked at 08:18.
 - **2026-12-24, about 08:20 UK, 19 hours after ep01 went out:** ep01 has 1,125 views, 6 likes, 0 comments; the channel has 1 subscriber. Average view percentage is not in yet (YouTube lags 1-3 days).
 - What this shows: YouTube is showing it to people. What it does not show: whether they watched to the end, or whether anything about the topic or style worked. One video, no comparison, no conclusions.
+
+## ep04 WALKING (reviewed 2026-12-26, before upload, from about 50 frames of the finished file and movement measured per shot)
+| hook | sound off | affected | funny | variety | pace | climb | clean image | facts | stop scrolling |
+|---|---|---|---|---|---|---|---|---|---|
+| 9 | 8 | 9 | 9 | 10 | 7 | 8 | 8 | 10 | 9 |
+
+- **Best:** the ending. Benny rides the giant duck home, the narrator says "just remember", the duck vanishes, he hangs in the air, looks at us and drops next to HOME 100 MILES. It pays off the first line of the video. Close second: the bushes opening their eyes, and the toes staring at the blister.
+- **Worst:** the marathon finish (23-26.5 s). The 26 flags are all there but nobody could count them, and FINISH, counter, caption, confetti and crowd all compete for the same few seconds.
+- **Fixed during the run:** Benny held up a red square that did not read as a shoe, and his head hid a flag (forest shot redone); the moon that shows the night passing was off the top of the frame; the last sky was a flat dull pink; the caption covered his face at the moment he screams on the stairs.
+- **Facts:** the mile steps are ours. "Nearly half a shoe size" is one small study (13 women, three hours on a treadmill, about ten miles, right foot), so the line says "in one study" and the feet shrink back to +½ on screen. "Tiny tears" is the usual explanation of next-day soreness (the health pages say "believed to"). Seeing things is linked to lost sleep in very long races, not to the walking itself, and the line says that.
+- **Against ep03:** funnier, brighter, tighter, and it tells one story with a running joke. ep03's 24-clock collapse is still the better physical spectacle. The climb is a little less clear than ep03's because of the 26.
+- **Predicted weak spots for viewers leaving:** 5.6-9 s (a calm mile straight after the duck) and 46-50 s (the garden, the stillest shot but one).
+- **Not checked:** I can measure the voice (every line recognised) but not hear whether she is charming. The owner should judge that.
 
 ## ep03 SCREEN TIME (reviewed 2026-12-25, before upload, from about 45 frames of the finished file and movement measured per shot)
 | hook | sound off | affected | funny | variety | pace | climb | clean image | facts | stop scrolling |

@@ -1,0 +1,166 @@
+{
+ "slug": "ep04-walking",
+ "word": "WALKING",
+ "END": 56.0,
+ "title_until": 2.6,
+ "caption_y": 390,
+ "counter": [
+  [
+   5.6,
+   9.2,
+   "1 MILE",
+   "in one day"
+  ],
+  [
+   9.2,
+   16.9,
+   "5 MILES",
+   "in one day"
+  ],
+  [
+   16.9,
+   23.2,
+   "10 MILES",
+   "in one day"
+  ],
+  [
+   23.2,
+   29.2,
+   "26 MILES",
+   "in one day"
+  ],
+  [
+   29.2,
+   33.2,
+   "26 MILES",
+   "the morning after"
+  ],
+  [
+   33.2,
+   46.2,
+   "100 MILES",
+   "in one day"
+  ]
+ ],
+ "VO": {
+  "n1": 0.05,
+  "n2": 2.85,
+  "n3": 6.15,
+  "n4": 9.7,
+  "n5": 15.0,
+  "n6": 17.4,
+  "n7": 20.35,
+  "n8": 23.7,
+  "n8b": 26.75,
+  "n9": 29.6,
+  "n10": 33.75,
+  "n11": 38.45,
+  "n12": 44.9,
+  "n13": 46.6,
+  "n15": 50.7
+ },
+ "captions": {
+  "n2": [
+   "That giant DUCK",
+   "isn't real.",
+   "We'll get to him."
+  ],
+  "n3": [
+   "One mile?",
+   "Lovely. You're FINE."
+  ],
+  "n4": [
+   "Five miles?",
+   "Still okay.",
+   "But your shoe's",
+   "starting to RUB."
+  ],
+  "n5": [
+   "Hello, BLISTER."
+  ],
+  "n6": [
+   "Ten miles?",
+   "Now your FEET",
+   "are GROWING."
+  ],
+  "n7": [
+   "In one study, by",
+   "nearly HALF",
+   "a shoe size."
+  ],
+  "n8": [
+   "Twenty-six miles?",
+   "That's a MARATHON."
+  ],
+  "n8b": [
+   "Your legs are full",
+   "of tiny TEARS."
+  ],
+  "n9": [
+   "You'll feel them",
+   "TOMORROW.",
+   "On the STAIRS."
+  ],
+  "n10": [
+   "A HUNDRED miles?",
+   "In one day?",
+   "People really",
+   "have DONE it."
+  ],
+  "n11": [
+   "But you'd be up",
+   "ALL NIGHT.",
+   "And a brain",
+   "with NO SLEEP",
+   "can start",
+   "SEEING THINGS."
+  ],
+  "n12": [
+   "Hello, DUCK."
+  ],
+  "n13": [
+   "The GOOD news?",
+   "Most blisters heal",
+   "in about a WEEK."
+  ],
+  "n15": [
+   "So go for a WALK.",
+   "Just remember,",
+   "you have to get",
+   "BACK, too."
+  ]
+ },
+ "sources": [
+  [
+   14.6,
+   16.8,
+   "Sources: NHS, DermNet, Harvard Health"
+  ],
+  [
+   20.4,
+   23.1,
+   "Source: ISBS conference study (13 walkers, 3 hours)", 1690
+  ],
+  [
+   29.8,
+   33.0,
+   "Sources: Frontiers for Young Minds, Healthwell"
+  ],
+  [
+   35.4,
+   38.1,
+   "Source: The Centurions (100 miles in 24 hours)", 1700
+  ],
+  [
+   41.0,
+   43.3,
+   "Sources: Sports Medicine Open 2024, Univ. of Otago"
+  ],
+  [
+   47.6,
+   50.2,
+   "Source: NHS"
+  ]
+ ],
+ "source_y": 1500
+}
