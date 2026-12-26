@@ -179,6 +179,20 @@ def doubloon(c, x, y, r, t=0.0, pic=None, glow=0.0, a=1.0):
             c.new_sub_path(); c.arc(-0.5 - q * 0.04, -0.3 - q * 0.14, 0.04 + q * 0.015, 0, 6.3)
         c.set_source_rgba(1, 1, 1, a * 0.9); c.set_line_width(0.03); c.stroke()
         c.restore()
+    elif pic == 'market':
+        # S2E3 clue: a pumpkin and two apples (leads to the food market)
+        c.save(); c.scale(r, r)
+        for dx_ in (-0.17, 0.0, 0.17):
+            c.save(); c.translate(dx_, 0.02); c.scale(0.55, 1); c.arc(0, 0, 0.3, 0, 6.3); c.restore()
+            c.set_source_rgba(*hx('#f77f00'), a); c.fill_preserve(); c.set_source_rgba(*hx('#9c4a00'), a); c.set_line_width(0.03); c.stroke()
+        c.rectangle(-0.035, -0.36, 0.07, 0.1); c.set_source_rgba(*hx('#386641'), a); c.fill()
+        for ax, ay in ((-0.42, 0.26), (0.42, 0.26)):
+            c.arc(ax, ay, 0.17, 0, 6.3); c.set_source_rgba(*hx('#d62828'), a); c.fill_preserve()
+            c.set_source_rgba(*hx('#7d0000'), a); c.set_line_width(0.025); c.stroke()
+            c.move_to(ax, ay - 0.15); c.line_to(ax + 0.03, ay - 0.24); c.set_source_rgba(*hx('#582f0e'), a); c.set_line_width(0.03); c.stroke()
+            c.save(); c.translate(ax + 0.08, ay - 0.2); c.rotate(-0.5); c.scale(1, 0.5); c.arc(0, 0, 0.06, 0, 6.3); c.restore()
+            c.set_source_rgba(*hx('#55a630'), a); c.fill()
+        c.restore()
     else:
         # a stamped skull and crossbones
         c.set_source_rgba(*GOLD_D, a); c.set_line_width(lw)
@@ -217,6 +231,8 @@ def parrot(c, x, y, s, t, mode='perch', facing=1, has=False, col=None, sd=0):
         c.set_source_rgb(*hx('#6c757d')); c.set_line_width(1.1); c.stroke()
         if has == 'clip':
             hairclip(c, 9.5, hy + 2.5, 1.0, t)
+        elif has == 'shell':
+            shell(c, 9.5, hy + 3.0, 1.1, t)
         elif has:
             doubloon(c, 9.5, hy + 2.5, 2.8, t)
     else:
@@ -232,6 +248,8 @@ def parrot(c, x, y, s, t, mode='perch', facing=1, has=False, col=None, sd=0):
         c.arc(8.9, -6.1, 0.7, 0, 6.3); c.set_source_rgb(*INKC); c.fill()
         if has == 'clip':
             hairclip(c, 15, -3, 1.0, t)
+        elif has == 'shell':
+            shell(c, 15, -2.5, 1.1, t)
         elif has:
             doubloon(c, 15, -3, 2.8, t)
     c.restore()
@@ -245,6 +263,92 @@ def hairclip(c, x, y, s, t=0.0):
         k = 0.5 + 0.5 * math.sin(t * 9 + q * 2.1)
         c.new_sub_path(); c.arc(-1.8 + q * 1.8, 0, 0.45 + 0.35 * k, 0, 6.3)
     c.set_source_rgb(1, 1, 0.85); c.fill()
+    c.restore()
+
+def shell(c, x, y, s, t=0.0):
+    """S2E3: a shiny pearly scallop shell (Squawk's loot at the aquarium gift shop)."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    c.move_to(0, 2.4)
+    for q in range(6):
+        a0 = math.pi + q * math.pi / 6; a1 = a0 + math.pi / 6
+        c.line_to(3.6 * math.cos(a0 + 0.26) * 1.0, 2.4 + 4.6 * math.sin(a0 + 0.26) * 1.0 - 0.6 * (q % 2 == 0))
+    c.line_to(3.6, 1.6); c.close_path()
+    c.set_source_rgb(*hx('#ffd6e8')); c.fill_preserve(); c.set_source_rgb(*INKC); c.set_line_width(0.45); c.stroke()
+    c.set_source_rgba(*hx('#e5989b'), 0.9); c.set_line_width(0.35)
+    for q in range(5):
+        a = math.pi + (q + 0.5) * math.pi / 5
+        c.move_to(0, 2.4); c.line_to(3.2 * math.cos(a), 2.4 + 4.0 * math.sin(a))
+    c.stroke()
+    c.rectangle(-1.2, 2.0, 2.4, 1.0); c.set_source_rgb(*hx('#f4acb7')); c.fill()
+    k = 0.5 + 0.5 * math.sin(t * 8)
+    c.new_sub_path(); c.arc(-1.2, -0.6, 0.5 + 0.5 * k, 0, 6.3); c.set_source_rgba(1, 1, 0.92, 0.6 + 0.4 * k); c.fill()
+    c.restore()
+
+def dolphin(c, x, y, s, ang=0.0, col=None, sd=0):
+    """A side-view dolphin centred on (x, y), nose along +x, rotated by ang."""
+    col = col or hx('#8fa3b8')
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
+    shape(c, [(-14, 0), (-6, -4.5), (6, -4.6), (12, -2), (17, -1), (12, 1.2), (4, 3.4), (-8, 2.6)], col, sd, 0.2, 1.2)
+    shape(c, [(-1, -4.4), (-4, -9), (3, -4.6)], col, sd + 1, 0.1, 1.0)
+    shape(c, [(-13, 0), (-19, -4.5), (-17, 0), (-19, 4.5)], col, sd + 2, 0.1, 1.0)
+    c.move_to(-6, 1.6); c.curve_to(0, 3.4, 8, 2.6, 12, 0.8); c.set_source_rgba(1, 1, 1, 0.55); c.set_line_width(1.2); c.stroke()
+    c.arc(9.5, -1.8, 0.8, 0, 6.3); c.set_source_rgb(*INKC); c.fill()
+    c.restore()
+
+def shark(c, x, y, s, facing=1, sd=0, t=0.0):
+    c.save(); c.translate(x, y); c.scale(s * facing, s)
+    sw = 0.15 * math.sin(t * 4 + sd)
+    shape(c, [(-20, 0), (-8, -5), (8, -5.5), (18, -1.5), (21, 0.5), (16, 2.5), (4, 4.5), (-10, 3.2)], hx('#6c7a89'), sd, 0.2, 1.2)
+    shape(c, [(-2, -5.2), (-6, -12), (4, -5.4)], hx('#5a6775'), sd + 1, 0.1, 1.0)
+    shape(c, [(-19, 0), (-27, -7 + 3 * sw), (-24, 0.5), (-27, 6 + 3 * sw)], hx('#5a6775'), sd + 2, 0.1, 1.0)
+    shape(c, [(2, 3), (-3, 8), (6, 4)], hx('#5a6775'), sd + 3, 0.1, 0.9)
+    c.move_to(-8, 2.2); c.curve_to(0, 4.2, 10, 3.6, 17, 1.6); c.set_source_rgba(1, 1, 1, 0.5); c.set_line_width(1.4); c.stroke()
+    c.arc(13, -1.6, 0.9, 0, 6.3); c.set_source_rgb(*INKC); c.fill()
+    for q in range(3):
+        c.move_to(7 - q * 1.6, -1.5); c.line_to(6.4 - q * 1.6, 1.5)
+    c.set_source_rgba(*INKC, 0.6); c.set_line_width(0.5); c.stroke()
+    c.restore()
+
+def fish(c, x, y, s, col, facing=1, t=0.0, sd=0):
+    c.save(); c.translate(x, y); c.scale(s * facing, s)
+    w = 0.6 * math.sin(t * 9 + sd)
+    c.move_to(-4, 0); c.curve_to(-2, -2.6, 2.5, -2.6, 4.5, 0); c.curve_to(2.5, 2.6, -2, 2.6, -4, 0); c.close_path()
+    c.set_source_rgb(*col); c.fill()
+    c.move_to(-3.6, 0); c.line_to(-6.6, -2.2 + w); c.line_to(-6.6, 2.2 + w); c.close_path(); c.fill()
+    c.arc(2.4, -0.5, 0.55, 0, 6.3); c.set_source_rgb(*INKC); c.fill()
+    c.restore()
+
+def starfish(c, x, y, s, col, ang=0.0):
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
+    c.move_to(0, -5)
+    for q in range(1, 10):
+        r = 5 if q % 2 == 0 else 2.0
+        c.line_to(r * math.sin(q * math.pi / 5), -r * math.cos(q * math.pi / 5))
+    c.close_path(); c.set_source_rgb(*col); c.fill_preserve(); c.set_source_rgba(*INKC, 0.7); c.set_line_width(0.4); c.stroke()
+    c.restore()
+
+def crab(c, x, y, s, t=0.0, sd=0):
+    c.save(); c.translate(x + 1.5 * math.sin(t * 2 + sd), y); c.scale(s, s)
+    c.set_source_rgb(*hx('#e85d04')); c.set_line_width(0.8)
+    for q in (-1, 1):
+        for k in range(3):
+            c.move_to(q * 2, k - 1); c.line_to(q * 4.5, k * 1.4 - 0.5)
+        c.stroke()
+        c.arc(q * 4.2, -2.6, 1.3, 0, 6.3); c.fill()
+    c.save(); c.scale(1, 0.7); c.arc(0, 0, 3, 0, 6.3); c.restore(); c.fill()
+    c.restore()
+
+def jelly(c, x, y, s, t=0.0, col=None, sd=0):
+    col = col or hx('#ff8fab')
+    p = 1 + 0.12 * math.sin(t * 2.4 + sd)
+    c.save(); c.translate(x, y + 2 * math.sin(t * 1.2 + sd)); c.scale(s, s)
+    c.save(); c.scale(p, 1 / p); c.arc(0, 0, 4, math.pi, 0); c.restore(); c.close_path()
+    c.set_source_rgba(*col, 0.8); c.fill()
+    c.set_source_rgba(*col, 0.6); c.set_line_width(0.5)
+    for q in range(4):
+        x0 = -2.4 + q * 1.6
+        c.move_to(x0, 0); c.curve_to(x0 + math.sin(t * 3 + q) * 1.2, 3, x0 - math.sin(t * 3 + q) * 1.2, 5, x0, 7.5)
+    c.stroke()
     c.restore()
 
 def pigeon(c, x, y, s, t, sd=0, facing=1):
