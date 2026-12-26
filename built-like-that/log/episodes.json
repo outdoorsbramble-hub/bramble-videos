@@ -698,5 +698,41 @@
    "ending": 7,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 24,
+  "slug": "ep24-padlock-hole",
+  "title": "Why do padlocks have a tiny hole?",
+  "date": "2026-12-26",
+  "slot": "teatime 17:00 (Sat, Boxing Day)",
+  "length_s": 66.8,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b2fbd567a06cb8c39817975",
+  "posts": {
+   "youtube": "6b2fbd6573b72b98a41f5d98",
+   "instagram": "6b2fbd662b0a87107444040a",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 26 Dec 12:42 lists only YouTube + Instagram)",
+  "person": null,
+  "person_note": "NO PERSON (owner default). Told by one hand-sized object: a laminated padlock on a frosty garden-gate hasp, in x-ray.",
+  "hook": "WHAT IF (\"Imagine one without it\"): dawn, frosty gate, x-ray padlock with the trapped water frozen inside; frame 0 = CRACK! with a crack line + burst on the ice, CRACK at 0.9 s (pin splits), ice squeezing out of the keyway at ~1.5 s; s1 the key slides in, clunks and won't turn, another CRACK. ~10 s of one failure with a hit every ~1-1.5 s",
+  "comment_question": "PERSONAL COUNT: 'Go and check your padlock: how many holes does it have? Comment the number!' (#? panel). No answer given (varies by lock)",
+  "structure": "NEW LOOK: h/s1 frosty dawn garden gate macro, x-ray padlock cracking, key jams -> s2 TIME-LAPSE REWIND (new device: clock spins back to 6 PM, rewind lines, sky to dusk rain): drops run down the shackle and into the seams, x-ray water pools -> s3 night (stars, moon), clock to 3 AM, thermometer below 0 C, water freezes bottom-up, +9%, arrows push on PINS / SPRINGS / LATCH, cracks -> s4 dawn JAMMED SHUT, BROKEN INSIDE (pin splits), thaws to day, RUST spreads -> s5 REVEAL: camera swoops under the lock to the drain hole (ring), IT'S A DRAIN!, x-ray in rain: drops in and straight out of the hole, checklist NO PUDDLE / NO ICE / LESS RUST -> s6 oil can sprays up the hole, key turns, CLICK, shackle pops open, FREE! -> s7 two locks on the gate: no hole frozen + key jams X vs tiny hole pops open tick, logo slam -> s8 count-your-holes panel + NEXT coins",
+  "music": "tension",
+  "sfx_new": [
+   "ice",
+   "click"
+  ],
+  "sources": "episodes/ep24-padlock-hole/sources.md",
+  "gate": {
+   "hook": 7,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  }
  }
 ]

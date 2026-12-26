@@ -1,0 +1,215 @@
+{
+ "h": [
+  [
+   0.0,
+   1.916,
+   "Why do padlocks have a tiny hole?"
+  ]
+ ],
+ "s1": [
+  [
+   0.0,
+   1.274,
+   "Imagine one without it."
+  ],
+  [
+   1.574,
+   2.312,
+   "By morning,"
+  ],
+  [
+   2.472,
+   3.6,
+   "it's frozen solid."
+  ],
+  [
+   3.9,
+   4.407,
+   "Crack!"
+  ],
+  [
+   4.707,
+   6.141,
+   "And the key won't even turn!"
+  ]
+ ],
+ "s2": [
+  [
+   0.0,
+   1.397,
+   "Here's what happened overnight."
+  ],
+  [
+   1.697,
+   3.439,
+   "Rain runs in around the shackle,"
+  ],
+  [
+   3.599,
+   4.794,
+   "and through every gap."
+  ],
+  [
+   5.094,
+   6.135,
+   "With no way out,"
+  ],
+  [
+   6.295,
+   7.493,
+   "it pools inside."
+  ]
+ ],
+ "s3": [
+  [
+   0.0,
+   1.434,
+   "Then the temperature drops."
+  ],
+  [
+   1.734,
+   4.411,
+   "Water grows about 9% when it freezes,"
+  ],
+  [
+   4.571,
+   6.313,
+   "and that ice pushes on everything:"
+  ],
+  [
+   6.533,
+   7.244,
+   "the pins,"
+  ],
+  [
+   7.404,
+   8.209,
+   "the springs,"
+  ],
+  [
+   8.369,
+   9.019,
+   "the latch."
+  ]
+ ],
+ "s4": [
+  [
+   0.0,
+   1.392,
+   "Ice can jam a lock shut,"
+  ],
+  [
+   1.552,
+   3.413,
+   "or even break the parts inside."
+  ],
+  [
+   3.713,
+   5.978,
+   "And water that just sits there rusts the steel."
+  ]
+ ],
+ "s5": [
+  [
+   0.0,
+   0.494,
+   "So,"
+  ],
+  [
+   0.654,
+   1.643,
+   "that tiny hole?"
+  ],
+  [
+   1.943,
+   2.79,
+   "It's a drain!"
+  ],
+  [
+   3.09,
+   5.126,
+   "Water that gets in runs straight back out."
+  ],
+  [
+   5.426,
+   6.175,
+   "No puddle,"
+  ],
+  [
+   6.335,
+   7.059,
+   "no ice,"
+  ],
+  [
+   7.219,
+   8.356,
+   "and far less rust."
+  ]
+ ],
+ "s6": [
+  [
+   0.0,
+   1.683,
+   "It's also the way in for oil."
+  ],
+  [
+   1.983,
+   4.405,
+   "A quick spray up the hole can free a sticky lock."
+  ]
+ ],
+ "s7": [
+  [
+   0.0,
+   0.712,
+   "No hole:"
+  ],
+  [
+   0.931,
+   1.851,
+   "frozen shut."
+  ],
+  [
+   2.151,
+   3.156,
+   "One tiny hole:"
+  ],
+  [
+   3.376,
+   4.587,
+   "it pops right open."
+  ],
+  [
+   4.887,
+   6.532,
+   "It's built like that for a reason."
+  ]
+ ],
+ "s8": [
+  [
+   0.0,
+   1.456,
+   "Go and check your padlock."
+  ],
+  [
+   1.756,
+   3.183,
+   "How many holes does it have?"
+  ],
+  [
+   3.483,
+   4.426,
+   "Comment the number!"
+  ],
+  [
+   4.726,
+   5.325,
+   "Next:"
+  ],
+  [
+   5.545,
+   7.556,
+   "why coins have ridges on the edge."
+  ]
+ ]
+}

@@ -2,7 +2,7 @@
     python3 ../../engine/lowpoly/mix_lowpoly.py            -> mix.wav
 Reads timing.json (written by render.js: frame-rounded scene lengths, LEAD, and SFX cues from CONFIG.sfx) and
 voice/v_<key>.wav. Before ep04 every episode copied a mix.py that imported timings from the old 2D render.py.
-SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin, torrent, snap, crowd, aeolian, pop, hiss (ep20), boom, rush (ep21), ping, thunder (ep22), whoomph (ep23) (all synthesised, no samples, no copyright).
+SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin, torrent, snap, crowd, aeolian, pop, hiss (ep20), boom, rush (ep21), ping, thunder (ep22), whoomph (ep23), ice, click (ep24) (all synthesised, no samples, no copyright).
 (ep05) wind = 2.6 s gust swell of band-limited noise; rumble = 3.5 s low collapse roar with crackle.
 (ep06) rain = 6 s bed of hiss with random drop ticks on glass; whoosh = 0.9 s rising swish for fast camera moves.
 (ep09) hum = 4 s overhead-line mains buzz with corona crackle; zap = 1.6 s electric arc / flashover (crack, stuttering buzz, crackle).
@@ -258,6 +258,19 @@ def synth(kind):
         crack = (noise(L, 1) - noise(L, 6)) * np.exp(-x * 25) * 2
         roll = noise(L, 300) * (0.6 + 0.4 * np.sin(2 * np.pi * 1.7 * x + 1)) * np.minimum(1, x / 0.25) * np.exp(-x * 0.9)
         return crack / max(1e-6, np.abs(crack).max()) * 0.7 + roll / max(1e-6, np.abs(roll).max())
+    if kind == "ice":   # (ep24) ice cracking under strain: a sharp high snap, a glassy ringing 'tink' sweep, then fine crystalline crackle, 1.3 s
+        L = int(1.3 * SR); x = np.arange(L) / SR
+        snap = (noise(L, 1) - noise(L, 3)) * np.exp(-x * 80) * 3
+        tink = sum(np.sin(2 * np.pi * f * x * (1 - 0.08 * x)) * np.exp(-x * (9 + j * 3)) for j, f in enumerate((2900, 4100, 5600))) * 0.35
+        crk = np.convolve((rng.random(L) > 0.985) * rng.standard_normal(L), np.exp(-np.arange(24) / 3), "same") * np.exp(-x * 2.5) * 1.2
+        return snap + tink + crk
+    if kind == "click":   # (ep24) a lock opening: two quick metallic clicks and a springy shackle 'thunk', 0.7 s
+        L = int(0.7 * SR); x = np.arange(L) / SR
+        def clk(t0, f, g):
+            y = np.clip(x - t0, 0, None); on = (x >= t0)
+            return on * g * ((noise(L, 1) - noise(L, 4)) * np.exp(-y * 120) * 2 + np.sin(2 * np.pi * f * y) * np.exp(-y * 40))
+        thunk = (x >= 0.09) * np.sin(2 * np.pi * 180 * np.clip(x - 0.09, 0, None)) * np.exp(-np.clip(x - 0.09, 0, None) * 18) * 0.7
+        return clk(0.0, 3200, 1.0) + clk(0.05, 2400, 0.8) + thunk
     if kind == "whoomph":   # (ep23) dust deflagration / fireball: fast-swelling roar (not a sharp crack), a deep chest thump, then a crackling burn-off and a low tail, 2.4 s
         L = int(2.4 * SR); x = np.arange(L) / SR
         env = np.minimum(1, x / 0.07) * np.exp(-np.maximum(0, x - 0.07) * 2.2)

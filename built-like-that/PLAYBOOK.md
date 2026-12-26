@@ -496,3 +496,17 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - Engine: `Fireballs` in world.js (import { Fireballs } from '/engine/lowpoly/world.js'): fb.reset(); fb.add(pos, t0, size, { smoke, up, life, smokeLife, fire });
   fb.update(t) — blasts that swell, rise and fade into smoke; { fire: false } entries with staggered t0 make lingering smoke columns. SFX `whoomph` (dust/gas
   deflagration). ep23 kits listed in reviews.md (silo terminal, cutaway silo with dust, bucket elevator, gallery tunnel with shock front, vent-panel test).
+
+## Updates 2026-12-26 (ep24)
+- YouTube and Instagram reward different things: YouTube's like rate follows the curiosity of the question (ep21 bullet train 3.9 % likes while it flopped on
+  IG), Instagram's skip rate follows how obviously something close breaks at frame 0. Pick topics that do both: a surprising question about an object people
+  own, with that object breaking in the first frame.
+- Hanging/pivoting props: put the group pivot exactly where the prop rests (ep24 padlock pivot on the hasp staple) and aim cameras from the real geometry; a
+  wrong body offset sent every round-1 camera at the shackle.
+- Frost/dust specks on a macro object must stay tiny (≈1 % of the object) and fade out when the object goes x-ray, or they read as white blobs.
+- When the scene's action is low (a spray can under the object), hold the camera low on it until the action ends, then move; check the dense sheet for props
+  below frame.
+- New story device: time-lapse REWIND (`clock()` HUD with REWIND mode + `sky()` dawn/dusk/night/day presets in episodes/ep24-padlock-hole/lowpoly/scene.js) to
+  tell "how it got like this" as one night.
+- Engine: SFX `ice` (ice cracking) and `click` (lock opening). ep24 kits listed in reviews.md (Padlock with x-ray/pins/springs/latch/water→ice/rust/key/drain,
+  hasp + staple, rain, drips, oil can + mist, crack()).

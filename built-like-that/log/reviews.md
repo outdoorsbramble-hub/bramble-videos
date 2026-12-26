@@ -1294,3 +1294,60 @@ mix_lowpoly.py gains `whoomph`; music.py end-of-track hi-hat crash fixed. ep23 s
 gallery, headhouse that can collapse into rubble, bucket-elevator casing, dust cyclone + duct, river + quay + barge + lorries), half-cutaway silo with instanced
 floating dust, rising fire volume and growing grain pile, cut-open bucket elevator (buckets on a belt loop round head/boot pulleys, glowing bearing), conveyor
 gallery tunnel (ledges with dust layers lifted by a travelling shock front), vented-vs-unvented silo pair with hinged vent panels, 2D thermometer, padlock icon.
+
+## Account analysis 2026-12-26 12:45 (before ep24) — table in schedule.md
+Data: YouTube via Buffer, which finally refreshed YouTube at 26 Dec 11:24 (first fresh numbers since 25 Dec 06:47); Instagram via Buffer (12:30) + Windsor
+builtlikethat_ig (skip rate, avg watch, followers 4). Windsor still has no Built Like That YouTube.
+1. **YouTube and Instagram reward different things, and only a close object breaking at frame 0 serves both.** Friday's three Shorts all reached the usual
+   ~1.1–1.2k first wave on YouTube within 14–23 h, and the Instagram flop of the three (ep21 bullet train: 289 views, skip 39 %) had by far the best YouTube like rate
+   (44 likes, 3.9 %; the others 1.6–2.4 %). So YouTube responds to a curious question (likes), while Instagram's skip rate only drops when frame 0 shows a close,
+   obvious thing physically breaking (ep20 18 %, ep22 26 % vs 39–48 % for everything else). → APPLIED: a surprising everyday question ("tiny hole?") AND a
+   hand-sized padlock filling the frame, already CRACKING at frame 0 in x-ray, with a crack/clunk about every 1–1.5 s for ~10 s.
+2. **Second test of the ep20 recipe with a different object and set.** ep20 (fizzy bottles, kitchen) is still the best reel (1,397, avg watch 30 s); every
+   big-structure episode except ep22 (which used a hand-sized 2D magnifier) stalled. ep24 is the first hand-sized object since ep20 — if it also beats ~1k on IG
+   with skip < 30 %, the "object you own, breaking at frame 0" rule becomes the default topic filter. Compare at ≥36 h.
+3. **Comments are still ~0 everywhere** (1 YouTube comment since ep13's 2; 0 on IG since ep11). The only asks that ever produced comments were unrevealed number
+   guesses; ep20's "count the feet" got 0 despite 1.4k IG views. I kept a count ask for ep24 ("how many holes does yours have?") because the answer genuinely
+   varies by lock (so it can't be looked up in the comments) — logged as a deliberate re-test; if it gets 0 again, go back to unrevealed guesses for good.
+Timing: no nudge — on YouTube the 12:30/17:00/21:00 posts came out level for their age; on Instagram the slot explains nothing.
+
+## ep24 Why do padlocks have a tiny hole? (2026-12-26, for Sat 17:00)
+Promised by ep23's teaser. Topic surprise test: pass ("it's a DRAIN: rain gets in, freezes, grows 9 % and can crack the insides; and it's where the oil goes").
+Hook score before writing: 7/10 — an honest what-if (a padlock frozen solid and cracking from the inside, key won't turn) on an object everyone has handled; not
+as violent as a structure collapsing, but it's close, physical and immediately relatable. Structure deliberately unlike ep21–ep23 (valley + train, night storm
+city, golden silo terminal): a frosty macro garden gate, a cut-away padlock with pins, springs and latch, and a NEW DEVICE — a time-lapse REWIND with a clock
+(dawn → back to 6 PM dusk rain → 3 AM night frost → dawn thaw) so the "why" is told as the lock's night. No person. Music `tension`.
+Quality gate (1 stills round of 18 key frames + 1 fix round of stills, full render, the whole file at 0.5 s (dense), 1 fix round re-rendering s2/s6/s7 + a
+check still, final file at 0.5 s to 5 s + every 3 s — all viewed):
+- Fixed before the full render: the lock hung ~1 m below its hasp (body offset wrong) so every camera pointed at the shackle → padlock pivot set on the staple
+  and all cameras re-aimed; frost specks were huge white blobs that hid the x-ray → smaller, denser and faded in x-ray; labels clipped at the right edge
+  (SPRINGS, RUST) and WATER over the source tag → moved; FROZEN SOLID tag hidden behind the lock → moved under the title; frame-0 crack not yet drawn at t=0 →
+  starts already growing.
+- Fixed after the full render: s6's oil can and spray were below the frame (the camera rose too early) → camera holds low on the can until the spray ends, then
+  rises for the CLICK; s7's "with hole" lock was as frosted as the no-hole lock (the comparison didn't read) → nearly clear; s2 had ~4 s of dim dusk before
+  anything inside was visible → x-ray and water start as soon as "rain runs in" is said. Gate boards had bright gaps behind the locks → closed + dark backing.
+- Thumbnail frame 0: "Why do padlocks have a TINY HOLE?" over a frosty x-ray padlock on a gate with white ice inside, a crack and burst, CRACK!. Reads; the
+  lock fills ~half the width (smaller than ep20's bottle, my main doubt).
+- Drama by 1.5 s: CRACK at 0, CRACK + pin split at 0.9 s, ice squeezing out of the keyway at 1.5 s; key clunk ~6.6 s, CRACK ~7 s.
+- Motion check: key slides straight up into the keyway and only jiggles (never turns); water level rises then freezes bottom-up and grows; pin halves split
+  apart; drain drips fall from the hole under gravity; shackle lifts on the CLICK; the lock swings slightly on the staple without leaving it. Weak spots: the
+  hasp staple reads as a dark loop rather than a clean hasp; s7 locks are small (the shackle pop is small at that size); the frost reads a bit like speckle.
+- Readability: all text inside x 60–1000, y 150–1500; captions y≈1440; sources y≈1530.
+- Facts: every spoken/on-screen fact in sources.md with ≥2 sources (Monroe Engineering, House Digest, allpadlocks, Kenyans.co.ke citing Family Handyman,
+  Master Lock, UIUC Physics Van, InspectAPedia). Changed "through the keyhole" to "through every gap" before voicing (the keyway is on the underside of a
+  hanging lock, so rain running up into it would be wrong). Left out: freezing-force figures, "hang it hole-down" advice and lubrication intervals (not two
+  sources). Description notes that not every padlock has the hole. Accuracy 10.
+- Monetisation checklist: 66.8 s ✓ (62–85, back inside the ~64–70 s default); clearly distinct from ep21–ep23 ✓; original researched script, sources on screen
+  + description ✓; generic padlock (no brand on screen), synthesised music + SFX ✓; flags YT isAiGenerated false / IG unset ✓; TikTok: no channel.
+- Audio: music `tension`, new SFX `ice` (ice snap + glassy tink + crystalline crackle, layered with a quiet `crack`) and `click` (lock opening); −15.3 LUFS
+  integrated measured on the final file. Unheard by me.
+Scores: hook 7, clarity 8, visuals 7, pacing 7, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Probably: "a tiny hole" is a question people have actually wondered about, and a frozen lock cracking in x-ray is a clear "what?".
+Honest weak spots: the frame-0 break is a crack overlay on ice rather than a big physical burst like ep20's popping bottles; the gate background is the same
+wood in most shots (variety comes from x-ray and the time-of-day cycle).
+Defaults changed: none permanently. Tested: the time-lapse REWIND device (clock + sky cycle) to tell the cause as a story; a second hand-sized-object episode.
+Engine improvements: mix_lowpoly.py gains `ice` and `click`. ep24 scene.js kits: `Padlock` (laminated body that goes x-ray, shackle that pops open, plug,
+pin stacks that can split, helical springs, latch, water that rises / freezes bottom-up / grows 9 %, ice crystals, ice spike from the keyway, rust spots,
+frost, a key that slides in / jams / turns, optional drain hole), garden-gate hasp + staple, `sky()` time-of-day presets (dawn/dusk/night/day with stars, moon
+and lit house windows), `clock()` HUD with a REWIND mode, `thermo()` with a 0 °C line, rain streaks, drips that run down a shackle or fall from a hole, oil
+can + spray mist, `crack()` 2D growing crack lines.

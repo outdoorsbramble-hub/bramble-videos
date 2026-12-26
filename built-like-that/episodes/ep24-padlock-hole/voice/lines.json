@@ -1,0 +1,14 @@
+{
+ "h": "Why do padlocks have a tiny hole?",
+ "s1": "Imagine one without it. By morning, it's frozen solid. Crack! And the key won't even turn!",
+ "s2": "Here's what happened overnight. Rain runs in around the shackle, and through every gap. With no way out, it pools inside.",
+ "s3": {
+  "cap": "Then the temperature drops. Water grows about 9% when it freezes, and that ice pushes on everything: the pins, the springs, the latch.",
+  "say": "Then the temperature drops. Water grows about nine percent when it freezes, and that ice pushes on everything: the pins, the springs, the latch."
+ },
+ "s4": "Ice can jam a lock shut, or even break the parts inside. And water that just sits there rusts the steel.",
+ "s5": "So, that tiny hole? It's a drain! Water that gets in runs straight back out. No puddle, no ice, and far less rust.",
+ "s6": "It's also the way in for oil. A quick spray up the hole can free a sticky lock.",
+ "s7": "No hole: frozen shut. One tiny hole: it pops right open. It's built like that for a reason.",
+ "s8": "Go and check your padlock. How many holes does it have? Comment the number! Next: why coins have ridges on the edge."
+}
