@@ -11,18 +11,18 @@ const camera = new THREE.PerspectiveCamera(50, W / H, 0.05, 700);
 
 // ---------------- timeline ----------------
 export const SCENES = [
-  ['hook', 0, 6.6], ['myth', 6.6, 11.6], ['gag', 11.6, 14.6], ['why', 14.6, 26.4], ['fix', 26.4, 33.0], ['end', 33.0, 39.6]];
-const L10 = {
- "hook": "Christmas morning, and Biscuit is gone. Two trails of paw prints lead out of camp. Which one is his?",
- "myth": "Bramble picks the neat, straight trail. A good husky walks in a line, right?",
- "gag": "Wrong pup! That's a fox.",
- "why": "A fox puts its back paw right into its front paw print, so its trail is one neat line, like a cat's. Fox prints are narrow, almost a diamond. A dog's are rounder, and bigger.",
- "fix": "And dogs zigzag when they play. So Bramble takes the messy trail, round every stump and bush...",
- "end": "...and there's Biscuit, with the Christmas sausages. Did you pick the right trail? Tell us below."
+  ['hook', 0, 7.4], ['why', 7.4, 14.6], ['danger', 14.6, 21.75], ['fix', 21.75, 30.45], ['gag', 30.45, 34.9], ['end', 34.9, 42.8]];
+const L11 = {
+ "hook": "Blinding sun on a glacier. Bramble's shades keep fogging, so up they go. It's winter. What harm can the sun do?",
+ "why": "Plenty. Fresh snow bounces back up to ninety percent of the sun's UV. And UV gets stronger the higher you climb.",
+ "danger": "That can sunburn the front of your eyes. It's called snow blindness, and you often don't notice until the damage is done.",
+ "fix": "No spare shades? Biscuit ate the snacks, but the box works. Two thin slits, like the goggles Arctic peoples carved from bone and wood.",
+ "gag": "The slits cut the glare, and even sharpen your view. Just not sideways.",
+ "end": "Best of all, wraparound shades that block ninety-nine percent of UV, even when it's cloudy. Would you have kept them on?"
 };
-const VO = { hook: [0.15, 6.21, L10.hook], myth: [6.7, 4.36, L10.myth], gag: [12.75, 1.37, L10.gag], why: [14.7, 11.35, L10.why], fix: [26.5, 5.95, L10.fix], end: [33.1, 5.23, L10.end] };
+const VO = { hook: [0.15, 7.1, L11.hook], why: [7.5, 7.06, L11.why], danger: [14.7, 6.99, L11.danger], fix: [21.85, 8.55, L11.fix], gag: [30.55, 4.28, L11.gag], end: [35.0, 7.22, L11.end] };
 // transition into each scene: flash | whip | dip | none
-const TRANS = { myth: 'whip', gag: 'none', why: 'flash', fix: 'whip', end: 'flash' };
+const TRANS = { why: 'flash', danger: 'whip', fix: 'flash', gag: 'whip', end: 'flash' };
 window.TIMELINE = { SCENES, VO };
 
 // ---------------- helpers ----------------
@@ -560,7 +560,7 @@ const slabWhite = mesh(jitter(new THREE.BoxGeometry(1.6, 1, 1.4, 3, 2, 2), 0.02,
 const water = mesh(new THREE.BoxGeometry(9, 0.5, 3.2), new THREE.MeshPhongMaterial({ color: 0x1f4a66, shininess: 60, flatShading: true }), 0, -0.25, 0); scene.add(water);
 function hideExtra() {
   lake.visible = auger.visible = fire.visible = slabClear.visible = slabWhite.visible = water.visible = false; leash.forEach(l => l.visible = false);
-  if (typeof kitHide === 'function') kitHide(); if (typeof kitHide7 === 'function') kitHide7(); if (typeof kitHide8 === 'function') kitHide8(); if (typeof kitHide9 === 'function') kitHide9(); if (typeof kitHide10 === 'function') kitHide10();
+  if (typeof kitHide === 'function') kitHide(); if (typeof kitHide7 === 'function') kitHide7(); if (typeof kitHide8 === 'function') kitHide8(); if (typeof kitHide9 === 'function') kitHide9(); if (typeof kitHide10 === 'function') kitHide10(); if (typeof kitHide11 === 'function') kitHide11();
   mugO.visible = false; collar.visible = true; camp.visible = pot.visible = bowl.visible = bottle.visible = pour.visible = snowball.visible = false;
   forest.visible = mapM.visible = cloth.visible = whistle.visible = false; if (typeof mossKit !== 'undefined') mossKit.visible = compass.visible = false; torches.forEach(g => g.visible = false); if (typeof headlamp === 'function') headlamp(0);
   plinth.visible = waterSlab.visible = false; slices.forEach(m => m.visible = false); pot.scale.setScalar(1); snowball.scale.setScalar(1); man.root.scale.setScalar(1); dog.root.scale.setScalar(1); man.walkAmt = 0.15; inMan.walkAmt = 0.15; dog.root.position.y = 0;
@@ -569,14 +569,14 @@ function hideExtra() {
 const TALK = Object.entries(VO).filter(([k]) => k.startsWith('b_')).map(([, v]) => [v[0], v[0] + v[1]]);
 function faceAnim(p, t, off) {
   const ph = (t + off) % 3.7; const bl = ph < 0.07 ? 1 - ph / 0.07 * 0.85 : ph < 0.15 ? 0.15 + (ph - 0.07) / 0.08 * 0.85 : 1;
-  p.eyes.forEach(e => e.scale.y = Math.max(0.12, bl));
+  p.eyes.forEach(e => e.scale.y = Math.max(0.12, bl) * (1 - 0.72 * (p.squint || 0)));   // squint (ep11): eyes narrow, brows drop
   const talk = TALK.some(([a, b]) => t >= a && t < b);
   const open = talk ? Math.abs(Math.sin(t * 15)) * (0.55 + 0.45 * Math.sin(t * 4.3)) : 0;
   p.mouth.scale.set(talk ? 0.8 : 1, 1 + open * 2.6 + (p.chatter ? Math.abs(Math.sin(t * 38)) * 1.6 * p.chatter : 0), 1);
-  p.brows.forEach(b => b.position.y = 0.36 + (talk ? 0.012 + 0.012 * Math.sin(t * 3.1) : 0));
+  p.brows.forEach((b, i) => { b.position.y = 0.36 + (talk ? 0.012 + 0.012 * Math.sin(t * 3.1) : 0) - 0.035 * (p.squint || 0); b.rotation.z = (i ? -1 : 1) * 0.25 * (p.squint || 0); });
   const a = p.walkAmt || 0; p.bob.position.set(Math.sin(t * 6.5) * 0.03 * a, 0.68 + Math.abs(Math.sin(t * 6.5)) * 0.035 * a, Math.cos(t * 6.5) * 0.02 * a);
 }
-function dogBlink(d, t, off) { if (d.sleep) { d.eyes.forEach(e => e.scale.y = 0.12); return; } const ph = (t + off) % 4.3; const k = ph < 0.12 ? 0.15 : 1; d.eyes.forEach(e => e.scale.y = k); }
+function dogBlink(d, t, off) { if (d.sleep) { d.eyes.forEach(e => e.scale.y = 0.12); return; } const ph = (t + off) % 4.3; const k = (ph < 0.12 ? 0.15 : 1) * (1 - 0.7 * (d.squint || 0)); d.eyes.forEach(e => e.scale.y = Math.max(0.1, k)); }
 
 // ---------------- life + camera (2026-12-21 owner feedback: smoother, less robotic, more dynamic camera) ----------------
 // life(): small always-on secondary motion layered on top of every pose: breathing, idle head drift, arm sway, dog breathing,
@@ -1392,111 +1392,227 @@ function sitFall(p, k, o = {}) {   // k 0 = crouched, 1 = sat down in the snow, 
 }
 function kitHide10() { wood.visible = false; fox.root.visible = false; sausages.visible = false; }
 
-// ---------------- scenes (ep10: whose tracks? fox vs Biscuit) ----------------
-const BR = V(2.0, 0, 5.1);
-const gW = (v, dy = 0) => V(v.x, woodH(v.x, v.z) + dy, v.z);
 function crouchK(p, k, o = {}) { pose(p, { lL: -1.3 * k, lR: -1.25 * k, kL: 0.06 + 2.14 * k, kR: 0.06 + 2.09 * k, lean: 0.06 + 0.29 * k, ...o }); p.root.position.y -= 0.43 * k; }
 function kneelK(p, k, o = {}) { pose(p, { lL: -1.35 * k, kL: 0.06 + 1.39 * k, lR: 0.15 * k, kR: 0.06 + 1.49 * k, lean: 0.12 * k, aL: -0.05, aR: -0.05, ...o }); p.root.position.y -= 0.42 * k; }
+// ---------------- glacier kit (ep11): sunny high glacier between rock walls, marker wands, mountain hut on a knoll, sun disc + snow glints ----------------
+// Route runs up-glacier from the origin towards the hut (-z). North is -z. The low winter sun is ahead-left (south-west of the route... just "ahead").
+const glac = new THREE.Group(); scene.add(glac);
+const RTX = z => 1.6 * Math.sin(z * 0.045);                 // route x at z
+const HUT = V(RTX(-68) + 3.2, 0, -68);
+function glacH(x, z) {
+  const ax = Math.abs(x - RTX(z) * 0.5);
+  let h = -z * 0.055;
+  h += (vnoise(x * 0.06 + 7, z * 0.06) - 0.5) * 1.4 + (vnoise(x * 0.25, z * 0.25 + 3) - 0.5) * 0.22;
+  h += Math.min(38, Math.pow(Math.max(0, ax - 27), 1.3) * 0.42 * (0.7 + 0.6 * vnoise(x * 0.03, z * 0.03)));   // valley walls
+  h += 2.6 * Math.exp(-((x - HUT.x) ** 2 + (z - HUT.z) ** 2) / 90);                                                 // the hut's knoll
+  return h;
+}
+const gG = (v, dy = 0) => V(v.x, glacH(v.x, v.z) + dy, v.z);
+const SUND = V(-0.42, 0.5, -0.9).normalize();
+{
+  const g = new THREE.PlaneGeometry(420, 420, 200, 200); g.rotateX(-Math.PI / 2);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i) - 40; p.setZ(i, z); p.setY(i, glacH(x, z) + (hash(x, z) - 0.5) * 0.06); }
+  const n = g.toNonIndexed(); n.computeVertexNormals();
+  const col = new Float32Array(n.attributes.position.count * 3); const c = new THREE.Color(); const P_ = n.attributes.position;
+  const a_ = new THREE.Vector3(), b_ = new THREE.Vector3(), c_ = new THREE.Vector3();
+  for (let i = 0; i < P_.count; i += 3) {
+    a_.fromBufferAttribute(P_, i); b_.fromBufferAttribute(P_, i + 1); c_.fromBufferAttribute(P_, i + 2);
+    const ny = b_.clone().sub(a_).cross(c_.clone().sub(a_)).normalize().y; const x = a_.x, z = a_.z;
+    if (Math.abs(ny) < 0.6 + hash(Math.round(x * 2), Math.round(z * 2)) * 0.12) c.set(hash(Math.round(x * 0.7), Math.round(z * 0.7)) > 0.5 ? 0x535b68 : 0x646d7b);   // rock walls
+    else { c.set(0xf7fbff).lerp(new THREE.Color(0xd5e4f4), vnoise(x * 0.2, z * 0.2) * 0.55);
+      if (vnoise(x * 0.32, z * 0.025) > 0.64) c.lerp(new THREE.Color(0xbcd5ee), 0.45);                // flow bands along the glacier
+      if (Math.abs(x - RTX(z)) < 0.55 && z < 8 && z > -64) c.lerp(new THREE.Color(0xc9d8ea), 0.5); }   // the trodden track
+    for (let k = 0; k < 3; k++) col.set([c.r, c.g, c.b], (i + k) * 3);
+  }
+  n.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  glac.add(mesh(n, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), 0, 0, 0, false));
+  // crevasse fields off to the sides: dark blue slots with white lips
+  for (let i = 0; i < 26; i++) { const side = i % 2 ? 1 : -1, x = side * (9 + hash(i, 41) * 8), z = -8 - hash(i, 42) * 60; const L = 2.5 + hash(i, 43) * 3;
+    const s_ = mesh(new THREE.BoxGeometry(L, 0.06, 0.28), M(0x2c5f93), x, glacH(x, z) + 0.03, z, false); s_.rotation.y = 0.15 * (hash(i, 44) - 0.5); glac.add(s_);
+    const lip = mesh(new THREE.BoxGeometry(L * 1.05, 0.09, 0.12), M(0xffffff), x, glacH(x, z) + 0.05, z + 0.2, false); lip.rotation.y = s_.rotation.y; glac.add(lip); }
+  // seracs: blue-white ice blocks near the walls
+  for (let i = 0; i < 14; i++) { const side = i % 2 ? 1 : -1, x = side * (17 + hash(i, 51) * 4), z = -10 - hash(i, 52) * 70;
+    const s_ = mesh(jitter(new THREE.BoxGeometry(2 + hash(i, 53) * 2, 2.5 + hash(i, 54) * 3, 2), 0.25, false), M(hash(i, 55) > 0.5 ? 0xd7ecfb : 0xa9d0ef), x, glacH(x, z) + 1, z); s_.rotation.set(0.1, hash(i, 56) * 3, 0.12); glac.add(s_); }
+  // big peaks all round, a giant one behind the hut
+  const peak = (x, z, rad, h, sn = 0.42) => { let pg = new THREE.ConeGeometry(rad, h, 7, 6); pg = jitter(pg, rad * 0.09, false);
+    const pc = new Float32Array(pg.attributes.position.count * 3);
+    for (let j = 0; j < pg.attributes.position.count; j += 3) { const y = (pg.attributes.position.getY(j) + pg.attributes.position.getY(j + 1) + pg.attributes.position.getY(j + 2)) / 3;
+      c.set((y + h / 2) / h > sn + hash(j, x) * 0.22 ? 0xf6f9fd : (hash(j, z) > 0.5 ? 0x4f5866 : 0x5f6977)); for (let k = 0; k < 3; k++) pc.set([c.r, c.g, c.b], (j + k) * 3); }
+    pg.setAttribute('color', new THREE.BufferAttribute(pc, 3));
+    glac.add(mesh(pg, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), x, glacH(x, z) + h / 2 - 8, z, false)); };
+  for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2 + hash(i, 61) * 0.2, r = 120 + hash(i, 62) * 70; peak(Math.cos(a) * r, Math.sin(a) * r - 40, 26 + hash(i, 63) * 16, 70 + hash(i, 64) * 50); }
+  peak(18, -175, 46, 135, 0.35); peak(-34, -150, 30, 95); peak(52, -128, 28, 88);
+  // boulders with snow caps (foreground depth)
+  const rockAt = [[-3.4, 2.5, 0.8], [3.8, -4, 0.9], [-4.6, -12, 1.2], [4.2, -19, 0.7], [-3.6, -27, 0.9], [5.2, -35, 1.3], [-4.4, -44, 0.8], [3.6, -52, 1.0], [-2.8, -60, 1.1], [7.5, -63, 1.4]];
+  for (const [x0, z, s] of rockAt) { const x = RTX(z) + x0; const g2 = new THREE.Group(); g2.position.set(x, glacH(x, z) - 0.15 * s, z); g2.rotation.y = hash(x, z) * 6;
+    for (let k = 0; k < 3; k++) { const r_ = mesh(jitter(new THREE.IcosahedronGeometry(0.55 * s * (1 - k * 0.22), 0), 0.08 * s, false), M(k % 2 ? 0x4b5361 : 0x5b6472), (k - 1) * 0.45 * s, 0.35 * s * (1 - k * 0.2), (hash(k, x) - 0.5) * 0.4 * s); r_.scale.y = 0.75; g2.add(r_); }
+    const cap = mesh(jitter(new THREE.IcosahedronGeometry(0.42 * s, 0), 0.05 * s, false), M(0xf4f8fd), -0.1 * s, 0.68 * s, 0, false); cap.scale.y = 0.32; g2.add(cap); glac.add(g2); }
+}
+// marker wands along the route (bamboo + orange flag); one stands right where the gag happens
+const WANDS = []; const GAGZ = -31;
+function wand(x, z) { const w = new THREE.Group(); w.add(mesh(new THREE.CylinderGeometry(0.022, 0.026, 1.7, 5), M(0xc9a35a), 0, 0.85, 0));
+  const f = mesh(new THREE.BoxGeometry(0.02, 0.17, 0.24), M(0xff6a1a), 0, 1.58, 0.12); w.add(f); w.flag = f; w.position.set(x, glacH(x, z) - 0.05, z); glac.add(w); WANDS.push(w); return w; }
+for (let z = 6; z > -62; z -= 7) if (Math.abs(z - GAGZ) > 3) wand(RTX(z) + 1.35, z);
+const GW = wand(RTX(GAGZ) + 0.55, GAGZ);
+// mountain hut on the knoll: red timber walls, snowy roof, chimney, lit window, bench, signpost
+const hut = new THREE.Group(); glac.add(hut); hut.position.copy(gG(HUT, -0.1)); hut.rotation.y = 0.25;
+{
+  hut.add(box(4.4, 0.5, 3.8, 0x5e6470, 0, 0.25, 0));
+  hut.add(box(4.0, 2.4, 3.4, 0xa8302a, 0, 1.7, 0));
+  for (let i = 0; i < 6; i++) hut.add(box(4.04, 0.04, 3.44, 0x7d231f, 0, 0.75 + i * 0.4, 0));
+  hut.add(box(0.9, 1.7, 0.08, 0x3b2418, -0.9, 1.35, 1.72)); hut.add(box(0.07, 0.07, 0.06, 0xd8b04a, -0.6, 1.35, 1.77));
+  hut.add(box(0.9, 0.7, 0.06, 0xffd98a, 0.9, 1.9, 1.72)); hut.add(box(1.04, 0.1, 0.1, 0xf2efe6, 0.9, 1.5, 1.75)); hut.add(box(0.06, 0.7, 0.07, 0xf2efe6, 0.9, 1.9, 1.75));
+  for (const s of [-1, 1]) { const r = box(4.6, 0.16, 2.3, 0x40291c, 0, 3.35, s * 0.95); r.rotation.x = s * 0.55; hut.add(r);
+    const sn = box(4.7, 0.18, 2.3, 0xf6f9fd, 0, 3.47, s * 0.95); sn.rotation.x = s * 0.55; hut.add(sn); }
+  hut.add(box(0.45, 1.1, 0.45, 0x5e6470, 1.3, 4.0, -0.5)); hut.add(box(0.55, 0.12, 0.55, 0xf6f9fd, 1.3, 4.6, -0.5));
+  const post = new THREE.Group(); post.position.set(-3.4, 0.5, 3.6); hut.add(post); post.add(box(0.12, 2.3, 0.12, 0x6d4a2e, 0, 1.15, 0));
+  post.add(box(1.1, 0.26, 0.06, 0xf2c037, 0.45, 1.95, 0.08)); const b2 = box(1.0, 0.26, 0.06, 0xf2c037, -0.4, 1.55, 0.08); b2.rotation.y = 0.5; post.add(b2);
+}
+hut.updateMatrixWorld(true); const BENCH = gG(hut.localToWorld(V(0.6, 0, 2.5)));
+const bench = new THREE.Group(); glac.add(bench); bench.position.copy(BENCH); bench.rotation.y = hut.rotation.y;
+bench.add(box(2.0, 0.1, 0.5, 0x7a5232, 0, 0.45, 0)); bench.add(box(0.1, 0.5, 0.4, 0x5a3d26, -0.85, 0.2, 0)); bench.add(box(0.1, 0.5, 0.4, 0x5a3d26, 0.85, 0.2, 0));
+// the sun: a disc with a soft halo far out along SUND (no fog so it reads through the haze)
+const sunDisc = new THREE.Group(); scene.add(sunDisc);
+{ sunDisc.add(mesh(new THREE.CircleGeometry(10, 28), new THREE.MeshBasicMaterial({ color: 0xfffbe8, fog: false }), 0, 0, 0, false));
+  for (const [r, o] of [[20, 0.35], [38, 0.16], [70, 0.07]]) sunDisc.add(mesh(new THREE.CircleGeometry(r, 28), new THREE.MeshBasicMaterial({ color: 0xfff2c4, fog: false, transparent: true, opacity: o, depthWrite: false, blending: THREE.AdditiveBlending }), 0, 0, -0.2, false)); }
+MOODS.glacier = { bg: gradTex('#0f3c8a', '#4a8bd6', '#c4e2f8'), fog: [0xd4e6f6, 70, 430], hemi: [0xffffff, 0xa6bad6, 2.25], sun: [0xfffaf0, 2.7, [SUND.x * 30, SUND.y * 30, SUND.z * 30]] };
+// snow glints (engine, ep11): sparkle points scattered on the snow round the focus, each flashing briefly in turn
+const GLN = 320, glintG = new THREE.BufferGeometry(); glintG.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(GLN * 3), 3)); glintG.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(GLN * 3), 3));
+const glints = new THREE.Points(glintG, new THREE.PointsMaterial({ size: 5, sizeAttenuation: false, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); glints.frustumCulled = false; scene.add(glints);
+function glintFx(t, c, r = 9, k = 1, hf = glacH) {
+  glints.visible = k > 0; const P_ = glintG.attributes.position, C_ = glintG.attributes.color;
+  for (let i = 0; i < GLN; i++) { const a = hash(i, 71) * Math.PI * 2, rr = Math.sqrt(hash(i, 72)) * r; const x = Math.round((c.x + Math.cos(a) * rr) * 4) / 4, z = Math.round((c.z + Math.sin(a) * rr) * 4) / 4;
+    P_.setXYZ(i, x, hf(x, z) + 0.03, z); const f = Math.pow(Math.max(0, Math.sin(t * (2.2 + hash(i, 73) * 3) + hash(i, 74) * 40)), 26) * k; C_.setXYZ(i, f, f, f * 0.95); }
+  P_.needsUpdate = C_.needsUpdate = true;
+}
+function glacBase(focus, gl = 1) { mood('glacier', focus); glac.visible = sunDisc.visible = true; sunDisc.position.copy(camera.position).addScaledVector(SUND, 400); glintFx(T_, focus, 9, gl); }
+function placeG(p, x, z, ry) { p.root.visible = true; p.root.position.set(x, glacH(x, z) - 0.08, z); p.root.rotation.y = ry; }
+function dogG(d, x, z, ry) { d.root.visible = true; dogReset(d); d.root.position.set(x, glacH(x, z), z); d.root.rotation.y = ry; }
+// ---- eyewear (engine, ep11): wraparound shades (on the eyes / pushed up on the hat, can fog), cardboard slit goggles, Biscuit's doggles ----
+const shadesM = new THREE.MeshPhongMaterial({ color: 0x15181f, specular: 0x8fb4ff, shininess: 90, flatShading: true });
+const shades = new THREE.Group(); man.head.add(shades);
+{ const lens = mesh(new THREE.BoxGeometry(0.5, 0.11, 0.03), shadesM, 0, 0, 0.258, false); shades.add(lens); shades.add(box(0.53, 0.025, 0.035, 0x0b0d12, 0, 0.06, 0.258));
+  for (const s of [-1, 1]) { const a = box(0.02, 0.035, 0.27, 0x0b0d12, s * 0.252, 0.02, 0.12); shades.add(a); } }
+const SNACK = 0xf2b134;
+const slitG = new THREE.Group(); man.head.add(slitG);
+{ slitG.add(box(0.5, 0.12, 0.025, 0xc9934e, 0, 0.285, 0.262)); slitG.add(box(0.5, 0.03, 0.027, 0xc8312a, 0, 0.33, 0.262));
+  for (const s of [-1, 1]) { slitG.add(box(0.12, 0.014, 0.01, 0x0b0d12, s * 0.1, 0.282, 0.276)); slitG.add(box(0.015, 0.02, 0.26, 0x3a2a20, s * 0.235, 0.285, 0.13)); } }
+const doggles = new THREE.Group(); dog.head.add(doggles);
+{ doggles.add(box(0.36, 0.1, 0.04, 0x15181f, 0, 0.065, 0.2)); doggles.add(box(0.42, 0.03, 0.3, 0x2f6f9e, 0, 0.07, 0.05)); }
+const snackDog = new THREE.Group(); dog.head.add(snackDog); snackDog.position.set(0, -0.13, 0.36);
+const snackHand = new THREE.Group(); man.armR.fore.add(snackHand); snackHand.position.set(0, -0.44, 0.12);
+for (const g of [snackDog, snackHand]) { g.add(box(0.24, 0.08, 0.17, SNACK)); g.add(box(0.245, 0.03, 0.175, 0xc8312a, 0, 0.01, 0)); }
+let fog11 = 0;
+function eyewear(p, kind, fog = 0) {   // 'none' | 'shades' | 'up' | 'slit'
+  shades.visible = kind === 'shades' || kind === 'up'; slitG.visible = kind === 'slit';
+  if (kind === 'up') { shades.position.set(0, 0.53, 0.0); shades.rotation.x = -0.12; } else { shades.position.set(0, 0.285, 0); shades.rotation.x = 0; }
+  shadesM.color.set(0x15181f).lerp(new THREE.Color(0xdde5ee), fog); shadesM.shininess = lerp(90, 5, fog); fog11 = fog;
+}
+function kitHide11() { glac.visible = sunDisc.visible = glints.visible = false; shades.visible = slitG.visible = doggles.visible = snackDog.visible = snackHand.visible = false; man.squint = 0; dog.squint = 0; GW.rotation.set(0, 0, 0); }
+function sitBench(p, k, o = {}) { pose(p, { lL: -1.5 * k, lR: -1.45 * k, kL: 0.06 + 1.5 * k, kR: 0.06 + 1.45 * k, lean: 0.06 - 0.08 * k, ...o }); p.root.position.y -= 0.47 * k; }
+// ---------------- scenes (ep11: snow blindness on a glacier) ----------------
 S.hook = (u, t) => {
-  woodBase('woodSun', V(2, 0, 0)); showPrints(bootA, -1);
-  placeW(man, BR.x, BR.z, Math.PI);
-  const sh = u < 2.3 ? 0.62 * Math.sin(Math.max(0, u - 0.95) * 3.4) * sstep(0.95, 1.2, u) : 0.32 * Math.sin((u - 2.3) * 1.5);
-  stand(man, { hx: 0.34 - 0.36 * sstep(0.9, 1.25, u), hy: sh, aL: -0.4, aR: -0.4, aLz: 0.55, aRz: -0.55, eL: -1.05, eR: -1.05, lean: 0.04 });
-  breath2(man, t, 2.2, 0.6, 0.8);
-  const g = woodH(BR.x, BR.z);
-  shots(u, [[0, { from: [V(BR.x + 2.1, g + 1.75, BR.z - 5.0), V(BR.x + 0.15, g + 1.3, BR.z)], to: [V(BR.x + 1.8, g + 1.75, BR.z - 4.4), V(BR.x + 0.15, g + 1.35, BR.z)], fov: 40 }],
-    [2.3, { from: [V(BR.x - 0.5, g + 2.5, BR.z + 3.8), V(1.6, g + 0.6, -5)], to: [V(BR.x - 0.3, g + 7.2, BR.z + 6.8), V(1.6, 0.0, -6.8)], fov: 50, fov1: 52 }]], 6.6);
-};
-const CR = atLen(plA, 16.0).p.addScaledVector(nA, 0.2), RYA = Math.atan2(dirA.x, dirA.z);
-S.myth = (u, t) => {
-  woodBase('woodSun', gW(CR));
-  if (u < 2.5) {
-    const d = 0.9 + 1.05 * u, a = atLen(plA2, d); showPrints(bootA, d - 0.3);
-    placeW(man, a.p.x, a.p.z, a.ry); man.root.position.y += walker(man, u, 0.9); man.head.rotation.x -= 0.12; man.upper.rotation.x -= 0.04;   // chin up: confident
-    const c = atLen(plA, d + 5.6); look(gW(c.p.clone().addScaledVector(nA, -2.3), 1.4), gW(a.p, 1.25), 40);
+  const A0 = V(RTX(0), 0, 0);
+  if (u < 2.6) {
+    glacBase(A0);
+    placeG(man, A0.x, A0.z, Math.PI); dogG(dog, A0.x - 0.85, A0.z + 0.3, Math.PI - 0.2);
+    const up = sstep(0.95, 1.35, u); eyewear(man, up > 0.5 ? 'up' : 'shades', 0.92 * (1 - sstep(1.1, 1.2, u)));
+    stand(man, { hx: -0.05 - 0.2 * sstep(1.4, 1.9, u), hy: 0.1 * Math.sin(u * 2), lean: 0.03 });
+    const rk = sstep(0.4, 0.8, u) * (1 - sstep(1.3, 1.6, u)); if (rk > 0) { const tg = man.head.localToWorld(V(0.05, lerp(0.3, 0.55, up), 0.42)); const st = man.root.position.clone().add(V(0.35, 0.9, -0.2)); reach(man, 'R', st.lerp(tg, rk)); }
+    man.squint = 0.85 * sstep(1.3, 1.6, u); dog.squint = 0.7; sitDog(dog); dog.head.rotation.set(-0.25, 0.35, 0); dogFace(dog, 0.15, -0.3);
+    breath2(man, t, 2.2, 0.3, 0.6);
+    shots(u, [[0, { from: [gG(A0.clone().add(V(1.1, 0, -6.0)), 1.6), gG(A0.clone().add(V(-0.35, 0, 0)), 1.95)], to: [gG(A0.clone().add(V(0.95, 0, -5.3)), 1.6), gG(A0.clone().add(V(-0.35, 0, 0)), 1.95)], fov: 42 }]], 2.6);
   } else {
-    const k = u - 2.5, d = 13.9 + 1.0 * Math.min(k, 1.9), a = atLen(plA2, d); showPrints(bootA, d - 0.3);
-    const ck = sstep(4.35, 4.85, u); const at = a.p.clone().lerp(CR, ck);
-    placeW(man, at.x, at.z, lerp(a.ry, RYA, ck));
-    if (ck <= 0) man.root.position.y += walker(man, u, 0.85 * (1 - sstep(4.1, 4.4, u)));
-    else crouchK(man, ck, { hx: 0.45 * ck, aL: -0.3 * ck, aR: -0.3 * ck });
-    const c0 = atLen(plA, 9.2).p.addScaledVector(nA, 5.6), c1 = atLen(plA, 9.8).p.addScaledVector(nA, 5.2);
-    look(gW(c0.lerp(c1, k / 2.5), 2.6), gW(atLen(plA, 16.2).p, 0.95), 42);
+    const k = u - 2.6, z = -k * 1.05, at = V(RTX(z), 0, z); glacBase(at);
+    placeG(man, at.x, at.z, Math.PI); man.root.position.y += walker(man, u, 0.9); eyewear(man, 'up'); man.squint = 0.9;
+    dogG(dog, at.x - 0.85, at.z + 0.4, Math.PI); dog.root.position.y += dogTrot(dog, u, 0.9); dog.squint = 0.7;
+    if (u > 5.0) { const vk = sstep(5.6, 6.0, u); if (vk > 0) { reach(man, 'R', man.head.localToWorld(V(0.02, lerp(0.1, 0.42, vk), lerp(0.3, 0.42, vk)))); } }
+    shots(u, [[2.6, { from: [gG(V(1.3, 0, 8.0), 3.0), gG(V(0.4, 0, -30), 0.2)], to: [gG(V(1.1, 0, 6.8), 4.0), gG(V(0.4, 0, -30), -0.4)], fov: 50 }],
+      [5.0, { from: [gG(at.clone().add(V(1.0, 0, -4.8)), 0.6), gG(at.clone().add(V(-0.4, 0, 0)), 1.9)], to: [gG(at.clone().add(V(0.9, 0, -4.5)), 0.65), gG(at.clone().add(V(-0.4, 0, 0)), 1.95)], fov: 44 }]], 7.4);
+  }
+};
+S.why = (u, t) => {
+  const z = -9 - u * 1.0, at = V(RTX(z), 0, z); glacBase(at, 1.2);
+  placeG(man, at.x, at.z, Math.PI); man.root.position.y += walker(man, u, 0.85); eyewear(man, 'up'); man.squint = 0.95;
+  dogG(dog, at.x - 0.7, at.z - 1.3, Math.PI); dog.root.position.y += dogTrot(dog, u, 0.85); dog.squint = 0.7;
+  shots(u, [[0, { from: [gG(at.clone().add(V(7.2, 0, 0.2)), 1.7), gG(at.clone().add(V(0, 0, -0.8)), 1.25)], to: [gG(at.clone().add(V(6.8, 0, 0.0)), 1.65), gG(at.clone().add(V(0, 0, -0.8)), 1.25)], fov: 42 }],
+    [3.8, { from: [gG(at.clone().add(V(3.5, 0, 5)), 2.2), gG(at.clone().add(V(0, 0, -6)), 2.2)], to: [gG(at.clone().add(V(2.2, 0, 11)), 8), gG(at.clone().add(V(-0.6, 0, -14)), -0.5)], fov: 46, fov1: 52 }]], 7.2);
+};
+const DZ = -18, D0 = V(RTX(DZ), 0, DZ);
+S.danger = (u, t) => {
+  glacBase(D0, 1.2); placeG(man, D0.x, D0.z, Math.PI + 0.25); eyewear(man, 'up');
+  const rub = sstep(1.7, 2.1, u) * (1 - sstep(5.4, 5.9, u));
+  stand(man, { lean: 0.1, hx: 0.12 + 0.05 * Math.sin(u * 3), hy: 0.12 * Math.sin(u * 1.4) });
+  if (rub > 0) { const wob = 0.025 * Math.sin(u * 13); reach(man, 'R', man.root.position.clone().lerp(man.head.localToWorld(V(-0.2 + wob, 0.3, 0.33)), 0.05 + 0.95 * rub)); }
+  if (u > 3.6) { reach(man, 'L', man.head.localToWorld(V(0.1, 0.3 + 0.02 * Math.sin(u * 11), 0.36))); man.root.position.x += 0.04 * Math.sin(u * 2.3); }
+  man.squint = 1; man.root.rotation.z = 0.03 * Math.sin(u * 1.7);
+  dogG(dog, D0.x - 0.95, D0.z - 0.45, Math.PI * 0.75 + 0.6); sitDog(dog); dog.head.rotation.set(-0.45, 0.25, 0.2 * Math.sin(u * 1.3)); dogFace(dog, 0, 0.6); dog.squint = 0.6;
+  breath2(man, t, 2.0, 0.1, 0.7);
+  const f = V(Math.sin(Math.PI + 0.25), 0, Math.cos(Math.PI + 0.25));
+  shots(u, [[0, { from: [gG(D0.clone().addScaledVector(f, 3.0).add(V(0.3, 0, 0)), 1.75), gG(D0, 2.25)], to: [gG(D0.clone().addScaledVector(f, 2.7).add(V(0.25, 0, 0)), 1.75), gG(D0, 2.25)], fov: 40 }],
+    [3.6, { arc: { c: gG(D0), r: 4.6, h: 0.6, a0: Math.atan2(f.x, f.z) - 0.75, a1: Math.atan2(f.x, f.z) - 0.45 }, tgt: gG(D0, 1.75), fov: 44 }]], 7.15);
+};
+const FZ = -22, F0 = V(RTX(FZ), 0, FZ);
+S.fix = (u, t) => {
+  glacBase(F0, 1.1); const ry = Math.PI / 2 + 0.2; placeG(man, F0.x, F0.z, ry);
+  const side = V(Math.sin(ry), 0, Math.cos(ry));   // he faces +x-ish
+  if (u < 6.0) {
+    const kk = sstep(1.1, 1.7, u); eyewear(man, 'up'); man.squint = 1;
+    if (u < 3.6) {
+      kneelK(man, kk, { hx: 0.25 * kk, aL: -0.2, aR: -0.2 });
+      const ar = sstep(0.0, 1.9, u), dp = F0.clone().addScaledVector(side, lerp(4.2, 1.05, ar)).add(V(0, 0, 0.15));
+      dogG(dog, dp.x, dp.z, ry + Math.PI); if (ar < 1) dog.root.position.y += dogTrot(dog, u, 0.9); else { sitDog(dog); }
+      const drop = sstep(2.2, 2.4, u); snackDog.visible = drop < 0.5; dog.squint = 0.4;
+      dogFace(dog, u > 2.6 ? 0.25 + 0.25 * Math.sin(u * 14) : 0.05, 0.4); dog.head.rotation.x = u > 2.6 ? -0.2 : 0.1;
+      if (drop >= 0.5) { snackHand.visible = true; reach(man, 'R', gG(F0.clone().addScaledVector(side, 0.6), 0.75)); }
+      shots(u, [[0, { from: [gG(F0.clone().addScaledVector(side, 0.9).add(V(0, 0, 7.2)), 1.5), gG(F0.clone().addScaledVector(side, 0.6), 1.25)], to: [gG(F0.clone().addScaledVector(side, 0.8).add(V(0, 0, 6.5)), 1.45), gG(F0.clone().addScaledVector(side, 0.55), 1.25)], fov: 42 }]], 3.6);
+    } else {
+      kneelK(man, 1, { hx: 0.42, aL: -0.2 }); snackHand.visible = true; reach(man, 'R', gG(F0.clone().addScaledVector(side, 0.55).add(V(0, 0, 0.12)), 0.95)); reach(man, 'L', gG(F0.clone().addScaledVector(side, 0.55).add(V(0, 0, -0.12)), 0.95));
+      dogG(dog, F0.x + side.x * 1.05, F0.z + 0.15 + side.z * 1.05, ry + Math.PI); sitDog(dog); dog.head.rotation.set(-0.1, 0, 0.3 * Math.sin(u * 2)); dogFace(dog, 0.1, 0.7);
+      shots(u, [[3.6, { from: [gG(F0.clone().addScaledVector(side, 1.2).add(V(0, 0, 4.6)), 1.9), gG(F0.clone().addScaledVector(side, 0.45), 1.75)], to: [gG(F0.clone().addScaledVector(side, 1.1).add(V(0, 0, 4.2)), 1.9), gG(F0.clone().addScaledVector(side, 0.45), 1.75)], fov: 42 }]], 6.0);
+    }
+  } else {
+    const k = u - 6.0, st = sstep(0, 0.5, k); kneelK(man, 1 - st, { hx: -0.15 * st, aL: -0.1, aR: -0.1 }); eyewear(man, 'slit'); man.squint = 0.3;
+    man.root.rotation.y = lerp(ry, ry + 0.9, ease(clamp(k / 0.7)));
+    if (k > 0.8) { reach(man, 'R', man.head.localToWorld(V(0.22, 0.29, 0.3))); }
+    dogG(dog, F0.x + side.x * 1.05, F0.z + 0.15 + side.z * 1.05, ry + Math.PI + 0.3); sitDog(dog); dog.head.rotation.set(-0.3, 0.2, 0.35); dogFace(dog, 0, 0.8);
+    const f = V(Math.sin(ry + 0.9), 0, Math.cos(ry + 0.9));
+    shots(k, [[0, { from: [gG(F0.clone().addScaledVector(f, 4.0).add(V(0.4, 0, 0.6)), 1.7), gG(F0, 2.15)], to: [gG(F0.clone().addScaledVector(f, 3.6).add(V(0.35, 0, 0.5)), 1.72), gG(F0, 2.2)], fov: 42 }]], 2.7);
   }
 };
 S.gag = (u, t) => {
-  woodBase('woodSun', gW(CR)); showPrints(bootA, 15.5); showPrints(foxC, -1);
-  const fk = sstep(1.0, 1.28, u), back = CR.clone().addScaledVector(dirA, -0.35 * fk);
-  placeW(man, back.x, back.z, RYA);
-  if (fk <= 0) crouchK(man, 1, { hx: 0.45, aL: -0.3, aR: -0.3 });
-  else { const kick = Math.sin(Math.PI * clamp((u - 1.22) / 0.45)); sitFall(man, fk, { hx: lerp(0.45, -0.12, fk) + 0.08 * Math.sin(u * 9) * sstep(1.8, 2.0, u), hy: 0.12 * Math.sin(u * 6) * sstep(1.8, 2.1, u) });
-    man.legL.rotation.x -= 0.5 * kick; man.legR.rotation.x -= 0.42 * kick; }
-  lensMat.opacity = 0.85 * sstep(0.6, 0.8, u) * (1 - sstep(2.3, 2.8, u));                       // fox breath fogs his glasses
-  if (u > 1.22) powderFx(gW(back.clone().addScaledVector(dirA, -0.3), 0.05), (u - 1.22) / 0.8 * 0.85);
-  // the fox: pops up behind the log, nose to nose, then turns and trots off in a dead straight line
-  const tr = sstep(1.45, 1.85, u), run = Math.max(0, u - 1.85);
-  const fp = FOXS.clone().addScaledVector(dirC, 2.4 * run);
-  foxW(fp.x, fp.z, lerp(Math.atan2(-dirA.x, -dirA.z), Math.atan2(dirC.x, dirC.z), tr));
-  if (tr < 0.5) { sitDog(fox); fox.root.position.y += lerp(-0.85, 0, easeOut((u - 0.3) / 0.28)); fox.head.rotation.set(-0.35 + 0.1 * Math.sin(u * 3), 0.2 * Math.sin(u * 2), 0.25 * sstep(0.6, 0.9, u)); dogFace(fox, 0, u < 1.25 ? 0.9 : -0.8); }
-  else { fox.root.position.y += dogTrot(fox, u, 1.1) + 0.12 * Math.sin(Math.PI * clamp((u - 1.85) / 0.35)); dogFace(fox, 0.1, -0.3); fox.tail.rotation.x = -1.4; }
-  const mid = CR.clone().lerp(FOXS, 0.42);
-  shots(u, [[0, { from: [gW(mid.clone().addScaledVector(nA, 5.6), 1.15), gW(mid, 0.72)], to: [gW(mid.clone().addScaledVector(nA, 4.9), 1.1), gW(mid, 0.72)], fov: 44 }],
-    [1.55, { from: [gW(CR.clone().addScaledVector(dirA, 0.9).addScaledVector(nA, 3.7), 1.25), gW(CR.clone().addScaledVector(dirA, -0.2), 0.55)], to: [gW(CR.clone().addScaledVector(dirA, 0.8).addScaledVector(nA, 3.3), 1.2), gW(CR.clone().addScaledVector(dirA, -0.2), 0.55)], fov: 44 }]], 3.0);
-  if (u > 1.2 && u < 1.5) shake(0.03, t);
+  const bonk = 3.2, z = GAGZ + 4.2 - Math.min(u, bonk) * 1.25, back = sstep(bonk, bonk + 0.25, u) * 0.45;
+  const x = lerp(RTX(z), RTX(GAGZ) + 0.55, sstep(GAGZ + 2.4, GAGZ + 0.6, z));
+  const at = V(x, 0, z + back); glacBase(at, 1.0);
+  placeG(man, at.x, at.z, Math.PI + 0.12 * sstep(GAGZ + 2.4, GAGZ + 1.2, z)); eyewear(man, 'slit');
+  if (u < bonk) { man.root.position.y += walker(man, u, 0.95); man.head.rotation.x -= 0.15; man.upper.rotation.x -= 0.06; man.head.rotation.y += 0.35 * sstep(1.6, 2.2, u); }   // chin up, proud; glances at Biscuit
+  else { const k = u - bonk, w = Math.exp(-k * 3); stand(man, { lean: -0.25 * w, hx: -0.3 * w + 0.15 * Math.sin(k * 9) * w, hy: 0.25 * Math.sin(k * 7) * w, aL: -0.4 * w, aR: -0.6 * w, aLz: 0.5 * w, aRz: -0.5 * w });
+    if (k > 0.4) reach(man, 'R', man.head.localToWorld(V(0, 0.45, 0.25))); }
+  if (u > bonk) { const k = u - bonk; GW.rotation.set(0.35 * Math.exp(-k * 2.2) * Math.sin(k * 14), 0, 0.2 * Math.exp(-k * 2.2) * Math.sin(k * 11)); }
+  const dz = Math.min(u, bonk + 0.3) * 1.25, dp = V(at.x - 0.95, 0, GAGZ + 4.6 - dz); dogG(dog, dp.x, dp.z, Math.PI);
+  if (u < bonk + 0.3) dog.root.position.y += dogTrot(dog, u, 0.9); else { sitDog(dog); dog.head.rotation.set(-0.2, 0.5, 0.45 * sstep(bonk + 0.4, bonk + 0.7, u)); dogFace(dog, 0.1, 0.7); }
+  const W0 = gG(GW.position.clone(), 0);
+  shots(u, [[0, { from: [gG(V(RTX(GAGZ) + 2.2, 0, GAGZ - 3.2), 1.4), gG(V(RTX(GAGZ) + 0.2, 0, GAGZ + 2.8), 1.25)], to: [gG(V(RTX(GAGZ) + 2.0, 0, GAGZ - 3.0), 1.4), gG(V(RTX(GAGZ) + 0.2, 0, GAGZ + 1.8), 1.3)], fov: 44 }],
+    [2.2, { from: [gG(W0.clone().add(V(3.4, 0, -2.0)), 1.6), gG(W0.clone().add(V(-0.3, 0, 0.6)), 1.85)], to: [gG(W0.clone().add(V(3.1, 0, -1.8)), 1.6), gG(W0.clone().add(V(-0.3, 0, 0.6)), 1.85)], fov: 42 }]], 4.45);
+  if (u > bonk && u < bonk + 0.3) shake(0.035, t);
 };
-const KA = atLen(plA, 15.0).p.addScaledVector(nA, 0.55), PA = atLen(plA, 15.0).p;
-S.why = (u, t) => {
-  woodBase('woodSun', u < 6.6 ? gW(atLen(plC, 8).p) : gW(KA));
-  if (u < 6.6) {   // the fox trots away leaving its one-line trail
-    const d = 2.4 + 1.5 * u, a = atLen(plC, d); showPrints(foxC, d - 0.25); showPrints(bootA, 15.5);
-    foxW(a.p.x, a.p.z, a.ry); fox.root.position.y += dogTrot(fox, u, 0.9); fox.tail.rotation.x = -1.35; dogFace(fox, 0.1, 0.4);
-    const nC = a.n;
-    if (u < 3.3) look(gW(a.p.clone().addScaledVector(dirC, -4.0).addScaledVector(nC, 2.5), 1.15), gW(a.p.clone().addScaledVector(dirC, 0.3), 1.25), 44);
-    else look(gW(a.p.clone().addScaledVector(dirC, 3.0).addScaledVector(nC, 2.8), 0.75), gW(a.p.clone().addScaledVector(dirC, -0.2), 1.25), 44);
-  } else {         // Bramble kneels by the fox line and points along it
-    showPrints(foxC, 9); showPrints(bootA, 15.5);
-    placeW(man, KA.x, KA.z, Math.atan2(-nA.x, -nA.z)); kneelK(man, 1, { hx: 0.45, hy: -0.15 + 0.3 * sstep(8.4, 9.4, u) });
-    reach(man, 'R', gW(PA.clone().addScaledVector(dirA, 0.5 + 0.6 * Math.sin(u * 1.3) * sstep(6.8, 7.4, u)), 0.18)); man.armL.rotation.set(-0.3, 0, 0.3); man.armL.fore.rotation.set(-1.2, 0, 0);
-    breath2(man, t, 2.3, 0.3, 0.7);
-    shots(u - 6.6, [[0, { from: [gW(KA.clone().addScaledVector(nA, 4.4).addScaledVector(dirA, -3.6), 3.2), gW(PA.clone().addScaledVector(dirA, 1.4), 1.6)], to: [gW(KA.clone().addScaledVector(nA, 4.0).addScaledVector(dirA, -3.2), 3.1), gW(PA.clone().addScaledVector(dirA, 1.4), 1.55)], fov: 42 }],
-      [2.6, { from: [gW(PA.clone().addScaledVector(nA, -3.4).addScaledVector(dirA, 2.6), 1.3), gW(KA, 1.75)], to: [gW(PA.clone().addScaledVector(nA, -3.0).addScaledVector(dirA, 2.3), 1.25), gW(KA, 1.75)], fov: 42 }]], 5.2);
-  }
-};
-const KB_ = atLen(plB, 1.4), KB = KB_.p.clone().addScaledVector(KB_.n, -0.55);
-S.fix = (u, t) => {
-  woodBase('woodSun', gW(atLen(plB, 6).p)); showPrints(bootA, 1e9);
-  if (u < 2.3) {
-    const sk = 1 - sstep(1.55, 2.25, u); placeW(man, KB.x, KB.z, KB_.ry - 0.4 * sk);
-    kneelK(man, sk, { hx: 0.42 * sk - 0.1 * (1 - sk), hy: 0.25 * sk });
-    if (sk > 0.5) reach(man, 'R', gW(KB_.p.clone().addScaledVector(KB_.tg, 0.3), 0.15));
-    look(gW(KB.clone().addScaledVector(KB_.tg, 4.4).addScaledVector(KB_.n, 2.2), 1.45), gW(KB.clone().addScaledVector(KB_.tg, 0.9), 0.95 - 0.3 * sk), 42);
-  } else {
-    const d = 2.2 + 2.0 * (u - 2.3), a = atLen(plB, d);
-    placeW(man, a.p.x, a.p.z, a.ry); man.root.position.y += walker(man, u, 1.25, 8.5) * 1.4; man.upper.rotation.x += 0.12;
-    const c = a.p.clone().addScaledVector(dirB, -4.6).addScaledVector(nB, 2.6); look(gW(c, 6.4), gW(a.p.clone().addScaledVector(dirB, 3.2), 0), 50);
-  }
-};
-const BE = atLen(plB, plB.len), BEnd = plB.pts[plB.pts.length - 1].clone().addScaledVector(dirB, 0.2);
 S.end = (u, t) => {
-  woodBase('woodSun', gW(BEnd)); showPrints(bootA, 1e9);
-  const dk = Math.min(u, 1.8), d = plB.len - 4.6 + 2.0 * dk, a = atLen(plB, d);
-  const kk = sstep(1.8, 2.3, u);
-  placeW(man, a.p.x, a.p.z, a.ry);
-  if (u < 1.8) { man.root.position.y += walker(man, u, 1.2 * (1 - sstep(1.5, 1.8, u)), 8.5) * 1.3; }
-  else kneelK(man, kk, { hx: lerp(0, -0.12, kk), aL: -0.6 * kk, aR: -0.6 * kk, aLz: 0.35 * kk, aRz: -0.35 * kk });
-  // Biscuit: sits under the big spruce with the sausages, ears up when he hears Bramble, then jumps up to him
-  const face = Math.atan2(-BE.tg.x, -BE.tg.z); const jk = sstep(2.75, 3.1, u);
-  const dp = BEnd.clone().addScaledVector(BE.tg, -0.55 * jk); dogW(dog, dp.x, dp.z, face);
-  if (jk <= 0) { sitDog(dog); dog.head.rotation.set(-0.15, 0, 0.15 * Math.sin(t * 2)); dogFace(dog, 0.1, u > 0.6 ? 0.9 : 0.2); dog.tail.rotation.set(-0.35, 0, (u > 0.6 ? 0.7 : 0.2) * Math.sin(t * 13)); }
-  else { const th = 0.95 * jk; dog.root.rotation.x = -th; dog.root.position.y += 0.26 * Math.sin(th) + 0.04 * Math.abs(Math.sin(t * 7)) * jk;
-    dog.root.position.addScaledVector(BE.tg, -0.12 * jk);
-    dog.legs.forEach((l, i) => { if (i < 2) { l.rotation.x = -1.2 * jk; l.lower.rotation.x = 0.5 * jk; } else { l.rotation.x = 0.85 * jk; l.lower.rotation.x = -0.2; } });
-    dog.head.rotation.set(0.55 * jk, 0, 0.12 * Math.sin(t * 6)); dogFace(dog, 0.35 + 0.2 * Math.sin(t * 9), 0.6); dog.tail.rotation.set(-0.6, 0, 0.8 * Math.sin(t * 15));
-    if (u > 3.0) { man.armL.rotation.set(-0.95, 0, 0.5); man.armR.rotation.set(-0.95, 0, -0.5); man.armL.fore.rotation.set(-0.6, 0, 0.7); man.armR.fore.rotation.set(-0.6, 0, -0.7); man.head.rotation.x = -0.18; } }
-  sausageSwing(t, 1 + jk); breath2(man, t, 1.9, 0.2, 0.8);
-  const mid = a.p.clone().lerp(BEnd, 0.5), side = V(BE.tg.z, 0, -BE.tg.x);
-  shots(u, [[0, { from: [gW(mid.clone().addScaledVector(side, 4.4), 1.35), gW(mid, 0.8)], to: [gW(mid.clone().addScaledVector(side, 4.0), 1.3), gW(mid, 0.8)], fov: 44 }],
-    [2.6, { arc: { c: gW(mid), r: 3.8, h: 1.3, a0: Math.atan2(side.x, side.z) - 0.45, a1: Math.atan2(side.x, side.z) - 0.15 }, tgt: gW(mid, 0.95), fov: 44 }]], 6.6);
+  glacBase(u < 2.6 ? HUT : BENCH, 0.8);
+  if (u < 2.6) {
+    const z = -60.5 - u * 1.0, at = V(RTX(z) + 0.3 * u, 0, z); placeG(man, at.x, at.z, Math.PI + 0.25); man.root.position.y += walker(man, u, 0.9); eyewear(man, 'slit');
+    dogG(dog, at.x - 0.9, at.z + 0.3, Math.PI + 0.25); dog.root.position.y += dogTrot(dog, u, 0.9);
+    shots(u, [[0, { from: [gG(V(HUT.x - 0.4, 0, HUT.z + 15.5), 5.0), gG(V(HUT.x - 3.2, 0, HUT.z + 4), 1.4)], to: [gG(V(HUT.x - 0.7, 0, HUT.z + 14.5), 3.8), gG(V(HUT.x - 3.2, 0, HUT.z + 4), 1.7)], fov: 50 }]], 2.6);
+  } else {
+    const k = u - 2.6, ry = hut.rotation.y; placeG(man, BENCH.x - 0.3 * Math.cos(ry), BENCH.z + 0.3 * Math.sin(ry), ry); man.root.position.y = BENCH.y + 0.54;
+    sitBench(man, 1, { aL: -0.5, aR: -0.5, eL: -0.9, eR: -0.9, hy: 0.25 * sstep(2.4, 3.0, k), hx: -0.05 });
+    const on = sstep(0.3, 0.7, k); eyewear(man, on > 0.5 ? 'shades' : 'up', 0); man.squint = 0.6 * (1 - on);
+    if (k < 1.0) reach(man, 'R', man.head.localToWorld(V(0.05, lerp(0.55, 0.3, on), 0.4)));
+    const dp = BENCH.clone().add(V(0.75 * Math.cos(ry), 0, -0.75 * Math.sin(ry))).add(V(0.25 * Math.sin(ry), 0, 0.25 * Math.cos(ry)));
+    dogG(dog, dp.x, dp.z, ry - 0.3); sitDog(dog); doggles.visible = true; dog.head.rotation.set(-0.15, -0.35 * sstep(2.4, 3.0, k), 0.15 * Math.sin(t * 2)); dogFace(dog, 0.35, 0.6); dog.tail.rotation.set(-0.4, 0, 0.6 * Math.sin(t * 12));
+    const fw = V(Math.sin(ry), 0, Math.cos(ry)), mid = BENCH.clone().add(V(0.2 * Math.cos(ry), 0, -0.2 * Math.sin(ry)));
+    shots(k, [[0, { arc: { c: V(mid.x, BENCH.y, mid.z), r: 5.4, h: 1.5, a0: Math.atan2(fw.x, fw.z) - 0.5, a1: Math.atan2(fw.x, fw.z) - 0.25 }, tgt: V(mid.x, BENCH.y + 1.75, mid.z), fov: 42 }]], 5.3);
+  }
 };
 
 
@@ -1778,62 +1894,118 @@ function badge(s, x, y, r, col, sc = 1, a = 1) { ctx.save(); ctx.globalAlpha = a
 function paw2D(x, y, s, kind, col, a = 1, rot = 0) { ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(rot); ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 6; drawPaw(ctx, 0, 0, s, kind, col); ctx.restore(); }
 function dashShape(pts, col, a, k = 1) { ctx.save(); ctx.globalAlpha = a; ctx.setLineDash([18, 12]); ctx.lineWidth = 8; ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.beginPath();
   const n = Math.max(2, Math.floor(pts.length * k)); pts.slice(0, n).forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore(); }
+// ---------------- snow-blindness overlays (ep11) ----------------
+const UVP = '#8b3fd9';
+function uvMeter(lvl, a = 1, label = null) {   // horizontal "UV ON YOUR EYES" gauge across the top
+  if (a <= 0) return; const x0 = 250, x1 = 900, y = 214;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(10,20,40,0.55)'; roundRect(x0 - 175, y - 38, x1 - x0 + 215, 76, 38); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#0b0f1a'; ctx.stroke();
+  const g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, '#2fbf5a'); g.addColorStop(0.5, '#ffd23f'); g.addColorStop(1, '#e8362d');
+  ctx.fillStyle = 'rgba(255,255,255,0.18)'; roundRect(x0, y - 16, x1 - x0, 32, 16); ctx.fill();
+  ctx.save(); roundRect(x0, y - 16, x1 - x0, 32, 16); ctx.clip(); ctx.fillStyle = g; ctx.fillRect(x0, y - 16, (x1 - x0) * clamp(lvl), 32); ctx.restore();
+  ctx.restore(); sunIco(x0 - 120, y, 24, a); txt('UV', x0 - 62, y + 3, 40, '#fff', { alpha: a, stroke: 7 });
+  if (label) chip(label, clamp(x0 + (x1 - x0) * lvl, 330, 830), y + 70, 34, lvl > 0.6 ? BAD : GOOD, '#fff', { alpha: a, rot: -0.02 });
+}
+function sunIco(x, y, r, a = 1, sc = 1) { ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(sc, sc); ctx.strokeStyle = '#0b0f1a'; ctx.lineCap = 'round';
+  for (let i = 0; i < 8; i++) { const an = i / 8 * Math.PI * 2 + T_ * 0.6; ctx.lineWidth = r * 0.5; ctx.beginPath(); ctx.moveTo(Math.cos(an) * r * 1.3, Math.sin(an) * r * 1.3); ctx.lineTo(Math.cos(an) * r * 1.85, Math.sin(an) * r * 1.85); ctx.stroke(); ctx.strokeStyle = GOLD; ctx.lineWidth = r * 0.25; ctx.stroke(); ctx.strokeStyle = '#0b0f1a'; }
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fillStyle = GOLD; ctx.fill(); ctx.lineWidth = r * 0.22; ctx.stroke(); ctx.restore(); }
+function glare(k, at = null) {   // bright wash + bloom when bare eyes face the snow
+  if (k <= 0) return; ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  ctx.fillStyle = `rgba(255,252,240,${0.09 * k})`; ctx.fillRect(0, 0, W, H);
+  const c = at || { x: W * 0.8, y: H * 0.12 }; const g = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, 700); g.addColorStop(0, `rgba(255,250,225,${0.5 * k})`); g.addColorStop(1, 'rgba(255,250,225,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+function uvArrow(x0, y0, x1, y1, k, a = 1) {   // wavy purple UV ray drawn on from (x0,y0) to (x1,y1)
+  if (k <= 0) return; const n = 40, dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L; const pts = [];
+  for (let i = 0; i <= n * k; i++) { const s = i / n, w = Math.sin(s * L / 26 - T_ * 9) * 9; pts.push([x0 + dx * s + nx * w, y0 + dy * s + ny * w]); }
+  ctx.save(); ctx.globalAlpha = a; ctx.lineCap = ctx.lineJoin = 'round'; for (const [lw, col] of [[16, '#0b0f1a'], [8, UVP]]) { ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); }
+  if (k >= 1) { const an = Math.atan2(dy, dx); ctx.fillStyle = UVP; ctx.beginPath(); ctx.moveTo(x1 + Math.cos(an) * 24, y1 + Math.sin(an) * 24); ctx.lineTo(x1 + Math.cos(an + 2.4) * 28, y1 + Math.sin(an + 2.4) * 28); ctx.lineTo(x1 + Math.cos(an - 2.4) * 28, y1 + Math.sin(an - 2.4) * 28); ctx.closePath(); ctx.lineWidth = 6; ctx.strokeStyle = '#0b0f1a'; ctx.stroke(); ctx.fill(); }
+  ctx.restore(); }
+function cardStrip(cx, cy, w, h, slits, a = 1, ivory = false) {   // the goggle strip: snack-box cardboard (or a carved ivory/bone pair) with slits cut in
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(cx, cy);
+  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(8, 10, w / 2, h / 2, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = ivory ? '#efe2c2' : '#c9934e'; ctx.beginPath(); ctx.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = '#0b0f1a'; ctx.stroke();
+  if (!ivory) { ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2); ctx.clip(); ctx.fillStyle = '#c8312a'; ctx.fillRect(-w / 2, -h / 2, w, h * 0.22); ctx.restore(); }
+  else { ctx.beginPath(); ctx.moveTo(-w * 0.04, h * 0.5); ctx.quadraticCurveTo(0, h * 0.05, w * 0.04, h * 0.5); ctx.fillStyle = '#d9c9a0'; ctx.fill(); }
+  ctx.lineCap = 'round'; for (let i = 0; i < 2; i++) { const k = clamp(slits[i]); if (k <= 0) continue; const sx = (i ? 1 : -1) * w * 0.24; ctx.strokeStyle = '#0b0f1a'; ctx.lineWidth = h * 0.12; ctx.beginPath(); ctx.moveTo(sx - w * 0.13, 0); ctx.lineTo(sx - w * 0.13 + w * 0.26 * k, 0); ctx.stroke(); }
+  ctx.strokeStyle = '#3a2a20'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-w / 2, 0); ctx.quadraticCurveTo(-w * 0.75, h * 0.3, -w * 0.8, h * 0.9); ctx.moveTo(w / 2, 0); ctx.quadraticCurveTo(w * 0.75, h * 0.3, w * 0.8, h * 0.9); ctx.stroke();
+  ctx.restore(); }
+const headP = () => projV(man.head.localToWorld(V(0, 0.29, 0.25)));
 OV.hook = (u) => {
-  const p = 1 + Math.sin(u * 5) * 0.015;
-  if (u < 2.3) { chip('CHRISTMAS MORNING', W / 2, 250, 44, '#ffffff', '#0b0f1a', { scale: pop(u - 0.05), rot: -0.03 });
-    txt('BISCUIT', W / 2, 390, 124, '#ffffff', { scale: p * pop(u - 0.1), stroke: 24 }); txt('IS GONE!', W / 2, 520, 124, BAD, { scale: p * pop(u - 0.25), stroke: 24 }); }
-  else {
-    const k = u - 2.3; txt('WHICH TRAIL', W / 2, 300, 96, '#ffffff', { scale: pop(k - 0.1), stroke: 20 }); txt("IS BISCUIT'S?", W / 2, 410, 96, GOLD, { scale: pop(k - 0.2), stroke: 20 });
-    const qa = projV(gW(atLen(plA, 9.5).p, 0.9)), qb = projV(gW(atLen(plB, 9.5).p, 0.9));
-    if (k > 0.9) badge('A', clamp(qa.x, 140, 940), clamp(qa.y, 560, 1200), 62, BLUE, pop(k - 0.9) * (1 + 0.04 * Math.sin(u * 7)));
-    if (k > 1.3) badge('B', clamp(qb.x, 140, 940), clamp(qb.y, 560, 1200), 62, '#c8312a', pop(k - 1.3) * (1 + 0.04 * Math.sin(u * 7 + 1)));
+  if (u < 2.6) {
+    glare(0.8 * sstep(1.2, 1.5, u));
+    chip('ON A GLACIER', W / 2, 250, 46, '#ffffff', '#0b0f1a', { scale: pop(u + 0.3), rot: -0.03 });
+    const p = 1 + Math.sin(u * 5) * 0.015; txt('SHADES', W / 2, 390, 130, '#ffffff', { scale: p * pop(u + 0.3), stroke: 26 }); txt('OFF?!', W / 2, 525, 140, BAD, { scale: p * pop(u + 0.25), stroke: 26 });
+    if (u > 0.7) { const q = projV(dog.root.position.clone().add(V(0, 1.15, 0))); chip('BISCUIT', clamp(q.x, 200, 880), clamp(q.y, 700, 1180), 50, '#14857f', '#fff', { scale: pop(u - 0.7), rot: 0.05 }); }
+  } else if (u < 5.0) {
+    const k = u - 2.6; glare(0.5);
+    txt('3 KM', W / 2, 330, 120, '#ffffff', { scale: pop(k - 0.05), stroke: 24 }); txt('TO THE HUT', W / 2, 450, 84, GOLD, { scale: pop(k - 0.15), stroke: 18 });
+    const q = projV(gG(HUT, 4.5)); if (q.ok && k > 0.5) { chip('HUT', clamp(q.x, 150, 930), clamp(q.y - 90, 560, 1150), 44, '#c8312a', '#fff', { scale: pop(k - 0.5) }); arrow(clamp(q.x, 150, 930), clamp(q.y - 50, 600, 1190), q.x, q.y - 8, Math.min(1, (k - 0.6) * 4)); }
+  } else {
+    const k = u - 5.0; glare(0.7); uvMeter(0.5, Math.min(1, k * 4));
+    if (k > 0.6) { txt('WINTER SUN', W / 2, 350, 92, '#fff', { scale: pop(k - 0.6), stroke: 20 }); txt('= HARMLESS?', W / 2, 455, 92, GOLD, { scale: pop(k - 0.75), stroke: 20 }); }
   }
 };
-OV.myth = (u) => {
-  if (u > 0.3) { badge('A', 170, 290, 56, BLUE, pop(u - 0.3)); chip('NEAT + STRAIGHT', 520, 290, 58, '#101828', '#fff', { scale: pop(u - 0.45), rot: -0.02 }); }
-  if (u > 2.6) chip('GOOD HUSKIES WALK IN A LINE?', W / 2, 430, 46, GOLD, '#0b0f1a', { scale: pop(u - 2.6), rot: 0.02 });
-};
-OV.gag = (u) => {
-  if (u > 1.05) stamp('MYTH!', W / 2, 360, 130, BAD, u - 1.05, -0.1);
-  if (u > 1.45) { const q = projV(fox.root.position.clone().add(V(0, 1.0, 0))); chip('FOX!', clamp(q.x, 180, 900), clamp(q.y, 600, 1150), 64, FOXO, '#fff', { scale: pop(u - 1.45), rot: 0.06 }); }
-};
 OV.why = (u) => {
-  const a = Math.min(1, u * 5); panelBg(90, 230, 900, 600, a);
-  if (u < 6.6) {
-    txt('HOW A FOX WALKS', W / 2, 292, 56, '#0b0f1a', { alpha: a, stroke: 0 });
-    if (u < 3.5) {   // the back paw lands in the front paw's print
-      const fa = u - 0.35; if (fa > 0) { paw2D(330, 590, 165 * pop(fa), 'fox', 'rgba(70,104,150,0.9)'); txt('FRONT PAW', 330, 760, 44, BLUE, { stroke: 0, alpha: Math.min(1, fa * 4) }); }
-      const dk = ease(clamp((u - 1.3) / 0.9)); if (u > 1.1) { const y = lerp(380, 590, dk); paw2D(330, y, 165, 'fox', 'rgba(232,118,43,0.62)', Math.min(1, (u - 1.1) * 4)); txt('BACK PAW', 470, y - 30, 46, FOXO, { stroke: 0, align: 'left', alpha: (1 - dk) * Math.min(1, (u - 1.1) * 4) }); }
-      if (u > 2.3) { arrow(470, 590, 590, 590, Math.min(1, (u - 2.3) * 4)); chip('SAME SPOT!', 770, 590, 54, GOLD, '#0b0f1a', { scale: pop(u - 2.4), rot: -0.04 }); }
-    } else {         // ...so the trail is one neat line, like a cat's
-      for (let i = 0; i < 7; i++) { const d = u - 3.55 - i * 0.22; if (d < 0) continue; const x = 175 + i * 122, y = 660 - i * 40; paw2D(x, y, 66 * pop(d), 'fox', 'rgba(70,104,150,0.9)', 1, 1.25); }
-      ctx.save(); ctx.globalAlpha = Math.min(1, (u - 4.6) * 4) * 0.9; ctx.setLineDash([16, 12]); ctx.lineWidth = 6; ctx.strokeStyle = FOXO; ctx.beginPath(); ctx.moveTo(140, 652); ctx.lineTo(940, 400); if (u > 4.6) ctx.stroke(); ctx.restore();
-      if (u > 4.6) chip('ONE NEAT LINE', 430, 420, 56, GOLD, '#0b0f1a', { scale: pop(u - 4.6), rot: -0.04 });
-      if (u > 5.5) chip('LIKE A CAT', 730, 740, 50, '#101828', '#fff', { scale: pop(u - 5.5), rot: 0.03 });
-    }
+  glare(0.6); uvMeter(lerp(0.5, 0.88, sstep(1.5, 6.5, u)), 1);
+  if (u < 1.0) stamp('MYTH!', W / 2, 400, 140, BAD, u - 0.05, -0.1);
+  if (u > 0.9 && u < 3.8) {
+    const z = -9 - u * 1.0, at = V(RTX(z), 0, z); const gp = projV(gG(at.clone().add(V(0, 0, -1.3)), 0.02)), hp = headP();
+    const sx = 900, sy = 400; sunIco(sx, sy, 44, 1, pop(u - 0.9));
+    uvArrow(sx - 40, sy + 50, gp.x + 10, gp.y - 10, clamp((u - 1.1) / 0.5)); uvArrow(gp.x - 10, gp.y - 20, hp.x + 30, hp.y + 20, clamp((u - 1.7) / 0.45));
+    if (u > 2.1) { txt('UP TO 90%', W / 2 - 60, 560, 96, '#fff', { scale: pop(u - 2.1), stroke: 20 }); chip('BOUNCES BACK UP', W / 2 - 60, 670, 52, UVP, '#fff', { scale: pop(u - 2.3), rot: -0.02 }); }
+  } else if (u >= 3.8) {
+    const k = u - 3.8; txt('HIGHER UP', W / 2, 360, 104, '#fff', { scale: pop(k - 0.5), stroke: 22 }); txt('= MORE UV', W / 2, 475, 104, UVP, { scale: pop(k - 0.7), stroke: 22, strokeColor: '#ffffff' });
+    if (k > 1.0) { const a = Math.min(1, (k - 1.0) * 3); ctx.save(); ctx.globalAlpha = a; arrow(140, 1060, 140, lerp(1060, 640, ease(clamp((k - 1.0) / 1.2))), a); ctx.restore(); }
+  }
+};
+OV.danger = (u) => {
+  glare(0.45 + 0.25 * Math.sin(u * 7)); uvMeter(0.94 + 0.03 * Math.sin(u * 9), 1, 'DANGER');
+  if (u < 2.7) {
+    const a = Math.min(1, u * 5); panelBg(110, 320, 860, 470, a);
+    const cx = 450, cy = 555, r = 165; ctx.save(); ctx.globalAlpha = a;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = '#fbfbf6'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = '#0b0f1a'; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx + r - 28, cy, 26, 70, 0, 0, Math.PI * 2); ctx.fillStyle = '#3b7bbf'; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx + r - 22, cy, 10, 30, 0, 0, Math.PI * 2); ctx.fillStyle = '#0b0f1a'; ctx.fill();
+    const burn = sstep(1.0, 1.8, u); ctx.beginPath(); ctx.arc(cx + r - 90, cy, 120, -0.62, 0.62); ctx.lineWidth = 22; ctx.strokeStyle = `rgba(232,54,45,${0.3 + 0.7 * burn * (0.75 + 0.25 * Math.sin(u * 12))})`; ctx.stroke();
+    ctx.restore();
+    for (let i = 0; i < 3; i++) uvArrow(930, 430 + i * 110, 680, 470 + i * 85, clamp((u - 0.3 - i * 0.12) / 0.5), a);
+    if (u > 0.6) chip('CORNEA', 640, 360, 44, '#101828', '#fff', { scale: pop(u - 0.6), rot: -0.03 });
+    if (u > 1.4) stamp('SUNBURNT!', 560, 735, 70, BAD, u - 1.4, -0.06);
   } else {
-    const k = u - 6.6; txt('FOX', 330, 292, 60, FOXO, { stroke: 10 }); txt('DOG', 760, 292, 60, BLUE, { stroke: 10 }); txt('VS', W / 2, 292, 44, '#0b0f1a', { stroke: 0 });
-    if (k > 0.2) paw2D(330, 545, 125 * pop(k - 0.2), 'fox', 'rgba(70,104,150,0.92)');
-    if (k > 1.0) dashShape([[330, 430], [430, 545], [330, 650], [230, 545], [330, 430]], FOXO, 1, clamp((k - 1.0) / 0.5));
-    if (k > 1.3) txt('NARROW,', 330, 715, 44, '#0b0f1a', { stroke: 0, scale: pop(k - 1.3) }), txt('DIAMOND', 330, 768, 50, FOXO, { stroke: 0, scale: pop(k - 1.45) });
-    if (k > 2.75) paw2D(760, 545, 150 * pop(k - 2.75), 'dog', 'rgba(70,104,150,0.92)');
-    if (k > 3.3) { const pts = []; for (let i = 0; i <= 40; i++) { const an = i / 40 * Math.PI * 2 - Math.PI / 2; pts.push([760 + Math.cos(an) * 128, 545 + Math.sin(an) * 128]); } dashShape(pts, BLUE, 1, clamp((k - 3.3) / 0.5)); }
-    if (k > 3.6) txt('ROUNDER,', 760, 715, 44, '#0b0f1a', { stroke: 0, scale: pop(k - 3.6) }), txt('BIGGER', 760, 768, 50, BLUE, { stroke: 0, scale: pop(k - 3.75) });
+    const k = u - 2.7; stamp('SNOW', W / 2, 360, 120, BAD, k, -0.08); stamp('BLINDNESS', W / 2, 500, 110, BAD, k - 0.15, -0.08);
+    if (k > 1.6) chip('YOU FEEL IT TOO LATE', W / 2, 650, 56, GOLD, '#0b0f1a', { scale: pop(k - 1.6), rot: 0.02 });
   }
 };
 OV.fix = (u) => {
-  if (u < 2.3) { if (u > 0.2) { badge('B', 170, 300, 56, '#c8312a', pop(u - 0.2)); chip('MESSY ZIGZAG', 500, 300, 58, '#101828', '#fff', { scale: pop(u - 0.35), rot: -0.02 }); } }
-  else { const k = u - 2.3; chip('ZIGZAG = A DOG AT PLAY', W / 2, 300, 52, GOLD, '#0b0f1a', { scale: pop(k - 0.15), rot: 0.02 }); }
+  if (u < 3.6) { uvMeter(0.9, 1);
+    if (u > 0.15) chip('NO SPARE SHADES?', W / 2, 340, 64, '#101828', '#fff', { scale: pop(u - 0.15), rot: -0.02 });
+    if (u > 2.45) { const q = projV(snackHand.visible ? handPos(man, 'R') : dog.head.localToWorld(V(0, -0.1, 0.4))); chip('EMPTY!', clamp(q.x, 200, 880), clamp(q.y - 120, 600, 1150), 58, GOLD, '#0b0f1a', { scale: pop(u - 2.45), rot: 0.06 }); }
+  } else if (u < 6.0) { uvMeter(0.9, 1);
+    const k = u - 3.6, a = Math.min(1, k * 5); panelBg(110, 300, 860, 400, a);
+    cardStrip(W / 2, 470, 560, 170, [(k - 0.3) / 0.5, (k - 0.9) / 0.5], a);
+    if (k > 1.3) chip('2 THIN SLITS', W / 2, 640, 56, GOLD, '#0b0f1a', { scale: pop(k - 1.3), rot: -0.02 });
+  } else {
+    const k = u - 6.0; uvMeter(lerp(0.9, 0.3, sstep(0.3, 1.0, k)), 1, k > 1.0 ? 'LOW' : null);
+    if (k > 0.5) { const a = Math.min(1, (k - 0.5) * 5); panelBg(150, 330, 780, 360, a); txt('ARCTIC SNOW GOGGLES', W / 2, 395, 54, '#0b0f1a', { alpha: a, stroke: 0 });
+      cardStrip(W / 2, 520, 420, 120, [1, 1], a, true); if (k > 1.2) chip('BONE  •  WOOD', W / 2, 640, 46, '#101828', '#fff', { scale: pop(k - 1.2) }); }
+  }
+};
+OV.gag = (u) => {
+  uvMeter(0.3, 1);
+  if (u > 0.25 && u < 3.2) { chip('LESS GLARE', W / 2, 340, 64, GOOD, '#fff', { scale: pop(u - 0.25), rot: -0.03 }); if (u > 1.3) chip('SHARPER VIEW', W / 2, 460, 64, GOOD, '#fff', { scale: pop(u - 1.3), rot: 0.02 }); }
+  if (u > 3.2) { stamp('BONK!', W / 2, 380, 130, BAD, u - 3.2, -0.12); if (u > 3.55) chip('NO SIDE VIEW', W / 2, 540, 58, '#101828', '#fff', { scale: pop(u - 3.55), rot: 0.03 }); }
 };
 OV.end = (u) => {
-  if (u > 0.25 && u < 2.0) { const q = projV(dog.root.position.clone().add(V(0, 1.15, 0))); chip('BISCUIT', clamp(q.x, 200, 880), clamp(q.y, 640, 1200), 52, '#14857f', '#fff', { scale: pop(u - 0.25), rot: -0.05 }); }
-  if (u > 2.0 && u < 3.35) stamp('FOUND HIM!', W / 2, 400, 112, GOOD, u - 2.0, -0.07);
-  if (u > 3.35) { const s = pop(u - 3.35); txt('DID YOU PICK', W / 2, 280, 84, '#fff', { scale: s }); txt('THE RIGHT TRAIL?', W / 2, 395, 96, GOLD, { scale: s, stroke: 22 });
-    if (u > 4.4) { badge('A', W / 2 - 230, 530, 46, BLUE, pop(u - 4.4)); txt('OR', W / 2 - 145, 534, 48, '#fff', { scale: pop(u - 4.45) }); badge('B', W / 2 - 60, 530, 46, '#c8312a', pop(u - 4.5)); chip('TELL US BELOW', W / 2 + 190, 530, 44, '#ffffff', '#0b0f1a', { scale: pop(u - 4.6) }); } }
+  if (u < 2.6) { uvMeter(0.3, 1); txt('BEST FIX:', W / 2, 350, 100, '#fff', { scale: pop(u - 0.15), stroke: 22 }); chip('WRAPAROUND SHADES', W / 2, 480, 64, GOLD, '#0b0f1a', { scale: pop(u - 0.4), rot: -0.02 }); }
+  else {
+    const k = u - 2.6; uvMeter(lerp(0.3, 0.08, sstep(0.4, 1.0, k)), 1, k > 0.9 ? 'SAFE' : null);
+    if (k < 3.1) { if (k > 0.5) chip('BLOCKS 99% UV', W / 2, 360, 66, UVP, '#fff', { scale: pop(k - 0.5), rot: -0.02 }); if (k > 1.8) chip('EVEN WHEN CLOUDY', W / 2, 480, 54, '#101828', '#fff', { scale: pop(k - 1.8), rot: 0.02 }); }
+    else { const s = pop(k - 3.1); txt('WOULD YOU HAVE', W / 2, 360, 84, '#fff', { scale: s }); txt('KEPT THEM ON?', W / 2, 470, 100, GOLD, { scale: s, stroke: 22 }); chip('TELL US BELOW', W / 2, 590, 50, '#ffffff', '#0b0f1a', { scale: pop(k - 3.4) }); }
+    if (k > 0.8 && k < 3.0) { const q = projV(dog.root.position.clone().add(V(0, 1.2, 0))); chip('DOGGLES', clamp(q.x, 200, 880), clamp(q.y, 700, 1150), 44, '#14857f', '#fff', { scale: pop(k - 0.8), rot: 0.06 }); }
+  }
 };
-const HIL = new Set(['BISCUIT', 'GONE.', 'TRAILS', 'PAW', 'PRINTS', 'HIS?', 'NEAT,', 'STRAIGHT', 'LINE,', 'RIGHT?', 'WRONG', 'PUP!', 'FOX.', 'FOX', 'BACK', 'FRONT', 'PRINT,', 'NEAT', 'LINE,',
-  "CAT'S.", 'NARROW,', 'DIAMOND.', 'ROUNDER,', 'BIGGER.', 'ZIGZAG', 'PLAY.', 'MESSY', 'BISCUIT,', 'SAUSAGES.', 'TRAIL?', 'BELOW.']);
-
+const HIL = new Set(['GLACIER.', "BRAMBLE'S", 'SHADES', 'FOGGING,', 'WINTER.', 'SUN', 'PLENTY.', 'FRESH', 'SNOW', 'NINETY', 'PERCENT', "SUN'S", 'UV.', 'UV', 'HIGHER', 'CLIMB.',
+  'SUNBURN', 'EYES.', 'BLINDNESS,', 'DAMAGE', 'SHADES?', 'BISCUIT', 'SNACKS,', 'BOX', 'TWO', 'THIN', 'SLITS,', 'GOGGLES', 'ARCTIC', 'BONE', 'WOOD.', 'SLITS', 'GLARE,', 'SHARPEN',
+  'SIDEWAYS.', 'WRAPAROUND', 'NINETY-NINE', 'CLOUDY.', 'ON?']);
 
 
 // ---------------- frame ----------------
@@ -1842,6 +2014,7 @@ window.renderAt = (t) => {
   let sc_ = SCENES.find(s => t >= s[1] && t < s[2]) || SCENES[SCENES.length - 1];
   const [name, a] = sc_; const u = t - a;
   hideAll(); ctxFade = 0; camStill = false; camShake = 1; T_ = t; S[name](u, t);
+  if (sunDisc.visible) { sunDisc.position.copy(camera.position).addScaledVector(SUND, 400); sunDisc.lookAt(camera.position); }
   life(t); camLife(t); faceAnim(man, t, 0.4); dogBlink(dog, t, 1.9);
   renderer.render(scene, camera);
   ctx.drawImage(renderer.domElement, 0, 0);
@@ -1878,11 +2051,12 @@ window.staging = () => {
 };
 window.renderThumb = () => {
   const bw = 1280, bh = 720; renderer.setSize(bw, bh, false); out.width = bw; out.height = bh; camera.aspect = bw / bh;
-  T_ = 12.4; hideAll(); S.gag(0.8, 12.4); faceAnim(man, 1, 0);
-  const mid = CR.clone().lerp(FOXS, 0.5); look(gW(mid.clone().addScaledVector(nA, 2.4).addScaledVector(dirA, -0.6), 1.0), gW(mid.clone().addScaledVector(dirA, -0.5), 0.9), 40);
+  T_ = 1.7; hideAll(); S.hook(1.7, 1.7); faceAnim(man, 1, 0);
+  const A0 = V(RTX(0), 0, 0); look(gG(A0.clone().add(V(0.3, 0, -3.9)), 1.6), gG(A0.clone().add(V(0.75, 0, 0)), 1.5), 38);
+  sunDisc.position.copy(camera.position).addScaledVector(SUND, 400); sunDisc.lookAt(camera.position);
   renderer.render(scene, camera); ctx.drawImage(renderer.domElement, 0, 0);
   const T = (s_, x, y, size, fill, sw, rot = 0) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = `${size}px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = sw; ctx.strokeStyle = '#0b0f1a'; ctx.strokeText(s_, 0, 0); ctx.fillStyle = fill; ctx.fillText(s_, 0, 0); ctx.restore(); };
-  T('WRONG', 60, 140, 140, '#ffffff', 28, -0.04); T('PUP!', 60, 290, 150, '#ffd23f', 30, -0.04);
+  T('SHADES', 60, 150, 140, '#ffffff', 28, -0.04); T('OFF?!', 60, 300, 150, '#e8362d', 30, -0.04);
   return out.toDataURL('image/jpeg', 0.92);
 };
 window.renderBrand = (kind) => {

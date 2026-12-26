@@ -3,6 +3,11 @@ After every upload: an honest critique of the episode, analytics vs prediction o
 improvements to make. At least one engine improvement per run when practical.
 
 ## Engine improvement backlog (top = next)
+-5. **ep11 findings**: shadow acne on the far valley walls shows as a checkerboard behind close-ups (34 s): give the glacier walls `receiveShadow = false` or a
+   bigger normalBias, or fit the shadow camera to the characters. Portrait frames are narrow (~25° horizontal at fov 42): two characters 1 m apart need the camera
+   6–7 m away; my first pass had 7 of 15 shots too tight. Add a "both in frame" check to `staging()` (box edges inside x 60–1020). The kneeling box-handling shot
+   (fix, 25–27 s) reads as a jumble from behind: film hand work from the front. The sun disc never appears in frame; a shot that looks into the sun with a
+   silhouette would sell the glare better than the 2D wash. Rubbing eyes hides the face; squint reads well on its own.
 -4. **ep10 findings**: the hook crane starts tight on Bramble's back (2.3–4 s) so the two trails only read from ~4.5 s: start the reveal wide/high and push in
    instead. Biscuit's jump-hug overlaps Bramble by ~50 % (staging check flags it): stage reunions side-on with a gap, or give Biscuit a proper rear-up
    pivot at the hind feet. Paw prints only read within ~12 m (stylised 2× real size already); in wides the groove ribbon does the work. Kneel reads as a
@@ -33,6 +38,14 @@ improvements to make. At least one engine improvement per run when practical.
 7. Moss patches are still chunky "leaves" up close: a fuzzier moss (many tiny flat quads or a noise texture) would read better.
 8. Big physical events read small in wide portrait shots (ep06's snow dump lands low in frame, half under the caption band): add a quick insert/close-up camera for impacts.
 9. Bramble's crouch hides his legs/feet in a dark lump at the bottom; a kneel pose (one knee down) would read better side-on.
+Done: **ep11**: **glacier location kit** `glac` (`glacH()` gently rising glacier between rock walls, flow bands, trodden track, crevasse slots with white lips,
+blue seracs, 25 big peaks incl. a giant behind the hut, snow-capped boulders), route `RTX(z)`, bamboo **marker wands** with orange flags (`wand()`, gag wand `GW`
+wobbles), **mountain hut** (red timber, snowy roof, chimney, lit window, signpost) + `bench`, mood `glacier` (deep blue sky, hard low sun), **sun disc** with
+additive halos that follows the camera (`sunDisc`, set in `renderAt`), **snow glints** (`glintFx(t, c, r, k, heightFn)`: flashing sparkle points on any terrain);
+**eyewear system** `eyewear(p, 'none'|'shades'|'up'|'slit', fog)` (wraparound shades on the eyes / pushed up on the hat, fog whitens them; cardboard slit
+goggles), Biscuit's `doggles`, snack box props (`snackDog`, `snackHand`); **squint expression** for Bramble and Biscuit (`p.squint` / `d.squint` 0..1 narrows
+the eyes and drops/angles the brows, in `faceAnim`/`dogBlink`); `sitBench(p, k)` seated pose; overlays `uvMeter()`, `sunIco()`, `glare()` (screen wash +
+bloom), `uvArrow()` (wavy UV ray), `cardStrip()`; audio `shimmer()` (glare sparkle), `bonk()` (hollow knock + boing), `heart()`, `steps()`.
 Done: **ep10**: persistent **print system** (backlog #4): `drawPaw(ctx, x, y, s, 'fox'|'dog'|'boot')` draws the print shapes once into soft canvas
 textures and onto 2D overlays, `printsAlong(polyline, step, side, {double, jit, turn})` lays a trail (fox: single near-perfect line; dog: paired,
 wandering, double-registered), `printMesh()` = one InstancedMesh per trail, `showPrints(m, d1, d0)` reveals prints by distance (footprints appear
@@ -322,3 +335,20 @@ Watched 12 frames of the final file + 4 contact sheets.
 - **Older episodes**: ep06 now 1,217 views / 91.7 % avg view (best). ep07 242 first-day views, retention drop 1.06 → 0.65 between 4 s and 10 s,
   matching my ep07 note that the night-clock open was slow. ep08/ep09 data not in yet.
 - **Next**: start the reveal wide; reach the first event by ~8 s; stage reunions side-on; if tracking does well, a "which way did it go?" follow-up.
+
+## ep11 — Winter Sun Can't Hurt Your Eyes? Biscuit Wore Doggles (snow blindness, 42.8 s, 4Fwh1lPLuGo, publishes Sat 26 Dec 20:00 UK)
+Watched 10 frames of the final file + three contact sheets.
+- **Hook**: frame 1 = Bramble on a sunny glacier with white-fogged shades, Biscuit beside him, "ON A GLACIER / SHADES OFF?!" — the problem is readable without sound
+  and the face sits below the title. Stakes ("3 KM TO THE HUT", hut in shot) land by 3.5 s; MYTH! at 7.4 s. The wide at 2.6 s shows them from behind, small: fine
+  for scale, but it's 2.4 s with no face. Prediction: average view % ~60–70 %, first-10-s drop softer than ep07.
+- **Story/pacing**: clear chain (shades off → why UV is strong here → what it does → fix with what you have → better fix). No dead seconds; the danger scene
+  (7 s of diagram + stamps) is the slowest part. 42.8 s is ~5 s over the 37–40 s sweet spot of ep05/ep06.
+- **Facts**: all five from this run's sources (Better Health Victoria, AAO, Utah Health, Smithsonian), conservative; no treatment advice; real-shades fix stated last.
+- **Camera**: 3+ sizes per scene, every shot moving. First pass had most shots too tight for portrait; fixed before render. The fix close-up (box in hands,
+  from the side) is the weakest framing; the bench ending is cosy and readable.
+- **Lighting**: the new bright glacier mood finally gives the channel a blue-sky daytime look; snow stays white, rock walls give contrast. Shadow acne
+  checkerboard on far walls in the bonk close-up (backlog -5).
+- **Animation**: the squint reads at close range (eyes + brows), shades-up and goggles-on read; walk cycles fine. The eye-rub mitt covers the face for ~3 s.
+  Bonk is a decent beat (wand wobble + head shake) but small in frame; could use a cutaway on impact.
+- **Sound**: brighter D-major loop, minor drop with a heartbeat under the danger beat, glare shimmer, bonk + boing. Voice clear over the ducked bed.
+- **Next craft steps**: shadow fix on the walls; a staging "both in frame" check; a look-into-the-sun silhouette shot kit; impact cutaway helper.

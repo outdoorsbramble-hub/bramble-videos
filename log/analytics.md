@@ -221,3 +221,30 @@ Windsor account changed to **251835** (owner's new login, 12-23); `account_name`
      action (Bramble choosing a trail) starts at 6.6 s, so viewers have a reason to stay through the first 10 s.
   Kept: myth vs fact inside a story (MYTH! stamp on the fox reveal), one slapstick beat (fox pops up nose to nose, Bramble falls on his bum), ~40 s (39.6 s),
   no separate end card (question rides on the reunion hug). New location: snowy woodland clearing at sunrise with a frozen creek. Slot: Fri 22:00 UK.
+
+## 2026-12-26 — ep11 run (10:23 UK)
+`account_name` for Windsor 251835 = "Bramble Outdoors". Data 12-14 → 12-23 (lag ~3 days; ep08's publish day only partly in, nothing yet for ep09/ep10):
+| video | publish (UK) | views | engaged | avg view % | avg dur | likes | first-day views |
+|---|---|---|---|---|---|---|---|
+| ep01 snow cave (66 s) | Mon 22:50 | 171 | 75 | 39.9 % | 30.4 s | 4 | 96 |
+| ep02 thin ice (60 s) | Tue 19:30 | 447 | 273 | 49.6 % | 34.5 s | 5 | — |
+| ep03 eating snow (54 s, myth vs fact) | Wed ~11:30 | 1,223 | 603 | 54.6 % | 32.8 s | 11 | — |
+| ep04 lost at dusk (59 s, quiz) | Thu 23:00 | 59 | 21 | 73.8 % | 48.6 s | 0 | 25 |
+| ep05 moss myth (40 s, myth vs fact) | Sun 20:00 | 885 | 381 | 82.0 % | 41.7 s | 8 | 870 |
+| **ep06 fire on snow (37 s, goes wrong → fix)** | Mon 21:00 (A) | **1,213** | **616** | **91.8 %** | 37.3 s | 6 | 1,035 |
+| ep07 cold ground (44 s, story + night clock) | Tue 23:00 (B) | 421 | 204 | 60.0 % | 28.5 s | 5 | 242 |
+| ep08 north star (43 s, myth in story) | Wed 21:00 (A) | 6 | 2 | 65.3 % | 30.0 s | 0 | 6 (partial) |
+- ep07 kept going on day 2 (+179 views, 421 total), a gentler second day than ep06's (+182 on 1,035). Its average view % held at 60 %.
+- **ep08 shows 6 views on 12-23.** Its publish was 21:00 UK = 13:00 PT, so YouTube's 12-23 (Pacific) day should hold most of its first 11 hours; 6 views is
+  either an incomplete row or a real flop for the night-sky topic. Can't tell yet. If the full day stays tiny, it's the first slot-A weekday to go low,
+  which would point at topic (navigation/night sky) rather than slot: ep05 (navigation) did fine, but at 40 s and in daylight.
+- Snow-camp topics still lead: ep03 1,223 and ep06 1,213, both "a skill you'd use in the snow", both titled as a question.
+- Comments: none new since 12-24 (ep05 "first", ep07 layering tip). Not replied to.
+- Slot: today's slot is Sat 20:00 UK per the 12-21 → 12-27 plan (weekend 12–6 pm ET window, 21:00 CET); ep05's Sunday 20:00 publish (870 on day 1) supports it.
+- **Changes tested in ep11 (max two):**
+  1. **New topic family: sun and eyes on snow (snow blindness)**, kept in the snow-skills lane that wins, shot in the channel's first bright midday look
+     (sunny glacier, deep blue sky) after four dusk/night/sunrise episodes. If it does well, "snow hazards in daylight" is a lane.
+  2. **A persistent on-screen UV meter** (from 5 s to the end: climbs with the myth, red at the danger, falls to SAFE with the fix) as a running stakes gauge,
+     aimed at the first-10-s drop and the mid-video sag seen in ep06/ep07.
+  Kept: myth vs fact inside a story (MYTH! stamp at 7.4 s), stakes set by 3.5 s (shades off, 3 km to the hut), Biscuit named on screen at 0.7 s, one slapstick
+  beat (bonk into a marker wand), question on the payoff shot, no separate end card. 42.8 s.

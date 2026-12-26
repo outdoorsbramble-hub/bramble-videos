@@ -264,5 +264,32 @@
    "https://www.fws.gov/refuges/features/snow-tracks.html"
   ],
   "experiment": "new topic family (animal tracking) + viewer-participation hook (WHICH TRAIL IS BISCUIT'S? A/B by 2.3 s) aimed at the 0-10 s drop seen in ep06/ep07"
+ },
+ {
+  "number": 11,
+  "slug": "ep11-snow-blind",
+  "title": "Winter Sun Can't Hurt Your Eyes? Biscuit Wore Doggles 😎 #shorts",
+  "topic": "Snow blindness: UV reflected off snow, altitude, eye protection, slit goggles",
+  "format": "myth vs fact inside a story with stakes (shades off on a glacier, 3 km to the hut; running UV meter; Biscuit ate the snacks so the box becomes slit goggles; bonk gag; payoff at the hut)",
+  "video_id": "4Fwh1lPLuGo",
+  "url": "https://youtu.be/4Fwh1lPLuGo",
+  "date": "2026-12-26",
+  "publish_at": "2026-12-26T20:00:00Z",
+  "slot": "Sat 20:00 UK (3 pm ET, 21:00 CET)",
+  "length_s": 42.8,
+  "facts": [
+   "On a sunny day fresh snow can reflect up to 90% of UV radiation (Better Health Channel, Victoria)",
+   "UV exposure increases with elevation; UV can be high on cloudy days (AAO; University of Utah Health)",
+   "Snow blindness (photokeratitis) is sunburn of the cornea; you may not notice it until after the damage (AAO; Better Health; Utah Health)",
+   "Sunglasses or goggles that block at least 99% of UV, wraparound, help prevent it (AAO; Utah Health)",
+   "Arctic Indigenous peoples (Inupiaq, Yupik) made slit snow goggles from bone, wood, baleen; the slit cuts glare and sharpens distant views like a pinhole camera (Smithsonian)"
+  ],
+  "sources": [
+   "https://www.betterhealth.vic.gov.au/health/HealthyLiving/sun-protection-at-the-snow",
+   "https://aao.org/eye-health/tips-prevention/snow-blindness",
+   "https://healthcare.utah.edu/healthfeed/2020/01/what-snow-blindness-how-can-you-prevent-it",
+   "https://www.smithsonianmag.com/smithsonian-institution/snow-goggles-demonstrate-indigenous-ingenuity-180973738/"
+  ],
+  "experiment": "new topic family (sun/eyes) in the first bright midday look (sunny glacier) + a persistent on-screen UV meter as a running stakes gauge from 5 s to the end"
  }
 ]

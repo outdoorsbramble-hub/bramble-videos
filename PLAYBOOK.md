@@ -176,6 +176,10 @@ description. Avoid medical treatment instructions, weapons, and anything that co
   trails `polyline(fn, n)` + `atLen(pl, d)` → {p, tg, n, ry}; prints `printsAlong()` → `printMesh(kind, list, size)` → `showPrints(m, d1, d0)`
   (kinds 'fox'/'dog'/'boot', drawn by `drawPaw()`, also usable on the 2D overlay via `paw2D()`), `groove()`; `fox` = `makeFox()`; poses `kneelK(p,k)`,
   `crouchK(p,k)`, `sitFall(p,k)`; `sausages`/`sausageSwing()`; overlay `badge('A', x, y, r, col)`, `dashShape()`. audio.py: `yip()`, `jingle()`.
+- **Glacier kit + eyewear (ep11)**: `glacBase(focus, glints)`, `glacH(x,z)`, `gG(v, dy)`, route `RTX(z)` up-glacier (-z) to `HUT`, `wand()` / gag wand `GW`, `hut`, `bench`/`BENCH`,
+  `placeG/dogG`, `sunDisc` (follows camera along `SUND`), `glintFx()` snow sparkles (any terrain), `eyewear(p, 'none'|'shades'|'up'|'slit', fog)`, `doggles`, `snackDog/snackHand`,
+  `man.squint` / `dog.squint` (0..1), `sitBench(p, k)`; overlays `uvMeter(lvl, a, label)`, `glare(k)`, `uvArrow()`, `sunIco()`, `cardStrip()`; audio `shimmer()`, `bonk()`, `heart()`, `steps()`.
+  Portrait framing: two characters ~1 m apart need the camera 6–7 m away at fov 42.
 - Each frame: `hideAll()` then `S[scene](u, t)` (u = seconds into scene, t = global), then `OV[scene](u)`,
   captions from `VO` automatically (`HIL` words in yellow), white flash at scene starts.
 - Overlay helpers: `txt(text,x,y,size,fill,opts)`, `chip(text,x,y,size,bg,fg,{scale,rot})`, `pop(dt)`, `proj(vec3)`.

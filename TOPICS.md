@@ -19,7 +19,7 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Myth vs fact: 'rub frostbite with snow' — explain why not, without treatment instructions beyond 'get medical help'
 - ✅ ep05 Myth vs fact: 'moss only grows on the north side' — why it's unreliable for navigation, use real landmarks/compass
 - Myth vs fact: 'drink alcohol to warm up' — it makes you lose heat faster (needs a solid medical source)
-- Snow blindness — Bramble skips sunglasses on a bright snowfield — eye protection, improvised slit goggles
+- ✅ ep11 Snow blindness — Bramble pushes his fogging shades up on a glacier — snow reflects up to 90 % UV, wraparound 99 % UV shades, improvised slit goggles
 
 - Would-you-survive quiz ideas: thin ice fell-through (no rescue instructions, just 'call for help, spread weight' only with a solid source), whiteout on a ridge, storm while canoeing, campfire left overnight
 - Night navigation: Bramble's phone dies — why a headlamp + spare batteries and a paper map matter
@@ -36,3 +36,5 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Hand warmth myth: mittens vs gloves (needs a source)
 
 - Tracking follow-ups (if ep10 does well): which way did it go? (toe direction, snow kicked forward); hare vs rabbit bounding prints; deer heart-shaped tracks; cat vs dog (claws show or not, FWS)
+- Sun follow-ups (if ep11 does well): sunburn under the chin/nose on snow (reflection; needs a skin-cancer org source), 'cloudy day = no sunscreen' myth, anti-fog tricks for glasses (needs a source)
+- Glacier/high-mountain lane: crevasse wands and why you stay on the marked route (needs an alpine club source), altitude and breathing (no medical advice; facts only)
