@@ -68,7 +68,26 @@ so a third of the audience is asleep at publish. Studies still put the Shorts pe
 | Thu 2026-12-24 | 23:00 | 23:00Z | slot B (Christmas Eve, unusual day) | ✅ ep09 https://youtu.be/S60Xvacgymw |
 | Fri 2026-12-25 | 22:00 | 22:00Z | Friday 4–7 pm ET window (Christmas Day, unusual day) | ✅ ep10 https://youtu.be/PeIZEjdCaEg |
 | Sat 2026-12-26 | 20:00 | 20:00Z | weekend 12–6 pm ET window (3 pm ET), 21:00 CET | ✅ ep11 https://youtu.be/4Fwh1lPLuGo |
-| Sun 2026-12-27 | 20:00 | 20:00Z | weekend 12–6 pm ET window (3 pm ET), 21:00 CET | |
+| Sun 2026-12-27 | 20:00 | 20:00Z | weekend 12–6 pm ET window (3 pm ET), 21:00 CET | ✅ ep12 https://youtu.be/xr1u_N9SuGc |
+
+## Plan 2026-12-28 → 2027-01-03 (written 2026-12-27): weekdays move to 21:00 UK, weekends unchanged
+Data (log/analytics.md 12-27): first-day views by slot — weekday 21:00 UK: ep06 1,035, ep08 6; weekday 23:00 UK: ep04 25, ep07 242, ep09 101;
+Sun 20:00 UK: ep05 870. ep08's 6 views is explained by content (no distribution at all, 0 on day 2; night-sky shots without characters), not by the slot,
+which ep06 proved can do 1,035. Audience: US ~60 %, Germany ~22 %, UK ~11 %. Studies (sources above) put the weekday Shorts peak at 6–9 pm ET
+(23:00–02:00 UK) and weekends 12–6 pm ET; our own small sample does not show 23:00 beating 21:00, and 21:00 UK is still evening in Germany (22:00 CET)
+and the late US afternoon (4 pm ET), so the evening reaches all three countries. One Short per day, uploaded private with `publish_at`:
+- **Mon–Thu 21:00 UK** (21:00Z = 4 pm ET / 22:00 CET). Friday 22:00 UK (5 pm ET, inside the Friday 4–7 pm ET window). Sat/Sun 20:00 UK (3 pm ET, 21:00 CET).
+- New Year's Eve / Day: same rule, note as unusual days. Re-test 23:00 on one weekday the week after if 21:00 days stay flat.
+
+| date | slot UK | slot UTC | why | episode |
+|---|---|---|---|---|
+| Mon 2026-12-28 | 21:00 | 21:00Z | weekday evening: 4 pm ET + 22:00 CET; 21:00 ≥ 23:00 in our data | |
+| Tue 2026-12-29 | 21:00 | 21:00Z | same | |
+| Wed 2026-12-30 | 21:00 | 21:00Z | same | |
+| Thu 2026-12-31 | 21:00 | 21:00Z | same (New Year's Eve, unusual day) | |
+| Fri 2027-01-01 | 22:00 | 22:00Z | Friday 4–7 pm ET window (New Year's Day, unusual day) | |
+| Sat 2027-01-02 | 20:00 | 20:00Z | weekend 12–6 pm ET window (3 pm ET), 21:00 CET; ep05 Sun 20:00 = 870 | |
+| Sun 2027-01-03 | 20:00 | 20:00Z | same | |
 
 ## Run log
 - 2026-12-14: schedule created; ep01 already live (published 22:50 UK Mon).
@@ -84,3 +103,4 @@ so a third of the audience is asleep at publish. Studies still put the Shorts pe
 - 2026-12-24 10:23 run: Windsor account is now 251835 (owner's new login; `account_name` = Bramble Outdoors checked before upload). Filled Thu slot B (23:00 UK = 6 pm ET) per the 12-21 → 12-27 plan; ep09 uploaded ~11:25 UK as private with publish_at 23:00Z (S60Xvacgymw). Custom thumbnail refused (channel not verified). ep06 (slot A, Mon 21:00) took 1,035 first-day views, the best yet; ep07 (slot B) rows not in yet, so the A/B verdict waits for the 12-25/26 runs.
 - 2026-12-25 10:23 run: `account_name` for 251835 = Bramble Outdoors. Filled Fri 22:00 UK (5 pm ET, inside the Friday 4–7 pm ET window; 23:00 CET for the 22 % German audience) per the 12-21 → 12-27 plan; ep10 uploaded ~12:50 UK as private with publish_at 22:00Z (PeIZEjdCaEg). Custom thumbnail refused (channel not verified). Slot data so far: weekday 21:00 (ep06) 1,035 first-day views vs 23:00 (ep04 25, ep07 242); if ep08 (21:00) beats ep09 (23:00) too, the 12-28 plan moves all weekdays to 21:00 UK.
 - 2026-12-26 10:23 run: `account_name` for 251835 = Bramble Outdoors (checked again right before upload). Filled Sat 20:00 UK (3 pm ET, inside the weekend 12–6 pm ET window; 21:00 CET for the 22 % German audience) per the 12-21 → 12-27 plan, backed by ep05's Sunday 20:00 publish (870 first-day views); ep11 uploaded ~11:35 UK as private with publish_at 20:00Z (4Fwh1lPLuGo). Custom thumbnail refused (channel not verified). Slot A/B: ep08 (Wed 21:00) shows only 6 views in rows ending 12-23, almost certainly a partial day; verdict still waits for full ep08/ep09 days. Next plan (12-28 →) is due in tomorrow's run.
+- 2026-12-27 10:23 run: `account_name` for 251835 = Bramble Outdoors (checked right before upload). Filled Sun 20:00 UK (3 pm ET, inside the weekend 12–6 pm ET window; 21:00 CET) per the 12-21 → 12-27 plan, backed by ep05's Sunday 20:00 publish (870 first-day views); ep12 uploaded ~10:52 UK as private with publish_at 20:00Z (xr1u_N9SuGc). Custom thumbnail refused (channel not verified). Wrote the 12-28 → 01-03 plan: Mon–Thu 21:00 UK (ep08's flop is content, not slot; 21:00 ≥ 23:00 in our data), Fri 22:00, weekends 20:00.

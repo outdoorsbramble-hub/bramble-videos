@@ -291,5 +291,34 @@
    "https://www.smithsonianmag.com/smithsonian-institution/snow-goggles-demonstrate-indigenous-ingenuity-180973738/"
   ],
   "experiment": "new topic family (sun/eyes) in the first bright midday look (sunny glacier) + a persistent on-screen UV meter as a running stakes gauge from 5 s to the end"
+ },
+ {
+  "number": 12,
+  "slug": "ep12-birch-bark",
+  "title": "His Fire Won't Catch… and Only One Match Left 🔥 #shorts",
+  "topic": "Fire lighting in the snow: dry wood from dead limbs on trees, snap test, kindling size, birch-bark tinder (betulin), bark only from fallen trees",
+  "format": "facts → it goes wrong → the fix, strictly forward (cold open: match 1 dying on wet sticks; running 3-match counter; Biscuit's giant-branch gag; last match lights it)",
+  "video_id": "xr1u_N9SuGc",
+  "url": "https://youtu.be/xr1u_N9SuGc",
+  "date": "2026-12-27",
+  "publish_at": "2026-12-27T20:00:00Z",
+  "slot": "Sun 20:00 UK (3 pm ET, 21:00 CET)",
+  "length_s": 39.6,
+  "facts": [
+   "Wood lying on the ground is usually too damp to burn; the driest wood is dead limbs still hanging in trees; evergreens often have dead dry branches low down (Missouri Dept of Conservation)",
+   "Snap test: a stick that doesn't give a crisp snap is too wet; kindling = thicker than a matchstick, thinner than a pencil (MDC)",
+   "Build tinder first, then kindling, then larger wood, slowly (Smokey Bear)",
+   "Birch bark contains betulin, a hydrophobic molecule; a strip dunked in a lake still started a campfire (NPS); highly flammable even when wet (Survival Kompass)",
+   "Bark from fallen or dead trees avoids harming living trees; cutting too deep can seriously damage a live birch (Gardening Know How)"
+  ],
+  "sources": [
+   "https://mdc.mo.gov/magazines/xplor/2015-11/how-start-one-match-fire",
+   "https://smokeybear.com/en/prevention-how-tos/campfire-safety/how-to-build-your-campfire",
+   "https://www.nps.gov/articles/netn-species-spotlight-paper-birch.htm",
+   "https://survival-kompass.de/en/birch-bark",
+   "https://www.gardeningknowhow.com/ornamental/trees/birch/birch-bark-harvest.htm"
+  ],
+  "experiment": "1) back to ep06's recipe (fire skill, goes wrong → fix, failure in frame 1) with no flashback, aimed at ep09's 4–10 s cliff; 2) hard-limit stakes counter (3 matches) from frame 1 vs ep11's UV meter",
+  "thumbnail": "refused (channel not verified)"
  }
 ]

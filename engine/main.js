@@ -11,18 +11,18 @@ const camera = new THREE.PerspectiveCamera(50, W / H, 0.05, 700);
 
 // ---------------- timeline ----------------
 export const SCENES = [
-  ['hook', 0, 7.4], ['why', 7.4, 14.6], ['danger', 14.6, 21.75], ['fix', 21.75, 30.45], ['gag', 30.45, 34.9], ['end', 34.9, 42.8]];
-const L11 = {
- "hook": "Blinding sun on a glacier. Bramble's shades keep fogging, so up they go. It's winter. What harm can the sun do?",
- "why": "Plenty. Fresh snow bounces back up to ninety percent of the sun's UV. And UV gets stronger the higher you climb.",
- "danger": "That can sunburn the front of your eyes. It's called snow blindness, and you often don't notice until the damage is done.",
- "fix": "No spare shades? Biscuit ate the snacks, but the box works. Two thin slits, like the goggles Arctic peoples carved from bone and wood.",
- "gag": "The slits cut the glare, and even sharpen your view. Just not sideways.",
- "end": "Best of all, wraparound shades that block ninety-nine percent of UV, even when it's cloudy. Would you have kept them on?"
+  ['hook', 0, 6.4], ['why', 6.4, 12.3], ['gag', 12.3, 16.6], ['fix', 16.6, 25.0], ['bark', 25.0, 33.0], ['end', 33.0, 39.6]];
+const L12 = {
+ "hook": "Two matches left, the sun is going down, and Bramble's fire just won't catch. What's he doing wrong?",
+ "why": "He grabbed thick sticks off the snow. Wood lying on the ground is usually too damp to burn.",
+ "gag": "Biscuit wants to help. With the biggest stick in the woods.",
+ "fix": "The driest wood is dead twigs still hanging on the trees. If it won't snap, it's too wet. Start between a match and a pencil.",
+ "bark": "Then tinder: loose bark from a fallen birch. It's full of betulin, which repels water, so it burns even when damp.",
+ "end": "Last match... it catches! Feed it thicker sticks slowly. Would you have lit it with match one?"
 };
-const VO = { hook: [0.15, 7.1, L11.hook], why: [7.5, 7.06, L11.why], danger: [14.7, 6.99, L11.danger], fix: [21.85, 8.55, L11.fix], gag: [30.55, 4.28, L11.gag], end: [35.0, 7.22, L11.end] };
+const VO = { hook: [0.15, 5.89, L12.hook], why: [6.5, 5.4, L12.why], gag: [12.4, 3.18, L12.gag], fix: [16.7, 7.85, L12.fix], bark: [25.1, 7.51, L12.bark], end: [33.3, 5.14, L12.end] };
 // transition into each scene: flash | whip | dip | none
-const TRANS = { why: 'flash', danger: 'whip', fix: 'flash', gag: 'whip', end: 'flash' };
+const TRANS = { why: 'flash', gag: 'whip', fix: 'flash', bark: 'whip', end: 'flash' };
 window.TIMELINE = { SCENES, VO };
 
 // ---------------- helpers ----------------
@@ -560,7 +560,7 @@ const slabWhite = mesh(jitter(new THREE.BoxGeometry(1.6, 1, 1.4, 3, 2, 2), 0.02,
 const water = mesh(new THREE.BoxGeometry(9, 0.5, 3.2), new THREE.MeshPhongMaterial({ color: 0x1f4a66, shininess: 60, flatShading: true }), 0, -0.25, 0); scene.add(water);
 function hideExtra() {
   lake.visible = auger.visible = fire.visible = slabClear.visible = slabWhite.visible = water.visible = false; leash.forEach(l => l.visible = false);
-  if (typeof kitHide === 'function') kitHide(); if (typeof kitHide7 === 'function') kitHide7(); if (typeof kitHide8 === 'function') kitHide8(); if (typeof kitHide9 === 'function') kitHide9(); if (typeof kitHide10 === 'function') kitHide10(); if (typeof kitHide11 === 'function') kitHide11();
+  if (typeof kitHide === 'function') kitHide(); if (typeof kitHide7 === 'function') kitHide7(); if (typeof kitHide8 === 'function') kitHide8(); if (typeof kitHide9 === 'function') kitHide9(); if (typeof kitHide10 === 'function') kitHide10(); if (typeof kitHide11 === 'function') kitHide11(); if (typeof kitHide12 === 'function') kitHide12();
   mugO.visible = false; collar.visible = true; camp.visible = pot.visible = bowl.visible = bottle.visible = pour.visible = snowball.visible = false;
   forest.visible = mapM.visible = cloth.visible = whistle.visible = false; if (typeof mossKit !== 'undefined') mossKit.visible = compass.visible = false; torches.forEach(g => g.visible = false); if (typeof headlamp === 'function') headlamp(0);
   plinth.visible = waterSlab.visible = false; slices.forEach(m => m.visible = false); pot.scale.setScalar(1); snowball.scale.setScalar(1); man.root.scale.setScalar(1); dog.root.scale.setScalar(1); man.walkAmt = 0.15; inMan.walkAmt = 0.15; dog.root.position.y = 0;
@@ -1511,108 +1511,258 @@ function eyewear(p, kind, fog = 0) {   // 'none' | 'shades' | 'up' | 'slit'
 }
 function kitHide11() { glac.visible = sunDisc.visible = glints.visible = false; shades.visible = slitG.visible = doggles.visible = snackDog.visible = snackHand.visible = false; man.squint = 0; dog.squint = 0; GW.rotation.set(0, 0, 0); }
 function sitBench(p, k, o = {}) { pose(p, { lL: -1.5 * k, lR: -1.45 * k, kL: 0.06 + 1.5 * k, kR: 0.06 + 1.45 * k, lean: 0.06 - 0.08 * k, ...o }); p.root.position.y -= 0.47 * k; }
-// ---------------- scenes (ep11: snow blindness on a glacier) ----------------
+// ---------------- birch-wood kit (ep12): snowy birch wood at sunset -> blue hour, fire spot on a stick raft, spruce with dead lower twigs, fallen birch ----------------
+// Fire spot FP at the origin; the camera mostly looks from +z towards -z. Sun low in the west (-x).
+const bw = new THREE.Group(); scene.add(bw);
+function bwH(x, z) {
+  const r = Math.hypot(x, z + 2);
+  let h = (vnoise(x * 0.07 + 3, z * 0.07) - 0.5) * 0.9 * sstep(3.5, 9, r) + (vnoise(x * 0.3, z * 0.3 + 5) - 0.5) * 0.08;
+  h += sstep(16, 55, r) * (2 + 7 * vnoise(x * 0.03, z * 0.03 + 2));
+  h += sstep(70, 150, r) * (10 + 25 * vnoise(x * 0.012 + 1, z * 0.012));
+  return h;
+}
+const gB = (v, dy = 0) => V(v.x, bwH(v.x, v.z) + dy, v.z);
+const FP = V(0, 0, 0), SPR = V(-3.3, 0, -2.7), FB = V(2.9, 0, -2.5);
+{
+  const g = new THREE.PlaneGeometry(320, 320, 160, 160); g.rotateX(-Math.PI / 2);
+  const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, bwH(x, z) + (hash(x, z) - 0.5) * 0.04); }
+  const n = g.toNonIndexed(); n.computeVertexNormals(); const P_ = n.attributes.position;
+  const col = new Float32Array(P_.count * 3); const c = new THREE.Color();
+  for (let i = 0; i < P_.count; i += 3) { const x = P_.getX(i), z = P_.getZ(i);
+    c.set(0xf6f8fc).lerp(new THREE.Color(0xd9e2f0), vnoise(x * 0.25, z * 0.25) * 0.6);
+    const ds = Math.hypot(x - SPR.x, z - SPR.z); if (ds < 1.5) c.lerp(new THREE.Color(0x8d7b66), 0.55 * (1 - ds / 1.5));        // needle litter under the spruce
+    if (Math.hypot(x, z + 0.5) < 1.6) c.lerp(new THREE.Color(0xc9cfd9), 0.45);                                                // trampled round the fire
+    for (let k = 0; k < 3; k++) col.set([c.r, c.g, c.b], (i + k) * 3); }
+  n.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  bw.add(mesh(n, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), 0, 0, 0, false));
+  // birches all round (kept out of the clearing and the camera corridor on +z), spruces behind for dark contrast
+  let nb = 0; for (let i = 0; nb < 150 && i < 900; i++) {
+    const a = hash(i, 81) * 6.28, r = 4.8 + Math.pow(hash(i, 82), 0.8) * 44, x = Math.sin(a) * r, z = -2 + Math.cos(a) * r;
+    if (z > 1.2 && z < 16 && Math.abs(x) < 6 + z * 0.45) continue; if (Math.hypot(x - SPR.x, z - SPR.z) < 2.2 || Math.hypot(x - FB.x, z - FB.z) < 2.4 || Math.hypot(x - 3.4, z + 0.2) < 2.6 || Math.hypot(x - SPR.x - 2.4, z - SPR.z - 5) < 2.2) continue;
+    const t_ = birch(x, z, 0.85 + hash(i, 83) * 0.55, i); t_.position.y = bwH(x, z) - 0.1; t_.rotation.z = (hash(i, 84) - 0.5) * 0.08; bw.add(t_); nb++; }
+  for (let i = 0; i < 34; i++) { const a = hash(i, 91) * 6.28, r = 11 + hash(i, 92) * 40, x = Math.sin(a) * r, z = -2 + Math.cos(a) * r; if (z > 1.2 && z < 20 && Math.abs(x) < 9 + z * 0.5) continue;
+    const s_ = spruce(x, z, 1.0 + hash(i, 93) * 0.8); s_.position.y = bwH(x, z) - 0.2; bw.add(s_); }
+  // rocks + snowy bushes for foreground depth
+  for (const [x, z, s] of [[-2.2, 2.6, 0.7], [2.4, 1.9, 0.5], [-5.2, -0.6, 1.0], [5.6, 0.8, 0.8], [-1.6, -5.2, 0.6], [4.8, -5.0, 0.9]]) {
+    const g2 = new THREE.Group(); g2.position.set(x, bwH(x, z) - 0.12 * s, z);
+    for (let k = 0; k < 3; k++) { const r_ = mesh(jitter(new THREE.IcosahedronGeometry(0.45 * s * (1 - k * 0.22), 0), 0.07 * s, false), M(k % 2 ? 0x59606b : 0x6a717c), (k - 1) * 0.38 * s, 0.28 * s, (hash(k, x) - 0.5) * 0.3 * s); r_.scale.y = 0.7; g2.add(r_); }
+    const cap = mesh(jitter(new THREE.IcosahedronGeometry(0.38 * s, 0), 0.04 * s, false), M(0xf6f9fd), -0.05 * s, 0.52 * s, 0, false); cap.scale.y = 0.3; g2.add(cap); bw.add(g2); }
+  for (const [x, z] of [[-3.6, 1.4], [3.4, 3.0], [-6.5, 2.5], [6.8, -2.6], [1.2, -6.2]]) { const b_ = new THREE.Group(); b_.position.set(x, bwH(x, z), z);
+    for (let k = 0; k < 4; k++) { const tw = mesh(new THREE.CylinderGeometry(0.008, 0.02, 0.9, 3), twigM, 0, 0, 0, false); tw.geometry.translate(0, 0.45, 0); tw.rotation.set((hash(k, x) - 0.5) * 1.2, k * 1.6, (hash(k, z) - 0.5) * 1.2); b_.add(tw); }
+    const sn = mesh(jitter(new THREE.IcosahedronGeometry(0.42, 0), 0.06, false), M(0xf2f6fc), 0, 0.2, 0, false); sn.scale.set(1.2, 0.45, 1); b_.add(sn); bw.add(b_); }
+}
+// hero spruce: bare lower trunk with dead grey twigs ("dead limbs still hanging in trees"), green tiers above
+const deadM = M(0x7a6e62), deadDkM = M(0x5e544b);
+const heroSp = new THREE.Group(); bw.add(heroSp); heroSp.position.copy(gB(SPR, -0.05));
+const DEADTW = [];
+{ heroSp.add(mesh(new THREE.CylinderGeometry(0.1, 0.19, 7.5, 7), M(0x5b4434), 0, 3.75, 0));
+  for (let i = 0; i < 22; i++) { const y = 0.75 + (i / 22) * 1.6, a = i * 2.39 + 0.3, L = 0.4 + hash(i, 7) * 0.45;
+    const tw = mesh(new THREE.CylinderGeometry(0.013, 0.03, L, 4), i % 3 ? deadM : deadDkM, 0, 0, 0); tw.geometry.translate(0, L / 2, 0);
+    tw.position.set(Math.sin(a) * 0.12, y, Math.cos(a) * 0.12); tw.rotation.set(0, a, 0); tw.rotateZ(-(1.2 + hash(i, 8) * 0.5)); heroSp.add(tw); DEADTW.push(tw);
+    const sub = mesh(new THREE.CylinderGeometry(0.005, 0.01, L * 0.45, 3), deadM, 0, L * 0.6, 0, false); sub.geometry.translate(0, L * 0.22, 0); sub.rotation.z = 0.7; tw.add(sub); }
+  for (let k = 0; k < 5; k++) { heroSp.add(mesh(new THREE.ConeGeometry(1.6 - k * 0.28, 1.9, 7), M(0x24452f), 0, 3.25 + k * 1.0, 0)); heroSp.add(mesh(new THREE.ConeGeometry(0.88 - k * 0.16, 0.8, 7), M(0xeef3fa), 0, 3.8 + k * 1.0, 0, false)); }
+}
+// the twig he snaps off (sticks out towards +x/+z at hand height)
+const snapTw = mesh(new THREE.CylinderGeometry(0.014, 0.03, 0.6, 4), deadM, 0, 0, 0); snapTw.geometry.translate(0, 0.275, 0); heroSp.add(snapTw);
+snapTw.position.set(0.1, 1.42, 0.06); snapTw.rotation.set(0, -0.93, 0); snapTw.rotateZ(-1.35);
+// fallen birch along x with loose, curling bark; one strip peels off
+const fallen = new THREE.Group(); bw.add(fallen); fallen.position.copy(gB(FB, 0.16)); fallen.rotation.y = 0.12;
+const peel = new THREE.Group();
+{ const lg = mesh(new THREE.CylinderGeometry(0.17, 0.2, 3.4, 8), birchTrunkM, 0, 0, 0); lg.rotation.z = Math.PI / 2; fallen.add(lg);
+  for (let i = 0; i < 12; i++) { const x = -1.5 + i * 0.27, a = hash(i, 3) * 6.28; const m_ = box(0.1, 0.03, 0.03, 0x2a2522, x, Math.sin(a) * 0.185, Math.cos(a) * 0.185); m_.rotation.x = -a; m_.material = birchMarkM; fallen.add(m_); }
+  { const m_ = mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.03, 8), M(0xc9ab84), 1.71, 0, 0); m_.rotation.z = Math.PI / 2; fallen.add(m_); }
+  const snowT = mesh(jitter(new THREE.BoxGeometry(3.0, 0.08, 0.2, 6, 1, 1), 0.02, false), M(0xf6f9fd), -0.1, 0.19, -0.02, false); fallen.add(snowT);
+  const stub = mesh(new THREE.CylinderGeometry(0.03, 0.05, 0.5, 5), twigM, -0.9, 0.3, 0.05); stub.rotation.z = 0.5; fallen.add(stub);
+  // loose curls hanging off the log (decor) + the peel strip on the near (-z... front) face
+  const curlG = new THREE.CylinderGeometry(0.06, 0.06, 0.22, 7, 1, true, 0, 4.2);
+  for (const [x, a] of [[-1.2, 0.3], [-0.5, -0.4], [0.9, 0.2], [1.3, -0.6]]) { const c_ = mesh(curlG, M(0xf1ece0, { side: THREE.DoubleSide }), x, -0.08, -0.2, false); c_.rotation.set(0, 0, Math.PI / 2 + a); fallen.add(c_); }
+  const strip = mesh(new THREE.CylinderGeometry(0.205, 0.205, 0.38, 8, 1, true, Math.PI * 0.55, 1.3), M(0xf6f1e6, { side: THREE.DoubleSide }), 0, 0, 0, false); strip.rotation.z = Math.PI / 2; peel.add(strip);
+  peel.position.set(0.25, 0, 0); fallen.add(peel); }
+// stick raft (thumb-thick) on the snow, the bad pile of thick snowy sticks on top, then the good teepee + bark nest
+const fireSet = new THREE.Group(); bw.add(fireSet); fireSet.position.copy(gB(FP));
+const badPile = new THREE.Group(), teepee = [], nest = new THREE.Group(); fireSet.add(badPile, nest);
+{ for (let i = 0; i < 7; i++) { const m_ = mesh(new THREE.CylinderGeometry(0.032, 0.035, 0.72, 5), M(i % 2 ? 0x6b4a33 : 0x5e412d), (i - 3) * 0.075, 0.035, 0, false); m_.rotation.x = Math.PI / 2; fireSet.add(m_); }
+  for (const [x, z, ry, r] of [[-0.08, 0.05, 0.4, 0.085], [0.1, -0.06, -0.5, 0.075], [0.0, 0.1, 1.4, 0.07], [0.02, -0.08, 2.4, 0.09]]) { const s_ = mesh(new THREE.CylinderGeometry(r, r * 1.08, 0.78, 7), wetM[(x > 0) | 0], x, 0.07 + r + (ry > 1 ? 0.12 : 0), z); s_.rotation.set(0, ry, Math.PI / 2 + 0.08); badPile.add(s_);
+    const sn = mesh(jitter(new THREE.IcosahedronGeometry(0.06, 0), 0.015, false), M(0xf6f9fd), x + 0.05, 0.16 + r * 2 + (ry > 1 ? 0.12 : 0), z, false); sn.scale.y = 0.5; badPile.add(sn); }
+  for (let i = 0; i < 12; i++) { const a = i / 12 * 6.28 + 0.2, L = 0.46, th = i % 2 ? 0.012 : 0.02; const s_ = mesh(new THREE.CylinderGeometry(th * 0.7, th, L, 4), i % 3 ? deadM : M(0x7d6a55), 0, 0, 0); s_.geometry.translate(0, L / 2, 0);
+    s_.position.set(Math.sin(a) * 0.2, 0.07, Math.cos(a) * 0.2); s_.rotation.set(0, a, 0); s_.rotateX(-0.42); fireSet.add(s_); teepee.push(s_); }
+  for (let i = 0; i < 3; i++) { const c_ = mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.16, 7, 1, true, 0, 4.4), M(0xf3eee2, { side: THREE.DoubleSide }), (i - 1) * 0.05, 0.12, (i % 2) * 0.04, false); c_.rotation.set(0.3 * i, i * 1.1, Math.PI / 2); nest.add(c_); } }
+function teepeeK(k) { teepee.forEach((s_, i) => { const a = clamp(k * teepee.length - i); s_.visible = a > 0; s_.scale.setScalar(Math.max(0.01, easeOut(a))); }); }
+// hand props: match (right mitt) + matchbox (left mitt), a thick wet stick, the snap-test twig, a bundle of thin twigs, a bark curl, the giant branch
+const matchG = new THREE.Group(); man.armR.fore.add(matchG); matchG.position.set(0.02, -0.44, 0.13);
+const matchHead = box(0.028, 0.028, 0.03, 0xc8312a, 0, 0, 0.1); matchG.add(box(0.014, 0.014, 0.2, 0xe6cf9a, 0, 0, 0.02)); matchG.add(matchHead);
+const mflame = [mesh(new THREE.ConeGeometry(0.035, 0.11, 6), B(0xff8a1f), 0, 0.055, 0.11, false), mesh(new THREE.ConeGeometry(0.018, 0.065, 6), B(0xffe27a), 0, 0.04, 0.11, false)]; mflame.forEach(m => matchG.add(m));
+const matchL = new THREE.PointLight(0xffa040, 0, 4, 1.8); scene.add(matchL);
+const mbox = new THREE.Group(); man.armL.fore.add(mbox); mbox.position.set(0, -0.44, 0.1); mbox.add(box(0.12, 0.04, 0.08, 0xf2c037)); mbox.add(box(0.122, 0.042, 0.03, 0xc8312a, 0, 0, 0));
+function matchFx(t, k, burnt = false) {   // k 0..1 flame size
+  matchG.visible = true; matchHead.material = M(burnt || k > 0.05 ? 0x241a14 : 0xc8312a);
+  const fl = k * (1 + 0.18 * Math.sin(t * 31) + 0.12 * Math.sin(t * 47));
+  mflame.forEach((m, i) => { m.visible = k > 0.02; m.scale.set(Math.max(0.01, fl), Math.max(0.01, fl * (1 + 0.15 * Math.sin(t * 23 + i))), Math.max(0.01, fl)); });
+  man.root.updateMatrixWorld(true); matchL.position.copy(matchG.localToWorld(V(0, 0.08, 0.11))); matchL.intensity = 3.2 * fl;
+}
+const thickHand = mesh(new THREE.CylinderGeometry(0.07, 0.075, 0.7, 7), wetM[0], 0, 0, 0); man.armR.fore.add(thickHand); thickHand.position.set(0, -0.44, 0.15); thickHand.rotation.z = Math.PI / 2;
+const drops = []; for (let i = 0; i < 6; i++) { const d_ = mesh(new THREE.IcosahedronGeometry(0.018, 0), B(0x9fd8ff), 0, 0, 0, false); scene.add(d_); drops.push(d_); }
+function dripFx(t, from, k = 1) { drops.forEach((d_, i) => { const ph = (t * 1.3 + i / drops.length) % 1; d_.visible = k > 0; d_.position.copy(from).add(V((i - 2.5) * 0.09, -ph * 0.6, 0.02 * Math.sin(i))); d_.scale.set(1, 1.6, 1); }); }
+const snapT = new THREE.Group(); scene.add(snapT); const half = [0, 1].map(s => { const h = new THREE.Group(); const m_ = mesh(new THREE.CylinderGeometry(0.024, 0.03, 0.3, 5), deadM, 0, 0.15, 0); h.add(m_); h.m = m_; snapT.add(h); return h; });
+function snapState(wet, bend, gap) {   // wet twig bows, dry twig breaks into two halves that separate (tips rise by 0.2 sin(bend))
+  half.forEach((h, i) => { const s = i ? 1 : -1; h.m.material = wet ? M(0x7d8f3a) : M(0xc4b6a2); h.rotation.set(0, 0, -s * (Math.PI / 2 - bend)); h.position.set(s * gap, gap * 0.4, 0); });
+}
+const bundle = new THREE.Group(); man.armR.fore.add(bundle); bundle.position.set(0, -0.45, 0.12);
+for (let i = 0; i < 7; i++) { const s_ = mesh(new THREE.CylinderGeometry(0.008, 0.012, 0.5, 4), i % 2 ? deadM : deadDkM, (hash(i, 1) - 0.5) * 0.05, (hash(i, 2) - 0.5) * 0.04, 0, false); s_.rotation.set(0.1 * (hash(i, 3) - 0.5), 0, Math.PI / 2 + 0.15 * (hash(i, 4) - 0.5)); bundle.add(s_); }
+const barkHand = new THREE.Group(); man.armR.fore.add(barkHand); barkHand.position.set(0, -0.45, 0.13);
+{ const m_ = mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.2, 8, 1, true, 0, 4.6), M(0xf6f1e6, { side: THREE.DoubleSide }), 0, 0, 0, false); m_.rotation.z = Math.PI / 2; barkHand.add(m_); }
+const bigB = new THREE.Group(); dog.head.add(bigB); bigB.position.set(0, -0.1, 0.36);
+{ const main_ = mesh(new THREE.CylinderGeometry(0.035, 0.07, 2.3, 6), M(0x5e4634), 0, 0, 0); main_.geometry.translate(0, -1.15, 0); main_.rotation.x = Math.PI / 2 - 0.34; main_.position.x = -0.26; bigB.add(main_); bigB.main = main_;
+  for (let i = 0; i < 5; i++) { const L = 0.55 + hash(i, 5) * 0.4; const f_ = mesh(new THREE.CylinderGeometry(0.012, 0.03, L, 4), M(0x6b5240), 0, -0.4 - i * 0.38, 0, false); f_.geometry.translate(0, -L / 2, 0); f_.rotation.set(0, 0, (i % 2 ? 1 : -1) * (0.7 + hash(i, 6) * 0.4)); main_.add(f_); }
+  bigB.add(box(0.5, 0.05, 0.05, 0x5e4634, 0, 0, 0)); }
+MOODS.bwSun = { bg: gradTex('#4a64a0', '#e39a7d', '#ffcf9c'), fog: [0xd9b9b2, 26, 190], hemi: [0xe8eaf6, 0x7c84a8, 1.7], sun: [0xffa868, 2.5, [-24, 8, 6]] };
+MOODS.bwDusk = { bg: gradTex('#1b284c', '#4f5584', '#b9807f'), fog: [0x4e5070, 12, 110], hemi: [0x8a9acb, 0x262c4a, 1.15], sun: [0xff9a70, 0.55, [-24, 5, 6]] };
+function pileStick(on) { badPile.children[0].visible = badPile.children[1].visible = on; }
+function bwBase(md, focus, snow = 1) { mood(md, focus); bw.visible = true; bw.updateMatrixWorld(true); if (snow > 0) { snowPts.visible = true; updateSnow(T_, V(focus.x, focus.y + 3, focus.z - 4), { wind: 0.25, fall: 0.6, n: Math.round(600 * snow), box: 12, h: 9 }); } }
+function placeBW(p, x, z, ry) { p.root.visible = true; p.root.position.set(x, bwH(x, z) - 0.08, z); p.root.rotation.y = ry; }
+function dogBW(d, x, z, ry) { d.root.visible = true; dogReset(d); d.root.position.set(x, bwH(x, z), z); d.root.rotation.y = ry; }
+function kitHide12() { bw.visible = false; matchG.visible = mbox.visible = thickHand.visible = snapT.visible = bundle.visible = barkHand.visible = bigB.visible = false; matchL.intensity = 0;
+  drops.forEach(d_ => d_.visible = false); badPile.visible = true; nest.visible = false; teepeeK(0); peel.visible = true; snapTw.visible = true; fire.children.slice(0, 2).forEach(l => l.visible = true); fire.scale.setScalar(1); }
+function dogShiver(d, k, t) { d.root.position.x += Math.sin(t * 43) * 0.008 * k; d.head.rotation.z += Math.sin(t * 51) * 0.05 * k; d.ears.forEach(e => e.rotation.x -= 0.25 * k); }
+// ---------------- scenes (ep12: the fire that won't catch, birch-bark tinder) ----------------
+const BRP = V(0, 0, -0.72);          // where Bramble crouches, facing the pile (+z, towards camera)
+function atPile(o = {}) { placeBW(man, BRP.x, BRP.z, 0); crouchK(man, 1, { hx: 0.25, ...o }); }
+const pileTop = () => gB(FP, 0.22);
+function strikeArm(u, t0, holdTo) {   // right hand: strike across the matchbox (t0..t0+0.35), then hold the flame at holdTo
+  const box_ = handPos(man, 'L'); const k = sstep(t0, t0 + 0.25, u), k2 = sstep(t0 + 0.35, t0 + 0.8, u);
+  const a = box_.clone().add(V(-0.05, 0.02, 0.05)), b = box_.clone().add(V(0.22, 0.08, 0.1));
+  const p = a.lerp(b, k).lerp(holdTo, k2); reach(man, 'R', p);
+}
 S.hook = (u, t) => {
-  const A0 = V(RTX(0), 0, 0);
-  if (u < 2.6) {
-    glacBase(A0);
-    placeG(man, A0.x, A0.z, Math.PI); dogG(dog, A0.x - 0.85, A0.z + 0.3, Math.PI - 0.2);
-    const up = sstep(0.95, 1.35, u); eyewear(man, up > 0.5 ? 'up' : 'shades', 0.92 * (1 - sstep(1.1, 1.2, u)));
-    stand(man, { hx: -0.05 - 0.2 * sstep(1.4, 1.9, u), hy: 0.1 * Math.sin(u * 2), lean: 0.03 });
-    const rk = sstep(0.4, 0.8, u) * (1 - sstep(1.3, 1.6, u)); if (rk > 0) { const tg = man.head.localToWorld(V(0.05, lerp(0.3, 0.55, up), 0.42)); const st = man.root.position.clone().add(V(0.35, 0.9, -0.2)); reach(man, 'R', st.lerp(tg, rk)); }
-    man.squint = 0.85 * sstep(1.3, 1.6, u); dog.squint = 0.7; sitDog(dog); dog.head.rotation.set(-0.25, 0.35, 0); dogFace(dog, 0.15, -0.3);
-    breath2(man, t, 2.2, 0.3, 0.6);
-    shots(u, [[0, { from: [gG(A0.clone().add(V(1.1, 0, -6.0)), 1.6), gG(A0.clone().add(V(-0.35, 0, 0)), 1.95)], to: [gG(A0.clone().add(V(0.95, 0, -5.3)), 1.6), gG(A0.clone().add(V(-0.35, 0, 0)), 1.95)], fov: 42 }]], 2.6);
-  } else {
-    const k = u - 2.6, z = -k * 1.05, at = V(RTX(z), 0, z); glacBase(at);
-    placeG(man, at.x, at.z, Math.PI); man.root.position.y += walker(man, u, 0.9); eyewear(man, 'up'); man.squint = 0.9;
-    dogG(dog, at.x - 0.85, at.z + 0.4, Math.PI); dog.root.position.y += dogTrot(dog, u, 0.9); dog.squint = 0.7;
-    if (u > 5.0) { const vk = sstep(5.6, 6.0, u); if (vk > 0) { reach(man, 'R', man.head.localToWorld(V(0.02, lerp(0.1, 0.42, vk), lerp(0.3, 0.42, vk)))); } }
-    shots(u, [[2.6, { from: [gG(V(1.3, 0, 8.0), 3.0), gG(V(0.4, 0, -30), 0.2)], to: [gG(V(1.1, 0, 6.8), 4.0), gG(V(0.4, 0, -30), -0.4)], fov: 50 }],
-      [5.0, { from: [gG(at.clone().add(V(1.0, 0, -4.8)), 0.6), gG(at.clone().add(V(-0.4, 0, 0)), 1.9)], to: [gG(at.clone().add(V(0.9, 0, -4.5)), 0.65), gG(at.clone().add(V(-0.4, 0, 0)), 1.95)], fov: 44 }]], 7.4);
+  bwBase('bwSun', FP); atPile(); fireSet.visible = true; mbox.visible = true;
+  dogBW(dog, -1.2, -0.95, 0.5); sitDog(dog); dog.head.rotation.set(-0.15, 0.5, 0); dogFace(dog, 0, -0.4); dogShiver(dog, 1, t);
+  reach(man, 'L', gB(V(-0.25, 0, -0.32), 0.62));
+  if (u < 2.2) {       // match 1 dies against the thick sticks
+    reach(man, 'R', pileTop().add(V(0.12, 0.1, 0.12 - 0.04 * u))); matchFx(t, 0.9 * (1 - sstep(0.4, 1.1, u)), true);
+    vaporFx(t, pileTop(), 0.5 * (1 - sstep(0.9, 1.8, u)), 0.12);
+    man.head.rotation.x += 0.15; man.squint = 0.3;
+    shots(u, [[0, { from: [gB(V(1.0, 0, 3.6), 1.0), gB(V(0, 0, -0.45), 0.75)], to: [gB(V(0.8, 0, 3.15), 0.95), gB(V(0, 0, -0.45), 0.75)], fov: 42 }]], 2.2);
+  } else if (u < 3.6) {  // establishing wide: birch wood at sunset
+    matchFx(t, 0, true); reach(man, 'R', gB(V(0.25, 0, -0.35), 0.62));
+    shots(u, [[2.2, { from: [gB(V(7.5, 0, 11.5), 4.2), gB(V(-0.3, 0, -1.4), 1.0)], to: [gB(V(6.4, 0, 10.2), 3.1), gB(V(-0.3, 0, -1.4), 0.8)], fov: 50 }]], 3.6);
+  } else {               // match 2: strike, flare, sputters on the wet wood, dies
+    const lit = sstep(3.85, 3.95, u) * (1 - sstep(4.6, 5.4, u)); matchFx(t, lit * (u > 4.5 ? 0.6 + 0.4 * Math.abs(Math.sin(u * 9)) : 1), u > 3.85);
+    strikeArm(u, 3.6, pileTop().add(V(0.1, 0.12, 0.12)));
+    vaporFx(t, pileTop(), 0.7 * sstep(4.3, 4.6, u) * (1 - sstep(5.4, 6.2, u)), 0.12);
+    if (u > 5.4) { man.head.rotation.y += 0.25 * Math.sin((u - 5.4) * 7) * Math.exp(-(u - 5.4) * 1.5); man.upper.rotation.x -= 0.1 * sstep(5.4, 5.8, u); }
+    shots(u, [[3.6, { arc: { c: gB(V(0, 0, -0.35)), r: 3.3, h: 0.85, a0: 0.4, a1: 0.18 }, tgt: gB(V(0, 0, -0.4), 0.6), fov: 42 }]], 6.4);
   }
+  breath2(man, t, 2.3, 0.4, 0.6);
 };
 S.why = (u, t) => {
-  const z = -9 - u * 1.0, at = V(RTX(z), 0, z); glacBase(at, 1.2);
-  placeG(man, at.x, at.z, Math.PI); man.root.position.y += walker(man, u, 0.85); eyewear(man, 'up'); man.squint = 0.95;
-  dogG(dog, at.x - 0.7, at.z - 1.3, Math.PI); dog.root.position.y += dogTrot(dog, u, 0.85); dog.squint = 0.7;
-  shots(u, [[0, { from: [gG(at.clone().add(V(7.2, 0, 0.2)), 1.7), gG(at.clone().add(V(0, 0, -0.8)), 1.25)], to: [gG(at.clone().add(V(6.8, 0, 0.0)), 1.65), gG(at.clone().add(V(0, 0, -0.8)), 1.25)], fov: 42 }],
-    [3.8, { from: [gG(at.clone().add(V(3.5, 0, 5)), 2.2), gG(at.clone().add(V(0, 0, -6)), 2.2)], to: [gG(at.clone().add(V(2.2, 0, 11)), 8), gG(at.clone().add(V(-0.6, 0, -14)), -0.5)], fov: 46, fov1: 52 }]], 7.2);
-};
-const DZ = -18, D0 = V(RTX(DZ), 0, DZ);
-S.danger = (u, t) => {
-  glacBase(D0, 1.2); placeG(man, D0.x, D0.z, Math.PI + 0.25); eyewear(man, 'up');
-  const rub = sstep(1.7, 2.1, u) * (1 - sstep(5.4, 5.9, u));
-  stand(man, { lean: 0.1, hx: 0.12 + 0.05 * Math.sin(u * 3), hy: 0.12 * Math.sin(u * 1.4) });
-  if (rub > 0) { const wob = 0.025 * Math.sin(u * 13); reach(man, 'R', man.root.position.clone().lerp(man.head.localToWorld(V(-0.2 + wob, 0.3, 0.33)), 0.05 + 0.95 * rub)); }
-  if (u > 3.6) { reach(man, 'L', man.head.localToWorld(V(0.1, 0.3 + 0.02 * Math.sin(u * 11), 0.36))); man.root.position.x += 0.04 * Math.sin(u * 2.3); }
-  man.squint = 1; man.root.rotation.z = 0.03 * Math.sin(u * 1.7);
-  dogG(dog, D0.x - 0.95, D0.z - 0.45, Math.PI * 0.75 + 0.6); sitDog(dog); dog.head.rotation.set(-0.45, 0.25, 0.2 * Math.sin(u * 1.3)); dogFace(dog, 0, 0.6); dog.squint = 0.6;
-  breath2(man, t, 2.0, 0.1, 0.7);
-  const f = V(Math.sin(Math.PI + 0.25), 0, Math.cos(Math.PI + 0.25));
-  shots(u, [[0, { from: [gG(D0.clone().addScaledVector(f, 3.0).add(V(0.3, 0, 0)), 1.75), gG(D0, 2.25)], to: [gG(D0.clone().addScaledVector(f, 2.7).add(V(0.25, 0, 0)), 1.75), gG(D0, 2.25)], fov: 40 }],
-    [3.6, { arc: { c: gG(D0), r: 4.6, h: 0.6, a0: Math.atan2(f.x, f.z) - 0.75, a1: Math.atan2(f.x, f.z) - 0.45 }, tgt: gG(D0, 1.75), fov: 44 }]], 7.15);
-};
-const FZ = -22, F0 = V(RTX(FZ), 0, FZ);
-S.fix = (u, t) => {
-  glacBase(F0, 1.1); const ry = Math.PI / 2 + 0.2; placeG(man, F0.x, F0.z, ry);
-  const side = V(Math.sin(ry), 0, Math.cos(ry));   // he faces +x-ish
-  if (u < 6.0) {
-    const kk = sstep(1.1, 1.7, u); eyewear(man, 'up'); man.squint = 1;
-    if (u < 3.6) {
-      kneelK(man, kk, { hx: 0.25 * kk, aL: -0.2, aR: -0.2 });
-      const ar = sstep(0.0, 1.9, u), dp = F0.clone().addScaledVector(side, lerp(4.2, 1.05, ar)).add(V(0, 0, 0.15));
-      dogG(dog, dp.x, dp.z, ry + Math.PI); if (ar < 1) dog.root.position.y += dogTrot(dog, u, 0.9); else { sitDog(dog); }
-      const drop = sstep(2.2, 2.4, u); snackDog.visible = drop < 0.5; dog.squint = 0.4;
-      dogFace(dog, u > 2.6 ? 0.25 + 0.25 * Math.sin(u * 14) : 0.05, 0.4); dog.head.rotation.x = u > 2.6 ? -0.2 : 0.1;
-      if (drop >= 0.5) { snackHand.visible = true; reach(man, 'R', gG(F0.clone().addScaledVector(side, 0.6), 0.75)); }
-      shots(u, [[0, { from: [gG(F0.clone().addScaledVector(side, 0.9).add(V(0, 0, 7.2)), 1.5), gG(F0.clone().addScaledVector(side, 0.6), 1.25)], to: [gG(F0.clone().addScaledVector(side, 0.8).add(V(0, 0, 6.5)), 1.45), gG(F0.clone().addScaledVector(side, 0.55), 1.25)], fov: 42 }]], 3.6);
-    } else {
-      kneelK(man, 1, { hx: 0.42, aL: -0.2 }); snackHand.visible = true; reach(man, 'R', gG(F0.clone().addScaledVector(side, 0.55).add(V(0, 0, 0.12)), 0.95)); reach(man, 'L', gG(F0.clone().addScaledVector(side, 0.55).add(V(0, 0, -0.12)), 0.95));
-      dogG(dog, F0.x + side.x * 1.05, F0.z + 0.15 + side.z * 1.05, ry + Math.PI); sitDog(dog); dog.head.rotation.set(-0.1, 0, 0.3 * Math.sin(u * 2)); dogFace(dog, 0.1, 0.7);
-      shots(u, [[3.6, { from: [gG(F0.clone().addScaledVector(side, 1.2).add(V(0, 0, 4.6)), 1.9), gG(F0.clone().addScaledVector(side, 0.45), 1.75)], to: [gG(F0.clone().addScaledVector(side, 1.1).add(V(0, 0, 4.2)), 1.9), gG(F0.clone().addScaledVector(side, 0.45), 1.75)], fov: 42 }]], 6.0);
-    }
-  } else {
-    const k = u - 6.0, st = sstep(0, 0.5, k); kneelK(man, 1 - st, { hx: -0.15 * st, aL: -0.1, aR: -0.1 }); eyewear(man, 'slit'); man.squint = 0.3;
-    man.root.rotation.y = lerp(ry, ry + 0.9, ease(clamp(k / 0.7)));
-    if (k > 0.8) { reach(man, 'R', man.head.localToWorld(V(0.22, 0.29, 0.3))); }
-    dogG(dog, F0.x + side.x * 1.05, F0.z + 0.15 + side.z * 1.05, ry + Math.PI + 0.3); sitDog(dog); dog.head.rotation.set(-0.3, 0.2, 0.35); dogFace(dog, 0, 0.8);
-    const f = V(Math.sin(ry + 0.9), 0, Math.cos(ry + 0.9));
-    shots(k, [[0, { from: [gG(F0.clone().addScaledVector(f, 4.0).add(V(0.4, 0, 0.6)), 1.7), gG(F0, 2.15)], to: [gG(F0.clone().addScaledVector(f, 3.6).add(V(0.35, 0, 0.5)), 1.72), gG(F0, 2.2)], fov: 42 }]], 2.7);
+  bwBase('bwSun', FP); atPile(); fireSet.visible = true;
+  dogBW(dog, -1.2, -0.95, 0.5); sitDog(dog); dog.head.rotation.set(-0.3, 0.3, 0.1); dogFace(dog, 0, -0.2); dogShiver(dog, 0.7, t);
+  if (u < 2.5) {
+    reach(man, 'L', gB(V(-0.3, 0, -0.3), 0.6)); reach(man, 'R', gB(V(0.3, 0, -0.3), 0.6)); vaporFx(t, pileTop(), 0.25, 0.15);
+    shots(u, [[0, { from: [gB(V(0.8, 0, 1.9), 0.75), gB(FP, 0.2)], to: [gB(V(1.0, 0, 1.65), 0.8), gB(FP, 0.2)], fov: 40 }]], 2.5);
+  } else {   // he lifts one thick stick: it drips
+    const lift = sstep(2.5, 3.1, u); pileStick(lift < 0.5); thickHand.visible = lift >= 0.5;
+    reach(man, 'R', gB(V(0.05, 0, -0.1), lerp(0.25, 0.95, lift))); reach(man, 'L', gB(V(-0.28, 0, -0.3), 0.62));
+    man.head.rotation.x -= 0.1 * lift; man.head.rotation.y += 0.2 * lift;
+    if (lift >= 0.5) dripFx(t, handPos(man, 'R').add(V(0.0, -0.08, 0.1)));
+    shots(u, [[2.5, { from: [gB(V(-0.9, 0, 3.2), 1.05), gB(V(0, 0, -0.45), 0.95)], to: [gB(V(-0.75, 0, 2.8), 1.05), gB(V(0, 0, -0.45), 0.98)], fov: 42 }]], 5.9);
   }
+  breath2(man, t, 2.3, 0.1, 0.6);
 };
 S.gag = (u, t) => {
-  const bonk = 3.2, z = GAGZ + 4.2 - Math.min(u, bonk) * 1.25, back = sstep(bonk, bonk + 0.25, u) * 0.45;
-  const x = lerp(RTX(z), RTX(GAGZ) + 0.55, sstep(GAGZ + 2.4, GAGZ + 0.6, z));
-  const at = V(x, 0, z + back); glacBase(at, 1.0);
-  placeG(man, at.x, at.z, Math.PI + 0.12 * sstep(GAGZ + 2.4, GAGZ + 1.2, z)); eyewear(man, 'slit');
-  if (u < bonk) { man.root.position.y += walker(man, u, 0.95); man.head.rotation.x -= 0.15; man.upper.rotation.x -= 0.06; man.head.rotation.y += 0.35 * sstep(1.6, 2.2, u); }   // chin up, proud; glances at Biscuit
-  else { const k = u - bonk, w = Math.exp(-k * 3); stand(man, { lean: -0.25 * w, hx: -0.3 * w + 0.15 * Math.sin(k * 9) * w, hy: 0.25 * Math.sin(k * 7) * w, aL: -0.4 * w, aR: -0.6 * w, aLz: 0.5 * w, aRz: -0.5 * w });
-    if (k > 0.4) reach(man, 'R', man.head.localToWorld(V(0, 0.45, 0.25))); }
-  if (u > bonk) { const k = u - bonk; GW.rotation.set(0.35 * Math.exp(-k * 2.2) * Math.sin(k * 14), 0, 0.2 * Math.exp(-k * 2.2) * Math.sin(k * 11)); }
-  const dz = Math.min(u, bonk + 0.3) * 1.25, dp = V(at.x - 0.95, 0, GAGZ + 4.6 - dz); dogG(dog, dp.x, dp.z, Math.PI);
-  if (u < bonk + 0.3) dog.root.position.y += dogTrot(dog, u, 0.9); else { sitDog(dog); dog.head.rotation.set(-0.2, 0.5, 0.45 * sstep(bonk + 0.4, bonk + 0.7, u)); dogFace(dog, 0.1, 0.7); }
-  const W0 = gG(GW.position.clone(), 0);
-  shots(u, [[0, { from: [gG(V(RTX(GAGZ) + 2.2, 0, GAGZ - 3.2), 1.4), gG(V(RTX(GAGZ) + 0.2, 0, GAGZ + 2.8), 1.25)], to: [gG(V(RTX(GAGZ) + 2.0, 0, GAGZ - 3.0), 1.4), gG(V(RTX(GAGZ) + 0.2, 0, GAGZ + 1.8), 1.3)], fov: 44 }],
-    [2.2, { from: [gG(W0.clone().add(V(3.4, 0, -2.0)), 1.6), gG(W0.clone().add(V(-0.3, 0, 0.6)), 1.85)], to: [gG(W0.clone().add(V(3.1, 0, -1.8)), 1.6), gG(W0.clone().add(V(-0.3, 0, 0.6)), 1.85)], fov: 42 }]], 4.45);
-  if (u > bonk && u < bonk + 0.3) shake(0.035, t);
+  bwBase('bwSun', FP); fireSet.visible = true; pileStick(false); mbox.visible = false;
+  const hit = 2.25, k = u - hit;
+  // Bramble: crouched, looks round at Biscuit (head leads), knocked onto his bum by the branch
+  placeBW(man, BRP.x, BRP.z, 0);
+  if (u < hit) { crouchK(man, 1, { hx: 0.15, hy: -0.45 * sstep(0.6, 1.0, u) - 0.25 * sstep(1.5, 1.9, u) }); man.upper.rotation.y -= 0.25 * sstep(0.7, 1.2, u); reach(man, 'L', gB(V(-0.3, 0, -0.35), 0.6)); }
+  else { const f = easeOut(clamp(k / 0.45)); man.root.position.x -= 0.25 * f; man.root.position.z -= 0.3 * f; man.root.rotation.y = -0.35 * f;
+    sitFall(man, f, { hx: -0.2 * Math.exp(-k * 3), hy: 0.3 * Math.sin(k * 6) * Math.exp(-k * 1.5) - 0.3 * sstep(1.0, 1.4, k) }); }
+  // Biscuit: trots in towards camera dragging the branch, stops, turns (branch swings round into Bramble), drops it, sits
+  const arr = sstep(0, 1.6, u), z = lerp(-4.6, -0.95, arr), x = 1.1;
+  const turn = ease(clamp((u - 1.75) / 0.55)); dogBW(dog, x, z, lerp(0, Math.PI / 2, turn)); bigB.visible = true;
+  if (u < 1.6) { dog.root.position.y += dogTrot(dog, u, 0.8); dog.head.rotation.x = 0.08; } else if (u < hit + 0.3) { dog.head.rotation.x = 0.05; dog.tail.rotation.z = 0.5 * Math.sin(u * 14); }
+  else { sitDog(dog); dog.head.rotation.set(-0.2, -0.4, 0.4 * sstep(0.5, 0.9, k)); dogFace(dog, 0.2, 0.5); dog.tail.rotation.z = 0.6 * Math.sin(u * 13); }
+  if (k > 0.35) { bigB.visible = false; }
+  if (k > 0 && k < 1.1) powderFx(gB(V(-0.2, 0, -0.9), 0.1), k);
+  if (k > 0 && k < 0.25) shake(0.03, t);
+  shots(u, [[0, { from: [gB(V(0.6, 0, 5.4), 1.5), gB(V(0.45, 0, -1.4), 0.6)], to: [gB(V(0.5, 0, 5.0), 1.45), gB(V(0.45, 0, -1.2), 0.6)], fov: 48 }],
+    [hit + 0.45, { from: [gB(V(-1.0, 0, 3.4), 1.0), gB(V(-0.1, 0, -0.9), 0.6)], to: [gB(V(-0.9, 0, 3.05), 0.95), gB(V(-0.1, 0, -0.9), 0.6)], fov: 42 }]], 4.3);
+  dropBranch(k > 0.35);
+  breath2(man, t, 2.1, 0.2, 0.6);
+};
+// the dropped branch lies in the snow next to Bramble (a copy of the main limb)
+const bigDrop = bigB.main.clone(); scene.add(bigDrop);
+function dropBranch(on) { bigDrop.visible = on; if (!on) return; bigDrop.position.copy(gB(V(1.15, 0, -1.5), 0.05)); bigDrop.rotation.set(0, 0.15, -Math.PI / 2); }
+S.fix = (u, t) => {
+  bwBase('bwSun', SPR); fireSet.visible = true; pileStick(false);
+  const BS = V(SPR.x + 0.78, 0, SPR.z + 0.25);
+  if (u < 3.2) {     // reaching up into the spruce's dead lower twigs
+    placeBW(man, BS.x, BS.z, -Math.PI / 2 + 0.35); stand(man, { lean: 0.04, hx: -0.18, hy: 0.15 });
+    const tw = heroSp.localToWorld(V(0.42, 1.45, 0.35)); const pull = sstep(1.8, 2.2, u);
+    reach(man, 'R', tw.clone().add(V(0.05 + 0.15 * pull, -0.05 * pull, 0.1 * pull))); reach(man, 'L', heroSp.localToWorld(V(0.3, 1.25, 0.32)));
+    snapTw.visible = u < 2.0; if (u >= 2.0) { bundle.visible = true; bundle.scale.setScalar(0.6); }
+    dogBW(dog, BS.x + 1.15, BS.z - 0.45, -2.2); sitDog(dog); dog.head.rotation.set(-0.35, 0.2, 0.2 * Math.sin(u)); dogFace(dog, 0.1, 0.4);
+    shots(u, [[0, { from: [gB(V(SPR.x + 2.6, 0, SPR.z + 5.4), 1.25), gB(V(SPR.x + 0.5, 0, SPR.z), 1.45)], to: [gB(V(SPR.x + 2.2, 0, SPR.z + 4.7), 1.15), gB(V(SPR.x + 0.5, 0, SPR.z), 1.45)], fov: 44 }]], 3.2);
+  } else if (u < 5.5) {   // snap test: the wet one bows, the dead one snaps
+    placeBW(man, BS.x, BS.z + 0.2, 0.35); stand(man, { hx: 0.28, lean: 0.04 });
+    const fw = V(Math.sin(0.35), 0, Math.cos(0.35)), sd = V(Math.cos(0.35), 0, -Math.sin(0.35));
+    const c = gB(man.root.position.clone().addScaledVector(fw, 0.42), 1.25); snapT.visible = true; snapT.position.copy(c); snapT.rotation.set(0, 0.35, 0);
+    const wet = u < 4.3; const bend = wet ? 0.45 * sstep(3.4, 3.9, u) * (1 - sstep(4.05, 4.25, u)) : 0.12 * sstep(4.35, 4.42, u); const gap = wet ? 0 : 0.04 * sstep(4.42, 4.55, u);
+    snapState(wet, bend, gap);
+    const ends = [-1, 1].map(s => c.clone().addScaledVector(sd, s * (0.28 * Math.cos(bend) + gap)).add(V(0, gap * 0.4 + 0.28 * Math.sin(bend), 0)));
+    reach(man, 'L', ends[0]); reach(man, 'R', ends[1]);
+    dogBW(dog, BS.x + 0.95, BS.z + 0.4, -1.2); sitDog(dog); dog.head.rotation.set(-0.2, 0, u > 4.4 ? 0.35 : 0); dogFace(dog, 0, u > 4.42 ? 1 : 0.3);
+    if (u > 4.42 && u < 4.6) shake(0.01, t);
+    shots(u, [[3.2, { from: [gB(c.clone().addScaledVector(fw, 2.9).addScaledVector(sd, 0.3), 1.35), c.clone().add(V(0, 0.1, 0))], to: [gB(c.clone().addScaledVector(fw, 2.5).addScaledVector(sd, 0.2), 1.35), c.clone().add(V(0, 0.1, 0))], fov: 40 }]], 5.5);
+  } else {   // back to the fire with a bundle of thin twigs
+    const k = clamp((u - 5.5) / 2.9), p0 = V(BS.x + 0.2, 0, BS.z + 0.3), p1 = V(BRP.x - 0.6, 0, BRP.z + 0.1); const at = p0.clone().lerp(p1, k);
+    placeBW(man, at.x, at.z, Math.atan2(p1.x - p0.x, p1.z - p0.z)); man.root.position.y += walker(man, u, 0.8); bundle.visible = true; bundle.scale.setScalar(1);
+    reach(man, 'R', rl(man, V(0.2, 1.05, 0.38)));
+    dogBW(dog, at.x - 0.4, at.z + 0.75, Math.atan2(p1.x - p0.x, p1.z - p0.z)); dog.root.position.y += dogTrot(dog, u, 0.8);
+    shots(u, [[5.5, { from: [gB(V(-0.2, 0, 4.6), 1.7), gB(V(-1.9, 0, -2.0), 1.0)], to: [gB(V(-0.6, 0, 4.0), 1.5), gB(V(-1.2, 0, -1.6), 0.95)], fov: 46 }]], 8.4);
+  }
+  breath2(man, t, 2.4, 0.3, 0.6);
+};
+S.bark = (u, t) => {
+  if (u < 5.3) {
+    bwBase('bwDusk', FB, 0.8); fireSet.visible = true; badPile.visible = false;
+    const KP = V(FB.x - 0.15, 0, FB.z - 0.62); placeBW(man, KP.x, KP.z, 0.12);
+    const peelK = sstep(1.0, 1.7, u); peel.visible = peelK < 0.5; barkHand.visible = peelK >= 0.5;
+    if (u < 2.8) {
+      kneelK(man, 1, { hx: 0.35 }); const on = fallen.localToWorld(V(0.25, 0.12, -0.2)); reach(man, 'R', on.clone().add(V(0.05, 0.28 * peelK, -0.18 * peelK))); reach(man, 'L', fallen.localToWorld(V(-0.15, 0.17, -0.12)));
+      dogBW(dog, KP.x + 1.05, KP.z - 0.25, -0.7); sitDog(dog); dog.head.rotation.set(0.25, -0.5, 0); dogFace(dog, 0, 0.4);
+      shots(u, [[0, { from: [gB(V(KP.x + 0.9, 0, KP.z + 3.6), 0.95), gB(V(KP.x + 0.15, 0, KP.z + 0.2), 0.75)], to: [gB(V(KP.x + 0.65, 0, KP.z + 3.2), 0.9), gB(V(KP.x + 0.15, 0, KP.z + 0.2), 0.75)], fov: 42 }]], 2.8);
+    } else {   // close on the curl in his hand
+      kneelK(man, 1, { hx: 0.42, hy: 0.15 }); const hp = rl(man, V(0.12, 1.18, 0.42)); reach(man, 'R', hp); reach(man, 'L', hp.clone().add(V(-0.16, -0.03, 0)));
+      barkHand.rotation.y = 0.3 * Math.sin(u * 1.5);
+      dogBW(dog, KP.x + 0.85, KP.z + 0.2, -1.1); sitDog(dog); dog.head.rotation.set(-0.1, -0.3, 0.2); dogFace(dog, 0.1, 0.6);
+      shots(u, [[2.8, { from: [gB(V(KP.x + 0.5, 0, KP.z + 2.7), 1.15), hp.clone().add(V(0, 0.15, 0))], to: [gB(V(KP.x + 0.4, 0, KP.z + 2.35), 1.12), hp.clone().add(V(0, 0.15, 0))], fov: 40 }]], 5.3);
+    }
+  } else {   // building: bark nest, then the thin twigs leaning in
+    bwBase('bwDusk', FP, 0.8); fireSet.visible = true; badPile.visible = false; atPile({ hx: 0.35 });
+    const k = u - 5.3; nest.visible = k > 0.4; teepeeK(sstep(0.7, 2.5, k));
+    const pk = Math.sin(k * 5.2) * 0.5 + 0.5; reach(man, 'R', gB(V(0.12 + 0.12 * Math.sin(k * 2.6), 0, -0.05), 0.2 + 0.25 * pk)); reach(man, 'L', gB(V(-0.2, 0, -0.1), 0.3 + 0.2 * (1 - pk)));
+    barkHand.visible = k < 0.4; bundle.visible = k > 0.4 && k < 2.3;
+    dogBW(dog, -1.2, -0.9, 0.6); sitDog(dog); dog.head.rotation.set(-0.35, 0.4, 0.1); dogFace(dog, 0, 0.5); dogShiver(dog, 0.6, t);
+    shots(u, [[5.3, { from: [gB(V(1.3, 0, 2.7), 1.0), gB(V(0, 0, -0.2), 0.45)], to: [gB(V(1.0, 0, 2.35), 0.95), gB(V(0, 0, -0.2), 0.45)], fov: 42 }]], 8.0);
+  }
+  breath2(man, t, 2.4, 0.6, 0.7);
 };
 S.end = (u, t) => {
-  glacBase(u < 2.6 ? HUT : BENCH, 0.8);
-  if (u < 2.6) {
-    const z = -60.5 - u * 1.0, at = V(RTX(z) + 0.3 * u, 0, z); placeG(man, at.x, at.z, Math.PI + 0.25); man.root.position.y += walker(man, u, 0.9); eyewear(man, 'slit');
-    dogG(dog, at.x - 0.9, at.z + 0.3, Math.PI + 0.25); dog.root.position.y += dogTrot(dog, u, 0.9);
-    shots(u, [[0, { from: [gG(V(HUT.x - 0.4, 0, HUT.z + 15.5), 5.0), gG(V(HUT.x - 3.2, 0, HUT.z + 4), 1.4)], to: [gG(V(HUT.x - 0.7, 0, HUT.z + 14.5), 3.8), gG(V(HUT.x - 3.2, 0, HUT.z + 4), 1.7)], fov: 50 }]], 2.6);
-  } else {
-    const k = u - 2.6, ry = hut.rotation.y; placeG(man, BENCH.x - 0.3 * Math.cos(ry), BENCH.z + 0.3 * Math.sin(ry), ry); man.root.position.y = BENCH.y + 0.54;
-    sitBench(man, 1, { aL: -0.5, aR: -0.5, eL: -0.9, eR: -0.9, hy: 0.25 * sstep(2.4, 3.0, k), hx: -0.05 });
-    const on = sstep(0.3, 0.7, k); eyewear(man, on > 0.5 ? 'shades' : 'up', 0); man.squint = 0.6 * (1 - on);
-    if (k < 1.0) reach(man, 'R', man.head.localToWorld(V(0.05, lerp(0.55, 0.3, on), 0.4)));
-    const dp = BENCH.clone().add(V(0.75 * Math.cos(ry), 0, -0.75 * Math.sin(ry))).add(V(0.25 * Math.sin(ry), 0, 0.25 * Math.cos(ry)));
-    dogG(dog, dp.x, dp.z, ry - 0.3); sitDog(dog); doggles.visible = true; dog.head.rotation.set(-0.15, -0.35 * sstep(2.4, 3.0, k), 0.15 * Math.sin(t * 2)); dogFace(dog, 0.35, 0.6); dog.tail.rotation.set(-0.4, 0, 0.6 * Math.sin(t * 12));
-    const fw = V(Math.sin(ry), 0, Math.cos(ry)), mid = BENCH.clone().add(V(0.2 * Math.cos(ry), 0, -0.2 * Math.sin(ry)));
-    shots(k, [[0, { arc: { c: V(mid.x, BENCH.y, mid.z), r: 5.4, h: 1.5, a0: Math.atan2(fw.x, fw.z) - 0.5, a1: Math.atan2(fw.x, fw.z) - 0.25 }, tgt: V(mid.x, BENCH.y + 1.75, mid.z), fov: 42 }]], 5.3);
-  }
+  bwBase('bwDusk', FP, 0.8); fireSet.visible = true; badPile.visible = false; nest.visible = true; teepeeK(1); atPile(); mbox.visible = u < 2.0;
+  const ign = 1.35, grow = sstep(ign, ign + 2.2, u);
+  if (u < 2.0) { reach(man, 'L', gB(V(-0.3, 0, -0.32), 0.6)); matchFx(t, sstep(0.55, 0.62, u) * (1 - sstep(1.7, 1.95, u)), u > 0.55); strikeArm(u, 0.3, gB(FP, 0.2).add(V(0.05, 0, 0.18))); }
+  else if (u < 3.4) { reach(man, 'R', gB(V(0.3, 0, -0.35), 0.62)); reach(man, 'L', gB(V(-0.3, 0, -0.35), 0.62)); man.upper.rotation.x -= 0.12; }
+  else { const fk = sstep(3.4, 3.9, u) * (1 - sstep(4.4, 4.8, u)); thickHand.visible = u < 4.5; thickHand.scale.set(0.6, 0.6, 0.6);
+    reach(man, 'R', gB(V(0.1, 0, -0.1), lerp(0.62, 0.32, fk))); reach(man, 'L', gB(V(-0.3, 0, -0.35), 0.62)); }
+  if (u > ign) { fireFx(t, u, 0.12 + 0.75 * grow + 0.1 * sstep(4.5, 5.5, u), false, gB(FP, 0.02)); fire.rocks.forEach(r => r.visible = false); fire.children.slice(0, 2).forEach(l => l.visible = u > 4.5); fire.scale.setScalar(0.55 + 0.25 * grow); }
+  else fire.scale.setScalar(1);
+  man.squint = 0.25 * grow; if (u > 2.1) { man.head.rotation.x -= 0.1; }
+  dogBW(dog, -1.25, -0.35, 1.1 + 0.2 * sstep(2, 3, u)); if (u < 2.6) { sitDog(dog); dogShiver(dog, 0.5 * (1 - grow), t); } else { lieDog(dog); dog.root.position.y -= 0.08; }
+  dog.head.rotation.set(-0.15, 0.25, 0.1 * Math.sin(t)); dogFace(dog, grow > 0.5 ? 0.3 : 0, 0.5); dog.tail.rotation.z = 0.5 * grow * Math.sin(t * 11);
+  shots(u, [[0, { from: [gB(V(0.9, 0, 2.2), 0.8), gB(V(0, 0, -0.15), 0.4)], to: [gB(V(0.75, 0, 1.95), 0.75), gB(V(0, 0, -0.15), 0.4)], fov: 40 }],
+    [2.0, { arc: { c: gB(V(-0.3, 0, -0.4)), r: 4.4, h: 1.3, a0: 0.35, a1: -0.05 }, tgt: gB(V(-0.3, 0, -0.4), 0.7), fov: 44, fov1: 50 }]], 6.6);
+  breath2(man, t, 2.6, 0.9, 0.5);
 };
 
 
@@ -1929,83 +2079,91 @@ function cardStrip(cx, cy, w, h, slits, a = 1, ivory = false) {   // the goggle 
   ctx.strokeStyle = '#3a2a20'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-w / 2, 0); ctx.quadraticCurveTo(-w * 0.75, h * 0.3, -w * 0.8, h * 0.9); ctx.moveTo(w / 2, 0); ctx.quadraticCurveTo(w * 0.75, h * 0.3, w * 0.8, h * 0.9); ctx.stroke();
   ctx.restore(); }
 const headP = () => projV(man.head.localToWorld(V(0, 0.29, 0.25)));
+// ---------------- fire-that-won't-catch overlays (ep12) ----------------
+const EMBER = '#ff8a2a';
+// running stakes gauge: three matches across the top; burnt ones go black and bent
+function matchBar(burnt, a = 1, flash = 0) {
+  if (a <= 0) return; const x0 = 300, y = 215; ctx.save(); ctx.globalAlpha = a;
+  ctx.fillStyle = 'rgba(10,15,26,0.62)'; roundRect(x0 - 150, y - 50, 630, 100, 50); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#0b0f1a'; ctx.stroke(); ctx.restore();
+  for (let i = 0; i < 3; i++) { const x = x0 + 30 + i * 105, b = i < burnt; ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(b ? 0.5 : 0.15);
+    const sc_ = i === burnt - 1 && flash > 0 ? pop(flash) : 1; ctx.scale(sc_, sc_);
+    ctx.fillStyle = '#0b0f1a'; ctx.fillRect(-12, -38, 24, 84); ctx.fillStyle = b ? '#6e6a66' : '#f2dca8'; ctx.fillRect(-7, -30, 14, 72);
+    ctx.beginPath(); ctx.ellipse(0, -34, 14, 18, 0, 0, Math.PI * 2); ctx.fillStyle = b ? '#1c1a19' : BAD; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#0b0f1a'; ctx.stroke(); ctx.restore(); }
+  const left = 3 - burnt; txt(left + ' LEFT', x0 + 395, y + 4, 54, left <= 1 ? '#ff5a4f' : '#ffffff', { alpha: a, stroke: 10, scale: flash > 0 ? pop(flash) : 1 });
+}
+function ladder(k, a = 1) {   // stick sizes: match < KINDLING < pencil
+  if (a <= 0) return; panelBg(110, 300, 860, 420, a); txt('KINDLING SIZE', W / 2, 360, 54, '#0b0f1a', { alpha: a, stroke: 0 });
+  const row = (i, w, col, label, ok) => { const y = 450 + i * 92, d = k - i * 0.35; if (d < 0) return; const s = pop(d); ctx.save(); ctx.globalAlpha = a; ctx.translate(W / 2 - 60, y); ctx.scale(s, s);
+    ctx.fillStyle = '#0b0f1a'; roundRect(-250, -w / 2 - 5, 500, w + 10, (w + 10) / 2); ctx.fill(); ctx.fillStyle = col; roundRect(-245, -w / 2, 490, w, w / 2); ctx.fill(); ctx.restore();
+    txt(label, W / 2 + 300, y + 2, 40, ok ? GOOD : '#0b0f1a', { alpha: a * Math.min(1, d * 4), stroke: 0, align: 'center' }); };
+  row(0, 10, '#e6cf9a', 'MATCH', false); row(1, 22, '#8c8176', '✓ THIS', true); row(2, 34, '#f2c037', 'PENCIL', false);
+}
+function beads(u, a = 1) {   // birch bark sheds water: drops land, bead up and roll off
+  if (a <= 0) return; panelBg(130, 300, 820, 400, a);
+  const x0 = 240, x1 = 840, y = 560; ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#f6f1e6'; roundRect(x0, y - 30, x1 - x0, 60, 26); ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = '#0b0f1a'; ctx.stroke();
+  ctx.fillStyle = '#2a2522'; for (let i = 0; i < 7; i++) ctx.fillRect(x0 + 40 + i * 80 + hash(i, 2) * 20, y - 12 + hash(i, 3) * 18, 38, 7);
+  for (let i = 0; i < 5; i++) { const ph = (u * 0.8 + i / 5) % 1, x = x0 + 80 + i * 115; let yy, xx = x;
+    if (ph < 0.4) yy = lerp(330, y - 44, ph / 0.4); else { yy = y - 44 - 30 * Math.sin((ph - 0.4) / 0.6 * Math.PI) ; xx = x + (ph - 0.4) * 160; }
+    ctx.globalAlpha = a * (ph > 0.9 ? (1 - ph) * 10 : 1); ctx.beginPath(); ctx.arc(xx, yy, 17, 0, Math.PI * 2); ctx.fillStyle = WATERC; ctx.fill(); ctx.lineWidth = 5; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.beginPath(); ctx.arc(xx - 5, yy - 6, 5, 0, Math.PI * 2); ctx.fill(); }
+  ctx.restore();
+  txt('BIRCH BARK', W / 2, 650, 50, '#0b0f1a', { alpha: a, stroke: 0 });
+}
+const pileP = () => projV(gB(FP, 0.3));
 OV.hook = (u) => {
-  if (u < 2.6) {
-    glare(0.8 * sstep(1.2, 1.5, u));
-    chip('ON A GLACIER', W / 2, 250, 46, '#ffffff', '#0b0f1a', { scale: pop(u + 0.3), rot: -0.03 });
-    const p = 1 + Math.sin(u * 5) * 0.015; txt('SHADES', W / 2, 390, 130, '#ffffff', { scale: p * pop(u + 0.3), stroke: 26 }); txt('OFF?!', W / 2, 525, 140, BAD, { scale: p * pop(u + 0.25), stroke: 26 });
+  matchBar(u < 5.45 ? 1 : 2, 1, u > 5.45 ? u - 5.45 : 0);
+  if (u < 2.2) {
+    const p = 1 + Math.sin(u * 5) * 0.015; txt("FIRE WON'T", W / 2, 380, 118, '#ffffff', { scale: p * pop(u + 0.3), stroke: 24 }); txt('CATCH!', W / 2, 510, 140, EMBER, { scale: p * pop(u + 0.25), stroke: 26 });
     if (u > 0.7) { const q = projV(dog.root.position.clone().add(V(0, 1.15, 0))); chip('BISCUIT', clamp(q.x, 200, 880), clamp(q.y, 700, 1180), 50, '#14857f', '#fff', { scale: pop(u - 0.7), rot: 0.05 }); }
-  } else if (u < 5.0) {
-    const k = u - 2.6; glare(0.5);
-    txt('3 KM', W / 2, 330, 120, '#ffffff', { scale: pop(k - 0.05), stroke: 24 }); txt('TO THE HUT', W / 2, 450, 84, GOLD, { scale: pop(k - 0.15), stroke: 18 });
-    const q = projV(gG(HUT, 4.5)); if (q.ok && k > 0.5) { chip('HUT', clamp(q.x, 150, 930), clamp(q.y - 90, 560, 1150), 44, '#c8312a', '#fff', { scale: pop(k - 0.5) }); arrow(clamp(q.x, 150, 930), clamp(q.y - 50, 600, 1190), q.x, q.y - 8, Math.min(1, (k - 0.6) * 4)); }
-  } else {
-    const k = u - 5.0; glare(0.7); uvMeter(0.5, Math.min(1, k * 4));
-    if (k > 0.6) { txt('WINTER SUN', W / 2, 350, 92, '#fff', { scale: pop(k - 0.6), stroke: 20 }); txt('= HARMLESS?', W / 2, 455, 92, GOLD, { scale: pop(k - 0.75), stroke: 20 }); }
+  } else if (u < 3.6) { const k = u - 2.2; chip("SUN'S GOING DOWN", W / 2, 380, 62, '#101828', GOLD, { scale: pop(k), rot: -0.03 }); }
+  else { const k = u - 3.6;
+    if (k > 1.0 && k < 1.85) chip('COME ON...', W / 2, 400, 60, '#101828', '#fff', { scale: pop(k - 1.0), rot: 0.03 });
+    if (u > 5.45) stamp('1 LEFT!', W / 2, 420, 130, BAD, u - 5.45, -0.1);
   }
 };
 OV.why = (u) => {
-  glare(0.6); uvMeter(lerp(0.5, 0.88, sstep(1.5, 6.5, u)), 1);
-  if (u < 1.0) stamp('MYTH!', W / 2, 400, 140, BAD, u - 0.05, -0.1);
-  if (u > 0.9 && u < 3.8) {
-    const z = -9 - u * 1.0, at = V(RTX(z), 0, z); const gp = projV(gG(at.clone().add(V(0, 0, -1.3)), 0.02)), hp = headP();
-    const sx = 900, sy = 400; sunIco(sx, sy, 44, 1, pop(u - 0.9));
-    uvArrow(sx - 40, sy + 50, gp.x + 10, gp.y - 10, clamp((u - 1.1) / 0.5)); uvArrow(gp.x - 10, gp.y - 20, hp.x + 30, hp.y + 20, clamp((u - 1.7) / 0.45));
-    if (u > 2.1) { txt('UP TO 90%', W / 2 - 60, 560, 96, '#fff', { scale: pop(u - 2.1), stroke: 20 }); chip('BOUNCES BACK UP', W / 2 - 60, 670, 52, UVP, '#fff', { scale: pop(u - 2.3), rot: -0.02 }); }
-  } else if (u >= 3.8) {
-    const k = u - 3.8; txt('HIGHER UP', W / 2, 360, 104, '#fff', { scale: pop(k - 0.5), stroke: 22 }); txt('= MORE UV', W / 2, 475, 104, UVP, { scale: pop(k - 0.7), stroke: 22, strokeColor: '#ffffff' });
-    if (k > 1.0) { const a = Math.min(1, (k - 1.0) * 3); ctx.save(); ctx.globalAlpha = a; arrow(140, 1060, 140, lerp(1060, 640, ease(clamp((k - 1.0) / 1.2))), a); ctx.restore(); }
-  }
-};
-OV.danger = (u) => {
-  glare(0.45 + 0.25 * Math.sin(u * 7)); uvMeter(0.94 + 0.03 * Math.sin(u * 9), 1, 'DANGER');
-  if (u < 2.7) {
-    const a = Math.min(1, u * 5); panelBg(110, 320, 860, 470, a);
-    const cx = 450, cy = 555, r = 165; ctx.save(); ctx.globalAlpha = a;
-    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = '#fbfbf6'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = '#0b0f1a'; ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(cx + r - 28, cy, 26, 70, 0, 0, Math.PI * 2); ctx.fillStyle = '#3b7bbf'; ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(cx + r - 22, cy, 10, 30, 0, 0, Math.PI * 2); ctx.fillStyle = '#0b0f1a'; ctx.fill();
-    const burn = sstep(1.0, 1.8, u); ctx.beginPath(); ctx.arc(cx + r - 90, cy, 120, -0.62, 0.62); ctx.lineWidth = 22; ctx.strokeStyle = `rgba(232,54,45,${0.3 + 0.7 * burn * (0.75 + 0.25 * Math.sin(u * 12))})`; ctx.stroke();
-    ctx.restore();
-    for (let i = 0; i < 3; i++) uvArrow(930, 430 + i * 110, 680, 470 + i * 85, clamp((u - 0.3 - i * 0.12) / 0.5), a);
-    if (u > 0.6) chip('CORNEA', 640, 360, 44, '#101828', '#fff', { scale: pop(u - 0.6), rot: -0.03 });
-    if (u > 1.4) stamp('SUNBURNT!', 560, 735, 70, BAD, u - 1.4, -0.06);
-  } else {
-    const k = u - 2.7; stamp('SNOW', W / 2, 360, 120, BAD, k, -0.08); stamp('BLINDNESS', W / 2, 500, 110, BAD, k - 0.15, -0.08);
-    if (k > 1.6) chip('YOU FEEL IT TOO LATE', W / 2, 650, 56, GOLD, '#0b0f1a', { scale: pop(k - 1.6), rot: 0.02 });
-  }
-};
-OV.fix = (u) => {
-  if (u < 3.6) { uvMeter(0.9, 1);
-    if (u > 0.15) chip('NO SPARE SHADES?', W / 2, 340, 64, '#101828', '#fff', { scale: pop(u - 0.15), rot: -0.02 });
-    if (u > 2.45) { const q = projV(snackHand.visible ? handPos(man, 'R') : dog.head.localToWorld(V(0, -0.1, 0.4))); chip('EMPTY!', clamp(q.x, 200, 880), clamp(q.y - 120, 600, 1150), 58, GOLD, '#0b0f1a', { scale: pop(u - 2.45), rot: 0.06 }); }
-  } else if (u < 6.0) { uvMeter(0.9, 1);
-    const k = u - 3.6, a = Math.min(1, k * 5); panelBg(110, 300, 860, 400, a);
-    cardStrip(W / 2, 470, 560, 170, [(k - 0.3) / 0.5, (k - 0.9) / 0.5], a);
-    if (k > 1.3) chip('2 THIN SLITS', W / 2, 640, 56, GOLD, '#0b0f1a', { scale: pop(k - 1.3), rot: -0.02 });
-  } else {
-    const k = u - 6.0; uvMeter(lerp(0.9, 0.3, sstep(0.3, 1.0, k)), 1, k > 1.0 ? 'LOW' : null);
-    if (k > 0.5) { const a = Math.min(1, (k - 0.5) * 5); panelBg(150, 330, 780, 360, a); txt('ARCTIC SNOW GOGGLES', W / 2, 395, 54, '#0b0f1a', { alpha: a, stroke: 0 });
-      cardStrip(W / 2, 520, 420, 120, [1, 1], a, true); if (k > 1.2) chip('BONE  •  WOOD', W / 2, 640, 46, '#101828', '#fff', { scale: pop(k - 1.2) }); }
-  }
+  matchBar(2, 1);
+  if (u < 2.5) { const q = pileP(); if (u > 0.35) chip('THICK', clamp(q.x - 150, 200, 880), clamp(q.y - 260, 330, 1150), 62, '#101828', '#fff', { scale: pop(u - 0.35), rot: -0.04 });
+    if (u > 1.0) chip('PICKED OFF THE SNOW', W / 2, 470, 56, '#ffffff', '#0b0f1a', { scale: pop(u - 1.0), rot: 0.02 }); }
+  else { const k = u - 2.5; txt('WOOD ON', W / 2, 340, 96, '#fff', { scale: pop(k - 0.1), stroke: 20 }); txt('THE GROUND', W / 2, 450, 96, '#fff', { scale: pop(k - 0.25), stroke: 20 });
+    if (k > 1.2) stamp('TOO DAMP!', W / 2, 590, 110, BAD, k - 1.2, -0.08); }
 };
 OV.gag = (u) => {
-  uvMeter(0.3, 1);
-  if (u > 0.25 && u < 3.2) { chip('LESS GLARE', W / 2, 340, 64, GOOD, '#fff', { scale: pop(u - 0.25), rot: -0.03 }); if (u > 1.3) chip('SHARPER VIEW', W / 2, 460, 64, GOOD, '#fff', { scale: pop(u - 1.3), rot: 0.02 }); }
-  if (u > 3.2) { stamp('BONK!', W / 2, 380, 130, BAD, u - 3.2, -0.12); if (u > 3.55) chip('NO SIDE VIEW', W / 2, 540, 58, '#101828', '#fff', { scale: pop(u - 3.55), rot: 0.03 }); }
+  matchBar(2, 1);
+  if (u > 0.25 && u < 2.25) chip('BISCUIT TO THE RESCUE!', W / 2, 360, 54, '#14857f', '#fff', { scale: pop(u - 0.25), rot: -0.03 });
+  if (u > 1.1 && u < 2.25) { const q = projV(dog.head.localToWorld(V(-0.3, 0.1, -1.4))); chip('BIGGEST STICK', clamp(q.x, 220, 860), clamp(q.y - 140, 520, 1100), 46, GOLD, '#0b0f1a', { scale: pop(u - 1.1), rot: 0.05 }); }
+  if (u > 2.25) { stamp('WHUMP!', W / 2, 400, 130, BAD, u - 2.25, -0.12); if (u > 3.0) chip('TOO BIG, BISCUIT', W / 2, 560, 56, '#101828', '#fff', { scale: pop(u - 3.0), rot: 0.03 }); }
+};
+OV.fix = (u) => {
+  matchBar(2, 1);
+  if (u < 3.2) {
+    if (u > 0.5) { const q = projV(heroSp.localToWorld(V(0.32, 1.4, 0.3))); chip('DEAD TWIGS ON THE TREE', W / 2, 360, 52, GOOD, '#fff', { scale: pop(u - 0.5), rot: -0.02 });
+      if (q.ok) arrow(W / 2 - 120, 420, clamp(q.x, 120, 960), q.y - 30, Math.min(1, (u - 0.7) * 4)); }
+    if (u > 1.5) txt('= DRIEST WOOD', W / 2, 500, 74, GOLD, { scale: pop(u - 1.5), stroke: 16 });
+  } else if (u < 5.5) { const k = u - 3.2;
+    if (k > 0.2 && k < 1.1) chip("BENDS? IT'S WET", W / 2, 360, 60, BAD, '#fff', { scale: pop(k - 0.2), rot: -0.03 });
+    if (u > 4.42) { stamp('SNAP!', W / 2, 380, 130, GOOD, u - 4.42, -0.1); chip('= DRY', W / 2, 530, 64, '#101828', '#fff', { scale: pop(u - 4.6), rot: 0.03 }); }
+  } else { ladder(u - 5.7, Math.min(1, (u - 5.6) * 5) * (1 - sstep(8.1, 8.35, u))); }
+};
+OV.bark = (u) => {
+  matchBar(2, 1);
+  if (u < 2.8) { if (u > 0.2) chip('FALLEN BIRCH', W / 2, 360, 64, '#ffffff', '#0b0f1a', { scale: pop(u - 0.2), rot: -0.03 });
+    if (u > 1.4) chip('NEVER PEEL A LIVE TREE', W / 2, 475, 48, '#101828', GOLD, { scale: pop(u - 1.4), rot: 0.02 }); }
+  else if (u < 5.3) { const k = u - 2.8, a = Math.min(1, k * 5); beads(u, a * (1 - sstep(5.05, 5.3, u)));
+    if (k > 0.3) chip('BETULIN', W / 2, 370, 60, '#101828', '#fff', { scale: pop(k - 0.3), rot: -0.03, alpha: 1 - sstep(5.05, 5.3, u) });
+    if (k > 1.0) chip('REPELS WATER', W / 2, 760, 56, WATERC, '#fff', { scale: pop(k - 1.0), rot: 0.02, alpha: 1 - sstep(5.05, 5.3, u) }); }
+  else { const k = u - 5.3; if (k > 0.3) chip('BURNS EVEN DAMP', W / 2, 380, 62, EMBER, '#fff', { scale: pop(k - 0.3), rot: -0.03 });
+    if (k > 0.9) { const q = pileP(); chip('BARK', clamp(q.x - 200, 160, 900), clamp(q.y - 40, 600, 1150), 42, '#ffffff', '#0b0f1a', { scale: pop(k - 0.9) }); chip('THIN TWIGS', clamp(q.x + 170, 200, 880), clamp(q.y - 190, 560, 1150), 42, '#8c8176', '#fff', { scale: pop(k - 1.3) }); } }
 };
 OV.end = (u) => {
-  if (u < 2.6) { uvMeter(0.3, 1); txt('BEST FIX:', W / 2, 350, 100, '#fff', { scale: pop(u - 0.15), stroke: 22 }); chip('WRAPAROUND SHADES', W / 2, 480, 64, GOLD, '#0b0f1a', { scale: pop(u - 0.4), rot: -0.02 }); }
-  else {
-    const k = u - 2.6; uvMeter(lerp(0.3, 0.08, sstep(0.4, 1.0, k)), 1, k > 0.9 ? 'SAFE' : null);
-    if (k < 3.1) { if (k > 0.5) chip('BLOCKS 99% UV', W / 2, 360, 66, UVP, '#fff', { scale: pop(k - 0.5), rot: -0.02 }); if (k > 1.8) chip('EVEN WHEN CLOUDY', W / 2, 480, 54, '#101828', '#fff', { scale: pop(k - 1.8), rot: 0.02 }); }
-    else { const s = pop(k - 3.1); txt('WOULD YOU HAVE', W / 2, 360, 84, '#fff', { scale: s }); txt('KEPT THEM ON?', W / 2, 470, 100, GOLD, { scale: s, stroke: 22 }); chip('TELL US BELOW', W / 2, 590, 50, '#ffffff', '#0b0f1a', { scale: pop(k - 3.4) }); }
-    if (k > 0.8 && k < 3.0) { const q = projV(dog.root.position.clone().add(V(0, 1.2, 0))); chip('DOGGLES', clamp(q.x, 200, 880), clamp(q.y, 700, 1150), 44, '#14857f', '#fff', { scale: pop(k - 0.8), rot: 0.06 }); }
-  }
+  matchBar(u < 0.55 ? 2 : 3, 1, u > 0.55 && u < 1.0 ? u - 0.55 : 0);
+  if (u < 1.4) { if (u > 0.1) chip('LAST MATCH', W / 2, 380, 72, BAD, '#fff', { scale: pop(u - 0.1) * (1 + 0.03 * Math.sin(u * 20)), rot: -0.03 }); }
+  else if (u < 4.6) { stamp('IT CATCHES!', W / 2, 400, 110, GOOD, u - 1.45, -0.08); if (u > 2.6) chip('THICKER STICKS, SLOWLY', W / 2, 560, 52, '#101828', '#fff', { scale: pop(u - 2.6), rot: 0.02 }); }
+  else { const s = pop(u - 4.6); txt('LIT IT WITH', W / 2, 360, 90, '#fff', { scale: s }); txt('MATCH ONE?', W / 2, 475, 108, GOLD, { scale: s, stroke: 22 }); chip('TELL US BELOW', W / 2, 600, 50, '#ffffff', '#0b0f1a', { scale: pop(u - 4.9) }); }
 };
-const HIL = new Set(['GLACIER.', "BRAMBLE'S", 'SHADES', 'FOGGING,', 'WINTER.', 'SUN', 'PLENTY.', 'FRESH', 'SNOW', 'NINETY', 'PERCENT', "SUN'S", 'UV.', 'UV', 'HIGHER', 'CLIMB.',
-  'SUNBURN', 'EYES.', 'BLINDNESS,', 'DAMAGE', 'SHADES?', 'BISCUIT', 'SNACKS,', 'BOX', 'TWO', 'THIN', 'SLITS,', 'GOGGLES', 'ARCTIC', 'BONE', 'WOOD.', 'SLITS', 'GLARE,', 'SHARPEN',
-  'SIDEWAYS.', 'WRAPAROUND', 'NINETY-NINE', 'CLOUDY.', 'ON?']);
+const HIL = new Set(['TWO', 'MATCHES', 'LEFT,', 'SUN', "WON'T", 'CATCH.', 'WRONG?', 'THICK', 'SNOW.', 'GROUND', 'DAMP', 'BISCUIT', 'BIGGEST', 'STICK',
+  'DRIEST', 'DEAD', 'TWIGS', 'TREES.', 'SNAP,', 'WET.', 'MATCH', 'PENCIL.', 'TINDER:', 'BARK', 'FALLEN', 'BIRCH.', 'BETULIN,', 'REPELS', 'WATER,', 'DAMP.',
+  'LAST', 'CATCHES!', 'THICKER', 'SLOWLY.', 'ONE?']);
 
 
 // ---------------- frame ----------------
@@ -2046,17 +2204,18 @@ window.staging = () => {
     const ov = ix * iy / Math.max(1, (a[2] - a[0]) * (a[3] - a[1])); if (ov > 0.12 && camera.position.distanceTo(dog.root.position) < camera.position.distanceTo(man.root.position)) w.push(`Biscuit covers ${Math.round(ov * 100)}% of Bramble`); }
   if (man.root.visible) { const ry = man.root.rotation.y, f = V(Math.sin(ry), 0, Math.cos(ry)), c = camera.position.clone().sub(man.root.position).setY(0).normalize();
     if (f.dot(c) < -0.35) w.push(`Bramble faces away from camera (${Math.round(Math.acos(clamp(f.dot(c), -1, 1)) * 57.3)}°)`); }
-  for (const [n, r] of Object.entries(bx)) { if (r[2] < 0 || r[0] > W || r[3] < 0 || r[1] > H) w.push(n + ' off screen'); else if (r[3] - r[1] > H * 0.8) w.push(`${n} fills ${Math.round((r[3] - r[1]) / H * 100)}% of the frame height`); }
+  for (const [n, r] of Object.entries(bx)) { if (r[2] < 0 || r[0] > W || r[3] < 0 || r[1] > H) w.push(n + ' off screen'); else if (r[3] - r[1] > H * 0.8) w.push(`${n} fills ${Math.round((r[3] - r[1]) / H * 100)}% of the frame height`);
+    // ep12 (backlog -5): a character sliced by the left/right frame edge reads as a mistake in portrait; flag when more than 25 % of the box is outside
+    else { const wd = Math.max(1, r[2] - r[0]), cut = (Math.max(0, -r[0]) + Math.max(0, r[2] - W)) / wd; if (cut > 0.25) w.push(`${n} cut off ${Math.round(cut * 100)}% at the frame edge`); } }
   return w;
 };
 window.renderThumb = () => {
-  const bw = 1280, bh = 720; renderer.setSize(bw, bh, false); out.width = bw; out.height = bh; camera.aspect = bw / bh;
-  T_ = 1.7; hideAll(); S.hook(1.7, 1.7); faceAnim(man, 1, 0);
-  const A0 = V(RTX(0), 0, 0); look(gG(A0.clone().add(V(0.3, 0, -3.9)), 1.6), gG(A0.clone().add(V(0.75, 0, 0)), 1.5), 38);
-  sunDisc.position.copy(camera.position).addScaledVector(SUND, 400); sunDisc.lookAt(camera.position);
+  const bw_ = 1280, bh = 720; renderer.setSize(bw_, bh, false); out.width = bw_; out.height = bh; camera.aspect = bw_ / bh;
+  T_ = 4.3; hideAll(); S.hook(4.3, 4.3); faceAnim(man, 1, 0);
+  look(gB(V(-0.2, 0, 2.3), 0.95), gB(V(-0.55, 0, -0.5), 0.7), 40);
   renderer.render(scene, camera); ctx.drawImage(renderer.domElement, 0, 0);
   const T = (s_, x, y, size, fill, sw, rot = 0) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = `${size}px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = sw; ctx.strokeStyle = '#0b0f1a'; ctx.strokeText(s_, 0, 0); ctx.fillStyle = fill; ctx.fillText(s_, 0, 0); ctx.restore(); };
-  T('SHADES', 60, 150, 140, '#ffffff', 28, -0.04); T('OFF?!', 60, 300, 150, '#e8362d', 30, -0.04);
+  T("WON'T", 40, 120, 120, '#ffffff', 24, -0.04); T('LIGHT?!', 40, 260, 130, '#ff8a2a', 26, -0.04);
   return out.toDataURL('image/jpeg', 0.92);
 };
 window.renderBrand = (kind) => {

@@ -248,3 +248,35 @@ Windsor account changed to **251835** (owner's new login, 12-23); `account_name`
      aimed at the first-10-s drop and the mid-video sag seen in ep06/ep07.
   Kept: myth vs fact inside a story (MYTH! stamp at 7.4 s), stakes set by 3.5 s (shades off, 3 km to the hut), Biscuit named on screen at 0.7 s, one slapstick
   beat (bonk into a marker wand), question on the payoff shot, no separate end card. 42.8 s.
+
+## 2026-12-27 — ep12 run (10:23 UK)
+`account_name` for Windsor 251835 = "Bramble Outdoors". Data 12-14 → 12-24 (lag ~3 days; ep09's first day is in, nothing yet for ep10/ep11):
+| video | publish (UK) | views | engaged | avg view % | avg dur | likes | first-day views |
+|---|---|---|---|---|---|---|---|
+| ep01 snow cave (66 s) | Mon 22:50 | 171 | 75 | 39.9 % | 30.4 s | 4 | 96 |
+| ep02 thin ice (60 s) | Tue 19:30 | 447 | 273 | 49.6 % | 34.5 s | 5 | — |
+| ep03 eating snow (54 s, myth vs fact) | Wed ~11:30 | 1,223 | 603 | 54.6 % | 32.8 s | 11 | — |
+| ep04 lost at dusk (59 s, quiz) | Thu 23:00 | 59 | 21 | 73.8 % | 48.6 s | 0 | 25 |
+| ep05 moss myth (40 s, myth vs fact) | Sun 20:00 | 887 | 381 | 82.0 % | 41.7 s | 8 | 870 |
+| **ep06 fire on snow (37 s, goes wrong → fix)** | Mon 21:00 | **1,218** | **619** | **91.5 %** | 37.1 s | 6 | 1,035 |
+| ep07 cold ground (44 s, story + night clock) | Tue 23:00 | 536 | 268 | 60.3 % | 28.4 s | 6 | 242 |
+| ep08 north star (43 s, myth in story) | Wed 21:00 | 6 | 2 | 65.3 % | 30.0 s | 0 | 6 (0 on day 2) |
+| ep09 cotton hoodie (44 s, flashback story) | Thu 23:00 | 101 | 36 | 34.9 % | 18.3 s | 2 | 101 |
+- **ep08 is a real flop, not a partial row**: 6 views on day 1 and 0 on day 2. YouTube barely showed it. Night-sky shots with no character in ~11 s and a
+  navigation topic after a navigation episode (ep05) are the likely causes; the slot (21:00, same as ep06's 1,035) is not.
+- **ep09 retention**: holds 1.08 for the first 10 % (4.4 s), then **falls to 0.36 by 22 % (~10 s)** and stays at 0.22 to the end; average view 34.9 %
+  (worst since ep01). 4.4 s is exactly where the cold open cut to the flashback ("that morning..."). A flashback resets the story just as viewers decide
+  whether to stay; ep06 (no flashback, failure in frame 1, forward only) kept 91.5 %. **Rule from now on: no flashbacks; the story only moves forward.**
+- ep07 keeps a long tail (+179, +115 on days 2–3; 536 total), the best day-2/3 of any video: sleeping-cold content gets search/browse traffic. A viewer
+  comment on ep07 shares their own cold-night experience and adds "bring plenty of layers" (not replied to).
+- Topic pattern: the three 1,000+ videos are all "a hands-on snow-camp skill that goes wrong" (water from snow, fire on snow) or a myth in daylight (moss).
+  The two lowest recent ones are night-sky (ep08) and a flashback clothing story (ep09).
+- Slot picture (first-day views): weekday 21:00 → 1,035 and 6; weekday 23:00 → 25, 242, 101; Sun 20:00 → 870. With ep08 explained by content, 21:00 still
+  looks no worse than 23:00 and reaches the 22 % German audience at 22:00 CET. → Next week's plan moves Mon–Thu to 21:00 (see log/schedule.md).
+- **Changes tested in ep12 (max two):**
+  1. **Back to the winning recipe, done strictly forward**: fire skill + goes wrong → fix (ep06 style), failure in frame 1 (match dying on wet sticks),
+     no flashback, ~40 s (39.6 s). Aimed squarely at ep09's 4–10 s cliff.
+  2. **A hard-limit stakes counter**: three matches in a bar at the top from frame 1 ("2 LEFT" → "1 LEFT!" at 5.5 s → last match at the end). Tests whether a
+     countdown with a real limit holds the 4–10 s window better than ep11's UV meter (ep11 retention not in yet; compare both when they land).
+  Kept: Biscuit named on screen at 0.7 s, one slapstick beat (Biscuit's giant branch swings round and knocks Bramble on his bum), question on the payoff shot,
+  no end card. New location: snowy birch wood at sunset → blue hour, light snowfall.

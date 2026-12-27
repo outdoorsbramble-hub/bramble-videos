@@ -54,6 +54,8 @@ description. Avoid medical treatment instructions, weapons, and anything that co
   them out of it. Set the stakes in the first 2 s; pay them off in the last 5 s.
 - **One funny beat per episode**, built from the action (e.g. the snow dump lands on Biscuit's head, Bramble's hat blown
   off, Biscuit stealing the sausage). Slapstick, never harmful.
+- **No flashbacks** (2026-12-27 data: ep09's cut to "that morning" at 4.4 s lost two thirds of viewers): the story only moves forward. No long shots without
+  a character in frame (ep08).
 - **No asterisk chips** ("*glasses fog*"): act it out instead.
 - **Camera: dynamic, not flat.** At least 3 shot sizes per episode and a cut or a move every ~2–3 s: open or re-open with
   an establishing wide that shows the landscape (`shots()`: 10–16 m out, 4–6 m up, fov 48–55), mediums on the action, a
@@ -180,6 +182,10 @@ description. Avoid medical treatment instructions, weapons, and anything that co
   `placeG/dogG`, `sunDisc` (follows camera along `SUND`), `glintFx()` snow sparkles (any terrain), `eyewear(p, 'none'|'shades'|'up'|'slit', fog)`, `doggles`, `snackDog/snackHand`,
   `man.squint` / `dog.squint` (0..1), `sitBench(p, k)`; overlays `uvMeter(lvl, a, label)`, `glare(k)`, `uvArrow()`, `sunIco()`, `cardStrip()`; audio `shimmer()`, `bonk()`, `heart()`, `steps()`.
   Portrait framing: two characters ~1 m apart need the camera 6–7 m away at fov 42.
+- **Birch-wood + fire-lighting kit (ep12)**: `bwBase('bwSun'|'bwDusk', focus, snow)`, `bwH(x,z)`, `gB(v, dy)`, `placeBW/dogBW`, fire spot `FP` with `fireSet` (raft,
+  `badPile` + `pileStick()`, bark `nest`, `teepeeK(k)`), hero spruce `heroSp` (dead lower twigs, `snapTw`) at `SPR`, `fallen` birch + `peel` at `FB`; match `matchFx(t,k,burnt)`
+  + `strikeArm()`, `thickHand` + `dripFx()`, `snapState(wet,bend,gap)`, `bundle`, `barkHand`, Biscuit's giant branch `bigB`, `dogShiver()`; overlays `matchBar(burnt)`,
+  `ladder()`, `beads()`; audio `strike()`, `snapfx()`, `creak()`. Camera scale: close-up ≈ 3 m from Bramble, medium 4–5 m, wide 10+ m.
 - Each frame: `hideAll()` then `S[scene](u, t)` (u = seconds into scene, t = global), then `OV[scene](u)`,
   captions from `VO` automatically (`HIL` words in yellow), white flash at scene starts.
 - Overlay helpers: `txt(text,x,y,size,fill,opts)`, `chip(text,x,y,size,bg,fg,{scale,rot})`, `pop(dt)`, `proj(vec3)`.

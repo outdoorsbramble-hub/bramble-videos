@@ -3,6 +3,11 @@ After every upload: an honest critique of the episode, analytics vs prediction o
 improvements to make. At least one engine improvement per run when practical.
 
 ## Engine improvement backlog (top = next)
+-6. **ep12 findings**: my first camera pass put every close-up 1–2 m from Bramble (he filled 120–900 % of the frame); in this rig a close-up is ~3 m and a
+   medium 4–5 m. Hand-work close-ups still crop the hat (snap test 21 s, bark 27–30 s): frame hands from 3.5 m at fov 38 and aim at chest height. The kneel at the
+   fallen log reads as standing behind a white slab: film it side-on. Bark peel happens behind his own forearm. Watch `group.add(mesh).rotation.x = …`: add()
+   returns the group, so that line rotated the whole fallen birch upright (cost one still pass). Snow flakes passing within ~1 m of the lens turn into white blobs:
+   keep the snow box behind the subject (done in `bwBase`).
 -5. **ep11 findings**: shadow acne on the far valley walls shows as a checkerboard behind close-ups (34 s): give the glacier walls `receiveShadow = false` or a
    bigger normalBias, or fit the shadow camera to the characters. Portrait frames are narrow (~25° horizontal at fov 42): two characters 1 m apart need the camera
    6–7 m away; my first pass had 7 of 15 shots too tight. Add a "both in frame" check to `staging()` (box edges inside x 60–1020). The kneeling box-handling shot
@@ -38,6 +43,14 @@ improvements to make. At least one engine improvement per run when practical.
 7. Moss patches are still chunky "leaves" up close: a fuzzier moss (many tiny flat quads or a noise texture) would read better.
 8. Big physical events read small in wide portrait shots (ep06's snow dump lands low in frame, half under the caption band): add a quick insert/close-up camera for impacts.
 9. Bramble's crouch hides his legs/feet in a dark lump at the bottom; a kneel pose (one knee down) would read better side-on.
+Done: **ep12**: **birch-wood location kit** `bw` (`bwH()`, sunset mood `bwSun` → blue hour `bwDusk`, 150 birches + spruces kept out of camera corridors, rocks,
+snowy bushes, light snowfall through `bwBase(md, focus, snow)`), hero spruce `heroSp` with dead lower twigs and a snappable `snapTw`, fallen birch `fallen` with
+loose curls and a peelable `peel` strip, fire set `fireSet` (stick raft, wet `badPile` + `pileStick()`, bark `nest`, `teepeeK(k)` twig teepee that builds stick by
+stick); **match system**: `matchG` in the right mitt + `mbox` matchbox in the left, `matchFx(t, k, burnt)` flickering flame with its own point light `matchL`,
+`strikeArm(u, t0, holdTo)` strike-and-hold arm move; `thickHand` + `dripFx()` dripping wet stick, `snapState(wet, bend, gap)` (wet twig bows, dry twig breaks),
+`bundle`, `barkHand`, Biscuit's giant branch `bigB` (pivots with his head, used for the sweep gag) + `dropBranch()`, `dogShiver()`; overlays `matchBar()`
+(running 3-match stakes counter), `ladder()` (kindling size), `beads()` (water beading off bark); audio `strike()`, `snapfx()`, `creak()`. **Staging check now flags
+a character sliced by the frame edge** (>25 % of the box outside, backlog -5).
 Done: **ep11**: **glacier location kit** `glac` (`glacH()` gently rising glacier between rock walls, flow bands, trodden track, crevasse slots with white lips,
 blue seracs, 25 big peaks incl. a giant behind the hut, snow-capped boulders), route `RTX(z)`, bamboo **marker wands** with orange flags (`wand()`, gag wand `GW`
 wobbles), **mountain hut** (red timber, snowy roof, chimney, lit window, signpost) + `bench`, mood `glacier` (deep blue sky, hard low sun), **sun disc** with
@@ -352,3 +365,20 @@ Watched 10 frames of the final file + three contact sheets.
   Bonk is a decent beat (wand wobble + head shake) but small in frame; could use a cutaway on impact.
 - **Sound**: brighter D-major loop, minor drop with a heartbeat under the danger beat, glare shimmer, bonk + boing. Voice clear over the ducked bed.
 - **Next craft steps**: shadow fix on the walls; a staging "both in frame" check; a look-into-the-sun silhouette shot kit; impact cutaway helper.
+
+## ep12 — His Fire Won't Catch… and Only One Match Left (birch-bark tinder, 39.6 s, xr1u_N9SuGc, publishes Sun 27 Dec 20:00 UK)
+Format: goes wrong → fix, strictly forward (no flashback), running 3-match counter. Watched 16 frames of the final file + three still passes.
+- **Hook**: strong. Frame 1 = match dying against snowy wet logs, "FIRE WON'T CATCH!" + "2 LEFT" counter, Biscuit named at 0.7 s; the second match fails on
+  camera and "1 LEFT!" stamps at 5.5 s, right inside the 4–10 s window where ep09 lost two thirds of viewers. Open question (will the last match work?) pays off at 34.4 s.
+- **Story/pacing**: no dead seconds; a cut or move every 1.5–3 s; the gag (Biscuit's branch swings round, WHUMP) lands at 14.5 s as a mid-video lift.
+  The fix section is fact-dense (twigs, snap test, kindling size, bark, betulin) — 5 facts in 16 s, slightly crowded; the ladder card is on screen only ~2.5 s.
+- **Facts**: all from this run's sources (MDC, Smokey Bear, NPS, Survival Kompass, Gardening Know How), conservative, plus a fire-out line in the description.
+- **Camera**: 3+ shot sizes, nice sunset wide at 2.2 s. Weak: snap-test and bark close-ups crop the hat and sit too tight; the end close (34.5 s) is mostly torso.
+- **Lighting**: the best mood yet: low pink sun through white trunks, then blue hour where the fire glow reads warm on Bramble and Biscuit.
+- **Animation**: strike-and-hold arm move reads; teepee builds stick by stick; the sit-fall after the hit is quick but readable from the front. Weak: the bark peel is
+  hidden behind his forearm; kneel at the log reads as standing behind a slab.
+- **Sound**: match strike/flare, sizzle on wet wood, crisp twig snap vs wet creak, crackle growing with the fire, minor → major music switch at the fix.
+- **Prediction**: back in the ep06 lane (fire skill, cold open on failure, ~40 s) — expect 600–1,200 first-day views and avg view % above 70 %; the key number is
+  retention at 10 s vs ep09's 0.36.
+- **Analytics on older episodes**: ep08 confirmed flop (6 views, 0 on day 2); ep09 101 views, 34.9 % avg, cliff at 4.4 s (flashback cut) — see analytics.md 12-27.
+- **Next**: hand-work close-ups from 3.5 m (backlog -6); film kneels side-on; give each fact card ≥ 3 s (cut one fact rather than rush).

@@ -14,7 +14,7 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Keeping boots and feet warm — sleeps with wet boots outside, they freeze — boots in a bag inside the sleeping bag
 - ✅ ep07 Sleeping warm — sleeps straight on the snow — insulated pad underneath matters more than the bag on top (R 5+, stack pads)
 - Bowline knot — knot slips on the bear-hang/tarp — tie a bowline (rabbit out of the hole)
-- Fire starting with a ferro rod — wet tinder fails — birch bark / feather sticks, tinder bundle
+- ✅ ep12 Fire that won't catch (matches, not ferro rod) — thick sticks off the snow — dead twigs still on trees, snap test, match-to-pencil kindling, birch-bark tinder from fallen trees
 - Pressure ridges on lake ice (MN DNR: 'always dangerous') — Bramble climbs one for the view — go around them
 - Myth vs fact: 'rub frostbite with snow' — explain why not, without treatment instructions beyond 'get medical help'
 - ✅ ep05 Myth vs fact: 'moss only grows on the north side' — why it's unreliable for navigation, use real landmarks/compass
@@ -25,7 +25,7 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Night navigation: Bramble's phone dies — why a headlamp + spare batteries and a paper map matter
 - Myth vs fact: 'follow a stream downhill to find people' — when it helps and when it leads into gorges (needs a SAR source)
 - ✅ ep08 Myth vs fact: 'the North Star is the brightest star' — how to actually find Polaris from the Big Dipper
-- Birch bark as winter tinder (Survival Kompass mentions it) — Bramble's wet tinder fizzles — birch bark / dry dead twigs (needs a second source)
+- ✅ ep12 Birch bark as winter tinder (done, NPS + Survival Kompass)
 - Space blanket myth: 'use it as a fire base' — it melts (AMC) — could be a myth-vs-fact short
 - Sleep-warm follow-ups (sources seen in ep07 research, REI): sleep in dry clothes (moisture siphons heat), snack before bed, pee before sleeping — a 'bedtime checklist' quiz
 - Quinzhee vs tent at -15: which is warmer? (needs a source on snow-shelter temperatures)
@@ -38,3 +38,7 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Tracking follow-ups (if ep10 does well): which way did it go? (toe direction, snow kicked forward); hare vs rabbit bounding prints; deer heart-shaped tracks; cat vs dog (claws show or not, FWS)
 - Sun follow-ups (if ep11 does well): sunburn under the chin/nose on snow (reflection; needs a skin-cancer org source), 'cloudy day = no sunscreen' myth, anti-fog tricks for glasses (needs a source)
 - Glacier/high-mountain lane: crevasse wands and why you stay on the marked route (needs an alpine club source), altitude and breathing (no medical advice; facts only)
+
+- Fire follow-ups (if ep12 does well): putting a fire dead out (drown, stir, feel; Smokey Bear), feather sticks from split dry wood, keep matches dry (zip bag), fatwood/resin in pine stumps (needs a source)
+- From an ep07 comment: 'bring plenty of layers — easier to shed one than wish you had it' (layering at camp; needs a source)
+- Content rule from ep08/ep09 data: no flashbacks, and no long shots without a character in frame
