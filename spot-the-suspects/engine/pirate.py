@@ -193,6 +193,21 @@ def doubloon(c, x, y, r, t=0.0, pic=None, glow=0.0, a=1.0):
             c.save(); c.translate(ax + 0.08, ay - 0.2); c.rotate(-0.5); c.scale(1, 0.5); c.arc(0, 0, 0.06, 0, 6.3); c.restore()
             c.set_source_rgba(*hx('#55a630'), a); c.fill()
         c.restore()
+    elif pic == 'book':
+        # S2E4 clue: an open book (leads to the library)
+        c.save(); c.scale(r, r)
+        for s_ in (-1, 1):
+            c.move_to(0, -0.22); c.curve_to(s_ * 0.18, -0.3, s_ * 0.4, -0.3, s_ * 0.52, -0.22)
+            c.line_to(s_ * 0.52, 0.3); c.curve_to(s_ * 0.4, 0.22, s_ * 0.18, 0.22, 0, 0.3); c.close_path()
+            c.set_source_rgba(*hx('#fdf6e3'), a); c.fill_preserve(); c.set_source_rgba(*hx('#6b3e26'), a); c.set_line_width(0.04); c.stroke()
+            for q in range(4):
+                yy = -0.12 + q * 0.1
+                c.move_to(s_ * 0.1, yy); c.line_to(s_ * 0.42, yy)
+            c.set_source_rgba(*hx('#8d99ae'), a); c.set_line_width(0.025); c.stroke()
+        c.move_to(-0.56, 0.3); c.curve_to(-0.3, 0.4, -0.1, 0.36, 0, 0.36); c.curve_to(0.1, 0.36, 0.3, 0.4, 0.56, 0.3)
+        c.set_source_rgba(*hx('#9d0208'), a); c.set_line_width(0.08); c.stroke()
+        c.move_to(0, -0.22); c.line_to(0, 0.32); c.set_source_rgba(*hx('#6b3e26'), a); c.set_line_width(0.04); c.stroke()
+        c.restore()
     else:
         # a stamped skull and crossbones
         c.set_source_rgba(*GOLD_D, a); c.set_line_width(lw)
@@ -233,6 +248,8 @@ def parrot(c, x, y, s, t, mode='perch', facing=1, has=False, col=None, sd=0):
             hairclip(c, 9.5, hy + 2.5, 1.0, t)
         elif has == 'shell':
             shell(c, 9.5, hy + 3.0, 1.1, t)
+        elif has == 'teapot':
+            teapot(c, 10.5, hy + 5.0, 0.9, t)
         elif has:
             doubloon(c, 9.5, hy + 2.5, 2.8, t)
     else:
@@ -250,6 +267,8 @@ def parrot(c, x, y, s, t, mode='perch', facing=1, has=False, col=None, sd=0):
             hairclip(c, 15, -3, 1.0, t)
         elif has == 'shell':
             shell(c, 15, -2.5, 1.1, t)
+        elif has == 'teapot':
+            teapot(c, 16, 0.5, 0.9, t)
         elif has:
             doubloon(c, 15, -3, 2.8, t)
     c.restore()
@@ -520,4 +539,49 @@ def monkey(c, x, y, s, t, sd=0, facing=1, hat=None, swing=0.0):
         shape(c, ell_pts(0, 0, 8.5, 4, 10), hx('#1d2c5e'), sd + 9, 0.1, 1.0)
         c.rectangle(-7, 0, 14, 1.8); c.set_source_rgb(1, 1, 1); c.fill()
         c.restore()
+    c.restore()
+
+
+# ---------------------------------------------------------------- S2E4 food market props
+def teapot(c, x, y, s, t=0.0, col=None):
+    """S2E4: a shiny silver teapot (Squawk's loot at the antiques stall). Base at (x, y)."""
+    col = col or hx('#ced4da')
+    c.save(); c.translate(x, y); c.scale(s, s)
+    c.move_to(3.4, -3.4); c.curve_to(6, -4, 6.5, -7, 8, -8); c.set_source_rgb(*INKC); c.set_line_width(1.6); c.stroke()
+    c.move_to(3.4, -3.4); c.curve_to(6, -4, 6.5, -7, 8, -8); c.set_source_rgb(*col); c.set_line_width(0.9); c.stroke()
+    c.arc(-4.2, -3.6, 2.2, math.pi * 0.5, math.pi * 1.5); c.set_source_rgb(*INKC); c.set_line_width(1.0); c.stroke()
+    c.save(); c.translate(0, -3.4); c.scale(1, 0.82); c.arc(0, 0, 4.2, 0, 6.3); c.restore()
+    c.set_source_rgb(*col); c.fill_preserve(); c.set_source_rgb(*INKC); c.set_line_width(0.6); c.stroke()
+    c.rectangle(-2.2, -7.4, 4.4, 1.0); c.set_source_rgb(*col); c.fill_preserve(); c.set_source_rgb(*INKC); c.set_line_width(0.4); c.stroke()
+    c.arc(0, -8.0, 0.9, 0, 6.3); c.set_source_rgb(*hx('#ffd166')); c.fill()
+    k = 0.5 + 0.5 * math.sin(t * 8)
+    c.new_sub_path(); c.arc(-1.6, -4.6, 0.6 + 0.6 * k, 0, 6.3); c.set_source_rgba(1, 1, 1, 0.6 + 0.4 * k); c.fill()
+    c.restore()
+
+def cheese(c, x, y, r, col=None, bite=False, wedge=False, sd=0):
+    """A top-down-ish wheel of cheese (ellipse with a rind). bite: a chunk taken out of the front."""
+    col = col or hx('#ffd166')
+    c.save(); c.translate(x, y)
+    c.save(); c.scale(1, 0.55); c.arc(0, r * 0.35, r, 0, math.pi); c.restore()
+    c.set_source_rgb(*hx('#e09f3e')); c.fill()
+    c.save(); c.scale(1, 0.55); c.arc(0, 0, r, 0, 6.3); c.restore()
+    c.set_source_rgb(*col); c.fill_preserve(); c.set_source_rgb(*INKC); c.set_line_width(max(0.6, r * 0.08)); c.stroke()
+    if wedge:
+        c.move_to(0, 0); c.line_to(r, 0); c.line_to(r * 0.7, r * 0.4); c.close_path(); c.set_source_rgb(*hx('#e09f3e')); c.fill()
+    if bite:
+        for q in range(3):
+            c.new_sub_path(); c.arc(-r * 0.25 + q * r * 0.25, r * 0.5, r * 0.18, 0, 6.3)
+        c.set_source_rgb(*hx('#c9a36a')); c.fill()
+    c.restore()
+
+def melon(c, x, y, r, col=None, ang=0.0):
+    """A striped watermelon-green melon, rolling (ang)."""
+    col = col or hx('#52b788')
+    c.save(); c.translate(x, y); c.rotate(ang)
+    c.arc(0, 0, r, 0, 6.3); c.set_source_rgb(*col); c.fill_preserve(); c.set_source_rgb(*INKC); c.set_line_width(max(0.6, r * 0.1)); c.stroke()
+    c.set_source_rgb(*hx('#1b4332')); c.set_line_width(max(0.5, r * 0.12))
+    for q in (-0.55, 0, 0.55):
+        c.move_to(q * r, -r * 0.92); c.curve_to(q * r * 1.5, -r * 0.3, q * r * 1.5, r * 0.3, q * r, r * 0.92)
+    c.stroke()
+    c.arc(-r * 0.35, -r * 0.4, r * 0.18, 0, 6.3); c.set_source_rgba(1, 1, 1, 0.35); c.fill()
     c.restore()
