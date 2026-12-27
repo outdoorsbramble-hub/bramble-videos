@@ -21,6 +21,10 @@ for i,l in enumerate(G['lines']):
     for pt in l['cap'].split('|'):
         k0=n; n+=len(pt.split()); res.append(dict(t0=round(st+cum[k0]-.04,3),t1=round(st+(cum[n] if n<len(cum) else d),3),cap=pt.strip(),w=[round(st+x-.04,3) for x in cum[k0:n]],q=i==len(G['lines'])-1))
     print(f"{i:2d} bar {st/BAR:5.2f}-{pe/BAR:5.2f} ({st:5.1f}s) late {st-s:4.2f} {'<<<' if st-s>.5 else ''} {l['say']}")
+HIT=G['intro']*BAR   # owner 2026-12-27: pre-drop while he sets up the story, THE DROP exactly on the first shot of the story proper
+bad=[(l['say'],round(st,2),round(st+len(a)/SR,2)) for (st,a),l in zip(clips,G['lines']) if st<HIT+.3 and st+len(a)/SR>HIT-.1]
+assert not bad, f'a line runs over the drop at {HIT:.2f} s: {bad}. Shorten the hook, move the line, or change "intro" (bars before the drop)'
+assert any(st<HIT for st,_ in clips), 'the pre-drop needs the spoken hook'
 N=math.ceil((pe+hold)/BAR); G['bars']=N; json.dump(G,open(P,'w'),indent=1,ensure_ascii=False)
 out=np.zeros(int(N*BAR*SR)+SR)
 for st,a in clips: i=int(st*SR); out[i:i+len(a)]+=a

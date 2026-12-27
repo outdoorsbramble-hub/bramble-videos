@@ -34,9 +34,13 @@ Like That"). Episodes already made or scheduled stay as they are: never re-make 
    Three fast shots (outside / inside with people / the worst moment), narrator says the whole story in one breath, cut to black just BEFORE impact, then a
    sudden calm shot with the twist ("and nobody inside was told"). No title card, no logo, no zoom on an empty building (he called that weak).
    If the failure never really happened, the words must say so ("feared", "could", "imagine"). People are affected, never hurt or crushed on screen.
-2. **THE HIT** (0.1 s gap, then drums): cut to the brightest, clearest shot and start the story. Leave ~0.5 s with no voice so it lands.
+2. **PRE-DROP -> DROP (owner's must-keep, 2026-12-27: "almost like a pre-drop when they were explaining the first animation and question, and then the beat
+   drop was on the start of the new thing. Make sure you keep that sort of hook for future videos").** All of point 1 plays over the PRE-DROP: melody, no
+   drums, a riser building under his last line, then a 0.1 s silence. THE DROP lands on the exact frame of the cut to the first shot of the story proper (new
+   place, new light, brightest and clearest picture). He finishes the hook before it and stays silent ~0.5 s after it. `beat_voice.py` stops the build if a
+   line runs over the drop. Tune, tempo and staging may change every episode; this pre-drop/drop shape may not. HOOK LAB may move the drop (5-8 s), never remove it.
 3. **Story on the beat:** one shot per bar (1.6-2 s), short spoken lines, captions that follow him. One idea per shot.
-4. **Quiet dip** at the tensest point (~60 %), then a **second hit** on the turn.
+4. **Quiet dip** (a second, shorter pre-drop) at the tensest point (~60 %), then a **second drop** on the shot where the story turns.
 5. "It's built like that for a reason" + logo stamp. A spoken NEXT teaser is optional and comes BEFORE the question.
 6. **The question is last, captioned, alone, and HELD at least 2 s after he stops talking** (owner: "I want to ask it, and then it stays up there for a couple
    of seconds so people can ponder"). No logo, pill, teaser, answer or fade over it; soft music underneath. `beat_voice.py` enforces this.
