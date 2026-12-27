@@ -1,4 +1,5 @@
 # Built Like That — producer playbook
+> **START HERE: the 2026-12-27 MUSIC-HOOK FORMAT + HOOK LAB sections override older format rules.**
 
 Everything for the channel **Built Like That** lives in `built-like-that/`. Never touch Bramble Outdoors files
 outside this folder, and never use Bramble's YouTube account.
@@ -24,6 +25,43 @@ Blueprint-style animated Shorts on the engineering behind everyday things: why i
 Each episode answers one "why is X shaped/built like that?" question with real history, real physics.
 Audience goal: monetisation via YouTube Partner Program, so every episode must be original, educational,
 clearly different from the last, with a real narrative (YouTube's inauthentic-content rules).
+
+## OWNER DIRECTION 2026-12-27 — MUSIC-HOOK FORMAT, EVERY NEW EPISODE. Overrides every older structure, hook, soundtrack, caption, ending and person rule below.
+Owner sent a viral example, had a sample built (Citicorp, `episodes/sample-beat/`), and approved version 2 ("that's much better… apply this to future Built
+Like That"). Episodes already made or scheduled stay as they are: never re-make them (he is conscious of usage).
+**Shape**
+1. **Hook, 0 to ~7 s, quiet melody.** Frame 0 is already mid-disaster: the thing failing AND people caught up in it (running, sliding, grabbing, looking up).
+   Three fast shots (outside / inside with people / the worst moment), narrator says the whole story in one breath, cut to black just BEFORE impact, then a
+   sudden calm shot with the twist ("and nobody inside was told"). No title card, no logo, no zoom on an empty building (he called that weak).
+   If the failure never really happened, the words must say so ("feared", "could", "imagine"). People are affected, never hurt or crushed on screen.
+2. **THE HIT** (0.1 s gap, then drums): cut to the brightest, clearest shot and start the story. Leave ~0.5 s with no voice so it lands.
+3. **Story on the beat:** one shot per bar (1.6-2 s), short spoken lines, captions that follow him. One idea per shot.
+4. **Quiet dip** at the tensest point (~60 %), then a **second hit** on the turn.
+5. "It's built like that for a reason" + logo stamp. A spoken NEXT teaser is optional and comes BEFORE the question.
+6. **The question is last, captioned, alone, and HELD at least 2 s after he stops talking** (owner: "I want to ask it, and then it stays up there for a couple
+   of seconds so people can ponder"). No logo, pill, teaser, answer or fade over it; soft music underneath. `beat_voice.py` enforces this.
+**Sound:** narration ALWAYS (am_michael). Music clearly under him (6-9 dB), blooming only in the gaps. Original music only; a new tune every episode.
+**People:** use `Fig` from the kit (he approved the smooth toy figures' video); no face close-ups. Vary seeds. More of them, in more shots, beats one hero.
+**Length** 62-75 s. Truthfulness, sources and the monetisation checklist are unchanged. No two episodes in a row may share hook staging, tune or drum pattern.
+**Build** (cheap: reuse the kit, do not rebuild it)
+- Setup in a fresh session: `pip install --break-system-packages kokoro-onnx soundfile scipy`; copy Anton-Regular.ttf to `~/.fonts/`
+  (`find /usr/share/fonts -iname 'Anton*'`, otherwise npm `@fontsource/anton` converted with fonttools) beside the usual Space Grotesk / JetBrains Mono.
+- `voice/beat.json` (copy the shape from `episodes/sample-beat/voice/beat.json`) -> `engine/beat/beat_voice.py` -> `beat_music.py` -> `beat_mix.py` -> mix.wav.
+- `lowpoly/scene.js`: one scene per bar, `import … from '/engine/beat/beat.js'`. The sample shows a street crowd, taxis, a tilting office, flying paper, toppling.
+- Render all bars with `engine/lowpoly/render.js … video` (two processes, about 15 min), concat, mux mix.wav, loudnorm -14. Stills before the full render;
+  look at the first 7 s and the last 4 s at full size. The render takes longer than 10 min: run it with nohup and poll in the foreground.
+
+## HOOK LAB (owner 2026-12-27: "see whether the hook at the start is captivating enough, see where the retention is, and tailor your music, animation and story")
+Keep `log/hooks.json`: one row per episode with hook staging, first line, twist, hit time, bpm, key, drums, lead, shots before the hit, people on screen, and
+later the results. Every run, BEFORE writing the new hook:
+- Instagram (Windsor `builtlikethat_ig`): skip rate, average watch time, views, reach, shares, saves, follows at 24 h and 48 h+.
+- YouTube: views and likes from Buffer. Retention (`audience_watch_ratio` by `elapsed_video_time_ratio`, average_view_percentage, subscribers_gained) ONLY if the
+  Built Like That channel appears in Windsor get_connectors / account_name. On 2026-12-27 it did not: say so, never estimate it. When it does appear, read the
+  curve at the hook, at the hit, at the dip and at the question, and name the exact shot where people leave.
+- Baseline = old format, eps 20-25 on Instagram: skip rate 18-39 % (mean 26.7 %), average watch 20-30 s (mean 25.1 s).
+- How to read it: high skip = the first second is weak (picture or first words). Low skip but short watch = the story or music after the hit is losing them.
+- Change ONE main thing per episode (staging, first line, twist, tune/drums, hit time) and log what and why. Judge a change on 3+ episodes, not one. Slot and
+  topic also move the numbers, so compare like with like. Keep what wins, drop what loses, and tell the owner plainly if the new format does worse than the old.
 
 ## Episode format (current default)
 Length: **as long as the story needs, and no longer** (owner, 2026-12-16 after ep04: "I like the video, I just feel it's a little long —

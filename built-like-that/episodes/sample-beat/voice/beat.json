@@ -1,0 +1,327 @@
+{
+ "frames_per_bar": 54,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "hold": 2.2,
+ "lines": [
+  {
+   "at": 0.03,
+   "cap": "In y:1978, an engineer|feared this skyscraper|could r:FALL,",
+   "say": "In nineteen seventy-eight, an engineer feared this skyscraper could fall,"
+  },
+  {
+   "at": 2.57,
+   "cap": "and r:nobody r:inside|was r:told.",
+   "say": "and nobody inside was told."
+  },
+  {
+   "at": 4.31,
+   "cap": "New York City.",
+   "say": "Nineteen seventy-seven."
+  },
+  {
+   "at": 5.0,
+   "cap": "This tower stood on o:stilts,",
+   "say": "This tower stood on stilts,"
+  },
+  {
+   "at": 5.94,
+   "cap": "because a y:church|owned the corner.",
+   "say": "because a church owned the corner."
+  },
+  {
+   "at": 7.06,
+   "cap": "So they built o:over it.",
+   "say": "So they built over it."
+  },
+  {
+   "at": 8.03,
+   "cap": "Hidden o:braces held it up.",
+   "say": "Hidden braces held it up."
+  },
+  {
+   "at": 9.0,
+   "cap": "Then a student asked|about y:corner_winds.",
+   "say": "Then a student asked about corner winds."
+  },
+  {
+   "at": 10.06,
+   "cap": "The engineer y:checked y:again.",
+   "say": "The engineer checked again."
+  },
+  {
+   "at": 11.06,
+   "cap": "y:40%_more force.",
+   "say": "Forty percent more force."
+  },
+  {
+   "at": 12.0,
+   "cap": "And the g:welds?|Swapped for y:bolts.",
+   "say": "And the welds? Swapped for bolts."
+  },
+  {
+   "at": 13.0,
+   "cap": "There, it was r:160%.",
+   "say": "There, it was a hundred and sixty."
+  },
+  {
+   "at": 14.0,
+   "cap": "If a storm cut the r:power,",
+   "say": "If a storm cut the power,"
+  },
+  {
+   "at": 15.0,
+   "cap": "those joints could r:tear.",
+   "say": "those joints could tear."
+  },
+  {
+   "at": 15.97,
+   "cap": "His odds? r:1_in_16, every year.",
+   "say": "His odds? One in sixteen, every year."
+  },
+  {
+   "at": 17.06,
+   "cap": "So they fixed it|in y:secret.",
+   "say": "So they fixed it, in secret."
+  },
+  {
+   "at": 18.03,
+   "cap": "Welders worked y:every y:night,",
+   "say": "Welders worked every night,"
+  },
+  {
+   "at": 18.97,
+   "cap": "covering y:200 joints|in steel.",
+   "say": "covering two hundred joints in steel."
+  },
+  {
+   "at": 20.03,
+   "cap": "And every morning,|people came y:back y:to y:work.",
+   "say": "And every morning, people came back to work."
+  },
+  {
+   "at": 21.31,
+   "cap": "Then a r:hurricane|headed for r:New_York.",
+   "say": "Then, a hurricane headed for New York."
+  },
+  {
+   "at": 22.97,
+   "cap": "The repairs were only|r:half r:done.",
+   "say": "The repairs were only half done."
+  },
+  {
+   "at": 24.25,
+   "cap": "g:It g:turned.",
+   "say": "It turned."
+  },
+  {
+   "at": 25.03,
+   "cap": "Out to g:sea.",
+   "say": "Out to sea."
+  },
+  {
+   "at": 26.03,
+   "cap": "They g:finished the job.",
+   "say": "They finished the job."
+  },
+  {
+   "at": 27.0,
+   "cap": "The public didn't find out|for y:17 y:years.",
+   "say": "The public didn't find out for seventeen years."
+  },
+  {
+   "at": 29.0,
+   "cap": "Later, a study|c:questioned the danger.",
+   "say": "Later, a study questioned the danger."
+  },
+  {
+   "at": 30.06,
+   "cap": "But in y:1978, nobody knew that.",
+   "say": "But in nineteen seventy-eight, nobody knew that."
+  },
+  {
+   "at": 31.14,
+   "cap": "The tower g:still g:stands.",
+   "say": "The tower still stands."
+  },
+  {
+   "at": 32.6,
+   "cap": "It's built like that|for a y:reason.",
+   "say": "It's built like that, for a reason."
+  },
+  {
+   "at": 35.0,
+   "cap": "Would you have|y:told y:them?",
+   "say": "Would you have told them?"
+  }
+ ],
+ "key": 0,
+ "seed": 7,
+ "drums": "four",
+ "lead": "bell",
+ "intro": 4,
+ "sections": [
+  [
+   "drop",
+   8
+  ],
+  [
+   "big",
+   8
+  ],
+  [
+   "quiet",
+   4
+  ],
+  [
+   "big",
+   10
+  ]
+ ],
+ "chords": [
+  [
+   41,
+   [
+    60,
+    65,
+    68
+   ]
+  ],
+  [
+   37,
+   [
+    61,
+    65,
+    68
+   ]
+  ],
+  [
+   44,
+   [
+    60,
+    63,
+    68
+   ]
+  ],
+  [
+   39,
+   [
+    58,
+    63,
+    67
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   72,
+   0,
+   68,
+   72,
+   0,
+   77,
+   75,
+   72
+  ],
+  [
+   73,
+   0,
+   68,
+   73,
+   0,
+   77,
+   75,
+   73
+  ],
+  [
+   72,
+   0,
+   68,
+   72,
+   0,
+   75,
+   73,
+   72
+  ],
+  [
+   70,
+   0,
+   67,
+   70,
+   0,
+   75,
+   73,
+   70
+  ]
+ ],
+ "hook2": [
+  [
+   80,
+   0,
+   77,
+   80,
+   0,
+   84,
+   82,
+   80
+  ],
+  [
+   80,
+   0,
+   77,
+   80,
+   0,
+   82,
+   80,
+   77
+  ],
+  [
+   80,
+   0,
+   75,
+   80,
+   0,
+   84,
+   82,
+   80
+  ],
+  [
+   79,
+   0,
+   75,
+   79,
+   0,
+   82,
+   80,
+   79
+  ]
+ ],
+ "fx": [
+  [
+   "rumble",
+   0,
+   4.42
+  ],
+  [
+   "boom",
+   13.5
+  ],
+  [
+   "ping",
+   27.0
+  ],
+  [
+   "ping",
+   27.45
+  ],
+  [
+   "ping",
+   27.9
+  ],
+  [
+   "ping",
+   28.12
+  ]
+ ],
+ "bars": 37
+}

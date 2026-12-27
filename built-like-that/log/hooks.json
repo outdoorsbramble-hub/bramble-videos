@@ -1,0 +1,48 @@
+{
+ "note": "See HOOK LAB in PLAYBOOK.md. IG figures from Windsor/Buffer; null = not measured yet.",
+ "baseline_old_format": {
+  "episodes": "20-25",
+  "ig_skip_rate_pct": [
+   18.3,
+   39.0,
+   26.0,
+   24.6,
+   26.0,
+   26.3
+  ],
+  "ig_avg_watch_s": [
+   30.3,
+   20.3,
+   25.6,
+   22.6,
+   21.7,
+   29.9
+  ],
+  "ig_views": [
+   1404,
+   346,
+   1189,
+   540,
+   1199,
+   1304
+  ],
+  "read": "2026-12-27 12:45 UK"
+ },
+ "episodes": [
+  {
+   "ep": "sample (not posted)",
+   "topic": "Citicorp Center",
+   "staging": "tower topples over a running crowd / tilting office / looms, black / calm office",
+   "first_line": "In 1978, an engineer feared this skyscraper could fall",
+   "twist": "and nobody inside was told",
+   "hit_s": 7.2,
+   "bpm": 133,
+   "key": "F minor",
+   "drums": "four",
+   "lead": "bell",
+   "people": true,
+   "owner": "approved 2026-12-27",
+   "results": null
+  }
+ ]
+}

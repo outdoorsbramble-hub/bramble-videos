@@ -795,3 +795,5 @@ Instagram followers: 4 (Windsor 27 Dec 12:45). YouTube subscribers: not readable
   engaged views lower). Early tier: ~16/500 subs, ~21k / 3M, public uploads 26/3 ✓ (27th at 17:00). From 1 Feb 2027 new applicants need 20M / 90 d.
 - TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
 - Instagram: ~14.5k views across 26 reels, 4 followers (≈0.03 % of views become follows). No UK Reels payout; audience building only.
+
+- 2026-12-27 14:40 (owner chat): MUSIC-HOOK FORMAT approved for all new episodes from the next run; already made episodes stay. New: PLAYBOOK direction + HOOK LAB, engine/beat/, episodes/sample-beat/ (reference, not posted), log/hooks.json.
