@@ -1,0 +1,17 @@
+Why do microwave doors have a mesh? A microwave oven's waves pass straight through glass, so a glass-only door would let them out into the room. The door hides a metal sheet full of holes about 1 mm across. The microwaves are about 12 cm long, far too big to get through, so they bounce back in; light waves are much smaller and slip through, so you can watch your food. Open the door and two separate switches stop the waves the moment the latch moves. The idea began in the 1940s, when a radar engineer found the candy bar in his pocket had melted next to a magnetron. A tiny amount of leakage is legally allowed, far below harmful levels, but it's on the same 2.4 GHz band as Wi-Fi, which is why Wi-Fi can stutter while a microwave runs.
+
+Guess: how many times smaller is visible light than the holes in the door? Comment your number! (Answer: about 2,000 times, per HyperPhysics.)
+
+Sources:
+- FDA, Microwave ovens: https://www.fda.gov/radiation-emittingproducts/resourcesforyouradiationemittingproducts/ucm252762.htm
+- Oregon Health Authority, Microwave ovens: https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RADIATIONPROTECTION/Pages/microwave.aspx
+- MIT Engineering, Why can't we put metal in a microwave: https://engineering.mit.edu/ask-an-engineer/why-cant-we-put-metal-objects-in-a-microwave
+- HyperPhysics, Microwave ovens: https://hyperphysics.gsu.edu/hbase/waves/mwoven.html
+- University of Illinois Physics Van: https://van.physics.illinois.edu/ask/listing/12217
+- Mental Floss, The mesh on your microwave: https://www.mentalfloss.com/science/physics/mesh-grate-microwave-purpose
+- APS News, First patent for the microwave: https://www.aps.org/apsnews/2015/10/first-patent-for-microwave
+- IEEE Spectrum, A history of the microwave oven: https://spectrum.ieee.org/a-history-of-the-microwave-oven
+- Gizmodo, Why your microwave messes with your Wi-Fi: https://gizmodo.com/why-does-your-microwave-oven-mess-with-the-wi-fi-connec-1666117933
+- SlashGear, Do microwaves interfere with Wi-Fi: https://www.slashgear.com/1893423/microwave-wifi-interference-explained/
+
+#engineering #howthingswork #shorts #microwave #physics

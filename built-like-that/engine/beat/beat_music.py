@@ -6,7 +6,8 @@ beat.json music fields (change them EVERY episode, never reuse a tune):
   chords: 4 x [bass midi, [3 chord midis]]   hook: 4 bars x 8 eighth notes (midi, 0 = rest)   hook2: optional higher counter-melody
   drums: four | half | break    lead: bell | piano | pluck
   intro: bars before the hit    sections: [["drop",8],["big",8],["quiet",4],["big",10]]; what is left of "bars" is the outro
-  fx: [["ping",sec],["boom",sec],["rumble",0,4.4]]  story sounds (rumble = growing roar + bending steel, stops dead)
+  fx: [["ping",sec],["boom",sec],["rumble",0,4.4],["hum",0,5.3],["ding",sec]]  story sounds (rumble = growing roar + bending steel, stops dead;
+      hum = mains hum + fan that grows and stops dead; ding = appliance bell)
 Writes track.wav."""
 import sys,json,numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -110,6 +111,11 @@ FALL=np.zeros((L,2))
 for x in G.get('fx',[]):
     if x[0]=='ping': put(fx,ping(2300+1200*rng.random()),x[1],.55,.3)
     elif x[0]=='boom': put(fx,boom(1.2),x[1],.5)
+    elif x[0]=='ding':   # (ep28) appliance bell: bright struck bar, long ring
+        t=T(2.4); w=f(88+X); y=sum(a*np.sin(2*np.pi*w*k*t)*np.exp(-t*dd) for a,k,dd in ((1,1,1.6),(.5,2.76,3.5),(.25,5.4,6),(.12,8.9,9)))*np.minimum(1,t/.002); put(fx,y*.32,x[1],.9,.2)
+    elif x[0]=='hum':    # (ep28) electrical hum + fan that grows, stops dead at the end (e.g. microwave / transformer)
+        d=x[2]-x[1]; t=T(d); g=(.35+.65*(t/d)**1.2); h=sum(np.sign(np.sin(2*np.pi*100*k*t))*(.5**k) for k in (1,2,3))*.06+np.sin(2*np.pi*50*t)*.08
+        fan=lp(hp(rng.standard_normal(len(t)),300),1800)*.05*(1+.3*np.sin(2*np.pi*6*t)); y=lp(h,1400)+fan; y=(y*g); y[-int(.02*SR):]*=np.linspace(1,0,int(.02*SR)); i=int(x[1]*SR); FALL[i:i+len(y)]+=np.stack([y,y],1)*.9
     elif x[0]=='rumble':
         d=x[2]-x[1]; t=T(d); g=(t/d)**1.3; rb=lp(rng.standard_normal((len(t),2)),110,3); rb/=np.abs(rb).max(); fall=rb*(.35+.9*g)[:,None]
         gr=np.sin(2*np.pi*np.cumsum(70+45*np.sin(2*np.pi*.6*t)+60*g+14*np.sin(2*np.pi*7*t))/SR); gr=lp(np.sign(gr)*np.abs(gr)**.4,900)*(.10+.16*g)*(.6+.4*np.sin(2*np.pi*1.1*t)); fall+=gr[:,None]

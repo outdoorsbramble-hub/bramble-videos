@@ -43,6 +43,32 @@
    "people": true,
    "owner": "approved 2026-12-27",
    "results": null
+  },
+  {
+   "ep": 28,
+   "topic": "microwave door mesh",
+   "staging": "office kitchen queue: glass-door microwave pours glowing wave rings over people (arms up, leaning back, mug steaming, no-Wi-Fi icon) / over the microwave at the people / wave front rushes out, black / calm real mesh door, push into the holes",
+   "first_line": "Imagine your microwave door was just glass.",
+   "twist": "But yours is full of holes.",
+   "hit_s": 7.47,
+   "bpm": 128.6,
+   "key": "D minor (Dm-C-Bb-A)",
+   "drums": "break",
+   "lead": "pluck",
+   "shots_before_hit": 4,
+   "people": true,
+   "one_change_vs_reference": "STAGING: an everyday object the viewer owns (microwave) failing in a room full of people, instead of a giant structure toppling over a crowd (sample). Keeps the sample's drop time (~7 s) and shape so the object is the variable.",
+   "results": null
   }
- ]
+ ],
+ "recent_old_format": {
+  "ep26 jeans rivets (Sun 12:30)": {
+   "ig_views": 365,
+   "ig_skip_rate_pct": 22.7,
+   "ig_avg_watch_s": 18.8,
+   "age_h": 3.3,
+   "read": "2026-12-27 15:45 UK"
+  },
+  "ep27 food-can ridges (Sun 17:00)": "scheduled at read time"
+ }
 }

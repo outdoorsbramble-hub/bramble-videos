@@ -1512,3 +1512,58 @@ flat vertical panel dents with darkened vertex shading, rolled beads that morph 
 columns sinking, front cans that tip about their edge, drop and slide), night cannery warehouse (racking, background pallets, sodium lamps, forklift, dust), x-ray lab
 with pedestal + beading rollers + crush pads, retort pressure vessel with swinging dome door, can basket on rails, steam puffs and dial, 1810 table with hammer +
 chisel; 2D `squeeze()` (arrows in/out round any can), `ellipseRing()` hoops, `plan()` top-view dent inset, `cardboard()` inset, `sepia()`.
+
+## Account analysis 2026-12-27 15:45 (before ep28, the first music-hook episode) — table in schedule.md
+Data: Instagram via Windsor builtlikethat_ig (live); YouTube via Buffer (frozen at 26 Dec 11:24; ep23–ep26 read 0, not judged). Windsor get_connectors (15:44) lists
+no Built Like That YouTube → retention is unavailable, not estimated. No music-hook episode has been published yet, so there is nothing to compare with the
+old-format baseline (eps 20–25: skip 26.7 % mean, avg watch 25.1 s mean); ep28 is the first data point and is logged in hooks.json with results null.
+1. **The everyday-object rule still holds in the latest numbers.** Sunday's jeans reel has a low skip (22.7 %) but a short average watch (18.8 s) at ~3 h; early
+   reads always look low, but avg watch is set early and 18.8 s is the weakest since ep19. Its story was slow to start (a pocket ripping stitch by stitch). → APPLIED:
+   the new format's hook says the whole story in one breath and the DROP lands at 7.5 s on a bright new picture, so the story starts moving before the old
+   formats' ~10 s mark.
+2. **Low skip = something close visibly failing at frame 0** (18–26 % for bursts/chains vs 36–48 % for slow stops). → APPLIED: frame 0 = glowing waves already pouring
+   out of a glass-door microwave over a queue of people with their arms up; a new ring passes every ~0.3 s.
+3. **Followers barely move (5 from ~15k views).** The ep27 follow-ask test can't be read until ep27 has been out 36 h. → No follow ask this time (the format ends on the
+   held question), so ep27 stays a clean single test.
+HOOK LAB — the ONE thing changed vs the reference build (sample-beat): STAGING. The sample toppled a giant tower over a street crowd; ep28 puts the failure on an object
+the viewer owns, in a small room full of people (IG data: owned objects 3–4x the reach of big structures). Drop time (~7.5 s vs 7.2 s), the pre-drop/drop shape,
+the people-in-frame-0 rule and the held question are kept as in the sample so staging is the variable. Judge on 3+ episodes.
+Timing: no nudge.
+
+## ep28 Why do microwave doors have a mesh? (2026-12-27, for Sun 21:00) — FIRST MUSIC-HOOK EPISODE
+Promised by ep27's teaser. Topic surprise test: pass ("the door is a metal wall with holes about 1 mm wide; the waves are ~12 cm long so they can't get out, light is
+thousands of times smaller so you see through"; plus the Wi-Fi twist). Topic 7/10, hook score before writing 7/10 (an honest "imagine" with people affected, not
+hurt; less visceral than a burst bottle).
+Format: hook over a D-minor pre-drop (piano, tick, riser, 0.1 s gap) → DROP at 7.47 s exactly on the cut to the bright x-ray lab (flash), narrator silent 0.48 s after it;
+one shot per bar at 128.6 BPM; quiet dip bars 18–20 (someone reaches for the door mid-cook, x-ray waves inside, latch starts to move) → second drop at 39.2 s on the door
+swinging open (WAVES: OFF); slogan + logo slam + an appliance ding; question last, captioned, alone, held 2.5 s. New tune: Andalusian Dm-C-Bb-A loop, 'break' drums,
+'pluck' lead (sample: F minor i-VI-III-VII, four-on-the-floor, bell). Distinct from ep25–ep27 (candle workbench, sunlit cabin, night warehouse; all old format).
+Quality gate (3 rounds of key stills, full render, frames every 0.5 s for 0–8 s and 66–71 s + every 3 s, plus the drop / second drop / logo frames — all viewed):
+- Fixed before the full render: frame 0 had people blocking the microwave → three-quarter view with the glass door, rings and people together; the over-the-microwave
+  shot was a giant arm → camera raised above the oven; the "worst moment" had a person walking into the lens → people step aside; a floating display in the
+  cutaway; the macro hole was at the very edge of the sheet (beige gap) → moved to the middle; the 12 cm wave was seen through the sheet → cameras moved to the
+  inside of the oven; router shot pointed at a plant; two people walked into the calm/outro cameras.
+- Fixed after the full render (re-rendered b28–b31, b33–b37 only): the question's third caption line sat on the Shorts UI line (y 1505) → question block raised 100 px;
+  outro camera was the back of a head → side view with the open microwave.
+- Accuracy fixes found in the gate: "a tiny bit leaks out, far below the safety limit" → FDA says an oven in good condition doesn't leak, while the law allows a
+  small amount and the limit is "far below the level known to harm people" → re-voiced "a tiny bit can leak, far below harmful levels"; the LEAK-vs-LIMIT gauge implied an
+  unsourced ratio → replaced with "LEGAL LIMIT: 5 mW/cm² AT 5 cm" + "FAR BELOW HARMFUL LEVELS"; "1947" on the first oven dropped (APS and IEEE disagree on the year);
+  the candy bar year is "the 1940s" (APS 1945 patent vs IEEE 1946).
+- Drop check: line 2 ends 6.67 s, riser + gap, cut + flash at 7.47 s, next line 7.95 s. Second drop 39.20 s, next line 39.67 s.
+- Audio: voice −17.3 dB vs music under him −25.5 dB (8.2 dB, inside 6–9 ✓); gaps −21.1 dB; −14.0 LUFS integrated on final.mp4. Unheard by me.
+- Readability: captions auto-fit inside x 60–1000, y ≤ 1500 (question raised); source tags y 1580 centred (as the sample).
+- Facts: every spoken/on-screen fact in sources.md with ≥2 sources (FDA, Oregon Health Authority, MIT Engineering, HyperPhysics, U. of Illinois, Mental Floss, APS,
+  IEEE Spectrum, Gizmodo, SlashGear). Accuracy 10.
+- Monetisation checklist: 70.9 s ✓ (62–75); clearly distinct from ep25–ep27 and from the sample (new set, tune, drums, staging) ✓; original researched script,
+  sources on screen + description ✓; generic microwave/laptop/router, no brands, synthesised music + SFX ✓; flags YT isAiGenerated false / IG unset ✓; TikTok: no channel.
+Scores: hook 7, clarity 8, visuals 7, pacing 8, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Probably: a microwave blasting glowing rings over people with their arms up is an instant "wait, what?", and the drop into the bright lab feels
+like the story starting. Weak spots: people in the calm/outro shots stand in a frozen mid-stride; the interlock diagram's latch hooks are crude (the lamps carry it);
+the hook's people are toy-like at the edges of the frame rather than the centre.
+Defaults changed: none beyond the owner's format. Kit improvements: beat_music.py gains fx 'hum' (mains hum + fan that grows and stops dead) and 'ding' (appliance bell).
+ep28 scene.js kits: makeMicro() (microwave with glass/mesh door, opening door, x-ray cutaway with magnetron + waveguide, turntable + soup, live display, interior
+lamp), office kitchen (counter, cabinets, fridge, router shelf, table + laptop with live screen, chair, 6 Figs with mug-in-hand), torus wave-ring emitter + beam light,
+wave3() sine along any 3D polyline (2D overlay), clipped 3D wave tube + its mirror for reflections off a plane (localClippingEnabled), perforated-sheet macro with
+hole-centre maths and light streaks, glass-pane set, 2D interlock diagram, candy-bar melt inset, sepia 1940s radar lab + first oven, Wi-Fi icon with bars/slash.
+Next: if ep28's IG skip rate beats the baseline (<26.7 %) and avg watch holds ≥25 s, keep owned-object staging and change ONE other thing on ep29 (candidate: drop
+earlier, ~5.5 s, since a 7.5 s pre-drop is long against IG's 3 s skip window).

@@ -841,5 +841,30 @@
    "ending": 7,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 28,
+  "slug": "ep28-microwave-mesh",
+  "title": "Why do microwave doors have a mesh?",
+  "date": "2026-12-27",
+  "slot": "evening 21:00 (Sun)",
+  "length_s": 70.9,
+  "version": 1,
+  "format": "MUSIC-HOOK (first real episode; owner 2026-12-27)",
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b313b7fd30e6972f312760e",
+  "posts": {
+   "youtube": "6b313b97463a1e36787385d3",
+   "instagram": "6b313b984276e63d639907dc",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 27 Dec 15:44 lists only YouTube + Instagram)",
+  "person": "Fig kit (engine/beat/beat.js) seeds 15, 38, 4, 61, 23, 52 in the kitchen; seed 4 radar engineer; seed 91 beside the first oven. No face close-ups.",
+  "hook": "IMAGINE (honest 'what if'): frame 0 = office kitchen at lunch, microwave with a plain GLASS door, glowing orange wave rings pouring out of the window over the queue, people with arms up leaning back, mug steaming, NO-WI-FI icon; shot 2 over the microwave at the people; shot 3 the wave front rushing out, cut to black at 4.9 s before it reaches the lens; calm shot with the real MESH door + twist 'But yours is full of holes'; push into the holes; DROP at 7.47 s on the bright x-ray lab",
+  "music": "128.6 BPM (56 frames/bar), D minor Andalusian loop Dm-C-Bb-A, drums 'break', lead 'pluck', seed 28; fx hum (0-4.9 s, stops dead at the black) + ding (63.0 s on the slogan)",
+  "comment_question": "UNREVEALED NUMBER GUESS, captioned and held 2.5 s: 'Guess: how many times smaller is light than those holes?' Answer (about 2,000, HyperPhysics) only in the YouTube description",
+  "cta_test": "no NEXT teaser and no follow ask (kept the ending to slogan -> question as the format asks; nothing promised for ep29)",
+  "structure": "b0-3 hook (glass door waves over people, black, calm mesh twist, push into holes) -> DROP b4 bright x-ray lab: magnetron fires, ~12 cm waves bounce in the cavity -> water molecules SHAKE -> HEAT steam -> METAL REFLECTS -> glass pane: STRAIGHT THROUGH -> door taken apart: GLASS + METAL SHEET -> macro 1 mm hole -> 12 cm wave arrives from inside, TOO BIG, BOUNCES BACK IN, TO THE WAVE: A WALL -> light streaks slip THROUGH the holes -> quiet dip b18-20: someone watches, reaches for the handle mid-cook, x-ray waves inside, latch starts to move -> SECOND DROP b21 door swings open, WAVES: OFF -> two-switch diagram, then one switch STUCK and the other still cuts -> sepia 1940s radar lab, candy bar MELTED -> the first oven, nearly as tall as a person -> today: tiny leak, LEGAL LIMIT 5 mW/cm2 at 5 cm, FAR BELOW HARMFUL LEVELS -> router + microwave both 2.4 GHz -> laptop BUFFERING -> slogan + logo slam + ding, door opens -> held question",
+  "facts_left_out": "disputed year of the candy bar (1945 vs 1946 -> '1940s'); Radarange year/weight on screen; any typical leakage figure; 'Faraday cage'"
  }
 ]

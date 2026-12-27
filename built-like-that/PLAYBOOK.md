@@ -582,3 +582,14 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - A long hit chain needs hits right up to the big event: check the dense sheet for any gap > 1 s in the first ~8 s (ep27 had 1.8 s before the collapse; fixed).
 - Engine: SFX `dent` (thin can wall caving in). ep27 kits listed in reviews.md (deformable Can + Stack, warehouse, x-ray lab with beading rollers, retort, 1810 table,
   squeeze()/ellipseRing()/plan()/cardboard()).
+
+## Updates 2026-12-27 (ep28, first music-hook episode)
+- Build notes for the format: `beat_voice.py` places each line at its "at" bar; when lines run "late", copy the printed real starts back into "at" (one quick
+  re-run) so shots and words stay locked. Keep the question block above the Shorts UI: in the outro call `caps(L, VO, T, 1330)` once the question starts
+  (three question lines at the default y reach 1505).
+- `beat_music.py` fx now also has `hum` (grows, stops dead — put its end on the cut to black) and `ding` (appliance bell; good on the slogan).
+- Fresh-session fonts: Anton is in /usr/share/fonts/truetype/google-fonts/ofl/anton; JetBrains Mono in /mnt/skills/examples/canvas-design/canvas-fonts;
+  Space Grotesk from `npm pack @fontsource/space-grotesk` (latin-700 woff2 → ttf with fonttools + brotli).
+- Render speed in this format: ~0.6–1.5 s/frame per process with Figs and transparent rings; 38 bars on two processes ≈ 20 min. Re-render only the bars a fix touches.
+- Leak/safety wording: say what the source says ("far below harmful levels", "can leak"); never draw a gauge that implies a ratio no source gives.
+- HOOK LAB: ep28 = first data point (staging change: owned object in a room of people). Compare its IG skip/avg watch with the old-format baseline at ≥36 h.

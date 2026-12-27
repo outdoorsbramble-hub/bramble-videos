@@ -1,0 +1,264 @@
+{
+ "frames_per_bar": 56,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "hold": 2.3,
+ "lines": [
+  {
+   "at": 0.03,
+   "cap": "Imagine your y:microwave|door was just r:glass.",
+   "say": "Imagine your microwave door was just glass."
+  },
+  {
+   "at": 1.58,
+   "cap": "The waves would pour out,|r:into r:the r:room.",
+   "say": "The waves would pour out, into the room."
+  },
+  {
+   "at": 2.75,
+   "cap": "But yours is|g:full g:of g:holes.",
+   "say": "But yours is full of holes."
+  },
+  {
+   "at": 4.28,
+   "cap": "Inside, a y:magnetron|fires o:microwaves.",
+   "say": "Inside, a magnetron fires microwaves."
+  },
+  {
+   "at": 5.78,
+   "cap": "They c:shake the water|in your food,",
+   "say": "They shake the water in your food,"
+  },
+  {
+   "at": 6.7,
+   "cap": "and that's the o:heat.",
+   "say": "and that's the heat."
+  },
+  {
+   "at": 7.32,
+   "cap": "o:Metal walls|bounce them back in.",
+   "say": "Metal walls bounce them back in."
+  },
+  {
+   "at": 8.42,
+   "cap": "But c:glass?|They go r:straight r:through.",
+   "say": "But glass? They go straight through."
+  },
+  {
+   "at": 9.62,
+   "cap": "So the door hides|a o:metal o:sheet,|full of y:tiny y:holes.",
+   "say": "So the door hides a metal sheet, full of tiny holes."
+  },
+  {
+   "at": 11.4,
+   "cap": "Each hole: about y:1_mm.",
+   "say": "Each hole, about a millimetre."
+  },
+  {
+   "at": 12.32,
+   "cap": "A microwave?|o:12_cm long.",
+   "say": "A microwave? Twelve centimetres long."
+  },
+  {
+   "at": 13.7,
+   "cap": "Far too r:big|to squeeze through.",
+   "say": "Far too big to squeeze through."
+  },
+  {
+   "at": 14.62,
+   "cap": "To the waves, the door|is o:solid o:metal.",
+   "say": "To the waves, the door is solid metal."
+  },
+  {
+   "at": 15.8,
+   "cap": "But y:light waves are|far, far y:smaller.",
+   "say": "But light waves are far, far smaller."
+  },
+  {
+   "at": 17.0,
+   "cap": "They slip g:straight g:through,",
+   "say": "They slip straight through,"
+  },
+  {
+   "at": 17.66,
+   "cap": "so you can g:watch your food.",
+   "say": "so you can watch your food."
+  },
+  {
+   "at": 18.45,
+   "cap": "But what if someone|r:opens r:it, mid-cook?",
+   "say": "But what if someone opens it, mid-cook?"
+  },
+  {
+   "at": 21.25,
+   "cap": "The waves g:stop the instant|the latch moves.",
+   "say": "The waves stop, the instant the latch moves."
+  },
+  {
+   "at": 22.72,
+   "cap": "y:Two separate switches|cut them,",
+   "say": "Two separate switches cut them,"
+  },
+  {
+   "at": 23.62,
+   "cap": "in case one ever r:fails.",
+   "say": "in case one ever fails."
+  },
+  {
+   "at": 24.5,
+   "cap": "In the y:1940s,|a o:radar engineer",
+   "say": "In the nineteen forties, a radar engineer"
+  },
+  {
+   "at": 26.0,
+   "cap": "found the candy bar|in his pocket had r:melted.",
+   "say": "found the candy bar in his pocket had melted."
+  },
+  {
+   "at": 27.45,
+   "cap": "The first oven stood|y:nearly y:as y:tall y:as y:a y:person.",
+   "say": "The first oven stood nearly as tall as a person."
+  },
+  {
+   "at": 29.0,
+   "cap": "Even today, a o:tiny o:bit|can leak,",
+   "say": "Even today, a tiny bit can leak,"
+  },
+  {
+   "at": 30.25,
+   "cap": "g:far g:below harmful levels,",
+   "say": "far below harmful levels,"
+  },
+  {
+   "at": 31.4,
+   "cap": "but on the c:same c:band|as your c:Wi-Fi.",
+   "say": "but on the same band as your Wi-Fi."
+  },
+  {
+   "at": 32.55,
+   "cap": "That's why it can r:stutter|while it runs.",
+   "say": "That's why it can stutter while it runs."
+  },
+  {
+   "at": 33.75,
+   "cap": "It's built like that|for a y:reason.",
+   "say": "It's built like that, for a reason."
+  },
+  {
+   "at": 34.95,
+   "cap": "Guess: how many times|y:smaller is light|than those holes?",
+   "say": "Guess. How many times smaller is light, than those holes?"
+  }
+ ],
+ "key": 0,
+ "seed": 28,
+ "drums": "break",
+ "lead": "pluck",
+ "intro": 4,
+ "sections": [
+  [
+   "drop",
+   8
+  ],
+  [
+   "big",
+   6
+  ],
+  [
+   "quiet",
+   3
+  ],
+  [
+   "big",
+   12
+  ]
+ ],
+ "chords": [
+  [
+   38,
+   [
+    62,
+    65,
+    69
+   ]
+  ],
+  [
+   36,
+   [
+    60,
+    64,
+    67
+   ]
+  ],
+  [
+   34,
+   [
+    58,
+    62,
+    65
+   ]
+  ],
+  [
+   33,
+   [
+    61,
+    64,
+    69
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   69,
+   0,
+   74,
+   72,
+   74,
+   0,
+   77,
+   76
+  ],
+  [
+   76,
+   0,
+   72,
+   71,
+   72,
+   0,
+   76,
+   74
+  ],
+  [
+   74,
+   0,
+   70,
+   69,
+   70,
+   0,
+   74,
+   72
+  ],
+  [
+   73,
+   0,
+   69,
+   73,
+   76,
+   0,
+   73,
+   0
+  ]
+ ],
+ "fx": [
+  [
+   "hum",
+   0,
+   4.9
+  ],
+  [
+   "ding",
+   63.0
+  ]
+ ],
+ "bars": 38
+}

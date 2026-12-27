@@ -797,3 +797,31 @@ Instagram followers: 4 (Windsor 27 Dec 12:45). YouTube subscribers: not readable
 - Instagram: ~14.5k views across 26 reels, 4 followers (≈0.03 % of views become follows). No UK Reels payout; audience building only.
 
 - 2026-12-27 14:40 (owner chat): MUSIC-HOOK FORMAT approved for all new episodes from the next run; already made episodes stay. New: PLAYBOOK direction + HOOK LAB, engine/beat/, episodes/sample-beat/ (reference, not posted), log/hooks.json.
+
+## 2026-12-27 15:41 run — ep28 microwave mesh → Sun 27 Dec 21:00 (owner's evening slot; FIRST MUSIC-HOOK EPISODE)
+- Slot check (Buffer list_posts 15:44 UK): only ep27 scheduled (17:00, YT + IG); nothing sending or errored. Earliest open slot ≥2 h away and <30 h = today 21:00
+  (5 h 16 min away; 17:00 → 21:00 = 4 h ✓; before 23:00 ✓). Filled with ep28 (scheduled 16:23; YT 6b313b97463a1e36787385d3, IG 6b313b984276e63d639907dc,
+  asset 6b313b7fd30e6972f312760e — commit-SHA raw URL worked first time, 53 MB). Next: Mon 28 Dec 12:30 (09:41 run → ep29, topic free: no teaser promised).
+- TIMING/FREQUENCY: no nudge. Sunday's 12:30 jeans reel (365 IG views at ~3 h, skip 22.7 %) is on the usual early curve (Sat's 17:00/21:00 reels were ~1.2k by
+  the next morning); nothing yet says move 17:00 or 21:00. 3/day honest flag: still no sign it hurts per-post reach on Instagram; YouTube can't be judged (Buffer's
+  YouTube metrics frozen at 26 Dec 11:24 — ep23–ep26 read 0; Windsor get_connectors 15:44 lists no Built Like That YouTube, so retention is unavailable).
+- CHANNELS: Buffer lists only YouTube + Instagram. No TikTok post; Creator Rewards progress stays at zero until a Built Like That TikTok is connected.
+
+### Analytics snapshot 2026-12-27 15:45 UK (YouTube: Buffer, frozen at 26 Dec 11:24; IG: Windsor builtlikethat_ig live)
+| ep | slot | YT views | YT likes | IG views | IG reach | IG skip | IG avg watch | IG likes | IG comments |
+|---|---|---|---|---|---|---|---|---|---|
+| 20 fizzy bottles | Fri 12:30 | 1,222 | 29 | 1,404 | 1,260 | 18.3 % | 30.3 s | 23 | 0 |
+| 21 bullet-train nose | Fri 17:00 | 1,132 | 44 | 346 | 307 | 39.0 % | 20.3 s | 3 | 0 |
+| 22 Citicorp stilts | Fri 21:00 | 1,108 (14 h) | 18 | 1,189 | 1,059 | 26.0 % | 25.6 s | 14 | 0 |
+| 23 grain silos | Sat 12:30 | not refreshed | – | 540 | 502 | 24.6 % | 22.5 s | 5 | 0 |
+| 24 padlock hole | Sat 17:00 | not refreshed | – | 1,200 | 1,086 | 26.1 % | 21.7 s | 26 | 0 |
+| 25 coin ridges | Sat 21:00 | not refreshed | – | 1,304 | 1,206 | 26.3 % | 29.9 s | 21 | 3 |
+| 26 jeans rivets | Sun 12:30 | not refreshed | – | 365 (~3 h) | 317 | 22.7 % | 18.8 s | 2 | 0 |
+| 27 food-can ridges | Sun 17:00 | scheduled | – | – | – | – | – | – | – |
+Instagram followers: **5** (Windsor 27 Dec 15:45, was 4). YouTube subscribers: not readable (last read ~16 on 23 Dec).
+
+### Monetisation progress (2026-12-27 15:45)
+- YouTube YPP: ~16 / 1,000 subs (last read 23 Dec); ~21k / 10M qualified Shorts views in 90 days (Buffer sum; ep23–ep26 not refreshed, so this is low;
+  engaged views lower). Early tier: ~16/500 subs, ~21k / 3M, public uploads 27/3 ✓ (28th at 21:00). From 1 Feb 2027 new applicants need 20M / 90 d.
+- TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
+- Instagram: ~14.9k views across 27 reels, 5 followers. No UK Reels payout; audience building only.
