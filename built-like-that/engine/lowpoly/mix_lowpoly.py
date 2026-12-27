@@ -2,7 +2,7 @@
     python3 ../../engine/lowpoly/mix_lowpoly.py            -> mix.wav
 Reads timing.json (written by render.js: frame-rounded scene lengths, LEAD, and SFX cues from CONFIG.sfx) and
 voice/v_<key>.wav. Before ep04 every episode copied a mix.py that imported timings from the old 2D render.py.
-SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin, torrent, snap, crowd, aeolian, pop, hiss (ep20), boom, rush (ep21), ping, thunder (ep22), whoomph (ep23), ice, click (ep24), snip, clink (ep25), rip (ep26) (all synthesised, no samples, no copyright).
+SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin, torrent, snap, crowd, aeolian, pop, hiss (ep20), boom, rush (ep21), ping, thunder (ep22), whoomph (ep23), ice, click (ep24), snip, clink (ep25), rip (ep26), dent (ep27) (all synthesised, no samples, no copyright).
 (ep05) wind = 2.6 s gust swell of band-limited noise; rumble = 3.5 s low collapse roar with crackle.
 (ep06) rain = 6 s bed of hiss with random drop ticks on glass; whoosh = 0.9 s rising swish for fast camera moves.
 (ep09) hum = 4 s overhead-line mains buzz with corona crackle; zap = 1.6 s electric arc / flashover (crack, stuttering buzz, crackle).
@@ -296,6 +296,13 @@ def synth(kind):
         snaps = np.convolve((rng.random(L) > (0.985 - 0.01 * np.minimum(1, x / 0.4))) * rng.standard_normal(L), np.exp(-np.arange(40) / 5), "same") * env
         flap = (x >= 0.52) * np.sin(2 * np.pi * 110 * np.clip(x - 0.52, 0, None)) * np.exp(-np.clip(x - 0.52, 0, None) * 25) * 0.6
         return rough / max(1e-6, np.abs(rough).max()) * 0.8 + snaps / max(1e-6, np.abs(snaps).max()) * 0.9 + flap
+    if kind == "dent":   # (ep27) a thin steel can wall caving in ("oil-canning"): a hollow metallic BONK with a falling pitch, a short crinkle of buckling tin, a dull body thud, 0.6 s
+        L = int(0.6 * SR); x = np.arange(L) / SR
+        f = 420 * np.exp(-x * 3) + 180; ph = 2 * np.pi * np.cumsum(f) / SR
+        bonk = (np.sin(ph) + 0.5 * np.sin(2.76 * ph) + 0.3 * np.sin(5.4 * ph)) * np.exp(-x * 11)
+        crin = np.convolve((rng.random(L) > 0.992) * rng.standard_normal(L), np.exp(-np.arange(30) / 4), "same") * np.exp(-x * 18) * (x < 0.2)
+        body = np.sin(2 * np.pi * 75 * x) * np.exp(-x * 20)
+        return bonk / max(1e-6, np.abs(bonk).max()) + 0.7 * crin / max(1e-6, np.abs(crin).max()) + 0.6 * body
     raise ValueError(kind)
 
 def add(at, sig, g):

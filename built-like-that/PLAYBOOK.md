@@ -530,3 +530,13 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - Pop words that run past a cut land on the next shot: limit them to the shot they belong to.
 - Engine: SFX `rip` (cloth tearing). ep26 kits listed in reviews.md (Trousers with deformable patch pocket, popping stitches, rivets, wedge; clothTex; sunlit cabin;
   1870s tailor's shop; horse-blanket rack; letter/patent sheets; live scratch texture).
+
+## Updates 2026-12-27 (ep27)
+- Instagram reach tops out at ~1.2–1.4k per reel and ~15k views produced 4 followers. TEST from ep27: an explicit follow ask at the end ("Follow for the next one:" spoken
+  + a pink "+ FOLLOW" pill beside the NEXT teaser, s10 in episodes/ep27-food-can-ridges/lowpoly/scene.js). Judge followers gained per 1k views vs ep20–ep26.
+- Gauges must measure the thing that differs: when the load is the same and the design resists it better, label the gauge with the response ("WALL BENDING IN"),
+  not the load ("SQUEEZE"); and never say "nothing" for a partial vacuum.
+- Dents on a flat-shaded object don't read from geometry alone: darken the vertex colour where the surface caves in (ep27 `Can` shading) and keep labels simple.
+- A long hit chain needs hits right up to the big event: check the dense sheet for any gap > 1 s in the first ~8 s (ep27 had 1.8 s before the collapse; fixed).
+- Engine: SFX `dent` (thin can wall caving in). ep27 kits listed in reviews.md (deformable Can + Stack, warehouse, x-ray lab with beading rollers, retort, 1810 table,
+  squeeze()/ellipseRing()/plan()/cardboard()).

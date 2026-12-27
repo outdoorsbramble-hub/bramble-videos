@@ -805,5 +805,41 @@
    "ending": 7,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 27,
+  "slug": "ep27-food-can-ridges",
+  "title": "Why do food cans have ridges?",
+  "date": "2026-12-27",
+  "slot": "teatime 17:00 (Sun)",
+  "length_s": 76.1,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b31135b5f8e78542d8e9c61",
+  "posts": {
+   "youtube": "6b31136ccd21efd262918bb7",
+   "instagram": "6b31136cd03096894385d508",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 27 Dec 12:42 lists only YouTube + Instagram)",
+  "person": null,
+  "person_note": "NO PERSON (owner default). Told by hand-sized objects: a pallet stack of generic food cans, one can in an x-ray lab, a retort basket, an 1810 iron can, a fizzy drink can.",
+  "hook": "WHAT IF on an object people own: frame 0 = a pallet stack of SMOOTH food cans in a night cannery warehouse, two walls already caved into flat dark panels (DENT!/CRUNCH!), a new can panels in every ~0.47 s (15 dents) until the front of the stack topples at ~6.3 s and cans clatter to the floor; title 'Why do food cans have RIDGES?'",
+  "comment_question": "UNREVEALED NUMBER GUESS: 'Guess: how many years did people wait for the first can opener? Comment your number!' (#? badge). Answer 'almost 50' only in the YouTube description",
+  "cta_test": "FIRST explicit follow ask: 'Follow for the next one' + pink '+ FOLLOW' pill with the NEXT teaser (IG: 4 followers from ~15k views)",
+  "structure": "NEW LOOK (cool blue night cannery warehouse, dark x-ray lab, steaming retort, sepia 1810 table): h/s1 smooth stack panels in can by can, front topples, wide reveal -> s2 lab: one smooth can goes x-ray, SEALED WITH THE AIR PUSHED OUT, VACUUM headspace, LESS PUSHING BACK, AIR PUSHES IN arrows from every side, gauge WALL BENDING IN into red, x-ray clears and the wall CRUNCHes in -> s3 basket of cans rolls into a giant pressure cooker, door CLUNKs shut, steam, dial climbs, SQUEEZED FROM OUTSIDE; then STACKED HIGH pallets with WEIGHT arrow -> s4 macro: THIN + SMOOTH can buckles into three flat panels, FROM ABOVE plan inset, PANELLING stamp -> s5 1810 card, THICK IRON can, HAMMER + CHISEL cuts the lid (CLANK/BANG/CLANK) -> s6 WALL THICKNESS bar THICK IRON -> THIN STEEL, beading rollers press rings in as the can spins, 7 cyan hoops, LIKE FOLDED CARDBOARD inset -> s7 ridged can x-ray, same arrows, gauge stays green, IT HOLDS -> s8 fizzy drink can: bubbles, FIZZ PUSHES OUT = STIFF, EMPTY: pads crush it -> s9 hook framing: SMOOTH stack dents x3 / RIDGED stack holds, logo slam -> s10 full ridged pallet in the warehouse, guess panel, + FOLLOW, NEXT microwave mesh",
+  "music": "tension",
+  "sfx_new": [
+   "dent"
+  ],
+  "sources": "episodes/ep27-food-can-ridges/sources.md",
+  "gate": {
+   "hook": 7,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  }
  }
 ]

@@ -1458,3 +1458,57 @@ Engine improvements: mix_lowpoly.py gains `rip` (heavy cloth tearing). ep26 scen
 textures, a deformable patch pocket with load bulge / tear front / open flap, 44 instanced stitches that pop and fly off or glow red under strain, copper rivet domes,
 an iron wedge + file in the pocket), `clothTex()` twill textures with stitched hem, sunlit log cabin with pine window + light beam + dust, 1870s tailor's shop with
 desert window, cloth bolts, shears, rivet tin, horse blanket rack with riveted strap, hammer, letter/envelope/patent sheets, varnished seat with a live scratch texture.
+
+## Account analysis 2026-12-27 12:45 (before ep27) — table in schedule.md
+Data: Instagram via Windsor builtlikethat_ig (live) + Buffer (11:30); YouTube via Buffer (frozen at 26 Dec 11:24 — ep23–ep26 read 0, not judged). Windsor has no
+Built Like That YouTube (get_connectors 12:44).
+1. **Instagram reach has a ceiling, and followers don't come with it.** Every hand-sized-object reel stops at ~1.2–1.4k (ep20 1,404, ep22 1,189, ep24 1,199, ep25 1,304
+   — none moved since this morning) and ~15k total views have produced 4 followers. Views come from non-followers who watch and leave: nothing gives them a reason to
+   follow. → APPLIED: first explicit follow ask, spoken and on screen ("Follow for the next one:" + a pink "+ FOLLOW" pill beside the NEXT teaser). Measure
+   followers gained per 1k views on ep27 vs ep20–ep26; keep it if followers move, drop it if retention at the end falls.
+2. **Story beats hold watch time better than a mechanism alone** (ep25 coins 29.9 s, ep20 30.3 s vs ep24 padlock 21.7 s, ep23 silo 22.6 s). Food-can ridges is a
+   mechanism topic, so → APPLIED: two story re-hooks — "the first cans were opened with a hammer and chisel" (~33 s) and the fizzy-drink-can twist (~55 s), plus a
+   chain collapse in the hook instead of a single break.
+3. **Hit rate in the first seconds still sets the skip rate** (18–26 % for chains of hits vs 36–48 % for single slow failures). → APPLIED: 15 dents ~0.47 s apart
+   from before frame 0 to the collapse at ~6.3 s, with CRUNCH/DENT words and a dent SFX on each.
+Timing: no nudge (17:00 performs when the content does; 3/day isn't hurting per-post reach on Instagram).
+
+## ep27 Why do food cans have ridges? (2026-12-27, for Sun 17:00)
+Promised by ep26's teaser. Topic surprise test: pass ("there's a vacuum inside, so the air outside is squeezing every can; a thin smooth wall caves into flat panels,
+and the first cans were so thick you needed a hammer and chisel"). Hook score before writing: 7/10 — an honest "imagine them smooth" on an object everyone owns,
+a chain of dents and a stack collapse; smaller per-hit than ep20's bursting bottles.
+Structure deliberately unlike ep24–ep26 (frosty gate time-lapse, candlelit workbench crime story, sunlit cabin story): a COOL BLUE NIGHT CANNERY WAREHOUSE with sodium
+lamps (first cold industrial palette), a dark x-ray lab with a grid floor, a steaming pressure-cooker retort, a sepia 1810 table; told as physics → history → twist
+rather than a person's story. No person. Music `tension`.
+Quality gate (3 rounds of key stills, full render, the whole file at 0.5 s (dense), 2 fix rounds re-rendering h/s1/s10 then s2/s7, final file at 0.5 s to 5 s +
+every 3 s — all viewed):
+- Fixed before the full render: cans filled the frame and dents didn't read through busy stripes → camera pulled back, simpler labels (one colour + thin band),
+  dents 0.55 R deep and vertex-shaded darker where the wall caves in; s2 dent hidden by the x-ray → x-ray clears just before the CRUNCH; retort shot cramped and the
+  door dome was a full sphere cap → wider camera, shallow dome door; steam read as grey balls → many soft basic-material puffs; soda crush looked like jelly → it is
+  now squeezed flat from the pads' sides with kinks, and the pads pull back to show it; thickness bar and cardboard insets moved below the can; frame 0 had no pop word.
+- Fixed after the full render: a 1.8 s gap with no hit before the collapse → three more dents (15 in all); the 10 s end card was a flat wall of cans → wide shot of
+  the whole ridged pallet in the warehouse.
+- Accuracy fixes found in the gate: "NOTHING PUSHING BACK" overstated a partial vacuum → "LESS PUSHING BACK"; the s7 gauge "SQUEEZE ON THE WALL" implied the ridged can
+  gets less pressure → both gauges now read "WALL BENDING IN" (the pressure is the same; the ridged wall bends less).
+- Thumbnail frame 0: "Why do food cans have RIDGES?" over a pallet stack of cans, two walls already caved into dark flat panels, DENT! word. Reads, but the dent is a
+  shading change more than a burst.
+- Drama by 1.5 s: dents at −0.7, −0.25, 0.22, 0.69, 1.16 s…; topples at ~6.3 s, cans tumble and clatter to the floor by ~7.5 s.
+- Motion check: each can sinks as the one below it squashes; falling cans tip about their front edge, drop clear of the stack, land lying down and slide; the beading
+  rollers press in as the rings appear; the crushed soda can stays crushed. Weak spots: the retort is the most abstract shot; the 1810 iron can reads a little like a
+  bucket under the sepia tint.
+- Readability: all text inside x 60–1000, y 150–1500; captions y≈1440; sources y≈1530.
+- Facts: every spoken/on-screen fact in sources.md with ≥2 sources (CFIA metal can defects manual, U.S. Army MD0708, US patent 5,137,171, Food Republic, Sciencing,
+  Smithsonian, Wikipedia). Left out: "up to 150 % more panelling resistance" (one source), "a sealed soda can holds a person" (one source), retort temperatures,
+  "cheaper" as the reason cans thinned. Accuracy 10.
+- Monetisation checklist: 76.1 s ✓ (62–85; over the ~64–70 s default because of the extra twist beat); clearly distinct from ep24–ep26 ✓; original researched script,
+  sources on screen + description ✓; generic cans, no brands/text, synthesised music + SFX ✓; flags YT isAiGenerated false / IG unset ✓; TikTok: no channel.
+- Audio: music `tension`, new SFX `dent` (hollow falling BONK + tin crinkle + thud) with quiet `crunch` layers; −15.3 LUFS integrated on the final file. Unheard by me.
+Scores: hook 7, clarity 8, visuals 7, pacing 7, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Probably: everyone has a cupboard of these, and a stack caving in can by can then toppling is a clear "wait, what?"; the hammer-and-chisel fact
+is a good mid-video turn. Less instant than the popping bottles.
+Defaults changed: none permanently. Tested: explicit FOLLOW ask with the NEXT teaser (first time); a cold industrial palette; physics → history → twist structure.
+Engine improvements: mix_lowpoly.py gains `dent` (thin can wall oil-canning in). ep27 scene.js kits: deformable `Can` (food can / fizzy drink can / thick iron can;
+flat vertical panel dents with darkened vertex shading, rolled beads that morph in, squash, side-crush; x-ray mode), `Stack` (pallet of cans: chain dents with
+columns sinking, front cans that tip about their edge, drop and slide), night cannery warehouse (racking, background pallets, sodium lamps, forklift, dust), x-ray lab
+with pedestal + beading rollers + crush pads, retort pressure vessel with swinging dome door, can basket on rails, steam puffs and dial, 1810 table with hammer +
+chisel; 2D `squeeze()` (arrows in/out round any can), `ellipseRing()` hoops, `plan()` top-view dent inset, `cardboard()` inset, `sepia()`.
