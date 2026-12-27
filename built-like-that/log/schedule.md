@@ -740,3 +740,31 @@ YouTube subscribers: not readable (Windsor has no 203257; Buffer gives none; las
   Early tier: ~16/500 subs, ~21k / 3M, public uploads 23/3 ✓ (24th at 17:00). From 1 Feb 2027 new applicants need 20M / 90 d.
 - TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
 - Instagram: ~11.7k views across 23 reels (ep20 1.4k, ep22 1.2k), 4 followers. No UK Reels payout; audience building only.
+
+## 2026-12-27 09:41 run — ep26 jeans rivets → Sun 27 Dec 12:30 (owner's lunch slot)
+- Slot check (Buffer list_posts 09:42 UK): nothing scheduled, sending or errored (ep25 went out 21:00 last night). Earliest open slot ≥2 h away and <30 h = today
+  12:30 (2 h 48 min away; first post of the day; before 23:00 ✓). Filled with ep26 (scheduled 10:17; YT 6b30e5bc099bea9d03f5dbf5, IG 6b30e5bccd21efd262808321,
+  asset 6b30e59ba4282a85cc79772f — commit-SHA raw URL worked first time, 27.9 MB). Next: today 17:00 (12:41 run → ep27 food-can ridges).
+- TIMING/FREQUENCY: no nudge. Saturday's three reels on Instagram: 12:30 silo 486, 17:00 padlock 1,199, 21:00 coins 1,304 (coins only ~12 h old) — the
+  two later slots did best, on content (both hand-sized objects); Friday's breakouts were 12:30 and 21:00. Nothing says move 17:00 or 21:00.
+  3/day honest flag: no sign it hurts per-post views — two 1.2k+ reels on one 3-post day again. YouTube can't be judged: Buffer's YouTube metrics are
+  frozen at 26 Dec 11:24 (ep23–ep25 read 0) and Windsor still has no 203257 (checked 09:45: only Bramble/other accounts configured).
+- CHANNELS: Buffer lists only YouTube + Instagram (TikTok 6b208a4bb77058c040c79d8e → 403). No TikTok post; Creator Rewards stays at zero until one is connected.
+
+### Analytics snapshot 2026-12-27 09:45 UK (YouTube: Buffer, last refreshed 26 Dec 11:24; IG: Windsor builtlikethat_ig live + Buffer 23:28)
+| ep | slot | YT views | YT likes | IG views | IG reach | IG skip | IG avg watch | IG likes | IG comments |
+|---|---|---|---|---|---|---|---|---|---|
+| 20 fizzy bottles | Fri 12:30 | 1,222 | 29 | 1,404 | 1,260 | 18.3 % | 30.3 s | 23 | 0 |
+| 21 bullet-train nose | Fri 17:00 | 1,132 | 44 | 346 | 307 | 39.0 % | 20.3 s | 3 | 0 |
+| 22 Citicorp stilts | Fri 21:00 | 1,108 (14 h) | 18 | 1,189 | 1,059 | 26.0 % | 25.6 s | 14 | 0 |
+| 23 grain silos | Sat 12:30 | not refreshed | – | 486 | 448 | 24.2 % | 22.2 s | 4 | 0 |
+| 24 padlock hole | Sat 17:00 | not refreshed | – | **1,199** | 1,086 | 26.0 % | 21.7 s | 23 | 0 |
+| 25 coin ridges | Sat 21:00 | not refreshed | – | **1,304 (~12 h)** | 1,205 | 26.3 % | **29.9 s** | 21 | **3** |
+YouTube subscribers: not readable (Windsor has no 203257; Buffer gives none; last read ~16 on 23 Dec). Instagram followers: 4 (Windsor 27 Dec 09:45).
+
+### Monetisation progress (2026-12-27 09:45)
+- YouTube YPP: ~16 / 1,000 subs (last read 23 Dec); ~21k / 10M qualified Shorts views in 90 days (Buffer sum; ep23–ep25 not refreshed, so this is low; engaged
+  views lower). Early tier: ~16/500 subs, ~21k / 3M, public uploads 25/3 ✓ (26th at 12:30). From 1 Feb 2027 new applicants need 20M / 90 d.
+- TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
+- Instagram: ~14.4k views across 25 reels (ep20 1.4k, ep25 1.3k, ep24 1.2k, ep22 1.2k), 4 followers. No UK Reels payout; audience building only. Reach is
+  growing per reel but followers aren't: views are coming from non-followers who don't follow.

@@ -2,7 +2,7 @@
     python3 ../../engine/lowpoly/mix_lowpoly.py            -> mix.wav
 Reads timing.json (written by render.js: frame-rounded scene lengths, LEAD, and SFX cues from CONFIG.sfx) and
 voice/v_<key>.wav. Before ep04 every episode copied a mix.py that imported timings from the old 2D render.py.
-SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin, torrent, snap, crowd, aeolian, pop, hiss (ep20), boom, rush (ep21), ping, thunder (ep22), whoomph (ep23), ice, click (ep24), snip, clink (ep25) (all synthesised, no samples, no copyright).
+SFX kinds: thud, crash, horn, screech, clack, creak, fizz, clank, wind, rumble, rain, whoosh, squeal, grind, roll, spray, road, hum, zap, crack, splash, squelch, gravel, slam, glass, cabin, torrent, snap, crowd, aeolian, pop, hiss (ep20), boom, rush (ep21), ping, thunder (ep22), whoomph (ep23), ice, click (ep24), snip, clink (ep25), rip (ep26) (all synthesised, no samples, no copyright).
 (ep05) wind = 2.6 s gust swell of band-limited noise; rumble = 3.5 s low collapse roar with crackle.
 (ep06) rain = 6 s bed of hiss with random drop ticks on glass; whoosh = 0.9 s rising swish for fast camera moves.
 (ep09) hum = 4 s overhead-line mains buzz with corona crackle; zap = 1.6 s electric arc / flashover (crack, stuttering buzz, crackle).
@@ -290,6 +290,12 @@ def synth(kind):
             u = np.clip(x - t0, 0, None); on = x >= t0
             y += on * (0.9 ** j) * (sum(np.sin(2 * np.pi * f * r * u) * np.exp(-u * (14 + 6 * i)) for i, r in enumerate((1, 1.51, 2.27))) * 0.5 + (noise(L, 1) - noise(L, 4)) * np.exp(-u * 160))
         return y
+    if kind == "rip":   # (ep26) heavy cloth tearing: a fast run of fibre snaps (dense crackle) under a rising, rough band of noise that cuts off, then a soft flap, 0.8 s
+        L = int(0.8 * SR); x = np.arange(L) / SR; env = np.minimum(1, x / 0.03) * (x < 0.5) * (1 + 0.8 * x) + (x >= 0.5) * np.exp(-(x - 0.5) * 30) * 1.4
+        rough = (noise(L, 3) - noise(L, 12)) * (1 + 0.7 * np.sign(np.sin(2 * np.pi * (60 + 140 * x) * x))) * env
+        snaps = np.convolve((rng.random(L) > (0.985 - 0.01 * np.minimum(1, x / 0.4))) * rng.standard_normal(L), np.exp(-np.arange(40) / 5), "same") * env
+        flap = (x >= 0.52) * np.sin(2 * np.pi * 110 * np.clip(x - 0.52, 0, None)) * np.exp(-np.clip(x - 0.52, 0, None) * 25) * 0.6
+        return rough / max(1e-6, np.abs(rough).max()) * 0.8 + snaps / max(1e-6, np.abs(snaps).max()) * 0.9 + flap
     raise ValueError(kind)
 
 def add(at, sig, g):

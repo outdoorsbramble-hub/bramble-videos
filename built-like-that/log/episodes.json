@@ -770,5 +770,40 @@
    "ending": 7,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 26,
+  "slug": "ep26-jeans-rivets",
+  "title": "Why do jeans have tiny metal studs?",
+  "date": "2026-12-27",
+  "slot": "lunch 12:30 (Sun)",
+  "length_s": 69.5,
+  "version": 1,
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b30e59ba4282a85cc79772f",
+  "posts": {
+   "youtube": "6b30e5bc099bea9d03f5dbf5",
+   "instagram": "6b30e5bccd21efd262808321",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 27 Dec 09:42 lists only YouTube + Instagram; the old TikTok id returns 403)",
+  "person": null,
+  "person_note": "NO PERSON (owner default). Told by hand-sized objects: a hanging pair of work trousers, an iron wedge + file in the pocket, off-white duck trousers on a tailor's bench, rivets, hammer, letter, patent sheet.",
+  "hook": "WHAT IF on an object people own: frame 0 = a work-trousers pocket loaded with an iron wedge and a file, corner already peeling, a stitch POPs every ~0.5 s (16 pops) until the corner RIIIPs at ~6 s and the wedge, file and nails drop to the cabin floor (CLANK); title 'Why do jeans have METAL STUDS?'",
+  "comment_question": "UNREVEALED NUMBER GUESS (only format that has produced comments: ep13 YT, ep25 IG 3): 'Guess: how much did that first pair cost? Comment your price!' ($? badge). Answer $3 only in the YouTube description",
+  "structure": "NEW LOOK: sunlit log cabin with a pine window, hanging trousers -> h/s1 POP chain, RIIIP, tools fall, camera follows to the floor, wide reveal of the torn pair -> s2 rewind straight-on: WEIGHT arrow, pull streams into the corner (red dots), corner stitches glow red, live gauge PULL ON THE CORNER STITCHES into red, 3 SNAPs -> s3 1870s tailor's shop, desert window, off-white duck trousers on the bench (c. 1870 / RENO, NEVADA / TAILOR: JACOB DAVIS / FOR A WOODCUTTER) -> s4 tin of copper rivets, horse blanket strap with rivets, hammer sets a rivet in each pocket corner (CLANK x2) -> s5 cabin again, riveted pocket, wedge + file dropped in, pull streams into the rivet (cyan), gauge stays green, IT HOLDS -> s6 letter + quill, envelope to San Francisco (TO: LEVI STRAUSS), patent sheet drops: 20 MAY 1873, PATENTED stamp, U.S. PATENT No. 139,121 -> s7 back-pocket rivets scraping a varnished seat (scratches build up), 1937: rivets covered by denim -> s8 one after the other in the hook framing: STITCHES ONLY pops + rips, RIVETED holds, logo slam -> s9 riveted pair swaying, price guess, NEXT food cans",
+  "music": "bright",
+  "sfx_new": [
+   "rip"
+  ],
+  "sources": "episodes/ep26-jeans-rivets/sources.md",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 7,
+   "ending": 7,
+   "accuracy": 10
+  }
  }
 ]

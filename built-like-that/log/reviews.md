@@ -1407,3 +1407,54 @@ Engine improvements: mix_lowpoly.py gains `snip` and `clink`. ep25 scene.js kits
 wipe out ridges, canvas face designs old/new/copper/nickel), `sliverGeo`, `Shears` (tin snips that cut along a coin's chord, scale with the coin), `snipState()`
 choreography (open/move/close between bites + bite list), candle with flicker + snuff smoke + dust motes, crucible on a brazier with molten pour + ingot,
 balance scale, parchment warrant, 1600s screw press with swinging arm, mint furnace with chute + coin stacks, light presets candle/dark/mint/day.
+
+## Account analysis 2026-12-27 09:45 (before ep26) — table in schedule.md
+Data: Instagram via Windsor builtlikethat_ig (live) + Buffer (23:28); YouTube via Buffer (frozen at 26 Dec 11:24 — ep23–ep25 read 0, not judged). Windsor has no
+Built Like That YouTube.
+1. **The hand-sized-object rule is now 3 for 3 on Instagram.** ep20 bottle 1,404, ep24 padlock 1,199, ep25 coin 1,304 (at ~12 h) vs every big structure since Tue at
+   150–490 (only ep22 Citicorp, told through a hand-sized bolt magnifier, also passed 1k). Skip rate no longer separates them (silo 24 %, padlock 26 %, coin 26 %): reach
+   follows the everyday object. → APPLIED: jeans, the most-owned object yet, with the pocket filling the frame and breaking at frame 0. Keep as the default topic filter.
+2. **The crime/story arc holds watch time.** ep25 coins (a story with a crime, a punishment and a fix) kept 29.9 s average watch on a 71 s video (42 %), level with
+   ep20's 30.3 s, while ep24 padlock (a mechanism told as a time-lapse) held 21.7 s on 67 s (32 %). → APPLIED: ep26 is told as a story with people's decisions in it
+   (a customer's request, a tailor's improvised fix, a patent he couldn't afford, a later complaint and fix), with a re-hook every ~8 s.
+3. **Unrevealed number guesses are the only ask that gets comments.** ep25's "how many ridges on a US quarter?" got 3 IG comments (first on IG since ep11); ep24's
+   "count your holes" got 0, ep20's "count the feet" 0. Count asks are retired. → APPLIED: "how much did that first pair cost?" (answer $3, description only).
+Timing: no nudge (Saturday's best reels were 17:00 and 21:00 on content; Friday's were 12:30 and 21:00). 3/day isn't hurting per-post reach on Instagram.
+
+## ep26 Why do jeans have tiny metal studs? (2026-12-27, for Sun 12:30)
+Promised by ep25's teaser. Topic surprise test: pass ("a tailor's fix for a woodcutter whose pockets kept ripping: the copper rivets he used on horse blankets; and
+the back-pocket ones were hidden in 1937 because they scratched saddles and furniture"). Hook score before writing: 7/10 → 8 as built — an honest what-if on the
+most-owned object yet: a loaded pocket popping stitch by stitch (16 POPs, ~0.5 s apart) until the corner rips and an iron wedge crashes to the floor.
+Structure deliberately unlike ep23–ep25 (golden silo terminal, frosty gate time-lapse, candlelit workbench crime story): a SUNLIT LOG CABIN (first bright daylight
+interior) + an 1870s tailor's shop with a desert window; the "cause" told with a live gauge and streaming pull dots on the same pocket; the fix tested on the hook's
+own pocket; the comparison shown one after the other in the hook's framing (playbook: no side-by-side of wide objects in a vertical frame). No person. Music `bright`.
+Quality gate (3 rounds of key stills, full render, the whole file at 0.5 s (dense), 1 fix round re-rendering s1/s6/s7/s8 + check stills, final file at 0.5 s to
+5 s + every 3 s — all viewed):
+- Fixed before the full render: the frame-0 tear was almost invisible (the flap moved towards a straight-on camera) → flap peels sideways and down, the tear starts
+  at ~40 %, camera yawed to the torn side; the iron wedge was so dark it read as a hole → lighter steel; comparison of two pairs side by side was tiny → one after
+  the other in the hook framing; the s7 seat was swamped by a set wall from another scene (sets overlapped) → seat moved to its own place; the hammer swung off
+  frame → smaller swing, wider camera; back-pocket rivets and scratches out of frame → rivets moved in, camera at seat level.
+- Fixed after the full render: ~2.5 s static wide shot after the floor CLANK → reveal faster, s1 0.5 s shorter, trousers centred with the wedge in frame; RIIIP!
+  word carried over the cut onto the riveted pocket in s8 → limited to the stitches-only shot; patent number tag overlapped the sheet's heading → moved low;
+  s7 seat shot framed half on an empty wall → camera higher, ringed rivets.
+- Thumbnail frame 0: "Why do jeans have METAL STUDS?" over a denim pocket stuffed with an iron wedge and a file handle, top corner peeling open with the stitches gone.
+- Drama by 1.5 s: POPs at 0.0, 0.5, 1.0, 1.5 s with bursts; the corner keeps tearing until RIIIP at ~6.3 s, CLANK at ~7.1 s.
+- Motion check: popped stitches fly off and fall; the flap peels progressively from the corner down the side; the wedge leaves through the torn corner, falls, lands
+  flat on the floor with the file and nails; hammer comes down on each corner as the rivet appears; the patent sheet drops onto the desk; the swatch slides with
+  its rivets on the seat and the scratches build up under them. Weak spots: the seat close-up (s7) is the most abstract shot; the off-white trousers on the bench are
+  large and plain; s3 is 9 s in one slowly moving shot (the tags and caption carry it).
+- Readability: all text inside x 60–1000, y 150–1500; captions y≈1440; sources y≈1530.
+- Facts: every spoken/on-screen fact in sources.md with ≥2 sources (Levi Strauss & Co. PDF + 80-year cover-up + Fab Facts, National Archives, History.com, ipwatchdog,
+  Nevada Magazine, Levi's blog, Denim Hunters, NPR). Said "around 1870" because the sources differ (late 1870 vs January 1871); said "couldn't afford the patent"
+  without the $68 figure (one source); left out the letter's year (one source), the crotch rivet and gold-miner framing (the sources say a woodcutter). Accuracy 10.
+- Monetisation checklist: 69.5 s ✓ (62–85); clearly distinct from ep23–ep25 ✓; original researched script, sources on screen + description ✓; generic trousers, no
+  brand marks/logos, drawn letter and patent sheet, synthesised music + SFX ✓; flags YT isAiGenerated false / IG unset ✓; TikTok: no channel.
+- Audio: music `bright`, new SFX `rip` (cloth tearing) with `pop` + quiet `snap` on every stitch; −15.5 LUFS integrated on the final file. Unheard by me.
+Scores: hook 8, clarity 8, visuals 7, pacing 7, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Yes, I think so: everyone owns jeans, the stitches visibly popping in the first second is an instant "oh no", and the woodcutter/patent story
+gives the middle a narrative.
+Defaults changed: none permanently. Tested: a bright daylight palette after two dark episodes; music `bright` on a breaking hook; the fix tested on the hook's own object.
+Engine improvements: mix_lowpoly.py gains `rip` (heavy cloth tearing). ep26 scene.js kits: `Trousers` (hanging work trousers, blue denim or off-white duck canvas
+textures, a deformable patch pocket with load bulge / tear front / open flap, 44 instanced stitches that pop and fly off or glow red under strain, copper rivet domes,
+an iron wedge + file in the pocket), `clothTex()` twill textures with stitched hem, sunlit log cabin with pine window + light beam + dust, 1870s tailor's shop with
+desert window, cloth bolts, shears, rivet tin, horse blanket rack with riveted strap, hammer, letter/envelope/patent sheets, varnished seat with a live scratch texture.

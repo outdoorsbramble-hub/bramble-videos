@@ -519,3 +519,14 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - Fix for Shears-style props placed relative to a rotated object: use the angle in WORLD space (local angle minus the object's rotation.y) for the tool's direction.
 - Engine: SFX `snip` (shears biting metal) and `clink` (coins on a pile). ep25 kits listed in reviews.md (procedural Coin with reeded edge + chord bites, Shears,
   snipState, candle/crucible/scale/warrant/screw press/furnace, candle/dark/mint/day light presets).
+
+## Updates 2026-12-27 (ep26)
+- Instagram: the hand-sized object people own is now 3 for 3 (bottle 1.4k, padlock 1.2k, coin 1.3k vs big structures 150–490). Default topic filter: an everyday
+  object in the viewer's pocket/home, breaking in the first frame. A story arc with people's decisions (ep25 crime, ep26 tailor + patent) holds watch time better
+  than a mechanism alone (ep25 30 s avg vs ep24 22 s).
+- Comment ask default: UNREVEALED NUMBER GUESS only (ep25 got 3 IG comments); count-it-yourself asks are retired (0 on ep15, ep20, ep24).
+- A flap/tear that moves straight towards a front camera is invisible: peel it sideways and down, and yaw the camera towards the torn side (ep26 round 1).
+- Keep every set in its own place: a second set's back wall at z = 6 sat inside the shop set and would have blocked it (ep26 seat moved to x −80).
+- Pop words that run past a cut land on the next shot: limit them to the shot they belong to.
+- Engine: SFX `rip` (cloth tearing). ep26 kits listed in reviews.md (Trousers with deformable patch pocket, popping stitches, rivets, wedge; clothTex; sunlit cabin;
+  1870s tailor's shop; horse-blanket rack; letter/patent sheets; live scratch texture).
