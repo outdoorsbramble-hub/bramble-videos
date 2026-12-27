@@ -3,7 +3,6 @@ Every fact still needs researching. The notes are ideas, not checked facts. The 
 Before choosing, check the topic has a surprising "way too much" end. If all you can find is what everybody knows, move it down and take the next one.
 Alternate the type: don't do two food or two body episodes in a row.
 
-- [ ] SUGAR (food) "What happens if you eat too much sugar?"
 - [ ] SLEEP (body): can you oversleep? "What happens if you sleep too much?"
 - [ ] LOUD MUSIC (everyday) "What happens if you listen to too much loud music?": tiny hairs inside the ear flattened like grass
 - [ ] CARROTS (food) "What happens if you eat too many carrots?": turning orange
@@ -25,3 +24,4 @@ Alternate the type: don't do two food or two body episodes in a row.
 - [x] WATER (body): ep02
 - [x] SCREEN TIME (everyday): ep03. Left out on purpose: "blue light keeps you awake" (Stanford says the evidence isn't there for adults)
 - [x] WALKING (body): ep04. Next should not be a body one, so SUGAR is right. Left out on purpose: shoes wearing out (no room), "most people need to walk more" (in the description instead, WHO: 31 % of adults move too little)
+- [x] SUGAR (food): ep05. Left out on purpose: tooth decay (everybody knows), weight and fat (never list), "sugar gives you diabetes" (not that simple), thirst from sugary wee (true, but nobody would tell a friend). Next should not be a food one, so SLEEP or LOUD MUSIC

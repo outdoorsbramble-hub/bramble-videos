@@ -1,0 +1,217 @@
+{
+ "slug": "ep05-sugar",
+ "word": "SUGAR",
+ "title": [
+  "What happens if you eat",
+  "TOO MUCH",
+  "SUGAR?"
+ ],
+ "END": 60.0,
+ "title_until": 2.5,
+ "caption_y": 390,
+ "source_y": 1440,
+ "counter": [
+  [
+   2.6,
+   9.0,
+   "1 CUBE",
+   ""
+  ],
+  [
+   9.0,
+   13.4,
+   "9 CUBES",
+   ""
+  ],
+  [
+   13.4,
+   19.6,
+   "25 CUBES",
+   ""
+  ],
+  [
+   19.6,
+   44.2,
+   "100 CUBES",
+   "all in one go"
+  ],
+  [
+   44.2,
+   51.6,
+   "TOO MUCH",
+   "for years and years"
+  ]
+ ],
+ "VO": {
+  "n1": 0.05,
+  "n2": 2.85,
+  "n3": 4.9,
+  "n4": 9.4,
+  "n5": 13.7,
+  "n6": 16.3,
+  "n7": 20.2,
+  "n8": 23.7,
+  "n9": 27.7,
+  "n10": 31.5,
+  "n11": 33.9,
+  "n12": 36.0,
+  "n13": 40.8,
+  "n14": 44.5,
+  "n15": 51.8,
+  "n16": 55.8
+ },
+ "captions": {
+  "n2": [
+   "One sugar cube?",
+   "You're FINE."
+  ],
+  "n3": [
+   "That's about ALL",
+   "the sugar there is",
+   "in your BLOOD.",
+   "Right now."
+  ],
+  "n4": [
+   "Nine?",
+   "That's one can",
+   "of COLA.",
+   "Already over",
+   "the DAILY LIMIT."
+  ],
+  "n5": [
+   "Twenty-five?",
+   "Here comes the",
+   "SUGAR RUSH!"
+  ],
+  "n6": [
+   "NOPE.",
+   "It's a MYTH.",
+   "Sugar makes",
+   "you SLEEPY."
+  ],
+  "n7": [
+   "A HUNDRED?",
+   "In one go?",
+   "Oh dear."
+  ],
+  "n8": [
+   "First, the sugar",
+   "pulls WATER",
+   "out of you,",
+   "and into",
+   "your GUTS."
+  ],
+  "n9": [
+   "Then GERMS gobble",
+   "the leftovers,",
+   "and fill you",
+   "with GAS."
+  ],
+  "n10": [
+   "There goes",
+   "your afternoon."
+  ],
+  "n11": [
+   "The rest FLOODS",
+   "your BLOOD."
+  ],
+  "n12": [
+   "So your KIDNEYS",
+   "dump it in",
+   "your WEE.",
+   "And now it's",
+   "actually SWEET."
+  ],
+  "n13": [
+   "Doctors used to",
+   "check for that.",
+   "By TASTING it."
+  ],
+  "n14": [
+   "And if your blood",
+   "stayed that sugary",
+   "for YEARS?",
+   "It would slowly",
+   "BROWN you,",
+   "from the INSIDE.",
+   "Like TOAST."
+  ],
+  "n15": [
+   "The GOOD news?",
+   "A healthy body",
+   "clears one sweet",
+   "day in HOURS."
+  ],
+  "n16": [
+   "So have your CAKE.",
+   "But if this man",
+   "turns up,",
+   "RUN."
+  ]
+ },
+ "sources": [
+  [
+   5.4,
+   8.9,
+   "Source: American Journal of Physiology, 2009"
+  ],
+  [
+   10.2,
+   13.3,
+   "Source: NHS"
+  ],
+  [
+   16.6,
+   19.5,
+   "Source: University of Warwick, 31 studies"
+  ],
+  [
+   24.0,
+   27.5,
+   "Sources: Harvard Health, Bond University"
+  ],
+  [
+   27.8,
+   30.9,
+   "Sources: Bond University, J. Am. Dietetic Assoc."
+  ],
+  [
+   36.2,
+   40.5,
+   "Sources: Cleveland Clinic, WebMD"
+  ],
+  [
+   41.0,
+   44.1,
+   "Source: Science History Institute"
+  ],
+  [
+   46.9,
+   51.5,
+   "Sources: The Conversation, NY Academy of Sciences"
+  ],
+  [
+   52.0,
+   55.5,
+   "Source: Cleveland Clinic"
+  ]
+ ],
+ "cuts": [
+  2.6,
+  4.6,
+  9.0,
+  13.4,
+  16.2,
+  19.6,
+  23.4,
+  27.6,
+  31.0,
+  33.6,
+  35.8,
+  38.2,
+  40.6,
+  44.2,
+  51.6,
+  55.6
+ ]
+}

@@ -1,12 +1,17 @@
 # Self-reviews
 
 ## Fix next (take at least one per episode)
-- [ ] **FIRST, from the owner (26 Dec): natural question, half the video on literally way too much, step-by-step detail of what really happens, only facts worth telling a friend, no unexplained jokes.** See the playbook rules dated 26 Dec
-- [ ] **26 flags is not really countable** (two rows of 13 going away from us, ep04). For any amount between 12 and 50 use a grid seen from slightly above, like the 100 flags
-- [ ] The last three seconds of a joke ending are nearly still (ep04, 54-56 s). Let something small and new happen there (the sheep walks off, the sign falls)
-- [ ] Captions sit at 23-29 % of the height: test a still at the most dramatic moment of every shot WITH captions on. The ep04 stairs scream was hidden and had to be re-rendered
-- [ ] Don't open two episodes in a row with "that's not real / not what you think". Next hook should be a different kind of glimpse
-- [ ] Next episode: nothing from the ep04 sets (moor, lane, forest, shoe, mountain, finish, stairs, garden), and no giant duck
+- [ ] **Keep the 26 Dec rules every time:** natural question, half the video on literally way too much, each step causing the next, only facts worth telling a friend, no unexplained jokes. ep05 is the first one built on them: wait for the owner's verdict before calling it solved
+- [ ] The amount should cost something to look at: ep05's cubes just pop in. Next time have them arrive in a way that belongs to the scene (poured, dropped, delivered)
+- [ ] When a line says how long something takes ("in hours"), show the time passing (sky, clock). ep05 only says it
+- [ ] ep05 goes inside the body in 5 of 17 shots, three of them the same blood vessel. Next episode: at most two inside shots
+- [ ] Still 60 s. Aim for 50: cut the "nine cubes" kind of middle step to one line
+- [ ] Next hook: not a swelling belly (ep02 and ep05 both have one). No sweet shop, party, study, toaster or bathroom next time
+- [x] The 26 Dec rules, first try (ep05): 100 cubes and beyond take 32 of 60 seconds, small amounts 17
+- [x] Amounts between 12 and 50 are countable (ep05: 25 is a 5 by 5 wall, 100 is a 10 by 10 tray seen from above)
+- [x] Something new in the last three seconds (ep05: Benny bolts, the doctor turns, winks and lifts his flask)
+- [x] Stills with captions on for the loudest moment of every shot (ep05: six shots re-aimed because of it)
+- [x] Different kind of hook, nothing from the ep04 sets, no duck (ep05)
 - [x] Benny turned away: ep04 keeps him facing us in every shot
 - [x] Still stretches: longest single framing in ep04 is 6 s, and something new happens in it every second or two
 - [x] The amount sat too low: flags now stand beside or behind him, mostly between 28 and 60 % of the height
@@ -28,6 +33,9 @@
 - [x] Clay numbers stay clear of other objects: now on their own sign board (ep02)
 
 ## Numbers
+- **2026-12-27, 08:12 UK:** ep01 BANANA (4 days) 1,309 views, 8 likes. ep02 WATER (2.5 days) 19 views, 1 like. ep03 SCREEN TIME (37 hours) 1,316 views, 7 likes. **ep04 WALKING (13 hours) 603 views, 5 likes.** 0 comments on all four. Channel 3 subscribers, all from ep01.
+- Watch data still only covers ep01: 84 % watched on day one, 71 % on day two (24 of 31 seconds). 452 of 1,311 counted views were "engaged" (about a third). Nothing yet for ep03 or ep04.
+- What this shows: ep04 has about half the views ep03 had at the same age (603 against 1,182 at 13 hours). ep01 and ep03 both flattened out around 1,300, which looks like the size of YouTube's first test audience, not a verdict on either. What it does not show: whether ep04 is slower because of the video, the day (Boxing Day evening) or chance. Four videos, so no conclusions.
 - **2026-12-26, about 08:10 UK:** ep01 BANANA (3 days) 1,306 views, 8 likes. ep02 WATER (37 hours) 11 views, 1 like. **ep03 SCREEN TIME (13 hours) 1,182 views, 6 likes.** 0 comments on all three. Channel 2 subscribers, both gained from ep01.
 - **First watch data, ep01 only: average view 84 % (YouTube says 31 s on average).** Of 1,125 counted views, 378 were "engaged" (about a third stayed past the first moments). Nothing yet for ep02 or ep03.
 - What this shows: the 60-second ep03 was shown to about as many people as ep01, so ep02's 11 views look like a one-off, not the 7pm slot or the channel. The people who stay on ep01 watch most of it. What it does not show: why ep02 was missed, or whether ep03 held people. Three videos, so no conclusions about topics or length.
@@ -37,6 +45,20 @@
 - Windsor's quota was still used up at 08:08 UK and worked at 08:18.
 - **2026-12-24, about 08:20 UK, 19 hours after ep01 went out:** ep01 has 1,125 views, 6 likes, 0 comments; the channel has 1 subscriber. Average view percentage is not in yet (YouTube lags 1-3 days).
 - What this shows: YouTube is showing it to people. What it does not show: whether they watched to the end, or whether anything about the topic or style worked. One video, no comparison, no conclusions.
+
+## ep05 SUGAR (reviewed 2026-12-27, before upload, from about 55 frames of the finished file)
+| hook | sound off | affected | funny | variety | pace | climb | clean image | facts | stop scrolling | interesting | detail |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 8 | 7 | 8 | 7 | 9 | 7 | 9 | 8 | 10 | 7 | 8 | 8 |
+
+Marked as the owner would, not as I would: ep04 got 9s from me and he disliked it.
+- **Best:** the 1600s doctor sipping the yellow flask and being delighted. It is a true fact, nobody expects it, and it pays off in the last line. Close second: the tray of 100 cubes, which you really can count, being sucked into Benny.
+- **Worst:** the clean-up in the blood (51.6-55.6 s). It is the third time in the same tunnel, it says "in hours" and nothing shows hours passing. Second worst: the nine cubes in the kitchen, a fact many people have heard before.
+- **Fixed during the run:** in the first toaster test Benny's own skin turned dark brown, which looked like something offensive, so now he wears a slice of bread and the bread browns; the single cube vanished against pale jars; his belly poked through the tray; captions covered faces in six shots. One fix round on the finished file: the first half second of the hook hardly moved (now he is already swelling and screaming by 0.4 s), and the toaster shot stood still for 2.5 s (now the dial clicks round to maximum and he watches it).
+- **Facts:** the cube steps are ours. "About all the sugar in your blood" is 4 g of glucose, one cube is about 4 g (NHS: 30 g is 7 cubes). Sugar in the wee is real in healthy people after a lot of carbohydrate at once, and passes in hours (Cleveland Clinic). The browning is the same kind of chemistry as toast, goes on slowly in everybody, and is faster when blood sugar stays high for years, which is what untreated diabetes does. The video says "if your blood stayed that sugary for years", never that sweets give you this, and the description explains it. "Fill you with gas" rests on fructose, half of table sugar, tested in healthy adults.
+- **Against ep04:** clearer (no mystery image, no joke that needs explaining), more surprising facts, and over half of it is the extreme. ep04 had a better running joke and more outdoor air. This one goes inside the body a lot.
+- **Predicted weak spots for viewers leaving:** 9-13 s (nine cubes) and 52-55 s.
+- **Not checked:** I can measure the voice (every line recognised) but not hear whether she is charming.
 
 ## What ep04 taught me (owner's verdict, 2026-12-26)
 - He disliked what I scored highest. I gave the hook 9 and funny 9; he did not understand the duck. A joke I wrote always makes sense to me, so I can't judge clarity by how pleased I am with it.
