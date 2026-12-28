@@ -280,3 +280,35 @@ Windsor account changed to **251835** (owner's new login, 12-23); `account_name`
      countdown with a real limit holds the 4–10 s window better than ep11's UV meter (ep11 retention not in yet; compare both when they land).
   Kept: Biscuit named on screen at 0.7 s, one slapstick beat (Biscuit's giant branch swings round and knocks Bramble on his bum), question on the payoff shot,
   no end card. New location: snowy birch wood at sunset → blue hour, light snowfall.
+
+## 2026-12-28 — ep13 run (10:23 UK)
+`account_name` for Windsor 251835 = "Bramble Outdoors". Data 12-14 → 12-25 (lag ~3 days; ep10's publish day is in, nothing yet for ep11/ep12):
+| video | publish (UK) | views | engaged | avg view % | avg dur | likes | first-day views |
+|---|---|---|---|---|---|---|---|
+| ep01 snow cave (66 s) | Mon 22:50 | 172 | 75 | 39.9 % | 30.4 s | 4 | 96 |
+| ep02 thin ice (60 s) | Tue 19:30 | 447 | 273 | 49.6 % | 34.5 s | 5 | — |
+| ep03 eating snow (54 s, myth vs fact) | Wed ~11:30 | 1,223 | 603 | 54.6 % | 32.8 s | 11 | — |
+| ep04 lost at dusk (59 s, quiz) | Thu 23:00 | 59 | 21 | 73.8 % | 48.6 s | 0 | 25 |
+| ep05 moss myth (40 s, myth vs fact) | Sun 20:00 | 887 | 381 | 82.0 % | 41.7 s | 8 | 870 |
+| **ep06 fire on snow (37 s, goes wrong → fix)** | Mon 21:00 | **1,220** | **620** | **91.4 %** | 37.1 s | 6 | 1,035 |
+| ep07 cold ground (44 s, story + night clock) | Tue 23:00 | 541 | 270 | 60.4 % | 28.4 s | 6 | 242 |
+| ep08 north star (43 s, myth in story) | Wed 21:00 | 6 | 2 | 65.3 % | 30.0 s | 0 | 6 |
+| ep09 cotton hoodie (44 s, flashback story) | Thu 23:00 | 101 | 36 | 34.9 % | 18.3 s | 2 | 101 (0 on day 2) |
+| ep10 fox tracks (48 s, two-trails mystery) | Fri 22:00 (Christmas Day) | 73 | 29 | 56.5 % | 26.9 s | 1 | 73 |
+- **ep10 retention** (29 engaged viewers, so a rough curve): holds 1.07 to 11 % (~5 s), then a steady slide with no single cliff: 0.69 at 22 %, 0.55 at 40 %,
+  0.41 at 70 %, 0.38 at 81–92 %, then the last 8 % falls to 0.07 (the reunion/question shot). No flashback = no cliff, unlike ep09's 4.4 s drop; the problem
+  is reach (73 views), not holding viewers. Relative retention 0.25–0.44 = below similar Shorts all the way.
+- **Distribution has dropped for three publishes in a row** (ep08 6, ep09 101, ep10 73 vs ep05–ep07 at 242–1,035). Two of the three were Christmas Eve/Day
+  (unusual days, noted in the plan), and none of the three was a "hands-on snow skill that goes wrong". The three 1,000-view videos all were. ep11 (glacier sun)
+  and ep12 (fire with matches) are the first test of going back to that lane; their rows land in the next 1–2 runs.
+- Tails: ep07 +5 on 12-25 (its long tail is ending, 541 total); ep06 +2. Nothing old is still growing much, so each new Short has to earn its own reach.
+- Comments: nothing new since the ep07 cold-night comment ("bring plenty of layers"). Not replied to.
+- Slot: today is Mon 21:00 UK per the 12-28 → 01-03 plan (4 pm ET + 22:00 CET; ep06's Monday 21:00 took 1,035 on day 1). No new slot data changes it.
+- **Changes tested in ep13 (max two):**
+  1. **New topic family: camp gear routine (frozen boots)**, kept squarely in the winning lane: a physical failure you can see and hear in frame 1
+     (a boot clonking on a log like a rock, ice chips flying), a hands-on fix, ~39 s.
+  2. **A forward time-jump structure**: morning fail → fix now (knock the ice off, dry socks) → "That night" do it right → "Next morning" payoff. It
+     answers whether ep09's cliff was flashbacks specifically or any time jump; this one only ever moves forward.
+  Kept: Biscuit named on screen at 0.7 s and in the VO (he brings the dry socks), one slapstick beat (hopping stomp → topples onto his bum → Biscuit pounces to
+  lick his face), running stakes gauge (a "TOES" bar from numb to toasty, after ep11's UV meter and ep12's match counter), question on the payoff shot, no end card.
+  New location: frozen lakeshore camp at sunrise (granite boulders, dome tent) → starry night with the tent glowing → bright morning.
