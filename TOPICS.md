@@ -11,7 +11,7 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - ✅ ep04 Lost at dusk (Would you survive? quiz) — hurries on / keeps searching / shouts — STOP, stay put at nightfall, 3 whistle blasts, bright marker
 - ✅ ep10 Tracking animals in snow (fox vs dog) — Bramble follows the neat straight trail, finds a fox — fox = one straight line of single prints, narrow diamond print; dog = zigzag, rounder bigger prints
 - Tarp shelter in wind — tarp pitched facing the wind flaps all night — low end into the wind, taut ridgeline
-- Keeping boots and feet warm — sleeps with wet boots outside, they freeze — boots in a bag inside the sleeping bag
+- ✅ ep13 Keeping boots and feet warm — boots left outside the tent freeze solid — knock the ice off, dry socks, boots in a plastic bag inside the sleeping bag (RCPod, AMC, REI)
 - ✅ ep07 Sleeping warm — sleeps straight on the snow — insulated pad underneath matters more than the bag on top (R 5+, stack pads)
 - Bowline knot — knot slips on the bear-hang/tarp — tie a bowline (rabbit out of the hole)
 - ✅ ep12 Fire that won't catch (matches, not ferro rod) — thick sticks off the snow — dead twigs still on trees, snap test, match-to-pencil kindling, birch-bark tinder from fallen trees
@@ -42,3 +42,5 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Fire follow-ups (if ep12 does well): putting a fire dead out (drown, stir, feel; Smokey Bear), feather sticks from split dry wood, keep matches dry (zip bag), fatwood/resin in pine stumps (needs a source)
 - From an ep07 comment: 'bring plenty of layers — easier to shed one than wish you had it' (layering at camp; needs a source)
 - Content rule from ep08/ep09 data: no flashbacks, and no long shots without a character in frame
+
+- Boot follow-ups (if ep13 does well): vapor-barrier liner socks (AMC mentions them; needs care with the facts), gaiters keep snow out (REI), hot-water bottle in the sleeping bag (REI: hard plastic, not metal), why tight boots make cold feet (REI: too-thick socks)

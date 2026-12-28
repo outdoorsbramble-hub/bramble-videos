@@ -3,6 +3,11 @@ After every upload: an honest critique of the episode, analytics vs prediction o
 improvements to make. At least one engine improvement per run when practical.
 
 ## Engine improvement backlog (top = next)
+-7. **ep13 findings**: first camera pass was too close again (seated Bramble filled 118–137 % of the frame): a seated full body needs 5–6 m at fov 42-44, a
+   standing one 6–7 m. A seated foot can't reach a boot on the ground (shin hangs to ~0.1 m): straighten the knee (kR ~0.25) and film it 3/4 side-on; the hands
+   can't reach the foot either (put them on the knees). Feet swap from grey socks to red socks to boots instantly: a pull-on action (hands at the ankle, foot
+   lifts, small squash) would sell it. Two boots knocked together in front of the chest hide his torso: knock them at the side. Biscuit's pounce-lick covers ~40 % of
+   Bramble from any front angle: stage it from the side. Loudness lands at -14.8 LUFS with the one-pass loudnorm in finish.sh (two-pass would hit -14).
 -6. **ep12 findings**: my first camera pass put every close-up 1–2 m from Bramble (he filled 120–900 % of the frame); in this rig a close-up is ~3 m and a
    medium 4–5 m. Hand-work close-ups still crop the hat (snap test 21 s, bark 27–30 s): frame hands from 3.5 m at fov 38 and aim at chest height. The kneel at the
    fallen log reads as standing behind a white slab: film it side-on. Bark peel happens behind his own forearm. Watch `group.add(mesh).rotation.x = …`: add()
@@ -109,6 +114,28 @@ leg, crouch/sit poses (ep03); **reach() IK-lite** so mitts land on props (snow t
 (ep03); **per-scene transitions** (`TRANS`: flash / whip pan with motion smear / dip to black) (ep03);
 winter-camp kit: tent, fire grate, pot with fill/snow heap/boil bubbles, bottle + pour stream, bowl, log seat (ep03);
 `tools/sheet.sh` contact-sheet helper (ep03).
+
+
+## ep13 — Why Did His Boots Freeze Solid Overnight? (QWZZ26Mn0yM, publishes Mon 28 Dec 21:00 UK)
+- **Hook**: strongest cover yet for the "physical failure" lane: frame 1 has Bramble clonking a rimed boot on the log, ice chips in the air, FROZEN SOLID!, Biscuit
+  in frame and named at 0.7 s, plus a TOES gauge already sliding toward numb. The clonk is audible from frame 13 (icy knock + shimmer). Stakes are personal
+  (cold feet, can't get his foot in) rather than distance/time; weaker than "two matches left", which had a hard limit.
+- **Story / pacing**: forward only (morning → fix → that night → next morning), cut or move every ~2–3 s, 39.4 s. The why panel sits for 8 s; Biscuit's
+  sniff-and-sneeze underneath keeps it alive, but the 250,000 card is the most "lecture" moment. The night beat (bag into the tent, top-down panel) is clear.
+- **Facts**: four, all from this run's sources (RCPod, AMC, REI ×2); conservative, nothing medical. The fix now (knock the ice off, dry socks) and the fix
+  tonight (boots in a plastic bag in the sleeping bag; liners + insoles inside) are both shown on screen and in the VO.
+- **Funny beat**: hopping stomp at the rigid boot → topples onto his bum (WHUMP, powder) → Biscuit pounces in to lick him. Reads, but the lick is partly
+  hidden by Biscuit's body.
+- **Animation**: weakest shot is 3.8–6.4 s: the foot-into-boot attempt is foreshortened and the hands rest on the knees, so "won't go in" relies on the stamp.
+  Sock/boot swaps are instant. Stand-ups ease well; the walk-off is smooth. Biscuit trot from the tent with the socks is a nice beat.
+- **Lighting / location**: new lakeshore kit: pink-dawn ice with boulders, a glowing dome tent under stars, a bright blue morning. Three distinct looks in one
+  location; the ice reads as ice only after darkening it (first pass looked like snow).
+- **Camera**: 3+ sizes per scene after the fix pass (wide establishing at 2.4 s, mediums, low close for the fall, crane-up ending). First pass was far too tight.
+- **Sound**: icy knocks, plastic-bag crinkle, owl, Biscuit snore + sneeze, morning birds; A-minor → D-major → soft night → D-major music. -14.8 LUFS.
+- **Engine improvements this run**: `staging()` now flags a cropped hat (backlog -6); lakeshore kit `shoreBase('shoreDawn'|'shoreNight'|'shoreAM')`, dome tent
+  `tent13` + `tentGlow(k)`, prop boots `makeBoot13()` + `bootFrost(k)`, `feet13(p, 'grey'|'red'|'boots')`, `chipFx()` ice shards, `playBow()`, plastic bag
+  with boots `bagHand`, overlays `toesBar()`, `sweatPanel()`, `bagPlan()`, `boot2D()`, audio `iceknock()`, `crinkle()`, `sneeze()`.
+- **Analytics so far**: none yet (publishes tonight). Prediction: 400–1,200 views on day 1 if the snow-skill lane holds; avg view % 60–75 %.
 
 ## ep01 — Snow cave (2026-12-14) — format: facts → goes wrong → fix
 Prediction: decent retention for a brand-new channel thanks to the moose drama; hook is a bit slow.

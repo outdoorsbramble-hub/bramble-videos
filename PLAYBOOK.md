@@ -186,6 +186,11 @@ description. Avoid medical treatment instructions, weapons, and anything that co
   `badPile` + `pileStick()`, bark `nest`, `teepeeK(k)`), hero spruce `heroSp` (dead lower twigs, `snapTw`) at `SPR`, `fallen` birch + `peel` at `FB`; match `matchFx(t,k,burnt)`
   + `strikeArm()`, `thickHand` + `dripFx()`, `snapState(wet,bend,gap)`, `bundle`, `barkHand`, Biscuit's giant branch `bigB`, `dogShiver()`; overlays `matchBar(burnt)`,
   `ladder()`, `beads()`; audio `strike()`, `snapfx()`, `creak()`. Camera scale: close-up ≈ 3 m from Bramble, medium 4–5 m, wide 10+ m.
+- **Lakeshore camp kit (ep13)**: `shoreBase('shoreDawn'|'shoreNight'|'shoreAM', focus)` (frozen lake to -z, shore ~9 m out, granite boulders, spruces), `shoreH(x,z)`,
+  `g13(v, dy)`, `place13/dog13`, log seat at `LG` (`seat()` = sit on it), dome tent `tent13` at `TN` + `tentGlow(k)`, stove `stove13`; prop boots `makeBoot13()`
+  (`bootG/bootG2` on the ground, `bootHR/bootHL` hanging from the mitts) + `bootFrost(k)`, `feet13(p, 'grey'|'red'|'boots')` socks, `sockDog/sockHand`, `bagHand`
+  (plastic bag with boots), `chipFx()`, `playBow(d,k)`, `footPos(p, side)`; overlays `toesBar()`, `sweatPanel()`, `bagPlan()`, `boot2D()`, `drop2D()`, `flake2D()`;
+  audio `iceknock()`, `crinkle()`, `sneeze()`. Staging check also flags Bramble's hat cropped. Camera scale: seated full body 5–6 m at fov 42–44.
 - Each frame: `hideAll()` then `S[scene](u, t)` (u = seconds into scene, t = global), then `OV[scene](u)`,
   captions from `VO` automatically (`HIL` words in yellow), white flash at scene starts.
 - Overlay helpers: `txt(text,x,y,size,fill,opts)`, `chip(text,x,y,size,bg,fg,{scale,rot})`, `pop(dt)`, `proj(vec3)`.

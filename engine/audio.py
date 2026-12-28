@@ -1,10 +1,10 @@
 import numpy as np, json, soundfile as sf
 from scipy.signal import butter, sosfilt, resample_poly
 
-SR = 48000; T = 39.6; N = int(SR * T)
-rng = np.random.default_rng(23)
-SC = {'hook': (0, 6.4), 'why': (6.4, 12.3), 'gag': (12.3, 16.6), 'fix': (16.6, 25.0), 'bark': (25.0, 33.0), 'end': (33.0, 39.6)}
-VO = {'hook': 0.15, 'why': 6.5, 'gag': 12.4, 'fix': 16.7, 'bark': 25.1, 'end': 33.3}
+SR = 48000; T = 39.4; N = int(SR * T)
+rng = np.random.default_rng(29)
+SC = {'hook': (0, 6.4), 'why': (6.4, 14.4), 'gag': (14.4, 18.8), 'fix': (18.8, 26.2), 'night': (26.2, 33.6), 'end': (33.6, 39.4)}
+VO = {'hook': 0.15, 'why': 6.55, 'gag': 14.5, 'fix': 18.9, 'night': 26.35, 'end': 33.75}
 music = np.zeros((N, 2)); sfx = np.zeros((N, 2)); voice = np.zeros((N, 2)); amb = np.zeros((N, 2))
 
 def tt(d): return np.arange(int(d * SR)) / SR
@@ -28,7 +28,7 @@ n = rng.standard_normal((N, 2)); brown = np.cumsum(n, axis=0); brown -= lp(brown
 t = np.arange(N) / SR
 gust = 0.6 + 0.4 * np.sin(2 * np.pi * 0.13 * t + 1) * np.sin(2 * np.pi * 0.05 * t)
 wind = lp(brown, 900) * 1.4 * gust[:, None]
-wg = gain_curve({'hook': 0.2, 'why': 0.14, 'gag': 0.12, 'fix': 0.12, 'bark': 0.14, 'end': 0.1})
+wg = gain_curve({'hook': 0.2, 'why': 0.14, 'gag': 0.12, 'fix': 0.12, 'night': 0.22, 'end': 0.08})
 amb += wind * wg[:, None]
 # ---------- sfx ----------
 def crunch(t0, g=0.3, d=0.12, f=2500, pan=0.0):
@@ -160,28 +160,35 @@ def snapfx(t0, g=0.3):   # ep12: dry twig snap: sharp crack + woody knock
     add(sfx, hp(rng.standard_normal(900), 2500) * np.exp(-np.arange(900) / 90), t0, g * 1.4); thud(t0, g * 0.5, 240); plink(t0 + 0.01, 1100, g * 0.3)
 def creak(t0, d=0.6, g=0.06):  # ep12: wet green wood bending
     tw = tt(d); f = 140 + 40 * tw / d; s_ = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (0.5 + 0.5 * np.sin(2 * np.pi * 23 * tw)); add(sfx, lp(s_, 1200) * np.sin(np.pi * tw / d), t0, g)
-# hook: match 1 fizzles on the wet sticks; wide of the birch wood; match 2: strike, flare, sputter, out -> 1 LEFT
-sizzle(0.0, 1.2, 0.08); psst(0.7, 0.7, 0.12); whine(1.2, 0.06, 0.6); blip(0.75, 880, 0.08); whoosh(2.15, 0.5, 0.1)
-strike(3.75, 0.22); sizzle(4.3, 5.4, 0.1); psst(5.2, 0.8, 0.14); thud(5.45, 0.3, 70); buzz(5.47, 0.08); blip(4.65, 760, 0.07)
-# why: close on the thick sticks; he lifts one, it drips; TOO DAMP
-a = 6.4; ding(a + 0.02, 0.07); blip(a + 0.4, 880, 0.08); blip(a + 1.05, 990, 0.08); crunch(a + 2.6, 0.12, 0.12, 2500); logthunk(a + 2.7, 0.1)
-for k in range(9): plink(a + 3.0 + k * 0.33, 1700 + 200 * (k % 3), 0.05, 0.2)
-blip(a + 2.6, 880, 0.08); thud(a + 3.7, 0.28, 70); buzz(a + 3.72, 0.07)
-# gag: Biscuit trots in dragging a huge branch, turns, WHUMP
-a = 12.3; whoosh(a - 0.05, 0.35, 0.12); steps(a + 0.05, a + 1.6, 0.21, 0.05); scrape(a + 0.05, 1.6, 0.06, (300, 1600)); blip(a + 0.3, 880, 0.08); blip(a + 1.1, 990, 0.08)
-whoosh(a + 1.8, 0.45, 0.2, -0.3); whump(a + 2.25, 0.45); thud(a + 2.27, 0.2, 90); blip(a + 3.0, 760, 0.08); yip(a + 3.4, 0.12)
-# fix: snaps a dead twig off the spruce; snap test (wet bends, dry SNAP); walks back with a bundle
-a = 16.6; ding(a + 0.02, 0.07); rustle(a + 0.3, 0.6, 0.07); blip(a + 0.5, 880, 0.08); snapfx(a + 1.95, 0.22); blip(a + 1.5, 990, 0.08)
-creak(a + 3.4, 0.7, 0.07); blip(a + 3.4, 660, 0.07); snapfx(a + 4.42, 0.35); ding(a + 4.5, 0.06)
-steps(a + 5.6, a + 8.4, 0.5, 0.11, dog=True); blip(a + 5.7, 880, 0.08); blip(a + 6.05, 990, 0.08); blip(a + 6.4, 1180, 0.08)
-# bark: peels a loose curl off the fallen birch; water beads off; builds nest + teepee
-a = 25.0; whoosh(a - 0.05, 0.35, 0.12); blip(a + 0.2, 880, 0.08); scrape(a + 1.0, 0.7, 0.1, (1500, 6000)); blip(a + 1.4, 760, 0.07)
-for k in range(6): plink(a + 3.0 + k * 0.38, 2000 + 300 * (k % 2), 0.05, -0.2 + 0.08 * k)
-blip(a + 3.1, 880, 0.08); blip(a + 3.8, 990, 0.08); blip(a + 5.6, 1180, 0.08)
-for k in range(7): crunch(a + 5.7 + k * 0.32, 0.05, 0.04, 4500, 0.1 * (-1) ** k)
-# end: LAST MATCH: strike, flare, bark catches, fire builds, thicker stick on, question
-a = 33.0; strike(a + 0.32, 0.25); heart(a + 0.1, a + 1.3, 0.09, 100); ignite(a + 1.35, 0.35); ding(a + 1.45, 0.08); crackle(a + 1.4, T, 0.07)
-logthunk(a + 4.4, 0.12); blip(a + 2.6, 880, 0.08); blip(a + 4.6, 990, 0.08); blip(a + 4.75, 1180, 0.08); bark(a + 5.6, 0.12)
+def iceknock(t0, g=0.3): thud(t0, g, 150); add(sfx, bp(rng.standard_normal(2400), 300, 1500) * np.exp(-np.arange(2400) / 300), t0, g * 0.6); plink(t0 + 0.005, 2600, g * 0.35); shimmer(t0 + 0.03, 0.35, g * 0.12)
+def crinkle(t0, d, g=0.07):
+    tw = tt(d); s_ = hp(rng.standard_normal(len(tw)), 3000) * (rng.random(len(tw)) > 0.93) * 3 * np.sin(np.pi * tw / d); add(sfx, lp(s_, 9000), t0, g)
+def sneeze(t0, g=0.2): sniff(t0 - 0.3, 0.05); add(sfx, bp(rng.standard_normal(9000), 600, 5000) * env(tt(9000 / SR), 0.01, 0.06), t0, g, -0.2)
+# hook: the frozen boot clonks on the log (x3, ice chips); wide of the lakeshore camp; foot bounces off the rigid cuff
+for h in (0.45, 1.2, 1.95): iceknock(h, 0.32)
+blip(0.75, 880, 0.08); whoosh(2.35, 0.5, 0.1); blip(2.45, 990, 0.08); whine(3.0, 0.05, 0.6)
+for h in (4.85, 5.68): thud(h, 0.18, 110); crunch(h, 0.05, 0.05, 2000)
+thud(4.62, 0.26, 70); buzz(4.64, 0.08)
+# why: panel pops, sun + drops soak in, overnight freeze; Biscuit sniffs the other boot and sneezes
+a = 6.4; ding(a + 0.02, 0.07); blip(a + 0.15, 880, 0.08); blip(a + 0.4, 990, 0.08); blip(a + 0.65, 1180, 0.07); steps(a + 1.0, a + 2.6, 0.21, 0.05)
+blip(a + 2.7, 880, 0.08); sniff(a + 2.8, 0.07)
+for k in range(7): plink(a + 2.8 + k * 0.32, 1500 + 150 * (k % 3), 0.045, -0.2 + 0.06 * k)
+sweep(a + 5.0, 0.4, 1800, 600, 0.05); shimmer(a + 5.05, 0.6, 0.06); thud(a + 5.6, 0.22, 70); buzz(a + 5.62, 0.06); sneeze(a + 5.65, 0.22)
+# gag: three stomps at the boot, Biscuit play-bows, Bramble topples WHUMP, licks
+a = 14.4; whoosh(a - 0.05, 0.35, 0.12)
+for h in (0.45, 1.05, 1.65): thud(a + h, 0.22, 95); crunch(a + h, 0.08, 0.06, 2500)
+yip(a + 0.9, 0.14); blip(a + 0.3, 880, 0.08); whoosh(a + 1.95, 0.45, 0.15); whump(a + 2.35, 0.45); thud(a + 2.37, 0.2, 90); lap(a + 3.2, a + 4.3, 0.06); yip(a + 3.0, 0.1)
+# fix: knocks the boots together (ice flies), Biscuit trots over with dry socks, socks on, boots on, stand + stamp
+a = 18.8; ding(a + 0.02, 0.07); blip(a + 0.25, 880, 0.08)
+for h in (0.45, 1.05, 1.65, 2.25): iceknock(a + h, 0.28)
+steps(a + 2.6, a + 4.1, 0.21, 0.06, dog=True); blip(a + 2.8, 990, 0.08); rustle(a + 4.5, 0.4, 0.07); ding(a + 4.6, 0.06)
+blip(a + 5.15, 880, 0.07); rustle(a + 5.5, 0.35, 0.06); plink(a + 5.55, 1400, 0.06); rustle(a + 6.1, 0.4, 0.07); ding(a + 6.3, 0.08); thud(a + 6.95, 0.18, 90); crunch(a + 6.95, 0.07, 0.07, 3000)
+# night: owl, plastic bag crinkle into the tent, panel pops, Biscuit snores
+a = 26.2; owl(a + 0.6, 0.05); crinkle(a + 0.7, 1.8, 0.09); rustle(a + 1.4, 0.8, 0.06)
+blip(a + 3.5, 880, 0.08); blip(a + 3.8, 990, 0.08); blip(a + 5.0, 1180, 0.08); snore(a + 4.4, 0.05); snore(a + 5.9, 0.05)
+# end: morning birds, warm boot slides straight on, WARM BOOTS, walk off along the shore
+a = 33.6; chirp(a + 0.2, 0.05, 0.5); rustle(a + 0.4, 0.5, 0.07); ding(a + 0.95, 0.09); yip(a + 1.5, 0.1); chirp(a + 2.0, 0.04, -0.5)
+steps(a + 2.7, T, 0.5, 0.1, dog=True); blip(a + 2.7, 880, 0.08); blip(a + 2.9, 990, 0.08); blip(a + 3.1, 1180, 0.08); chirp(a + 4.3, 0.04, 0.4)
 # ---------- music ----------
 def note(f): return 440 * 2 ** ((f - 69) / 12)
 def pad(t0, d, notes, g=0.05):
@@ -204,7 +211,7 @@ def loop(t0, t1, chords, arp, gain=1.0, oct_=0, bpm=96):
 AM = [[45, 52, 57, 60], [41, 48, 53, 57], [43, 50, 55, 59], [40, 47, 52, 56]]; AMa = [[69, 72, 76, 81], [65, 69, 72, 77], [67, 71, 74, 79], [64, 68, 71, 76]]
 CM = [[48, 55, 60, 64], [45, 52, 57, 60], [41, 48, 53, 57], [43, 50, 55, 59]]; CMa = [[72, 76, 79, 84], [69, 72, 76, 81], [65, 69, 72, 77], [67, 71, 74, 79]]
 DM = [[50, 57, 62, 66], [47, 54, 59, 62], [43, 50, 55, 59], [45, 52, 57, 61]]; DMa = [[74, 78, 81, 86], [71, 74, 78, 83], [67, 71, 74, 79], [69, 73, 76, 81]]
-loop(0.0, 16.6, AM, AMa, 0.75, 0, 92); loop(16.6, T, DM, DMa, 0.95, 0, 100)
+loop(0.0, 18.8, AM, AMa, 0.75, 0, 92); loop(18.8, 26.2, DM, DMa, 0.95, 0, 100); loop(26.2, 33.6, AM, AMa, 0.5, -12, 84); loop(33.6, T, DM, DMa, 1.0, 0, 100)
 # ---------- voice ----------
 for k, t0 in VO.items():
     a_, sr = sf.read(f'v_{k}.wav'); a_ = resample_poly(a_, SR, sr); add(voice, a_, t0, 1.0)
