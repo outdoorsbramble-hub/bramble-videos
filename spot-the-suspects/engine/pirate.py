@@ -208,6 +208,21 @@ def doubloon(c, x, y, r, t=0.0, pic=None, glow=0.0, a=1.0):
         c.set_source_rgba(*hx('#9d0208'), a); c.set_line_width(0.08); c.stroke()
         c.move_to(0, -0.22); c.line_to(0, 0.32); c.set_source_rgba(*hx('#6b3e26'), a); c.set_line_width(0.04); c.stroke()
         c.restore()
+    elif pic == 'anchor':
+        # S2E5 clue: a ship's anchor (leads to the harbour)
+        c.save(); c.scale(r, r)
+        col = hx('#1d3557')
+        c.set_source_rgba(*col, a); c.set_line_width(0.09); c.set_line_cap(cairo_round())
+        c.move_to(0, -0.36); c.line_to(0, 0.42); c.stroke()
+        c.move_to(-0.24, -0.2); c.line_to(0.24, -0.2); c.stroke()
+        c.arc(0, -0.45, 0.1, 0, 6.3); c.set_line_width(0.07); c.stroke()
+        c.set_line_width(0.09)
+        c.arc(0, 0.04, 0.4, math.pi * 0.12, math.pi * 0.88); c.stroke()
+        for s_ in (-1, 1):
+            ex, ey = s_ * 0.4 * math.cos(math.pi * 0.12), 0.04 + 0.4 * math.sin(math.pi * 0.12)
+            c.move_to(ex, ey); c.line_to(ex + s_ * 0.12, ey - 0.12); c.line_to(ex - s_ * 0.04, ey - 0.1); c.close_path(); c.fill()
+        c.set_line_cap(0)
+        c.restore()
     else:
         # a stamped skull and crossbones
         c.set_source_rgba(*GOLD_D, a); c.set_line_width(lw)
@@ -584,4 +599,23 @@ def melon(c, x, y, r, col=None, ang=0.0):
         c.move_to(q * r, -r * 0.92); c.curve_to(q * r * 1.5, -r * 0.3, q * r * 1.5, r * 0.3, q * r, r * 0.92)
     c.stroke()
     c.arc(-r * 0.35, -r * 0.4, r * 0.18, 0, 6.3); c.set_source_rgba(1, 1, 1, 0.35); c.fill()
+    c.restore()
+
+def cairo_round():
+    import cairocffi as cairo
+    return cairo.LINE_CAP_ROUND
+
+def owl(c, x, y, s, t=0.0, col=None, sd=0):
+    """S2E5: a carved wooden owl statue (a bird decoy on top of a bookcase). Feet at (x, y)."""
+    col = col or hx('#8d6e4f')
+    c.save(); c.translate(x, y); c.scale(s, s)
+    shape(c, ell_pts(0, -8, 5.6, 8.4, 12), col, sd + 1, 0.2, 1.2)
+    shape(c, ell_pts(0, -5, 3.4, 4.6, 10), hx('#d4a373'), sd + 2, 0.1, 0.8)
+    for ex in (-2.3, 2.3):
+        c.arc(ex, -12.5, 2.1, 0, 6.3); c.set_source_rgb(*hx('#ffd166')); c.fill_preserve()
+        c.set_source_rgb(*INKC); c.set_line_width(0.6); c.stroke()
+        c.arc(ex, -12.5, 0.9, 0, 6.3); c.set_source_rgb(*INKC); c.fill()
+    c.move_to(-4.5, -15.5); c.line_to(-5.5, -19); c.line_to(-2.5, -16.5); c.move_to(4.5, -15.5); c.line_to(5.5, -19); c.line_to(2.5, -16.5)
+    c.set_source_rgb(*col); c.fill_preserve(); c.set_source_rgb(*INKC); c.set_line_width(0.5); c.stroke()
+    c.move_to(-0.9, -11); c.line_to(0.9, -11); c.line_to(0, -9.2); c.close_path(); c.set_source_rgb(*hx('#e09f3e')); c.fill()
     c.restore()
