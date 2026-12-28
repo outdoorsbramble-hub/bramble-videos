@@ -3,12 +3,12 @@ Every fact still needs researching. The notes are ideas, not checked facts. The 
 Before choosing, check the topic has a surprising "way too much" end. If all you can find is what everybody knows, move it down and take the next one.
 Alternate the type: don't do two food or two body episodes in a row.
 
+- [ ] **NEXT, 29 Dec: SPICY FOOD (food)** "What happens when you eat too much spicy food?": script, facts and storyboard ready in episodes/ep07-spicy-food/ (owner has the storyboard; follow FEEDBACK.md)
 - [ ] SLEEP (body): can you oversleep? "What happens if you sleep too much?"
 - [ ] CARROTS (food) "What happens if you eat too many carrots?": turning orange
 - [ ] SUNSHINE (outdoors) "What happens if you get too much sun?"
 - [ ] SALT (food) "What happens if you eat too much salt?"
 - [ ] SITTING (everyday) "What happens if you sit down too much?"
-- [ ] SPICY FOOD (food) "What happens if you eat too much spicy food?"
 - [ ] TIME IN THE BATH (everyday) "What happens if you stay in the bath too long?": wrinkly fingers and why
 - [ ] STRESS (feelings) "What happens if you get too stressed?"
 - [ ] FIZZY DRINKS (food) "What happens if you drink too many fizzy drinks?"

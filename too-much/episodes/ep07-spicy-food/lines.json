@@ -1,0 +1,19 @@
+{
+"n1":["What happens when you eat too much spicy food?",0.92],
+"a1":["One jalapeño. This is the sweet spot.",0.88],
+"a2":["Capsaicin tricks your brain, into thinking your mouth is on fire.",0.88],
+"a3":["So it floods you with endorphins. You feel amazing.",0.88],
+"b1":["One habanero. Forty times hotter.",0.88],
+"b2":["Now your body believes it's overheating.",0.88],
+"b3":["Your heart speeds up. Sweat pours out, to cool you down.",0.88],
+"c1":["One ghost pepper.",0.88],
+"c2":["The fire reaches your gut. Your intestines panic, and squeeze everything through at top speed.",0.88],
+"c3":["So it burns again, on the way out.",0.88],
+"d1":["One Carolina Reaper.",0.88],
+"d2":["A man ate one in a contest. A minute later, thunderclap headaches.",0.88],
+"d3":["The arteries in his brain had squeezed tight.",0.88],
+"e1":["A plate of ghost peppers.",0.88],
+"e2":["Your body treats it like poison. You can vomit so violently, it tears a hole in your food pipe.",0.88],
+"e3":["It's rare. But one man spent twenty-three days in hospital.",0.88],
+"q":["So, what's the hottest thing you've ever eaten?",0.88]
+}

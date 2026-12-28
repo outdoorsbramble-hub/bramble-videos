@@ -5,20 +5,26 @@
 ## NEW LAYOUT + MUSIC HOOK (owner, 28 Dec 2026), every new episode from 29 Dec
 He sent a 61 s reference (a see-through skeleton at one table drinking 2, 4, 8, 12, 16 bottles) and said: "this is how I sort of want these videos to be set out... concise and informative", plus "the music thing that we did with Built Like That". Worked sample: `episodes/sample-new-layout/` (loud music again). **Check FEEDBACK.md for his verdict on it first; his words win.** Keep: Benny, clay, this narrator, real sources, danger in proportion. Never copy the reference's character, or its "lethal dose" ending.
 
-**PACE (owner, 28 Dec evening; beats every other rule about length or beats):** no length target, never "under 60". The first sample put 22 facts in 57 s and he said nothing went in. Now:
-- Voice speed **0.86-0.88**, never above 0.9.
-- **One idea per shot, 3.5 to 7 s a shot.** She speaks about half a second after the cut; the thing happens **as she says it**, not before; then at least half a second to a second of just watching it before the next cut (longer after a big moment). Speech should fill no more than about 65 % of the video.
-- Say the amount alone first ("Ten billion speakers."), let people look, then say what it does.
-- Full, simple sentences that explain why ("Those tiny hairs are joined by threads. And now, the threads start to snap."), not clipped notes.
-- `plan.py` in `episodes/sample-new-layout/` does this: it lays shots out around the voice, puts every cut on the beat, and times each event to the word. Use it. The first version (57 s) came from squeezing lines into a fixed beat grid: never do that again.
-- Half-time drums (`"drums":"half"`) so the music doesn't push. Same for the two bullets below: "one shot per bar" and "7 to 9 s a step" are gone.
-- Length is whatever that gives (the slow sample is 2:00). To make it shorter, cut a whole fact, never the pauses. Keep the file under 95 MB (`"kbps":5400` in episode.json for 2 minutes).
-- Before showing him anything: watch the small preview as someone who has never heard the facts. Could you repeat each one back?
+**SCRIPT FORMULA (owner, 28 Dec, 22:00: "the speed of that video is perfect, the context is perfect, the flow is perfect. Why can't we just replicate that?"). This beats every other rule about words, length and pace.**
+His reference, word for word:
+> What happens when you drink too much water? / **Two bottles. This is peak hydration.** Your blood viscosity is perfect. Oxygen shoots to your muscles. You feel energized and your brain is sharp. / **Four bottles. Half a gallon in one hour.** Now you hit the saturation point. Your kidneys cannot filter this fast. The water backs up. Your stomach creates a sloshing sound, and pressure builds against your belt. / **Eight bottles. The gallon challenge.** This triggers hyponatremia. Your essential sodium washes away. To balance the physics, water rushes inside your cells. They puff up like overfilled balloons. You start vomiting in self-defense. / **Twelve bottles... System failure.** The swelling isn't just in your skin. It's in your skull. Your brain expands and crushes against the bone walls...
+
+What makes it work, measured: 137 words in 60 s, **the question takes 2.9 s and step one starts straight after**, five steps of about 12 s and 25-30 words each.
+1. **The question, once, fast.** No twist line, no second sentence, nothing before step one. The beat drop lands on step one at 3-4 s (2 bars).
+2. **Five steps, no more.** Each opens with the AMOUNT and a short LABEL that means something ("One jalapeño. This is the sweet spot."). Never "One speaker. That's fine."
+3. **Then ONE chain of cause and effect, 2-4 linked sentences:** this happens in the body, so this happens, so you feel this. One step = one idea. The slow sample failed because it had 22 separate facts; the reference has five.
+4. **Real words for real things** (capsaicin, endorphins, arteries), made clear by what they do. Name the organ. Say what you would feel.
+5. **Real amounts of the real thing, that a person really could have.** No invented units and no sums ("ten billion speakers" made him ask if it was factual). If a topic can't be climbed in real amounts, don't use it.
+6. Steps connect: the next one starts where the last one left the body. The last step is the worst real documented thing, told as a true story, with how rare it is in one short sentence. No lethal dose, no death.
+7. Total 140-155 words, voice speed 0.88, about 0.4 s between sentences and 0.5 s at the end of a step: 60-68 s with the question held at the end. **Never two minutes, never squeezed.**
+8. **Script first.** Read it next to the reference. Every line must either name an amount, explain a cause, or say what you feel. Cut anything else. Then voice, small preview, full render.
+Pictures: one new picture per sentence (3-4 a step), timed so it happens as she says it. Half-time drums (`"drums":"half"`).
+Worked example: `episodes/ep07-spicy-food/`.
 
 **The layout**
 1. **One clean blue studio, one table, Benny in the middle, the same action at every step** (loud music: he turns the volume knob; sleep: he pulls the duvet up; carrots: he crunches). `studio()` + `SIT(b)` in sets6.py. Leave the studio only to go inside the body, or for one short real-world story.
 2. **A green-to-red meter down the left side** with a pointer and the amount. It moves at every step (`"meter"` in episode.json).
-3. **Every step has the same shape:** the amount and a two or three word verdict ("One speaker. Easy.") on Benny, then straight inside the body for one or two close-ups, one fact each. About 5 or 6 steps.
+3. **Every step has the same shape:** the amount and a two or three word verdict ("One speaker. Easy.") on Benny, then straight inside the body for one or two close-ups, one fact each. Five steps.
 4. **Short, simple sentences**, one idea each. No filler, no jokes that need a sentence.
 5. **One big word on screen at a time**, low in the frame, in time with the voice. Numbers and key words yellow (write them in CAPITALS in `"words"`; join a number to its noun with `_`: `40_HOURS`).
 6. **A fast sideways whip-blur between steps** (`"whip"`), plain cuts inside a step, and a slow push-in on every shot (`push(cam,...)`).
@@ -26,7 +32,7 @@ He sent a 61 s reference (a see-through skeleton at one table drinking 2, 4, 8, 
 "Build one new location" now means one new inside-the-body set, organ or table prop, not a new place for Benny.
 
 **The music hook (same rules as Built Like That)**
-1. **Pre-drop, 0 to 5-8 s:** quiet melody, no drums, a riser, 0.1 s of silence. Frame 0 is the worst moment already happening; two or three fast shots; then one calm shot with a twist line ("By the end, it isn't even sound").
+1. **Pre-drop, 0 to 3-4 s:** quiet melody, no drums, a riser, 0.1 s of silence. Frame 0 is the worst moment already happening; one or two fast shots, the question only.
 2. **THE DROP lands exactly on the cut to step one.** No voice across it, about 0.5 s of nothing but music after it.
 3. **Cuts sit on the beat.** 55 frames per bar at 30 fps = 1.8333 s = 22 of our 12 fps frames, one beat = 5.5 frames. Write shot lengths in beats.
 4. **Quiet dip** about 60 % in, on the tensest step, then **a second drop** on the first "way too much" step.

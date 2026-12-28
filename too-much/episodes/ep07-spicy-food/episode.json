@@ -1,0 +1,101 @@
+{
+ "slug": "storyboard",
+ "kbps": 2500,
+ "END": 65.9999999952,
+ "VO": {
+  "n1": 0.05,
+  "a1": 4.0866666664,
+  "a2": 7.0956916097106575,
+  "a3": 11.672063491796825,
+  "b1": 16.0033333322,
+  "b2": 18.733718819728345,
+  "b3": 21.127414964853063,
+  "c1": 25.628333331500002,
+  "c2": 27.244160995899094,
+  "c3": 33.52719954465193,
+  "d1": 37.086666664,
+  "d2": 38.667664396426304,
+  "d3": 43.44140589302494,
+  "e1": 48.0866666632,
+  "e2": 49.9811337833814,
+  "e3": 56.65891156115918,
+  "q": 61.3783333289
+ },
+ "skip": [
+  "n1",
+  "q"
+ ],
+ "title": [
+  "What happens when you eat",
+  "TOO MUCH",
+  "SPICY FOOD?"
+ ],
+ "title_until": 3.5,
+ "word_y": 1470,
+ "source_y": 1590,
+ "words": {
+  "a1": "1_JALAPE\u00d1O. This is the SWEET SPOT.",
+  "a2": "CAPSAICIN tricks your BRAIN, into thinking your mouth is on FIRE.",
+  "a3": "So it floods you with ENDORPHINS. You feel AMAZING.",
+  "b1": "1_HABANERO. 40_TIMES hotter.",
+  "b2": "Now your body believes it's OVERHEATING.",
+  "b3": "Your HEART speeds up. SWEAT pours out, to cool you down.",
+  "c1": "1_GHOST_PEPPER.",
+  "c2": "The FIRE reaches your GUT. Your INTESTINES panic, and SQUEEZE everything through at TOP speed.",
+  "c3": "So it BURNS again, on the way OUT.",
+  "d1": "1_CAROLINA_REAPER.",
+  "d2": "A man ate one in a CONTEST. A minute later, THUNDERCLAP HEADACHES.",
+  "d3": "The ARTERIES in his BRAIN had squeezed TIGHT.",
+  "e1": "A PLATE of ghost peppers.",
+  "e2": "Your body treats it like POISON. You can VOMIT so violently, it TEARS a HOLE in your FOOD_PIPE.",
+  "e3": "It's RARE. But one man spent 23_DAYS in HOSPITAL."
+ },
+ "meter": [
+  [
+   3.6666666664,
+   0.05,
+   "JALAPE\u00d1O"
+  ],
+  [
+   15.583333332199999,
+   0.33,
+   "HABANERO"
+  ],
+  [
+   25.2083333315,
+   0.6,
+   "GHOST PEPPER"
+  ],
+  [
+   36.666666664,
+   0.82,
+   "REAPER"
+  ],
+  [
+   47.6666666632,
+   1.0,
+   "A PLATEFUL"
+  ]
+ ],
+ "meter_word": "HEAT",
+ "meter_on": [
+  3.7166666663999997,
+  60.9583333289
+ ],
+ "whip": [
+  3.6666666664,
+  15.583333332199999,
+  25.2083333315,
+  36.666666664,
+  47.6666666632
+ ],
+ "question": [
+  61.3283333289,
+  [
+   "So, what's the",
+   "HOTTEST",
+   "thing you've ever eaten?"
+  ]
+ ],
+ "sources": []
+}

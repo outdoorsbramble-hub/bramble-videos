@@ -37,7 +37,7 @@
 ## Sample: NEW LAYOUT + music hook, loud music again (28 Dec 2026, afternoon; not posted, waiting for the owner)
 57 s, 28 shots, 22 lines of 3 to 12 words. Best: the calm shot before the drop into "1 speaker"; the whole table blown away at the end. Worst: the 3 seconds after "at real concerts" (Benny waving, nothing new). "MIN" on the little board is hard to read: use bigger letters or only the number. The wide "1 million" shot shows a plain band of sky: give it a backdrop.
 Compared with ep06: far easier to follow, each step looks bigger than the last, one idea at a time. Less variety of places, on purpose.
-**Owner's verdict: looks good, far too fast, nothing went in.** My mistake: I aimed at 50 s, which he never asked for, and put 22 facts in 57 s. Remade slower the same evening (2:00, 28 lines, about 63 % speech).
+**Owner's verdict: looks good, far too fast, nothing went in.** My mistake: I aimed at 50 s, which he never asked for, and put 22 facts in 57 s. Remade slower the same evening (2:00): **he liked the speaking speed, but called it far too long, the opening too slow and the dialogue bad.** Right on all three: I fixed the speed and left the real fault, a script of 22 loose facts with a made-up unit. Render stopped, not finished. Lesson: get the script right against the reference before rendering anything.
 
 ## ep06 LOUD MUSIC (28 Dec 2026), scored on the finished file
 Hook 9, clear with the sound off 8, Benny affected 9, funny 8, variety 9 (11 different places, 8 of them new), pace 7, the climb 9, clean image 8, facts 10, would I stop 8, **interesting 9**, **detail 8**. Length 58 s: small amounts (1, 10, 100) take 11 s, a thousand and beyond 37 s.
