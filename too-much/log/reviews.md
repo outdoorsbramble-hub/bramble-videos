@@ -2,11 +2,13 @@
 
 ## Fix next (take at least one per episode)
 - [ ] **Keep the 26 Dec rules every time:** natural question, half the video on literally way too much, each step causing the next, only facts worth telling a friend, no unexplained jokes. ep05 is the first one built on them: wait for the owner's verdict before calling it solved
-- [ ] The amount should cost something to look at: ep05's cubes just pop in. Next time have them arrive in a way that belongs to the scene (poured, dropped, delivered)
-- [ ] When a line says how long something takes ("in hours"), show the time passing (sky, clock). ep05 only says it
-- [ ] ep05 goes inside the body in 5 of 17 shots, three of them the same blood vessel. Next episode: at most two inside shots
-- [ ] Still 60 s. Aim for 50: cut the "nine cubes" kind of middle step to one line
-- [ ] Next hook: not a swelling belly (ep02 and ep05 both have one). No sweet shop, party, study, toaster or bathroom next time
+- [ ] Inside-the-body shots: ep05 had 5 of 17, ep06 3 of 21 (two in the same ear). Aim for two
+- [ ] Still 58 s (ep05 was 60). Aim for 50. ep03's viewers watched 37 seconds on average, so everything after 40 s is seen by few: put the best fact before then. ep06 still has its biggest idea at 43 s
+- [ ] When a line gives a length of time ("40 hours", "in hours"), show it (sky, clock, sign), not only the caption. ep05 and ep06 both only say it
+- [ ] Next hook: not a night concert and not floating in the air. No park, concert, space or ear next time
+- [x] The amount arrives instead of popping in (ep06: speakers fall from the sky with a thud, rise out of the stage, ten planets of them)
+- [x] A hook that is not a swelling belly (ep06: Benny held in the air above a giant speaker)
+- [x] Quick small preview render of the whole episode before the real one (ep06, 17 min): caught three timing and framing faults
 - [x] The 26 Dec rules, first try (ep05): 100 cubes and beyond take 32 of 60 seconds, small amounts 17
 - [x] Amounts between 12 and 50 are countable (ep05: 25 is a 5 by 5 wall, 100 is a 10 by 10 tray seen from above)
 - [x] Something new in the last three seconds (ep05: Benny bolts, the doctor turns, winks and lifts his flask)
@@ -31,6 +33,14 @@
 - [x] Reactions should build: ep02 goes puffed, side-eye, happy, wide-eyed, woozy, scream, smug, desperate
 - [x] Stronger last line: ep02 ends on a joke with a surprise (the duck has the toilet)
 - [x] Clay numbers stay clear of other objects: now on their own sign board (ep02)
+
+## ep06 LOUD MUSIC (28 Dec 2026), scored on the finished file
+Hook 9, clear with the sound off 8, Benny affected 9, funny 8, variety 9 (11 different places, 8 of them new), pace 7, the climb 9, clean image 8, facts 10, would I stop 8, **interesting 9**, **detail 8**. Length 58 s: small amounts (1, 10, 100) take 11 s, a thousand and beyond 37 s.
+- **Best shot:** the hook, Benny held up in the air by a giant speaker, cheeks flapping. It is the real end of the story, so nothing needs explaining later. Close second: the chicken.
+- **Worst shot:** the quiet hill near the end (51 to 56 s). Nearly five seconds of Benny sitting still, straight after the explosion. Next worst: Benny with cotton wool on his ears, where the picture says "blocked ears" more than "muffled sound".
+- **Fixed after the first cut:** a hundred billion was the same wall as a thousand, so it looked smaller than ten billion. Now ten planets of speakers, and the ring of sound snaps. Also the ear cells' mouths, which were buried in their faces.
+- **Compared with ep05:** better. Clearer opening, the amounts look bigger every time, more places, the last joke is set up earlier. Not better: length, and it still talks nearly all the way through.
+- **Risk:** 16 lines of facts is a lot. If the owner finds it too full, drop the thousand step to one line.
 
 ## Numbers
 - **2026-12-28, 08:02 UK:** ep01 BANANA 1,309 views, 8 likes. ep02 WATER 20, 1 like. ep03 SCREEN TIME 1,331, 7 likes. ep04 WALKING (37 hours) 648, 6 likes. **ep05 SUGAR (13 hours) 52 views, 0 likes.** 0 comments on all five.

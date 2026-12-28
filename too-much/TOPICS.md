@@ -4,7 +4,6 @@ Before choosing, check the topic has a surprising "way too much" end. If all you
 Alternate the type: don't do two food or two body episodes in a row.
 
 - [ ] SLEEP (body): can you oversleep? "What happens if you sleep too much?"
-- [ ] LOUD MUSIC (everyday) "What happens if you listen to too much loud music?": tiny hairs inside the ear flattened like grass
 - [ ] CARROTS (food) "What happens if you eat too many carrots?": turning orange
 - [ ] SUNSHINE (outdoors) "What happens if you get too much sun?"
 - [ ] SALT (food) "What happens if you eat too much salt?"
@@ -25,3 +24,4 @@ Alternate the type: don't do two food or two body episodes in a row.
 - [x] SCREEN TIME (everyday): ep03. Left out on purpose: "blue light keeps you awake" (Stanford says the evidence isn't there for adults)
 - [x] WALKING (body): ep04. Next should not be a body one, so SUGAR is right. Left out on purpose: shoes wearing out (no room), "most people need to walk more" (in the description instead, WHO: 31 % of adults move too little)
 - [x] SUGAR (food): ep05. Left out on purpose: tooth decay (everybody knows), weight and fat (never list), "sugar gives you diabetes" (not that simple), thirst from sugary wee (true, but nobody would tell a friend). Next should not be a food one, so SLEEP or LOUD MUSIC
+- [x] LOUD MUSIC (everyday): ep06, picked before SLEEP because its far end is much more surprising (sound itself runs out at about 194 decibels) and it can be counted in speakers. Left out on purpose: the muscle that stiffens in your ear when it gets loud (true and good, no room), rockets drowning their own noise in water (good, needs a better source), any decibel level for a burst eardrum (sources disagree, 150 to 185). Next: SLEEP, or a food one (CARROTS, SPICY FOOD)
