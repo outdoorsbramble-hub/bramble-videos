@@ -866,5 +866,30 @@
   "cta_test": "no NEXT teaser and no follow ask (kept the ending to slogan -> question as the format asks; nothing promised for ep29)",
   "structure": "b0-3 hook (glass door waves over people, black, calm mesh twist, push into holes) -> DROP b4 bright x-ray lab: magnetron fires, ~12 cm waves bounce in the cavity -> water molecules SHAKE -> HEAT steam -> METAL REFLECTS -> glass pane: STRAIGHT THROUGH -> door taken apart: GLASS + METAL SHEET -> macro 1 mm hole -> 12 cm wave arrives from inside, TOO BIG, BOUNCES BACK IN, TO THE WAVE: A WALL -> light streaks slip THROUGH the holes -> quiet dip b18-20: someone watches, reaches for the handle mid-cook, x-ray waves inside, latch starts to move -> SECOND DROP b21 door swings open, WAVES: OFF -> two-switch diagram, then one switch STUCK and the other still cuts -> sepia 1940s radar lab, candy bar MELTED -> the first oven, nearly as tall as a person -> today: tiny leak, LEGAL LIMIT 5 mW/cm2 at 5 cm, FAR BELOW HARMFUL LEVELS -> router + microwave both 2.4 GHz -> laptop BUFFERING -> slogan + logo slam + ding, door opens -> held question",
   "facts_left_out": "disputed year of the candy bar (1945 vs 1946 -> '1940s'); Radarange year/weight on screen; any typical leakage figure; 'Faraday cage'"
+ },
+ {
+  "ep": 29,
+  "slug": "ep29-escalator-brushes",
+  "title": "Why do escalators have brushes on the sides?",
+  "date": "2026-12-28",
+  "slot": "lunch 12:30 (Mon)",
+  "length_s": 66.0,
+  "version": 1,
+  "format": "MUSIC-HOOK (2nd episode); HOOK LAB change: drop at 6.0 s (was 7.47 s)",
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b3239672c1cb6480d449c0c",
+  "posts": {
+   "youtube": "6b323979db0813d082c45a7a",
+   "instagram": "6b3239791ba997d516403a77",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 28 Dec 09:45 lists only YouTube + Instagram)",
+  "person": "Fig kit seeds: hero 205 (light-blue jeans, white trainers, red laces via dress()), presser 230, cleaner 250 (beige trousers), lab rider 270; riders 3,17,29,8,44,61,12,77,90,95,99; down riders 21,35,52,66,71; walkers 101-177",
+  "music": "original: 120 BPM (60 frames/bar), E minor Em-Am-C-B, half-time drums, bell lead, seed 29; fx clatter (new: escalator motor + step clacks, 0-2.95 s, stops dead on the cut to black) + ping on the logo",
+  "hits": "drop 6.00 s (bar 3, bright x-ray studio), second drop 44.00 s (bar 22, comb switch trips: STOP)",
+  "comment_question": "UNREVEALED NUMBER GUESS, captioned, held 2.7 s: 'Guess: of those 77, how many were NOT soft clogs or slides?' Answer (2, CPSC) only in the YouTube description",
+  "cta_test": "no NEXT teaser, no follow ask",
+  "structure": "b0-2 hook (no-brush escalator in a station drags a woman's red lace into the side gap, riders behind stare; someone slams the red stop button, crowd lurches; black; calm ride with both brush rows) -> DROP b3 bright x-ray studio: STEPS MOVE / SIDE WALL: STILL -> TINY GAP glows -> lace macro PULLED IN -> soft clog squeezing in -> CPSC counter 77 icons over the dimmed station -> SOFT & BENDY clog -> brushes grow along the skirts (BRUSHES) -> CLEAN SHOES? X / PUSH AWAY -> x-ray gap COVERED -> foot brushes them, TICKLE!, pulls back -> lace kept off the gap -> plan view THE EDGE MOVES IN -> RIDE IN THE MIDDLE wide -> top: METAL COMB, TEETH IN THE GROOVES -> quiet dip b19-21 (dim red: a clog toe rides into the comb, comb lifts, !) -> SECOND DROP b22 STOP, COMB SWITCH TRIPPED -> station STOPPED -> EMERGENCY STOP button TOP & BOTTOM -> SHOE CLEANER? -> RIGHT BY THE GAP (x-ray) -> MIDDLE -> slogan + logo slam + ping over the station -> held question",
+  "facts_left_out": "gap size in mm (only one source: TSBC 5 mm); code years (ASME/EN 115); brand names of the clogs; CPSC's 11,000 injuries figure (not needed)"
  }
 ]

@@ -1,0 +1,225 @@
+{
+ "frames_per_bar": 60,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "hold": 2.4,
+ "lines": [
+  {
+   "at": 0.02,
+   "cap": "A loose r:lace can get|r:dragged into an escalator.",
+   "say": "A loose lace can get dragged into an escalator."
+  },
+  {
+   "at": 1.6,
+   "cap": "Those y:brushes?|Not for your r:shoes.",
+   "say": "Those brushes? Not for your shoes."
+  },
+  {
+   "at": 3.25,
+   "cap": "Every step c:moves.|The side wall y:doesn't.",
+   "say": "Every step moves. The side wall doesn't."
+  },
+  {
+   "at": 4.55,
+   "cap": "Between them:|a r:tiny r:gap.",
+   "say": "Between them, a tiny gap."
+  },
+  {
+   "at": 5.45,
+   "cap": "r:Laces, r:scarves,|r:soft r:shoes:|they can get pulled in.",
+   "say": "Laces, scarves, soft shoes: they can get pulled in."
+  },
+  {
+   "at": 7.05,
+   "cap": "In just over y:2_years,|US officials logged y:77.",
+   "say": "In just over two years, US safety officials logged seventy-seven."
+  },
+  {
+   "at": 9.2,
+   "cap": "Nearly all: o:soft, o:bendy|o:clogs and slides.",
+   "say": "Nearly all, soft, bendy clogs and slides."
+  },
+  {
+   "at": 10.7,
+   "cap": "So the side gets|a row of y:brushes.",
+   "say": "So the side gets a row of brushes."
+  },
+  {
+   "at": 11.75,
+   "cap": "Not to c:clean your shoes.|To g:push g:them g:away.",
+   "say": "Not to clean your shoes. To push them away."
+  },
+  {
+   "at": 13.0,
+   "cap": "Brush one, and your foot|g:pulls g:back without thinking.",
+   "say": "Brush one, and your foot pulls back without thinking."
+  },
+  {
+   "at": 14.45,
+   "cap": "They push r:laces and r:straps|away from the gap,",
+   "say": "They push laces and straps away from the gap,"
+  },
+  {
+   "at": 15.8,
+   "cap": "like moving the y:edge y:in,|so you ride in the g:middle.",
+   "say": "like moving the edge in, so you ride in the middle."
+  },
+  {
+   "at": 17.25,
+   "cap": "At the top, the steps|slide into a y:metal y:comb.",
+   "say": "At the top, the steps slide into a metal comb."
+  },
+  {
+   "at": 19.2,
+   "cap": "And what if something|r:wedges in there?",
+   "say": "And what if something wedges in there?"
+  },
+  {
+   "at": 22.25,
+   "cap": "A g:switch g:stops|the whole escalator.",
+   "say": "A switch stops the whole escalator."
+  },
+  {
+   "at": 23.3,
+   "cap": "Top and bottom:|a r:red r:stop r:button,|for anyone.",
+   "say": "Top and bottom, a red stop button, for anyone."
+  },
+  {
+   "at": 24.85,
+   "cap": "Yet lots of people think|they're y:shoe y:cleaners,",
+   "say": "Yet lots of people think they're shoe cleaners,"
+  },
+  {
+   "at": 26.1,
+   "cap": "and rub their feet|right by the r:gap.",
+   "say": "and rub their feet right by the gap."
+  },
+  {
+   "at": 27.15,
+   "cap": "So ride in the g:middle.",
+   "say": "So ride in the middle."
+  },
+  {
+   "at": 28.05,
+   "cap": "It's built like that|for a y:reason.",
+   "say": "It's built like that, for a reason."
+  },
+  {
+   "at": 29.4,
+   "cap": "Guess: of those y:77,|how many were y:NOT|soft clogs or slides?",
+   "say": "Guess. Of those seventy-seven, how many were not soft clogs, or slides?"
+  }
+ ],
+ "key": 0,
+ "seed": 29,
+ "drums": "half",
+ "lead": "bell",
+ "intro": 3,
+ "sections": [
+  [
+   "drop",
+   6
+  ],
+  [
+   "big",
+   10
+  ],
+  [
+   "quiet",
+   3
+  ],
+  [
+   "big",
+   7
+  ]
+ ],
+ "chords": [
+  [
+   40,
+   [
+    64,
+    67,
+    71
+   ]
+  ],
+  [
+   45,
+   [
+    64,
+    69,
+    72
+   ]
+  ],
+  [
+   48,
+   [
+    64,
+    67,
+    72
+   ]
+  ],
+  [
+   47,
+   [
+    63,
+    66,
+    71
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   71,
+   0,
+   74,
+   76,
+   74,
+   71,
+   0,
+   67
+  ],
+  [
+   72,
+   0,
+   76,
+   72,
+   69,
+   0,
+   72,
+   74
+  ],
+  [
+   76,
+   0,
+   79,
+   76,
+   74,
+   72,
+   0,
+   71
+  ],
+  [
+   75,
+   0,
+   71,
+   75,
+   78,
+   0,
+   75,
+   0
+  ]
+ ],
+ "fx": [
+  [
+   "clatter",
+   0,
+   2.95,
+   0.21
+  ],
+  [
+   "ping",
+   56.6
+  ]
+ ],
+ "bars": 33
+}

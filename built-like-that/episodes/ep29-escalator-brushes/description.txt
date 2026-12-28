@@ -1,0 +1,17 @@
+Why do escalators have brushes on the sides? The steps move, but the side wall (the skirt) stays still, and between them is a tiny gap where laces, scarves and soft shoes can get pulled in. In just over two years (2006-2008) the US Consumer Product Safety Commission logged 77 escalator entrapments, nearly all involving soft, flexible clogs and slides. The brushes aren't shoe cleaners: they push feet, laces and straps away from the gap, and when your foot brushes them you pull it back without thinking, so you ride in the middle. At the top, the grooved steps slide into a metal comb, and if something wedges there a switch stops the whole escalator. There's also a red stop button at the top and bottom.
+
+Guess: of those 77 entrapments, how many were NOT soft clogs or slides? Comment your number! (Answer: just 2, per the CPSC.)
+
+Sources:
+- US CPSC, Know the steps to safety when using escalators (13 May 2008): https://www.cpsc.gov/Newsroom/News-Releases/2008/Know-the-Steps-to-Safety-When-Using-EscalatorsSome-shoes-more-likely-than-others-to-pose-risk
+- OHS Online, CPSC: 11,000 escalator-related injuries in 2007: https://ohsonline.com/articles/2008/05/cpsc-11000-escalatorrelated-injuries-in-2007.aspx
+- Elevator World, The true purpose of escalator brushes: https://elevatorworld.com/blog/the-true-purpose-of-escalator-brushes/
+- Mental Floss, Why escalators have brushes on the sides: https://www.mentalfloss.com/culture/design/why-escalators-have-brushes-on-sides
+- Jalopnik, What those brushes on escalator sides are for: https://jalopnik.com/heres-what-those-brushes-on-escalator-sides-are-for-and-1848235830
+- Maryland DLLR, Escalator safety brochure: https://dllr.state.md.us/labor/safety/escabrochure.shtml
+- California Code of Regulations, Title 8 §3090 (red stop buttons top and bottom): https://dir.ca.gov/title8/3090.html
+- Fire Engineering, Responding to escalator fires and emergencies: https://www.fireengineering.com/firefighting/responding-to-escalator-fires-and-emergencies/
+- Technical Safety BC, Rubber boot trapped between escalator steps: https://www.technicalsafetybc.ca/regulatory-resources/incident-investigations/rubber-boot-trapped-between-escalator-steps
+- US Patent 5,307,918, Escalator combplate stop switch assembly: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5307918
+
+#engineering #howthingswork #shorts #escalator #safety

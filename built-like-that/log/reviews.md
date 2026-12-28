@@ -1567,3 +1567,50 @@ wave3() sine along any 3D polyline (2D overlay), clipped 3D wave tube + its mirr
 hole-centre maths and light streaks, glass-pane set, 2D interlock diagram, candy-bar melt inset, sepia 1940s radar lab + first oven, Wi-Fi icon with bars/slash.
 Next: if ep28's IG skip rate beats the baseline (<26.7 %) and avg watch holds ≥25 s, keep owned-object staging and change ONE other thing on ep29 (candidate: drop
 earlier, ~5.5 s, since a 7.5 s pre-drop is long against IG's 3 s skip window).
+
+## 2026-12-28 09:41 run — account + hook analysis before ep29
+Instagram (Windsor, 09:50): ep28 (first music-hook reel, Sun 21:00) at 12.6 h: 1,223 views, reach 1,074, **skip 25.7 %**, **avg watch 27.1 s**, 18 likes, 0 comments/shares/saves.
+Old-format baseline (eps 20–25): skip 26.7 % mean, avg watch 25.1 s mean. So the format is slightly better on both, but it's one reel, within the spread of the old
+format (skip 18–39 %), and an evening reel still climbing. YouTube: ep28 not refreshed in Buffer yet; retention unavailable (no Built Like That YouTube in Windsor).
+1. **The music-hook format is at least not worse.** First reel: skip −1 point, avg watch +2 s vs the old mean, and reach in the same 1.2–1.4k band as the best
+   owned-object reels. → Keep the format as the owner asked; judge after 3+ reels.
+2. **Everyday-thing topics keep the reach band whatever the slot.** All three Sunday reels (jeans 12:30, cans 17:00, microwave 21:00) reached 1.2–1.3k by this morning,
+   and Saturday's silo (a big structure) stayed at 541. → APPLIED: ep29 is a thing nearly everyone uses (an escalator), shown in a crowded station.
+3. **The 7.5 s pre-drop is long against Instagram's 3 s skip window and the ~25 s average watch.** ep26's slow start (a pocket ripping stitch by stitch) had the
+   lowest avg watch of the week at first read. → APPLIED as this episode's ONE hook change: the drop lands at 6.0 s (two short hook lines over 3 bars at 120 BPM)
+   instead of 7.47 s, so the story starts ~1.5 s sooner. Staging category (everyday thing, crowded place, people affected) stays as ep28 so the drop time is the variable.
+Also noted: ep27 shows a 49 s average watch on a 66 s reel, far above anything before; treated as a possible metric glitch until it settles. Followers 5 → 7.
+
+## ep29 Why do escalators have brushes on the sides? (2026-12-28, for Mon 12:30) — music-hook #2
+No teaser was promised. Topic surprise test: pass ("they aren't shoe cleaners: they push your foot, laces and straps away from the gap between the moving steps and
+the still side wall; US officials logged 77 trapped shoes in about two years, nearly all soft clogs"). Topic 8/10 (a myth almost everyone believes, a thing everyone
+uses). Hook score before writing 7/10 (a generic "can happen" snag with a crowd, a stop button and a lurch; nobody hurt; less visceral than a burst).
+Format: hook over an E-minor pre-drop (bell + escalator clatter that stops dead on the cut to black) → DROP at 6.00 s exactly on the cut to the bright x-ray studio
+(flash), narrator silent 0.46 s after it; one shot per bar at 120 BPM with half-time drums; quiet dip bars 19–21 (dim red: a soft shoe's toe rides into the top
+comb, the comb lifts) → second drop at 44.0 s on STOP / COMB SWITCH TRIPPED; slogan + logo slam + ping; question last, captioned, alone, held 2.7 s.
+New tune vs ep28: 120 BPM (ep28 128.6), E minor Em-Am-C-B (ep28 Dm-C-Bb-A), half-time drums (ep28 break), bell lead (ep28 pluck). New set: station atrium with
+an up + down escalator, mezzanine, shops and departure board; bright white x-ray studio. Distinct from ep26–ep28 (sunlit cabin, night warehouse, office kitchen).
+Quality gate (4 rounds of key stills; full render; frames every 0.5 s for 0–8 s and 61–66 s, every 3 s, plus both drops and the logo — all viewed):
+- Fixed before the full render: brush ribbons had their arguments in the wrong order (rendered as white bands and the bristles were missing entirely) → fixed,
+  now black bristle rows on both skirts; metal materials rendered nearly black without an environment map → lowered metalness everywhere; the hook camera was outside the
+  balustrade (cladding hid the foot) → moved inside, in front of her looking back down at her and the riders behind; riders slid relative to the stairs → riders now
+  snap to the step grid (s0 = 0.2 + 0.4 n) and walk on/off at the landings; close-ups were blocked by dark trousers → hero dressed in light jeans, white trainers,
+  red laces (`dress()`); the outro wide camera sat inside a pillar → moved; clog seen head-on looked like a face → three-quarter view.
+- Fixed after the full render (re-rendered b01, b02, b09, b10 only): the calm brush shot was static for 2.5 s → camera now rises and drifts so the riders approach;
+  the BRUSHES label sat on the caption line → fixed position with an arrow.
+- Drop check: line 2 ends 5.08 s, black 5.9 s, cut + flash 6.00 s, next line 6.46 s. Second drop 44.00 s, next line 44.46 s.
+- Audio: voice −17.4 dB vs music under him −25.7 dB (8.3 dB, inside 6–9 ✓); gaps −21.9 dB; −14.0 LUFS integrated on final.mp4. Unheard by me.
+- Readability: captions auto-fit inside x 60–1000 and sit above y 1500; question block raised to 1330 and above the Shorts UI line.
+- Facts: every spoken/on-screen fact in sources.md with ≥2 sources (CPSC, OHS Online, Elevator World, Mental Floss, Jalopnik/Schindler, Maryland DLLR, California
+  Title 8 §3090, Fire Engineering, Pennsylvania Code, Technical Safety BC, US Patent 5,307,918). "Red" stop button needed a second source: found in California §3090
+  + Fire Engineering. Left out: a gap size in mm (one source), code years. Accuracy 10.
+- Monetisation checklist: 66.0 s ✓ (62–75); distinct from ep26–ep28 and the sample (set, tune, drums, staging) ✓; original researched script, sources on screen +
+  description ✓; generic shoes/shops/station, no brands, synthesised music + SFX ✓; flags YT isAiGenerated false / IG unset ✓; TikTok: no channel.
+Scores: hook 7, clarity 8, visuals 7, pacing 7, ending 8, accuracy 10 → PASS.
+Would I stop scrolling? Probably: a crowd on an escalator, a woman yanking at her snagged foot and a big SNAG! reads in the first frame; the STOP! and the lurch keep
+it going. Weak spots: the red lace itself is small in the hook (the ring and the word carry it); the toy figures' close-up legs are chunky; the quiet dip's clog toe
+at the comb is dim. HOOK LAB change: drop at 6.0 s (was 7.47 s) — judge with ep30/ep31 before keeping it.
+Kit: `beat_music.py` gains fx `clatter` (escalator motor + step clacks that grow and stop dead). ep29 scene.js kits: `Esc` escalator class (moving stairs on a
+30° incline with fillets, skirts, brush rows that can grow in with setDrawRange, gap glow, glass, deck, cladding that can go x-ray, handrails, combs with teeth,
+landing plates, stop-button post, status lamp), riders snapped to the step grid with walk-on/walk-off, `dress()` for Fig trousers/shoes, soft clog, station atrium
+(shops, mezzanine, departure board, columns, ceiling strips), white x-ray studio.

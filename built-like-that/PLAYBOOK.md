@@ -593,3 +593,13 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - Render speed in this format: ~0.6–1.5 s/frame per process with Figs and transparent rings; 38 bars on two processes ≈ 20 min. Re-render only the bars a fix touches.
 - Leak/safety wording: say what the source says ("far below harmful levels", "can leak"); never draw a gauge that implies a ratio no source gives.
 - HOOK LAB: ep28 = first data point (staging change: owned object in a room of people). Compare its IG skip/avg watch with the old-format baseline at ≥36 h.
+
+## Updates 2026-12-28 (ep29, music-hook #2)
+- HOOK LAB: ep28 (first music-hook reel) read skip 25.7 % / avg watch 27.1 s at 12.6 h vs the old baseline 26.7 % / 25.1 s: not worse, one data point. ep29 tests an
+  EARLIER DROP (6.0 s, two short hook lines over 3 bars at 120 BPM) with the same staging category; compare ep29–ep31 before keeping it.
+- `add(par, geometry, material, x)` mistakes are silent: a material passed in the wrong slot renders as a plain WHITE MeshBasicMaterial (ep29 brushes). If something
+  shows up flat white, check the call.
+- Metalness above ~0.3 renders near-black in these sets (no environment map): keep metal at 0.1–0.25 and use colour + roughness for the look.
+- People on moving stairs: snap riders to the step grid (travel position 0.2 + 0.4 n) or they float/sink up to 12 cm against the treads; ride cameras with the steps.
+- Dark Fig trousers kill close-ups of feet: `dress(f, legColour, shoeColour)` (ep29 scene.js) before any foot shot.
+- Engine: `beat_music.py` fx `clatter`. ep29 kits listed in reviews.md (Esc escalator class, station atrium, x-ray studio, soft clog).
