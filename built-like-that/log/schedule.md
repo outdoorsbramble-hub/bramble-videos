@@ -886,3 +886,31 @@ Instagram followers: **7** (unchanged since 09:50). YouTube subscribers: not rea
   ~26k / 3M, public uploads 28/3 ✓. **Now capped at 1 YouTube Short a day by Buffer's free plan.** From 1 Feb 2027 new applicants need 20M / 90 d.
 - TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
 - Instagram: ~19.7k views across 29 reels, 7 followers. No UK Reels payout; audience building only.
+
+## 2026-12-28 15:41 run — ep31 champagne cage → Instagram Mon 28 Dec 21:00; YouTube Wed 30 Dec 21:15 (music-hook #4)
+- Slot check (Buffer list_posts 15:45 UK): IG ep30 17:00 scheduled; YouTube ep29 Mon 21:05 (rescheduled; carries the old 12:30 error text), ep30 Tue 21:10. Earliest open slot ≥2 h
+  away and <30 h = today 21:00 on Instagram (5 h 19 min away; 17:00 → 21:00 = 4 h ✓; before 23:00 ✓). Filled with ep31 (scheduled 16:14; IG 6b328ad526472f34b86670f5,
+  YT 6b328ae4308dc3a0c62adb0c Wed 30 Dec 21:15 = next free 24 h window after ep30's Tue 21:10; asset 6b328ab74fa709dd83874aaf — commit-SHA raw URL worked first time, 32 MB).
+  The YouTube copy lands the evening before New Year's Eve, which suits the topic. Next: tomorrow 12:30 Instagram (09:41 run → ep32; its YouTube copy queues Thu 31 Dec 21:20).
+- TIMING: no nudge. Today's 12:30 reel (ep29) reads weak at <3 h (193 views, skip 43.7 %), but Sunday's 12:30 / 17:00 / 21:00 all settled at 1.2-1.3k, so the content, not the slot,
+  is the likely cause (judge at ≥36 h). Keep 12:30 / 17:00 / 21:00 on Instagram.
+- YOUTUBE BACKLOG (honest flag, unchanged): with Buffer's free-plan cap of 1 YouTube Short per 24 h and 3 episodes a day, YouTube now runs two days behind (ep31 publishes Wed). Owner's
+  options as before: a paid Buffer plan (3/24 h) or fewer episodes a day. Not changed by me.
+- CHANNELS: Buffer lists only YouTube + Instagram. No TikTok post. Windsor get_connectors (15:45): no Built Like That YouTube (only tickbybit, outdoorsbramble, spotthesuspect,
+  bloxstoryverse) → retention unavailable.
+
+### Analytics snapshot 2026-12-28 15:45 UK (IG: Windsor builtlikethat_ig, cached; YouTube: Buffer, still frozen at 27 Dec 16:22)
+| ep | slot | YT views | YT likes | IG views | IG reach | IG skip | IG avg watch | IG likes | IG comments |
+|---|---|---|---|---|---|---|---|---|---|
+| 25 coin ridges | Sat 21:00 | 1,196 | 28 | 1,308 | 1,210 | 26.4 % | 29.9 s | 21 | 3 |
+| 26 jeans rivets | Sun 12:30 | 876 (~4 h) | 24 | 1,273 | 1,159 | 19.7 % | 22.2 s | 15 | 0 |
+| 27 food-can ridges | Sun 17:00 | not refreshed | – | 1,335 | 1,203 | 23.5 % | 49.0 s (?) | 18 | 0 |
+| 28 microwave mesh (music hook) | Sun 21:00 | not refreshed | – | 1,226 | 1,076 | 25.7 % | 27.1 s | 18 | 0 |
+| 29 escalator brushes (music hook) | Mon 12:30 | queued Mon 21:05 | – | 193 (<3 h) | 173 | 43.7 % | 12.8 s | 0 | 0 |
+Instagram followers: **7** (unchanged). YouTube subscribers: not readable (last read ~16 on 23 Dec).
+
+### Monetisation progress (2026-12-28 15:45)
+- YouTube YPP: ~16 / 1,000 subs (last read 23 Dec); ~26k / 10M qualified Shorts views in 90 days (Buffer sum; metrics frozen since 27 Dec 16:22). Early tier: ~16/500 subs,
+  ~26k / 3M, public uploads 28/3 ✓. Capped at 1 YouTube Short a day by Buffer's free plan. From 1 Feb 2027 new applicants need 20M / 90 d.
+- TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
+- Instagram: ~19.9k views across 29 reels, 7 followers. No UK Reels payout; audience building only.

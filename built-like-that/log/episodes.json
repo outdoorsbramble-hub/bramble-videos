@@ -926,5 +926,41 @@
    "verdict": "PASS"
   },
   "audio": "voice -17.3 dB vs music under him -25.6 dB (8.3 dB); gaps -22.4 dB; -14.1 LUFS integrated"
+ },
+ {
+  "ep": 31,
+  "slug": "ep31-champagne-cage",
+  "title": "Why does champagne have a little wire cage?",
+  "date": "2026-12-28",
+  "slot": "evening 21:00 (Mon) on Instagram; YouTube Wed 30 Dec 21:15 (Buffer free plan: 1 YouTube Short per 24 h) - lands the evening before New Year's Eve",
+  "length_s": 64.0,
+  "version": 1,
+  "format": "MUSIC-HOOK (4th episode); HOOK LAB change: STAGING SCALE - frame 0 is a macro of a hand-sized object people own (champagne bottle filling the frame, cork already firing) with party guests flinching right behind; drop kept at 6.0 s (ep29-ep31 earlier-drop test)",
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b328ab74fa709dd83874aaf",
+  "posts": {
+   "youtube": "6b328ae4308dc3a0c62adb0c",
+   "instagram": "6b328ad526472f34b86670f5",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 28 Dec 15:45 lists only YouTube + Instagram)",
+  "person": "Fig kit guests seeds 512, 527, 542, 557, 572, 587, 602, 617, 632, 647 (New Year party); host 661; cellar worker 707; no face close-ups",
+  "hook": "IMAGINE (worded 'could'): New Year's party, macro of an uncaged bottle on the table, its cork already firing at frame 0 with foam, guests behind flinching hands-up; a chain of six POPs ~0.5 s apart; wide: corks flying, one smashes a flute (SMASH 2.56 s); black ~3.1 s; calm: same table, every bottle caged, push in to the cage (ring) 'What stops them? Twisted wire.'; DROP 6.0 s on the bright warm-cream x-ray studio",
+  "music": "original: 120 BPM (60 frames/bar), G minor Gm-Eb-Bb-F, drums break, lead pluck, seed 31; NEW kit fx 'cork' (x6 in the hook, 1 on the studio launch), 'shatter' (flute 2.56 s, studio glass 17.55 s, cellar bottle 30.35 s), 'clink' (metal cap 36.22 s, cage 39.3 s, glasses on the logo 55.56 s)",
+  "hits": "drop 6.0 s (bar 3), quiet dip bars 15-17 (dim candlelit cellar: a bottle bursts, a string-tied cork strains and creeps), second drop 36.0 s (bar 18: 1844 metal cap lands)",
+  "comment_question": "UNREVEALED NUMBER GUESS, captioned, held 3.7 s: 'Guess: how many half-turns open the cage?' Answer (six) only in the YouTube description",
+  "cta_test": "no NEXT teaser, no follow ask",
+  "structure": "b0-2 hook (macro pop chain / wide + smash / calm caged bottle) -> b3-4 DROP x-ray bottle, bubbles sealed in -> b5 gas pushes up -> b6 2-3x a car tyre (bars) -> b7 cage off, 50 MPH -> b8 into a glass, SMASH -> b9 eye doctors warn -> b10 so what holds it? -> b11-13 sepia cellar: string by hand, hit and miss, wine lost -> b14 racks -> DIP b15 a bottle bursts, b16-17 cork straining/creeping -> DROP2 b18 1844 metal cap -> b19 steel wire cage -> b20 locked round the neck -> b21 holds -> b22-26 party: hand on the cork, away from people, turn the bottle not the cork, chill it first -> b27 slogan + logo + clink -> b28-31 question held",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 8,
+   "ending": 7,
+   "accuracy": 10,
+   "fix_rounds": 1,
+   "fixed": "b23/b25 hand close-ups (sleeves clipped across the frame, bottle seemed to point at guests) re-rendered"
+  },
+  "audio": "voice -17.4 dB vs music under him -25.3 dB (7.9 dB) with beat_mix.py music gain 1.4; -14.0 LUFS final"
  }
 ]

@@ -1665,3 +1665,49 @@ Kit: beat_music.py fx `steam` (valve pop + hiss); beat.js caption fit 900 px. ep
 lamp, T&P valve with test lever, discharge pipe to 15 cm above the floor, water stream, drip + puddle, bulge/shake), back-garden party set (house, garage with blow-off roof
 halves and interior bulb, fence, trees, patio, table, BBQ smoke, bunting, 8 guests with calm/hook poses), blast() (roof seam steam, burst, tank ballistic flight with a
 steam trail, debris), thermo() HUD, pressDown()/presArrows(), crackLine(), cubes() volume comparison, pale-blue studio.
+
+## 2026-12-28 15:41 run — account + hook analysis before ep31
+Instagram (Windsor, 15:45, cached): ep28 settled at 1,226 / skip 25.7 % / avg 27.1 s. ep29 (music-hook #2, 12:30, drop at 6.0 s, slow lace snag in a station) reads 193 views, skip
+43.7 %, avg 12.8 s at under 3 h — the worst early read since ep21 (39 %); ep26 at a similar age was 365 views / 22.7 %. ep30 (17:00) not out yet. YouTube: metrics frozen; retention
+unavailable (no Built Like That YouTube in Windsor).
+1. **Hook speed and setting matter more than the music shape.** ep29's high skip matches the old-format pattern (slow hazards, settings people don't own: tunnel boom 39 %, escalator 44 %)
+   while ep28's owned-object reel sat right on the old numbers. → Don't judge the 6 s drop from ep29 alone; slot/topic confound it. Keep the drop at 6 s through ep31.
+2. **The old IG winners were hand-sized things filling the frame** (bottle 18 % skip / 1.4k, jeans 20 %, coin and padlock 26 %); all three music-hook reels so far were room- or
+   structure-scale (microwave, escalator, garage). → APPLIED as ep31's ONE hook change: staging scale — a macro of a champagne bottle filling the frame with its cork already firing at
+   frame 0, a POP every ~0.5 s, and the guests flinching right behind it.
+3. **Topicality is free reach.** → ep31 is a New Year topic (cork safety is a real seasonal warning from eye doctors); the YouTube copy lands 30 Dec.
+
+## ep31 Why does champagne have a little wire cage? (2026-12-28, IG Mon 21:00; YouTube Wed 30 Dec 21:15) — music-hook #4
+No teaser was promised. Topic surprise test: pass ("that little wire cage is holding back two to three times a car tyre's pressure: without it a cork can leave at 50 mph, and before it
+existed corks were tied down with string"). Topic 7.5/10 (everyone has seen the cage; few know why; seasonal). Hook score before writing 8/10 (a party table of bottles firing their own
+corks at the guests, a flute smashed; honestly worded "imagine"/"could"; nobody hurt).
+Format: hook over a G-minor pre-drop (pluck melody, six cork pops, glass shatter) → black ~3.1 s → calm caged bottle, twist "What stops them? Twisted wire." (ends 5.56 s) → DROP 6.00 s
+exactly on the cut to the bright warm-cream x-ray studio (flash), narrator silent 5.56-6.60 s; one shot per bar at 120 BPM with 'break' drums; quiet dip bars 15-17 (dim candlelit cellar:
+a bottle bursts, a string-tied cork strains and creeps) → second drop 36.0 s on the 1844 metal cap landing (clink); safety beats at the party; slogan + logo + glass clink over the toast;
+question last, captioned, alone, held 3.7 s.
+Distinct from ep28-ep30: night party, chalk cellar and warm-cream studio (vs office kitchen, station, garden + pale-blue studio); G minor / break / pluck / 120 BPM (ep30 C minor / four /
+piano / 124; ep29 E minor / half / bell / 120); a macro pop-chain hook (vs garage blast, lace snag, wave rings).
+Quality gate (2 rounds of key stills; full render; final frames every 0.5 s for 0-8 s and 59-63.5 s, every 3 s, plus the second drop — all viewed):
+- Fixed before the full render: the cellar worker was placed in world coordinates inside an offset group (invisible) → local; the calm push-in ended on a guest's head (face cut
+  at the top) → camera now looks down onto the cage; studio drop too far away; the 50 mph cork left the frame → slower, camera follows it; the cork-into-glass shot missed the glass
+  → re-aimed; foam from the hook leaked into the calm shot (instanced particles keep their last matrices) → mode() now clears them; frame 0 had a white flash washing it out → removed;
+  worker's body filled the string close-ups → hidden there.
+- Fixed after the full render (re-rendered b23 + b25 only): the safety close-ups had giant sleeves clipping across the frame and the bottle seemed to point at guests → palm on the
+  cork without a sleeve, b23 shot from behind the host's shoulder with the bottle pointing into the empty corner, b25 looking down onto the turning label (floor behind).
+- Left as is: b23 bottle reads a little small/dark; a guest's legs at the top edge of b25; the "METAL CAP" tag sits over the cork for ~1 s.
+- Drop check: hook ends 5.56 s, black then cut + flash + hit 6.00 s, next line 6.60 s. Second hit 36.0 s, line starts 36.0 s ("Eighteen forty-four" — on the hit, as the turn).
+- Audio: voice −17.4 dB vs music under him −25.3 dB (7.9 dB, inside 6-9 ✓; needed the new beat_mix.py music gain 1.4 — the pluck/break track sat 10.8 dB under at 1.0); gaps −22.0 dB;
+  −14.0 LUFS integrated on final.mp4. Unheard by me.
+- Facts: every spoken/on-screen fact in sources.md with ≥2 sources (AAO, ScienceDaily, ITV/BMJ, worldsteel, UMC, Wikipedia, VinePair, National Geographic, Gizmodo). Left out: "cellar
+  workers wore iron masks" (no second source), who invented the full wire cage (sources disagree; the script only says "then a twisted steel wire cage"). The 2D pressure bars show the
+  bottle 2.6× the tyre (inside the quoted 2-3×). Accuracy 10.
+- Monetisation checklist: 64.0 s ✓ (62-75); distinct from ep28-ep30 ✓; original researched script, sources on screen + description ✓; generic bottles ("CUVÉE" label, no brands),
+  synthesised music + SFX ✓; alcohol shown only in an educational safety context, no drinking to excess, madeForKids false ✓; flags YT isAiGenerated false / IG unset ✓; TikTok: no channel.
+Scores: hook 8, clarity 8, visuals 7, pacing 8, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Yes: a bottle firing its cork straight up out of frame with a room of people flinching behind it, POP after POP, is the closest and busiest frame 0 of the
+music-hook run. Weak spots: the safety section (b22-b26) is the least polished part (toy hands, small bottle in b23); the cellar is dark.
+HOOK LAB change: staging scale (hand-sized owned object in macro at frame 0). Judge with ep28/ep30 (and ep32+) on IG skip rate at ≥36 h.
+Kit: beat_music.py fx `cork`, `shatter`, `clink`; beat_mix.py optional music-gain argument. ep31 scene.js kits: `Bottle` (lathe champagne bottle with label, x-ray liquid + instanced bubbles,
+cork plug + mushroom, plaque, 4-leg wire cage with neck ring + twist loop and partial build, hand-tied string that stretches, lift/wobble/spin/tilt), flyingCork, flute, `Foam`,
+`Shards` (instanced glass), `Confetti`, New Year living-room set (night windows, banner, fairy lights, balloons, sofa, table, ice bucket), warm-cream studio with pedestals,
+candlelit chalk cellar (vault, racks of 72 bottles, bench, candles, worker), bars() pressure comparison, eye() icon, spinArrow(), sepia().

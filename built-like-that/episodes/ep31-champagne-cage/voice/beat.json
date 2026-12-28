@@ -1,0 +1,292 @@
+{
+ "frames_per_bar": 60,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "hold": 2.6,
+ "lines": [
+  {
+   "at": 0.02,
+   "cap": "Imagine champagne|with r:no r:cage.",
+   "say": "Imagine champagne with no cage."
+  },
+  {
+   "at": 0.98,
+   "cap": "The corks could r:fire|r:on r:their r:own!",
+   "say": "The corks could fire on their own!"
+  },
+  {
+   "at": 1.86,
+   "cap": "What stops them?|y:Twisted y:wire.",
+   "say": "What stops them? Twisted wire."
+  },
+  {
+   "at": 3.3,
+   "cap": "Champagne is sealed|with its y:bubbles y:inside.",
+   "say": "Champagne is sealed with its bubbles still inside."
+  },
+  {
+   "at": 4.6,
+   "cap": "That gas r:pushes|on the cork,",
+   "say": "That gas pushes on the cork,"
+  },
+  {
+   "at": 5.5,
+   "cap": "y:2_to_3_times|a y:car y:tyre.",
+   "say": "two to three times the pressure of a car tyre."
+  },
+  {
+   "at": 7.0,
+   "cap": "Let it go, and a cork|can hit r:50_mph,",
+   "say": "Let it go, and a cork can hit fifty miles an hour,"
+  },
+  {
+   "at": 8.6,
+   "cap": "fast enough|to r:break r:glass.",
+   "say": "fast enough to break glass."
+  },
+  {
+   "at": 9.5,
+   "cap": "y:Eye y:doctors warn|about it y:every y:year.",
+   "say": "Eye doctors warn about it every year."
+  },
+  {
+   "at": 10.7,
+   "cap": "So what holds|the cork c:in?",
+   "say": "So what holds the cork in?"
+  },
+  {
+   "at": 11.5,
+   "cap": "At first, just y:string,|tied on by hand.",
+   "say": "At first, just string, tied on by hand."
+  },
+  {
+   "at": 12.9,
+   "cap": "It was r:hit r:and r:miss,|and lots of wine was r:lost.",
+   "say": "It was hit and miss, and lots of wine was lost."
+  },
+  {
+   "at": 14.5,
+   "cap": "The pressure could even|r:burst the r:bottles.",
+   "say": "The pressure could even burst the bottles."
+  },
+  {
+   "at": 16.1,
+   "cap": "Corks straining...|r:creeping...",
+   "say": "Corks straining. Creeping."
+  },
+  {
+   "at": 18.0,
+   "cap": "y:1844: a y:metal y:cap|goes on top.",
+   "say": "Eighteen forty-four. A metal cap goes on top."
+  },
+  {
+   "at": 19.5,
+   "cap": "Then a twisted|c:steel c:wire c:cage,",
+   "say": "Then a twisted steel wire cage,"
+  },
+  {
+   "at": 20.5,
+   "cap": "locked round the neck,|g:pinning the cork g:down.",
+   "say": "locked round the neck, pinning the cork down."
+  },
+  {
+   "at": 21.9,
+   "cap": "It holds until|g:you open it.",
+   "say": "It holds until you open it."
+  },
+  {
+   "at": 23.0,
+   "cap": "Cage off? y:Keep y:a y:hand|on the cork,",
+   "say": "Cage off? Keep a hand on the cork,"
+  },
+  {
+   "at": 24.2,
+   "cap": "point it r:away|from people,",
+   "say": "point it away from people,"
+  },
+  {
+   "at": 25.1,
+   "cap": "and turn the y:bottle,|not the cork.",
+   "say": "and turn the bottle, not the cork."
+  },
+  {
+   "at": 26.2,
+   "cap": "c:Chill it first:|cold fizz pushes less.",
+   "say": "Chill it first. Cold fizz pushes less."
+  },
+  {
+   "at": 27.6,
+   "cap": "It's built like that|for a y:reason.",
+   "say": "It's built like that, for a reason."
+  },
+  {
+   "at": 29.0,
+   "cap": "Guess: how many|y:half-turns open|the cage?",
+   "say": "Guess. How many half-turns open the cage?"
+  }
+ ],
+ "key": 0,
+ "seed": 31,
+ "drums": "break",
+ "lead": "pluck",
+ "intro": 3,
+ "sections": [
+  [
+   "drop",
+   6
+  ],
+  [
+   "big",
+   6
+  ],
+  [
+   "quiet",
+   3
+  ],
+  [
+   "big",
+   9
+  ]
+ ],
+ "chords": [
+  [
+   43,
+   [
+    62,
+    67,
+    70
+   ]
+  ],
+  [
+   39,
+   [
+    63,
+    67,
+    70
+   ]
+  ],
+  [
+   46,
+   [
+    62,
+    65,
+    70
+   ]
+  ],
+  [
+   41,
+   [
+    60,
+    65,
+    69
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   74,
+   0,
+   72,
+   74,
+   77,
+   0,
+   74,
+   70
+  ],
+  [
+   70,
+   0,
+   72,
+   74,
+   75,
+   74,
+   72,
+   0
+  ],
+  [
+   74,
+   77,
+   0,
+   79,
+   77,
+   74,
+   0,
+   70
+  ],
+  [
+   72,
+   0,
+   69,
+   72,
+   77,
+   0,
+   76,
+   72
+  ]
+ ],
+ "fx": [
+  [
+   "cork",
+   0.0,
+   1.0
+  ],
+  [
+   "cork",
+   0.42,
+   0.9
+  ],
+  [
+   "cork",
+   0.9,
+   0.95
+  ],
+  [
+   "cork",
+   1.36,
+   0.85
+  ],
+  [
+   "cork",
+   1.86,
+   0.9
+  ],
+  [
+   "cork",
+   2.32,
+   0.9
+  ],
+  [
+   "shatter",
+   2.56,
+   1.0
+  ],
+  [
+   "cork",
+   14.35,
+   1.0
+  ],
+  [
+   "shatter",
+   17.55,
+   1.0
+  ],
+  [
+   "shatter",
+   30.35,
+   0.9
+  ],
+  [
+   "clink",
+   36.22
+  ],
+  [
+   "clink",
+   39.3
+  ],
+  [
+   "clink",
+   55.56
+  ]
+ ],
+ "bars": 32
+}

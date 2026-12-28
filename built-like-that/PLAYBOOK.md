@@ -622,3 +622,13 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - HOOK LAB: ep30 = frame-0 intensity test (hard close break) with the drop kept at ~6 s; ep29–ep31 judge the earlier drop.
 - Engine: `beat_music.py` fx `steam` (valve pop + hiss). ep30 kits listed in reviews.md (Heater with x-ray + T&P valve, back-garden party + blow-off garage roof, blast(),
   thermo(), cubes(), pale-blue studio).
+
+## Updates 2026-12-28 (ep31, music-hook #4)
+- HOOK LAB: ep29 (station escalator, slow lace snag, 6.0 s drop) read skip 43.7 % / avg 12.8 s at <3 h — like the old format's slow, non-owned hooks. ep31 tests STAGING SCALE: a macro
+  of a hand-sized owned object (champagne bottle) filling the frame with its cork already firing at frame 0 and people flinching right behind; POP every ~0.5 s; drop held at 6.0 s.
+- Instanced particle kits (Foam, Shards, Confetti) keep their last matrices between shots: call update() with an empty source list in mode() or old particles leak into the next shot.
+- Hand close-ups: never show a sleeve cylinder in a close-up (it clips across the frame); a palm on the object alone reads fine. Shoot safety "how to hold it" beats from behind the
+  holder's shoulder (pointing into an empty corner) or from above (floor behind), never towards the guests.
+- beat_mix.py takes an optional music gain (python3 beat_mix.py 1.4) when the printed voice-over-music gap is outside 6-9 dB (ep31's pluck/break track sat 10.8 dB under at 1.0).
+- Engine: beat_music.py fx `cork` (pop), `shatter` (glass), `clink` (metal tap / glasses). ep31 kits listed in reviews.md (Bottle with cage/string/x-ray bubbles, Foam, Shards, Confetti,
+  New Year party room, warm-cream studio, candlelit chalk cellar).

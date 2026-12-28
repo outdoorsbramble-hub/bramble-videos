@@ -1,10 +1,12 @@
 """beat_mix.py — voice over music: run in the voice folder after beat_voice.py + beat_music.py; writes mix.wav.
 Music sits low and steps down about 5 dB more (plus a dip in the speech range) whenever he talks, so the hits only bloom in the gaps
-(owner 2026-12-27: narration always, music quieter). Target printed below: voice 6-9 dB above the music under him."""
-import numpy as np, subprocess
+(owner 2026-12-27: narration always, music quieter). Target printed below: voice 6-9 dB above the music under him.
+Usage: python3 beat_mix.py [music_gain]  (e.g. 1.3 if the printed gap is over 9 dB)."""
+import numpy as np, subprocess, sys
+MG=float(sys.argv[1]) if len(sys.argv)>1 else 1.0   # (ep31) music gain: raise/lower the whole track to land voice 6-9 dB above the music under him
 from scipy.io import wavfile
 from scipy.signal import resample_poly, butter, sosfilt
-sr,m=wavfile.read('track.wav'); m=m/32768.; vsr,v=wavfile.read('vo.wav'); v=v/32768. if v.dtype==np.int16 else v
+sr,m=wavfile.read('track.wav'); m=m/32768.*MG; vsr,v=wavfile.read('vo.wav'); v=v/32768. if v.dtype==np.int16 else v
 v=resample_poly(v,147,80); n=len(m); v=np.pad(v,(0,max(0,n-len(v))))[:n]
 v=sosfilt(butter(2,85/(sr/2),'high',output='sos'),v); v+=.35*sosfilt(butter(1,[2500/(sr/2),6000/(sr/2)],'band',output='sos'),v)
 # gentle compression of the voice, then peak

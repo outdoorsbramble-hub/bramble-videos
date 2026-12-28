@@ -90,11 +90,20 @@
    "people": true,
    "one_change_vs_reference": "DROP TIME: the drop lands at 6.0 s (3 bars at 120 BPM) instead of ~7.5 s (ep28) / 7.2 s (sample), so the story starts ~1.5 s sooner; the hook is two short lines. Staging stays an everyday thing in a crowded place failing on people (as ep28), with a new set, tune and drums.",
    "results": {
-    "ig_views": 0,
-    "age_h": 0.3,
-    "read": "2026-12-28 12:50 UK",
+    "ig_views": 193,
+    "age_h": "~0.5-3 (Windsor cache; posted 12:31, read 15:45)",
+    "read": "2026-12-28 15:45 UK",
     "note": "IG posted 12:31; Windsor had no insights yet. YouTube FAILED at 12:30 (Buffer free plan: 1 Short per 24 h) and was moved to 21:05 tonight.",
-    "yt_retention": "unavailable (no Built Like That YouTube in Windsor)"
+    "yt_retention": "unavailable (no Built Like That YouTube in Windsor)",
+    "ig_reach": 173,
+    "ig_skip_rate_pct": 43.7,
+    "ig_avg_watch_s": 12.8,
+    "ig_likes": 0,
+    "ig_comments": 0,
+    "ig_shares": 0,
+    "ig_saves": 0,
+    "vs_baseline": "early: skip 43.7 % vs 26.7 % old mean and vs ep26's 22.7 % at a similar age; avg watch 12.8 s vs 25.1 s. Worst early read since ep21 (39 %). Too young to settle; re-read next run.",
+    "yt": "not sent yet (moved to Mon 21:05 by the Buffer cap)"
    }
   },
   {
@@ -111,6 +120,22 @@
    "shots_before_hit": 3,
    "people": true,
    "one_change_vs_reference": "FRAME-0 INTENSITY: a hard, close physical break (a roof bursting open, a tank blasting out, debris) from the first frame instead of ep28/ep29's slower hazards (glowing rings, a snagged lace). Drop time stays ~6 s (5.8 s) so ep29's earlier-drop test keeps its conditions for ep29-ep31.",
+   "results": null
+  },
+  {
+   "ep": 31,
+   "topic": "champagne wire cage (muselet)",
+   "staging": "New Year's living-room party: MACRO of an uncaged bottle filling the frame, its cork already firing at frame 0, guests right behind flinching hands-up; POP chain every ~0.5 s across six bottles; wide with a flute smashed by a cork; black / calm: every bottle caged, push in to the cage",
+   "first_line": "Imagine champagne with no cage.",
+   "twist": "What stops them? Twisted wire.",
+   "hit_s": 6.0,
+   "bpm": 120,
+   "key": "G minor (Gm-Eb-Bb-F)",
+   "drums": "break",
+   "lead": "pluck",
+   "shots_before_hit": 3,
+   "people": true,
+   "one_change_vs_reference": "STAGING SCALE: a hand-sized object the viewer owns, filling the frame in macro at frame 0 (the old format's IG winners were all hand-sized: bottle 18 % skip, jeans 20 %, coin/padlock 26 %), instead of ep28-ep30's room/structure scale (microwave, escalator, garage). Drop held at 6.0 s so the ep29-ep31 drop test keeps its conditions.",
    "results": null
   }
  ],
@@ -131,5 +156,6 @@
    "note": "49 s average watch on a 66 s reel is far above anything before; treat as possibly a metric glitch until it settles"
   }
  },
- "read_note_2026-12-28_12:50": "ep28 IG settled at 1,225 / skip 25.7 % / avg 27.1 s (one music-hook reel vs old mean 26.7 % / 25.1 s). ep29 too new. YouTube retention still unavailable."
+ "read_note_2026-12-28_12:50": "ep28 IG settled at 1,225 / skip 25.7 % / avg 27.1 s (one music-hook reel vs old mean 26.7 % / 25.1 s). ep29 too new. YouTube retention still unavailable.",
+ "read_note_2026-12-28_15:45": "ep29 early read is poor (skip 43.7 %, avg 12.8 s, 193 views at <3 h) - its slow-snag frame 0 in a public place matches the old lesson that slow hazards and non-owned settings get skipped. ep30 posts 17:00 (not read). YouTube retention still unavailable (no Built Like That YouTube in Windsor get_connectors)."
 }

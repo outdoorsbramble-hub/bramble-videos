@@ -8,7 +8,7 @@ beat.json music fields (change them EVERY episode, never reuse a tune):
   intro: bars before the hit    sections: [["drop",8],["big",8],["quiet",4],["big",10]]; what is left of "bars" is the outro
   fx: [["ping",sec],["boom",sec],["rumble",0,4.4],["hum",0,5.3],["ding",sec]]  story sounds (rumble = growing roar + bending steel, stops dead;
       hum = mains hum + fan that grows and stops dead; ding = appliance bell; ["clatter",0,2.95(,period)] = escalator motor + step clacks, stops dead;
-      ["steam",t0,t1] = relief-valve pop + hiss that fades by t1)
+      ["steam",t0,t1] = relief-valve pop + hiss that fades by t1; ["cork",sec,gain] champagne pop; ["shatter",sec,gain] glass; ["clink",sec] metal tap)
 Writes track.wav."""
 import sys,json,numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -127,6 +127,17 @@ for x in G.get('fx',[]):
         d=x[2]-x[1]; t=T(d); n=rng.standard_normal(len(t)); e=np.minimum(1,t/.03)*np.exp(-np.maximum(0,t-.25)/(d*.45))
         y=hp(lp(n,9000),1800)*e*.32+hp(n,5000)*e*.12; pp=np.sin(2*np.pi*900*T(.06))*np.exp(-T(.06)/.01); y[:len(pp)]+=pp*.6
         y[-int(.05*SR):]*=np.linspace(1,0,int(.05*SR)); i=int(x[1]*SR); FALL[i:i+len(y)]+=np.stack([y,y[::-1]*0+y],1)*.9
+    elif x[0]=='cork':     # (ep31) champagne cork pop: hollow 'thoop' + transient + a short fizz after; ["cork",sec(,gain)]
+        t=T(.9); fr=900*np.exp(-t/.012)+260; y=np.sin(2*np.pi*np.cumsum(fr)/SR)*np.exp(-t/.035)*.9+hp(rng.standard_normal(len(t)),1500)*np.exp(-t/.006)*.7
+        y+=hp(lp(rng.standard_normal(len(t)),11000),4000)*np.minimum(1,t/.05)*np.exp(-t/.3)*.12; g=x[2] if len(x)>2 else 1; i=int(x[1]*SR); n=min(len(y),L-i); pn=(rng.random()-.5)*.8
+        FALL[i:i+n]+=np.stack([y[:n]*(1-pn*.5),y[:n]*(1+pn*.5)],1)*.95*g
+    elif x[0]=='shatter':  # (ep31) glass breaking: noise crack + a shower of bright tinkles; ["shatter",sec(,gain)]
+        t=T(1.4); y=hp(rng.standard_normal(len(t)),2500)*np.exp(-t/.05)*.8; g=x[2] if len(x)>2 else 1
+        for j in range(26):
+            o=.01+.5*rng.random()**1.6; w=3000+5000*rng.random(); k=int(o*SR); tt=T(.25); y[k:k+len(tt)]+=np.sin(2*np.pi*w*tt)*np.exp(-tt/.03)*.22*(1-o)
+        i=int(x[1]*SR); n=min(len(y),L-i); FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.8*g
+    elif x[0]=='clink':    # (ep31) small metal tap (wire / cap); ["clink",sec]
+        t=T(.4); y=sum(np.sin(2*np.pi*w*t)*np.exp(-t*d) for w,d in ((2100,14),(3350,20),(5200,30)))*.25; i=int(x[1]*SR); n=min(len(y),L-i); FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.8
     elif x[0]=='rumble':
         d=x[2]-x[1]; t=T(d); g=(t/d)**1.3; rb=lp(rng.standard_normal((len(t),2)),110,3); rb/=np.abs(rb).max(); fall=rb*(.35+.9*g)[:,None]
         gr=np.sin(2*np.pi*np.cumsum(70+45*np.sin(2*np.pi*.6*t)+60*g+14*np.sin(2*np.pi*7*t))/SR); gr=lp(np.sign(gr)*np.abs(gr)**.4,900)*(.10+.16*g)*(.6+.4*np.sin(2*np.pi*1.1*t)); fall+=gr[:,None]
