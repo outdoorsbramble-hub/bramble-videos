@@ -1614,3 +1614,54 @@ Kit: `beat_music.py` gains fx `clatter` (escalator motor + step clacks that grow
 30° incline with fillets, skirts, brush rows that can grow in with setDrawRange, gap glow, glass, deck, cladding that can go x-ray, handrails, combs with teeth,
 landing plates, stop-button post, status lamp), riders snapped to the step grid with walk-on/walk-off, `dress()` for Fig trousers/shoes, soft clog, station atrium
 (shops, mezzanine, departure board, columns, ceiling strips), white x-ray studio.
+
+## 2026-12-28 12:41 run — account + hook analysis before ep30
+Instagram (Windsor, 12:50): ep28 (music-hook #1) has settled: 1,225 views, reach 1,075, skip 25.7 %, avg watch 27.1 s (flat since 09:50). ep29 (music-hook #2, 12:30)
+had no insights yet at 19 min. YouTube: ep29 never went out (Buffer free-plan cap, see schedule.md); retention unavailable (no Built Like That YouTube in Windsor).
+1. **One music-hook reel in, it sits right on the old format's numbers** (skip 25.7 vs 26.7 % mean; avg 27.1 vs 25.1 s; reach in the same 1.1–1.3k band). Not worse, not
+   clearly better. → Keep the owner's format; judge the 6 s drop on ep29–ep31 together.
+2. **Skip rate has tracked how violent and close frame 0 is** (old format: bursting bottle 18 %, snapping jeans/coins ~20–26 %, slow tunnel boom 39 %). Both music-hook
+   reels so far opened on slower hazards (glowing rings, a snagged lace). → APPLIED as this episode's ONE hook change: a hard, close physical break from frame 0 (a garage
+   roof already lifting with steam, then BANG at 0.12 s and the tank blasting out), with people reacting in the same frame. Drop time kept at ~6 s (5.8 s) so ep29's test
+   isn't confounded.
+3. **The everyday-object reach band holds whatever the slot** (Sunday 12:30 / 17:00 / 21:00 all 1.2–1.3k). → Applied: a thing most homes have (a water heater / hot water
+   cylinder) with a hidden safety part, rather than a big structure.
+Also found: **Buffer's free plan now allows only 1 YouTube Short per 24 h** (ep29 YouTube errored). YouTube posts now queue one a day; logged in schedule.md and sent
+to the owner.
+
+## ep30 Why does your water heater have this little valve? (2026-12-28, IG Mon 17:00; YouTube Tue 21:10) — music-hook #3
+No teaser was promised. Topic surprise test: pass ("that little lever valve on your water heater is what stops it turning into a rocket: if the heat control fails, the
+water gets hotter than 100 °C without boiling, and if the tank splits it flashes into steam ~1,600× bigger"). Topic 8/10 (most homes have one, almost nobody knows what
+the valve is for). Hook score before writing 8/10 (a roof bursting at a garden party with guests looking up; honest "can" — documented by InspectAPedia and a 1993 UPI
+report; generic, nobody hurt).
+Format: hook over a C-minor pre-drop (piano + rumble that stops dead on the cut to black, boom on the burst) → DROP at 5.80 s exactly on the cut to the bright pale-blue
+x-ray studio (flash), narrator silent 4.87–6.28 s; one shot per bar at 124 BPM with four-on-the-floor drums; quiet dip bars 17–19 (dim red: pressure and heat climbing,
+lever trembling) → second drop at 38.67 s on the valve popping (new kit fx 'steam'); slogan + logo slam + ding over the calm garden party (same garden, nothing happens);
+question last, captioned, alone, held 4.0 s.
+Distinct from ep27–ep29: sunny back garden + garage and a pale-blue studio (vs night warehouse, office kitchen, station); C minor / four / piano / 124 BPM (vs E minor /
+half / bell / 120 and D minor / break / pluck / 128.6); a blast-off hook (vs a pallet collapse, glowing rings, a snag).
+Quality gate (3 rounds of key stills; full render; frames every 0.5 s for 0–8 s and 60.7–65.7 s, every 3 s, plus both drops — all viewed):
+- Fixed before the full render: fonts the page expects (SpaceGrotesk-Bold.ttf / JetBrainsMono-ExtraBold.ttf names) were missing in the fresh session (page 404 → render
+  timeout); flashes fired at full strength before their start time (negative t) on frame 0 and two other shots → guarded; pressure arrows pointed INTO the tank (would
+  imply outside air pushing in) → arrows now push outwards inside the tank, and a separate press-down set for "holds it down"; steam rendered muddy grey → emissive
+  white; a roof panel flew at the lens and the steam trail hid the tank → panels thrown sideways, smaller/shorter trail; the up-shot showed only cloud (and a giant arm) →
+  crane back following the tank, then an over-the-tank shot looking down on the roofless garage and the party; x-ray studio murky → lighter jacket/liner, brighter water;
+  the valve vented from its body → now only from the discharge pipe at the floor; the drip was invisible (shared transparent material at opacity 0) → own material + puddle.
+- Fixed after the full render (re-rendered b30–b33 only): the question's widest line reached x ≈ 1,005 (caption fit 940 px = x 70–1010) → kit fit narrowed to 900 px
+  (x 90–990) for every future episode. Lines in other bars that also touch x ~1,010 for under a second each were left (≈10 px; logged, not worth a re-render).
+- Drop check: line 2 ends 4.87 s, black ~5.7 s, cut + flash 5.80 s, next line 6.28 s. Second drop 38.67 s, next line 39.05 s.
+- Audio: voice −17.3 dB vs music under him −25.6 dB (8.3 dB, inside 6–9 ✓); gaps −22.4 dB; −14.1 LUFS integrated on final.mp4. Unheard by me.
+- Facts: every spoken/on-screen fact in sources.md with ≥2 sources (InspectAPedia, UPI 1993, InterNACHI ×2, Watts, This Old House, National Board, Wikipedia, U. of
+  Illinois). Left out: DIY lever testing (sources disagree), the National Board's car-height energy figure (one source), real victims, UK cylinder settings. "150 PSI /
+  210°F" is the typical US residential setting (Watts) and the script says "about". Water/steam cubes drawn at a side ratio of 11.8 (≈1,640× volume) under "OVER 1,000×".
+  Accuracy 10.
+- Monetisation checklist: 65.7 s ✓ (62–75); distinct from ep27–ep29 ✓; original researched script, sources on screen + description ✓; generic heater, no brands, synthesised
+  music + SFX ✓; flags YT isAiGenerated false / IG unset (Buffer default false) ✓; TikTok: no channel.
+Scores: hook 8, clarity 8, visuals 7, pacing 8, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Yes: a garage roof bursting at a barbecue with a tank shooting into the sky is the most violent, readable frame 0 of the music-hook run. Weak spots:
+the x-ray studio is a little grey and samey across bars 3–11; guests are small in the second hook beat (the over-the-tank shot); the drip close-up is dim.
+HOOK LAB change: frame-0 intensity (hard close break) with the drop held at ~6 s. Judge with ep29/ep31 on IG skip rate.
+Kit: beat_music.py fx `steam` (valve pop + hiss); beat.js caption fit 900 px. ep30 scene.js kits: `Heater` (water heater with x-ray liner/water/elements/probe, thermostat
+lamp, T&P valve with test lever, discharge pipe to 15 cm above the floor, water stream, drip + puddle, bulge/shake), back-garden party set (house, garage with blow-off roof
+halves and interior bulb, fence, trees, patio, table, BBQ smoke, bunting, 8 guests with calm/hook poses), blast() (roof seam steam, burst, tank ballistic flight with a
+steam trail, debris), thermo() HUD, pressDown()/presArrows(), crackLine(), cubes() volume comparison, pale-blue studio.

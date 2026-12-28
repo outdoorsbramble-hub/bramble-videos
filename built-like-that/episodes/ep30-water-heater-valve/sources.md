@@ -1,0 +1,18 @@
+# ep30 Why does your water heater have this little valve? — sources (checked 2026-12-28, two per fact)
+
+| Fact (spoken / on screen) | Sources |
+|---|---|
+| A water heater can blast through a roof (a failed tank "can blast right through upper floors and roof", "an unguided missile") | InspectAPedia, BLEVE / water heater explosions: https://inspectapedia.com/plumbing/BLEVE-Explosions.php · UPI archives, 2 Jun 1993, "Water heater rockets through roof" (South St. Paul, MN; fire officials blamed an inoperable pressure relief valve; nobody hurt): https://www.upi.com/Archives/1993/06/02/Water-heater-rockets-through-roof/4054738993600/ · InterNACHI, Water heater TPR valves: https://nachi.org/plumbing-tpr-valves-hhenews.htm |
+| The T&P valve's job is to stop water heater explosions; protects against excess temperature and pressure | This Old House, How and why to maintain a T&P valve: https://www.thisoldhouse.com/plumbing/how-and-why-to-maintain-a-temperature-and-pressure-valve · Watts, T&P relief valves: https://www.watts.com/resources/references-tools/t-and-p-relief-valves · InterNACHI (above) |
+| Tank of water, heated, under pressure; a faulty heater control can keep heating (superheat) | InspectAPedia (above: "a faulty heater or heater control that superheats the water") · InterNACHI (above: overheating, pressure rises past the tank's capacity) |
+| Past 100 °C it still can't boil because the pressure holds it down; if the tank splits the pressure drops and the superheated water flashes to steam | InspectAPedia (above: "the superheated water, now exposed to the lower pressure of the atmosphere, flashes to steam") · National Board of Boiler and Pressure Vessel Inspectors, water heater explosion article: https://www.nationalboard.org/Index.aspx?pageID=412 |
+| Steam takes up over 1,000 times the space of the water (≈1,600–1,700×; answer to the viewer question, description only) | National Board (above: "approximately 1,600 to 1") · Wikipedia, Steam ("increases in volume by 1,700 times at standard temperature and pressure"): https://en.wikipedia.org/wiki/Steam · University of Illinois Physics Van, Water expanding as steam (×1700 at 212 °F): https://van.physics.illinois.edu/ask/listing/30776 |
+| Opens at about 150 psi or 210 °F (typical residential setting) | Watts (above: "relieve pressure at 150 psi and temperature at 210 degrees F") · This Old House (above: opens at 210 °F temperature probe or 150 psi pressure spring) · InterNACHI (above: "above 200° F and/or a pressure above 150 psi") |
+| Temperature probe + pressure spring | This Old House (above) · Watts (above: relieves both pressure and temperature) |
+| Lets the hot water out (discharges water) | Watts (above: "by discharging water") · This Old House (above) |
+| Discharge pipe runs down to the floor (ends ~6 in above it), directing water away from people | This Old House (above) · InterNACHI, TPR valves and discharge piping: https://www.nachi.org/tpr-valves-discharge-piping.htm |
+| Normally it releases nothing; if it drips, get a plumber to look | Watts (above: "In normal operation ... no water should be discharged"; a discharge "requires immediate attention") · This Old House (above: continuous dripping calls for a licensed plumber) |
+
+Left out on purpose: DIY lever testing (This Old House says manufacturers recommend it; InterNACHI says "Do not attempt to test the TPR valve yourself"), the
+National Board's "could lift a car ~125 ft" energy figure (one source only), specific real accidents (avoid real victims), UK cylinder settings (differ from US).
+"What if" framing: the hook says a heater "can" blast through a roof (documented above); the blast shown is generic, not a real event, nobody is hurt.

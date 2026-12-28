@@ -7,7 +7,8 @@ beat.json music fields (change them EVERY episode, never reuse a tune):
   drums: four | half | break    lead: bell | piano | pluck
   intro: bars before the hit    sections: [["drop",8],["big",8],["quiet",4],["big",10]]; what is left of "bars" is the outro
   fx: [["ping",sec],["boom",sec],["rumble",0,4.4],["hum",0,5.3],["ding",sec]]  story sounds (rumble = growing roar + bending steel, stops dead;
-      hum = mains hum + fan that grows and stops dead; ding = appliance bell; ["clatter",0,2.95(,period)] = escalator motor + step clacks, stops dead)
+      hum = mains hum + fan that grows and stops dead; ding = appliance bell; ["clatter",0,2.95(,period)] = escalator motor + step clacks, stops dead;
+      ["steam",t0,t1] = relief-valve pop + hiss that fades by t1)
 Writes track.wav."""
 import sys,json,numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -122,6 +123,10 @@ for x in G.get('fx',[]):
         for j in range(int(d/per)):
             i=int((j*per+.01*rng.random())*SR); n=min(len(ck),len(tk)-i); tk[i:i+n]+=ck[:n]*(.7+.3*rng.random())*(1 if j%2 else .7)
         y=(y+tk*.22)*g; y[-int(.02*SR):]*=np.linspace(1,0,int(.02*SR)); i=int(x[1]*SR); FALL[i:i+len(y)]+=np.stack([y,y],1)*.9
+    elif x[0]=='steam':    # (ep30) relief valve / steam jet: sharp pop, then a hiss that rises fast and fades out by the end time
+        d=x[2]-x[1]; t=T(d); n=rng.standard_normal(len(t)); e=np.minimum(1,t/.03)*np.exp(-np.maximum(0,t-.25)/(d*.45))
+        y=hp(lp(n,9000),1800)*e*.32+hp(n,5000)*e*.12; pp=np.sin(2*np.pi*900*T(.06))*np.exp(-T(.06)/.01); y[:len(pp)]+=pp*.6
+        y[-int(.05*SR):]*=np.linspace(1,0,int(.05*SR)); i=int(x[1]*SR); FALL[i:i+len(y)]+=np.stack([y,y[::-1]*0+y],1)*.9
     elif x[0]=='rumble':
         d=x[2]-x[1]; t=T(d); g=(t/d)**1.3; rb=lp(rng.standard_normal((len(t),2)),110,3); rb/=np.abs(rb).max(); fall=rb*(.35+.9*g)[:,None]
         gr=np.sin(2*np.pi*np.cumsum(70+45*np.sin(2*np.pi*.6*t)+60*g+14*np.sin(2*np.pi*7*t))/SR); gr=lp(np.sign(gr)*np.abs(gr)**.4,900)*(.10+.16*g)*(.6+.4*np.sin(2*np.pi*1.1*t)); fall+=gr[:,None]

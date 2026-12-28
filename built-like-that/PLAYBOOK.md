@@ -1,5 +1,7 @@
 # Built Like That — producer playbook
 > **START HERE: the 2026-12-27 MUSIC-HOOK FORMAT + HOOK LAB sections override older format rules.**
+> **YOUTUBE CAP (found 2026-12-28): Buffer's free plan publishes only 1 YouTube Short per rolling 24 h. Schedule each Built Like That YouTube post ≥24 h 5 min after
+> the previous one was SENT (queue at ~21:05, +5 min a day; see "Updates 2026-12-28 (ep30)" and log/schedule.md). Instagram keeps 3/day.**
 
 Everything for the channel **Built Like That** lives in `built-like-that/`. Never touch Bramble Outdoors files
 outside this folder, and never use Bramble's YouTube account.
@@ -603,3 +605,20 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - People on moving stairs: snap riders to the step grid (travel position 0.2 + 0.4 n) or they float/sink up to 12 cm against the treads; ride cameras with the steps.
 - Dark Fig trousers kill close-ups of feet: `dress(f, legColour, shoeColour)` (ep29 scene.js) before any foot shot.
 - Engine: `beat_music.py` fx `clatter`. ep29 kits listed in reviews.md (Esc escalator class, station atrium, x-ray studio, soft clog).
+
+## Updates 2026-12-28 (ep30, music-hook #3)
+- **YouTube cap:** Buffer (help page "Temporary YouTube Shorts limits") allows 1 Short per 24 h per YouTube channel on the Free plan, 3 on paid; ep29's 12:30 YouTube post
+  errored "would go over this channel's daily posting limit". Until the owner changes the plan: Instagram posts at the owner's 12:30 / 17:00 / 21:00; YouTube gets ONE post
+  a day, in episode order, at ~21:05 + 5 min per day (each ≥24 h 5 min after the previous YouTube SEND time; when it drifts past ~22:00, skip one day to reset). Before
+  scheduling, list_posts the YouTube channel (scheduled + sent) and take the next free 24 h window. A YouTube post in status "error" is not published: reschedule it,
+  never delete it.
+- Captions: `caps()` now fits 900 px (x 90–990); 940 reached x ≈ 1,010 under the Shorts buttons.
+- Fresh-session fonts: page.html loads /fonts/SpaceGrotesk-Bold.ttf and /fonts/JetBrainsMono-ExtraBold.ttf by those exact names — copy the converted Space Grotesk 700
+  and JetBrains Mono Bold to those names in ~/.fonts, or the page 404s and render.js times out after 120 s.
+- `flash(L, t - t0)` with t < t0 draws a FULL-strength flash (clamp of a negative): guard it with `if (t >= t0)`.
+- Pressure arrows must show the right direction: water in a tank pushes OUT on the walls; "pressure holds it down" = arrows pressing down on the surface.
+- Steam with the Dust kit: give the puffs an emissive grey-white (else they read muddy), keep trails short and small so the hero object stays visible, and remember
+  Dust spawns puffs 0.6 m ABOVE the emitter point.
+- HOOK LAB: ep30 = frame-0 intensity test (hard close break) with the drop kept at ~6 s; ep29–ep31 judge the earlier drop.
+- Engine: `beat_music.py` fx `steam` (valve pop + hiss). ep30 kits listed in reviews.md (Heater with x-ray + T&P valve, back-garden party + blow-off garage roof, blast(),
+  thermo(), cubes(), pale-blue studio).

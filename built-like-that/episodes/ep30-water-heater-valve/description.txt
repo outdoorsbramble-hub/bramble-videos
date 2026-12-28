@@ -1,0 +1,16 @@
+Why does your water heater have this little valve? A water heater is a tank of water, heated and kept under pressure. If its heat control fails, the water can get hotter than 100°C without boiling, because the pressure holds it down. If the tank then splits, the pressure is gone in an instant and that water flashes into steam, taking up well over a thousand times more space: that's what can throw a tank through a roof. The temperature-and-pressure relief valve opens first, at about 150 psi or 210°F on a typical home heater, and lets the hot water out through a pipe that points down at the floor. Normally it never releases anything, so if it drips, get a plumber to look.
+
+Guess: how many times bigger is the steam than the water? Comment your number! (Answer: about 1,600 to 1,700 times at normal air pressure.)
+
+Sources:
+- UPI (2 Jun 1993), Water heater rockets through roof (fire officials blamed an inoperable pressure relief valve): https://www.upi.com/Archives/1993/06/02/Water-heater-rockets-through-roof/4054738993600/
+- InspectAPedia, BLEVE / water heater explosions: https://inspectapedia.com/plumbing/BLEVE-Explosions.php
+- InterNACHI, Water heater temperature and pressure-relief valves: https://nachi.org/plumbing-tpr-valves-hhenews.htm
+- InterNACHI, TPR valves and discharge piping: https://www.nachi.org/tpr-valves-discharge-piping.htm
+- Watts, Temperature and pressure (T&P) relief valves: https://www.watts.com/resources/references-tools/t-and-p-relief-valves
+- This Old House, How and why to maintain a temperature and pressure valve: https://www.thisoldhouse.com/plumbing/how-and-why-to-maintain-a-temperature-and-pressure-valve
+- National Board of Boiler and Pressure Vessel Inspectors, water heater explosions: https://www.nationalboard.org/Index.aspx?pageID=412
+- Wikipedia, Steam: https://en.wikipedia.org/wiki/Steam
+- University of Illinois Physics Van, Water expanding as steam: https://van.physics.illinois.edu/ask/listing/30776
+
+#engineering #howthingswork #shorts #waterheater #safety

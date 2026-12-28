@@ -852,3 +852,37 @@ Instagram followers: **7** (was 5 on 27 Dec 15:45). YouTube subscribers: not rea
   lower). Early tier: ~16/500 subs, ~26k / 3M, public uploads 28/3 ✓. From 1 Feb 2027 new applicants need 20M / 90 d.
 - TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
 - Instagram: ~18.4k views across 28 reels, 7 followers. No UK Reels payout; audience building only.
+
+## 2026-12-28 12:41 run — ep30 water heater valve → Instagram Mon 28 Dec 17:00; YouTube Tue 29 Dec 21:10 (music-hook #3)
+- **YOUTUBE CAP FOUND (12:42):** ep29's YouTube post (6b323979db0813d082c45a7a) ERRORED at 12:30: "This post would go over this channel's daily posting limit". Buffer help
+  ("Temporary YouTube Shorts limits", read 28 Dec): while Buffer works with Google on upload quota, each YouTube channel may publish **1 Short per 24 h on the Free
+  plan, 3 on a paid plan**; a channel is back under the limit 24 h after the earliest post in the window. A shareNow retry at 12:43 failed too (a 3/24 h cap would have
+  passed then: only 17:00 + 21:00 Sun were inside 24 h), so this org is on the 1/24 h Free cap (get_account: 3-channel org limit, 1 member). Last YouTube Short sent
+  Sun 27 Dec 21:00:40 → ep29 YouTube moved to **Mon 21:05**. Instagram ep29 went out normally at 12:31. Owner notified by push at ~12:46.
+- **YOUTUBE QUEUE RULE (until the cap lifts or the plan changes):** one Short per rolling 24 h, in episode order, at ~21:00 + 5 min per day so each is ≥24 h after the
+  previous one's send time (Mon 21:05 ep29, Tue 21:10 ep30, Wed 21:15 ep31, …; once it drifts past ~22:00, skip a day's YouTube post to reset to 21:05). Never
+  schedule two Built Like That YouTube posts less than 24 h 5 min apart (they will error). Instagram keeps the owner's 3/day at 12:30 / 17:00 / 21:00.
+  Honest flag: at 3 episodes a day only 1 can reach YouTube (the main money platform); the backlog grows by 2 a day. Options for the owner: a paid Buffer plan (3/24 h),
+  or fewer episodes a day. Not changed by me (his decision; logged and reported).
+- Slot check (Buffer list_posts 12:42): nothing scheduled for 17:00 on Instagram; YouTube only the moved ep29. Earliest open slot ≥2 h away and <30 h = today 17:00 on
+  Instagram (4 h 18 min away; 12:30 → 17:00 = 4.5 h ✓; before 23:00 ✓). Filled with ep30 (scheduled 13:34; IG 6b32654b686bac97309d91a3 17:00, YT 6b3265563df01f0eeeaf8a99
+  Tue 21:10; asset 6b32654266371a79d5d70dcf — commit-SHA raw URL worked first time, 35 MB). Next: today 21:00 Instagram (15:41 run → ep31; its YouTube copy queues Wed 21:15).
+- TIMING: no nudge to 17:00/21:00. Sunday's three IG reels all settled at 1.2–1.3k (12:30 1,273 · 17:00 1,335 · 21:00 1,225): no slot effect, no sign 3/day hurts IG reach.
+  YouTube per-slot can't be judged (Buffer YouTube metrics frozen 27 Dec 16:22; Sunday's Shorts read 0–876).
+- CHANNELS: Buffer lists only YouTube + Instagram. No TikTok post. Windsor get_connectors (12:42): no Built Like That YouTube → retention unavailable.
+
+### Analytics snapshot 2026-12-28 12:50 UK (IG: Windsor builtlikethat_ig; YouTube: Buffer, refreshed 27 Dec 16:22)
+| ep | slot | YT views | YT likes | IG views | IG reach | IG skip | IG avg watch | IG likes | IG comments |
+|---|---|---|---|---|---|---|---|---|---|
+| 25 coin ridges | Sat 21:00 | 1,196 | 28 | 1,308 | 1,210 | 26.4 % | 29.9 s | 21 | 3 |
+| 26 jeans rivets | Sun 12:30 | 876 (~4 h) | 24 | 1,273 | 1,159 | 19.7 % | 22.2 s | 15 | 0 |
+| 27 food-can ridges | Sun 17:00 | not refreshed | – | 1,335 | 1,202 | 23.5 % | 49.0 s (?) | 18 | 0 |
+| 28 microwave mesh (music hook) | Sun 21:00 | not refreshed | – | 1,225 (15.7 h, flat) | 1,075 | 25.7 % | 27.1 s | 18 | 0 |
+| 29 escalator brushes (music hook) | Mon 12:30 | FAILED → Mon 21:05 | – | 0 (19 min) | – | – | – | – | – |
+Instagram followers: **7** (unchanged since 09:50). YouTube subscribers: not readable (last read ~16 on 23 Dec).
+
+### Monetisation progress (2026-12-28 12:50)
+- YouTube YPP: ~16 / 1,000 subs (last read 23 Dec); ~26k / 10M qualified Shorts views in 90 days (Buffer sum; Sunday's Shorts not refreshed). Early tier: ~16/500 subs,
+  ~26k / 3M, public uploads 28/3 ✓. **Now capped at 1 YouTube Short a day by Buffer's free plan.** From 1 Feb 2027 new applicants need 20M / 90 d.
+- TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
+- Instagram: ~19.7k views across 29 reels, 7 followers. No UK Reels payout; audience building only.

@@ -59,19 +59,20 @@
    "people": true,
    "one_change_vs_reference": "STAGING: an everyday object the viewer owns (microwave) failing in a room full of people, instead of a giant structure toppling over a crowd (sample). Keeps the sample's drop time (~7 s) and shape so the object is the variable.",
    "results": {
-    "ig_views": 1223,
-    "ig_reach": 1074,
+    "ig_views": 1225,
+    "ig_reach": 1075,
     "ig_skip_rate_pct": 25.7,
     "ig_avg_watch_s": 27.1,
     "ig_likes": 18,
     "ig_comments": 0,
     "ig_shares": 0,
     "ig_saves": 0,
-    "age_h": 12.6,
-    "yt_views": "not refreshed (Buffer metrics 27 Dec 21:04)",
+    "age_h": 15.7,
+    "yt_views": "0 per Buffer (metrics 27 Dec 21:04, not refreshed)",
     "yt_retention": "unavailable (no Built Like That YouTube in Windsor)",
-    "read": "2026-12-28 09:50 UK",
-    "vs_baseline": "skip 25.7 vs 26.7 mean (slightly better); avg watch 27.1 s vs 25.1 s mean (better); views 1,223 at 12.6 h in line with the 1.2-1.4k owned-object reels. One data point."
+    "read": "2026-12-28 12:50 UK",
+    "vs_baseline": "skip 25.7 vs 26.7 mean (slightly better); avg watch 27.1 s vs 25.1 s mean (better); views 1,223 at 12.6 h in line with the 1.2-1.4k owned-object reels. One data point.",
+    "settled": "flat since 09:50 (1,223 -> 1,225): treat as final"
    }
   },
   {
@@ -88,6 +89,28 @@
    "shots_before_hit": 3,
    "people": true,
    "one_change_vs_reference": "DROP TIME: the drop lands at 6.0 s (3 bars at 120 BPM) instead of ~7.5 s (ep28) / 7.2 s (sample), so the story starts ~1.5 s sooner; the hook is two short lines. Staging stays an everyday thing in a crowded place failing on people (as ep28), with a new set, tune and drums.",
+   "results": {
+    "ig_views": 0,
+    "age_h": 0.3,
+    "read": "2026-12-28 12:50 UK",
+    "note": "IG posted 12:31; Windsor had no insights yet. YouTube FAILED at 12:30 (Buffer free plan: 1 Short per 24 h) and was moved to 21:05 tonight.",
+    "yt_retention": "unavailable (no Built Like That YouTube in Windsor)"
+   }
+  },
+  {
+   "ep": 30,
+   "topic": "water heater relief (T&P) valve",
+   "staging": "sunny back-garden party: frame 0 the garage roof already lifting with steam hissing out of the seams and guests with arms up; BANG, the roof halves and debris fly and the heater rockets up (crane back, following it); over-the-tank shot looking down on the roofless garage and the party; black before it comes down / calm garage interior, push in to the little valve",
+   "first_line": "A water heater can blast through a roof.",
+   "twist": "What stops it? This little valve.",
+   "hit_s": 5.8,
+   "bpm": 124.1,
+   "key": "C minor (Cm-Fm-Ab-G)",
+   "drums": "four",
+   "lead": "piano",
+   "shots_before_hit": 3,
+   "people": true,
+   "one_change_vs_reference": "FRAME-0 INTENSITY: a hard, close physical break (a roof bursting open, a tank blasting out, debris) from the first frame instead of ep28/ep29's slower hazards (glowing rings, a snagged lace). Drop time stays ~6 s (5.8 s) so ep29's earlier-drop test keeps its conditions for ep29-ep31.",
    "results": null
   }
  ],
@@ -107,5 +130,6 @@
    "read": "2026-12-28 09:50 UK",
    "note": "49 s average watch on a 66 s reel is far above anything before; treat as possibly a metric glitch until it settles"
   }
- }
+ },
+ "read_note_2026-12-28_12:50": "ep28 IG settled at 1,225 / skip 25.7 % / avg 27.1 s (one music-hook reel vs old mean 26.7 % / 25.1 s). ep29 too new. YouTube retention still unavailable."
 }

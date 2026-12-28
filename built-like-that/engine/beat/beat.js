@@ -2,7 +2,7 @@
 //   import { loadBeat, caps, huge, shade, flash, Fig } from '/engine/beat/beat.js';
 //   const VO = await loadBeat('/episodes/epNN-slug/voice/vo.json');        // VO.bar, VO.bars, VO.keys -> CONFIG.order (lead 0, tail 0)
 //   one scene per bar (b00, b01, ...); in each overlay: shade(L); caps(L, VO, barIndex * VO.bar + t);
-// caps() pops each word as he says it, one short line at a time, auto-fits the width, and KEEPS THE QUESTION UP TO THE LAST FRAME. Never draw the
+// caps() pops each word as he says it, one short line at a time, auto-fits the width (900 px, x 90-990, since ep30: 940 reached x 1010, into the Shorts buttons), and KEEPS THE QUESTION UP TO THE LAST FRAME. Never draw the
 // logo stamp, a pill or a fade over the question. Captions sit at y 1430: keep people and action above y ~1350.
 // Fig(parent, seed): smooth toy-like person (no close-ups of the face). pose('run'|'walk'|'look'|'type'|'slide', phase, opts). Feet at y 0, faces +z.
 import { THREE, v3, clamp, lerp } from '/engine/lowpoly/lib.js';
@@ -26,7 +26,7 @@ export function shade(L, a = 0.6) { const c = L.ctx, g = c.createLinearGradient(
 export function flash(L, t, a = 0.5, col = '255,255,255') { const q = a * (1 - clamp(t / 0.16)); if (q > 0) { L.ctx.fillStyle = `rgba(${col},${q})`; L.ctx.fillRect(0, 0, 1080, 1920); } }
 
 export function caps(L, V, T, y = 1430) { const A = V.lines; for (let i = 0; i < A.length; i++) { const v = A[i], nx = A[i + 1]; let end = Math.min(nx ? nx.t0 - 0.05 : 1e9, v.t1 + 0.55); if (v.q) end = 1e9;
-    if (T < v.t0 - 0.05 || T >= end) continue; const fit = (cap) => { const c = L.ctx, p = cap.replace(/(^|\s)[rygocw]:/g, '$1').replace(/_/g, ' ').split(' '); c.font = '104px Anton'; return Math.min(104, 104 * 940 / (p.reduce((q, w) => q + c.measureText(w).width, 0) + 27 * (p.length - 1))); };
+    if (T < v.t0 - 0.05 || T >= end) continue; const fit = (cap) => { const c = L.ctx, p = cap.replace(/(^|\s)[rygocw]:/g, '$1').replace(/_/g, ' ').split(' '); c.font = '104px Anton'; return Math.min(104, 104 * 900 / (p.reduce((q, w) => q + c.measureText(w).width, 0) + 27 * (p.length - 1))); };
     if (v.q) { const Q = A.filter((x) => x.q), sz = Math.min(...Q.map((x) => fit(x.cap))) * 1.0; Q.forEach((x, j) => { if (T >= x.t0 - 0.05) capLine(L, x.cap, T, { w: x.w, size: sz, y: y - 60 + (j - (Q.length - 1) / 2) * 135 }); }); return; }
     capLine(L, v.cap, T, { w: v.w, size: fit(v.cap), y }); return; } }
 const sm = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.65, metalness: 0.02, ...o });

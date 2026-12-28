@@ -1,0 +1,238 @@
+{
+ "frames_per_bar": 58,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "hold": 2.5,
+ "lines": [
+  {
+   "at": 0.02,
+   "cap": "A water heater can|r:blast r:through a r:roof.",
+   "say": "A water heater can blast through a roof."
+  },
+  {
+   "at": 1.62,
+   "cap": "What stops it?|This y:little y:valve.",
+   "say": "What stops it? This little valve."
+  },
+  {
+   "at": 3.25,
+   "cap": "Inside: a tank of c:water,|heated, under y:pressure.",
+   "say": "Inside, a tank of water, heated, under pressure."
+  },
+  {
+   "at": 4.9,
+   "cap": "A c:control turns|the heat g:off.",
+   "say": "A control turns the heat off."
+  },
+  {
+   "at": 6.0,
+   "cap": "But if it r:fails,|it r:keeps r:heating.",
+   "say": "But if it fails, it keeps heating."
+  },
+  {
+   "at": 7.3,
+   "cap": "Past y:100°C,|and it still r:can't r:boil,",
+   "say": "Past a hundred degrees, and it still can't boil,"
+  },
+  {
+   "at": 8.75,
+   "cap": "because the y:pressure|holds it down.",
+   "say": "because the pressure holds it down."
+  },
+  {
+   "at": 10.0,
+   "cap": "Now picture the tank|r:splitting.",
+   "say": "Now picture the tank splitting."
+  },
+  {
+   "at": 11.1,
+   "cap": "The pressure's gone|in an y:instant,",
+   "say": "The pressure's gone in an instant,"
+  },
+  {
+   "at": 12.2,
+   "cap": "and that water r:flashes|into r:steam,",
+   "say": "and that water flashes into steam,"
+  },
+  {
+   "at": 13.3,
+   "cap": "over y:1,000_times|r:bigger.",
+   "say": "over a thousand times bigger."
+  },
+  {
+   "at": 14.4,
+   "cap": "That's what throws a tank|r:through r:a r:roof.",
+   "say": "That's what throws a tank through a roof."
+  },
+  {
+   "at": 15.6,
+   "cap": "So the heat needs a y:way y:out,|before that happens.",
+   "say": "So the heat needs a way out, before that happens."
+  },
+  {
+   "at": 17.35,
+   "cap": "Pressure r:climbing...|r:hotter... r:hotter...",
+   "say": "Pressure climbing. Hotter. Hotter."
+  },
+  {
+   "at": 20.2,
+   "cap": "g:POP! The valve|opens g:first.",
+   "say": "Pop! The valve opens first."
+  },
+  {
+   "at": 21.35,
+   "cap": "At about y:150_psi,|or y:210°F,",
+   "say": "At about a hundred and fifty psi, or two hundred and ten Fahrenheit,"
+  },
+  {
+   "at": 23.4,
+   "cap": "it lets the c:hot c:water out,|and the danger g:with g:it.",
+   "say": "it lets the hot water out, and the danger with it."
+  },
+  {
+   "at": 25.0,
+   "cap": "Its pipe points g:down,|g:away from you.",
+   "say": "Its pipe points down, away from you."
+  },
+  {
+   "at": 26.3,
+   "cap": "Most days, it just|sits there, g:waiting.",
+   "say": "Most days, it just sits there, waiting."
+  },
+  {
+   "at": 27.45,
+   "cap": "If it ever r:drips,|get a y:plumber to look.",
+   "say": "If it ever drips, get a plumber to look."
+  },
+  {
+   "at": 28.95,
+   "cap": "It's built like that|for a y:reason.",
+   "say": "It's built like that, for a reason."
+  },
+  {
+   "at": 30.35,
+   "cap": "Guess: how many times|y:bigger is the y:steam|than the water?",
+   "say": "Guess. How many times bigger is the steam, than the water?"
+  }
+ ],
+ "key": 0,
+ "seed": 30,
+ "drums": "four",
+ "lead": "piano",
+ "intro": 3,
+ "sections": [
+  [
+   "drop",
+   6
+  ],
+  [
+   "big",
+   8
+  ],
+  [
+   "quiet",
+   3
+  ],
+  [
+   "big",
+   9
+  ]
+ ],
+ "chords": [
+  [
+   36,
+   [
+    60,
+    63,
+    67
+   ]
+  ],
+  [
+   41,
+   [
+    60,
+    65,
+    68
+   ]
+  ],
+  [
+   44,
+   [
+    60,
+    63,
+    68
+   ]
+  ],
+  [
+   43,
+   [
+    59,
+    62,
+    67
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   75,
+   0,
+   74,
+   72,
+   74,
+   0,
+   67,
+   0
+  ],
+  [
+   72,
+   0,
+   72,
+   75,
+   77,
+   75,
+   0,
+   72
+  ],
+  [
+   75,
+   0,
+   77,
+   79,
+   80,
+   79,
+   0,
+   75
+  ],
+  [
+   74,
+   0,
+   71,
+   74,
+   79,
+   0,
+   77,
+   74
+  ]
+ ],
+ "fx": [
+  [
+   "rumble",
+   0,
+   2.9
+  ],
+  [
+   "boom",
+   0.12
+  ],
+  [
+   "steam",
+   38.67,
+   40.67
+  ],
+  [
+   "ding",
+   56.33
+  ]
+ ],
+ "bars": 34
+}

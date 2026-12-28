@@ -891,5 +891,40 @@
   "cta_test": "no NEXT teaser, no follow ask",
   "structure": "b0-2 hook (no-brush escalator in a station drags a woman's red lace into the side gap, riders behind stare; someone slams the red stop button, crowd lurches; black; calm ride with both brush rows) -> DROP b3 bright x-ray studio: STEPS MOVE / SIDE WALL: STILL -> TINY GAP glows -> lace macro PULLED IN -> soft clog squeezing in -> CPSC counter 77 icons over the dimmed station -> SOFT & BENDY clog -> brushes grow along the skirts (BRUSHES) -> CLEAN SHOES? X / PUSH AWAY -> x-ray gap COVERED -> foot brushes them, TICKLE!, pulls back -> lace kept off the gap -> plan view THE EDGE MOVES IN -> RIDE IN THE MIDDLE wide -> top: METAL COMB, TEETH IN THE GROOVES -> quiet dip b19-21 (dim red: a clog toe rides into the comb, comb lifts, !) -> SECOND DROP b22 STOP, COMB SWITCH TRIPPED -> station STOPPED -> EMERGENCY STOP button TOP & BOTTOM -> SHOE CLEANER? -> RIGHT BY THE GAP (x-ray) -> MIDDLE -> slogan + logo slam + ping over the station -> held question",
   "facts_left_out": "gap size in mm (only one source: TSBC 5 mm); code years (ASME/EN 115); brand names of the clogs; CPSC's 11,000 injuries figure (not needed)"
+ },
+ {
+  "ep": 30,
+  "slug": "ep30-water-heater-valve",
+  "title": "Why does your water heater have this little valve?",
+  "date": "2026-12-28",
+  "slot": "teatime 17:00 (Mon) on Instagram; YouTube Tue 29 Dec 21:10 (Buffer free plan: 1 YouTube Short per 24 h)",
+  "length_s": 65.7,
+  "version": 1,
+  "format": "MUSIC-HOOK (3rd episode); HOOK LAB change: hard, close break at frame 0 (roof bursting, tank blasting out); drop kept at ~6 s (5.8 s) so ep29's earlier-drop test runs on ep29-ep31",
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b32654266371a79d5d70dcf",
+  "posts": {
+   "youtube": "6b3265563df01f0eeeaf8a99",
+   "instagram": "6b32654b686bac97309d91a3",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 28 Dec 12:42 lists only YouTube + Instagram)",
+  "person": "Fig kit guests seeds 311, 326, 341, 356, 371, 386, 401, 416 (garden party); no face close-ups",
+  "hook": "WHAT IT CAN DO (documented, generic, nobody hurt): frame 0 = sunny back-garden party, the garage roof already lifting with steam hissing from its seams (HISS...), guests with arms up; BANG at 0.12 s: roof halves + debris fly, the water heater rockets up trailing steam; crane back following it; over-the-tank shot looking down on the roofless garage and the party; black at ~2.8 s before it comes down; calm garage interior, push in to the T&P valve (ring) 'What stops it? This little valve.'; DROP 5.8 s on the bright pale-blue x-ray studio",
+  "music": "original: 124.1 BPM (58 frames/bar), C minor Cm-Fm-Ab-G, drums four, lead piano, seed 30; fx rumble 0-2.9 s (stops dead at the cut to black), boom 0.12 s, NEW fx 'steam' (valve pop + hiss) on the second drop 38.67 s, ding on the logo 56.33 s",
+  "hits": "drop 5.80 s (bar 3), quiet dip bars 17-19 (dim red: pressure + heat climbing, lever trembling), second drop 38.67 s (bar 20: POP, the valve opens)",
+  "comment_question": "UNREVEALED NUMBER GUESS, captioned, held 4.0 s: 'Guess: how many times bigger is the steam than the water?' Answer (about 1,600-1,700x) only in the YouTube description",
+  "cta_test": "no NEXT teaser, no follow ask",
+  "structure": "b0-2 hook (garden blast / over-the-tank / calm garage + valve) -> b3 DROP studio x-ray (water, heated) -> b4 under pressure -> b5 control: heat off -> b6 STUCK ON -> b7-8 past 100 C, no boiling (thermometer) -> b9 pressure holds it down -> b10 CRACK -> b11 pressure GONE -> b12 STEAM -> b13 water vs steam cubes (side x11.8 = ~1,640x volume), OVER 1,000x -> b14 the blast again (wide) -> b15 calm garage -> b16 A WAY OUT (valve) -> b17-19 quiet dip -> b20 POP -> b21 150 PSI / 210 F -> b22 temperature probe + pressure spring -> b23 hot water out -> b24 danger gone -> b25 pipe points down, away from you -> b26 waiting -> b27-28 drip: get it checked -> b29 slogan + logo over the calm garden party -> b30-33 question",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 8,
+   "ending": 7,
+   "accuracy": 10,
+   "verdict": "PASS"
+  },
+  "audio": "voice -17.3 dB vs music under him -25.6 dB (8.3 dB); gaps -22.4 dB; -14.1 LUFS integrated"
  }
 ]
