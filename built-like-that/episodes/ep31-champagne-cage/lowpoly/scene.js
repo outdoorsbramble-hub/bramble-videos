@@ -103,7 +103,8 @@ function stand(f, p, yaw, o = {}) { f.r.visible = true; f.r.position.copy(p); f.
   if (o.lean) f.b.rotation.x = o.lean; if (o.head) f.hd.rotation.y = o.head; f.b.rotation.z = (o.sway ?? 0) * 0.03; }
 // guests: [x, z, seed]; table at the origin, guests around the back and sides
 const GU = [[-1.3, -1.3, 512], [-0.45, -1.55, 527], [0.4, -1.45, 542], [1.25, -1.25, 557], [-2.0, -0.2, 572], [2.0, -0.3, 587], [-1.0, -2.6, 602], [1.1, -2.7, 617], [0.0, -3.1, 632], [2.6, -1.9, 647]];
-function guests(t, m) { K.gu.forEach((f, i) => { const [x, z] = GU[i], p = v3(x, 0, z); f.r.visible = true;
+function guests(t, m) { guests0(t, m); K.gu.forEach(upright); }
+function guests0(t, m) { K.gu.forEach((f, i) => { const [x, z] = GU[i], p = v3(x, 0, z); f.r.visible = true;
     if (m === 'calm') { const yaw = Math.atan2(-x, -z + 0.3) + (i > 5 ? 0.4 * Math.sin(i) : 0); stand(f, p, yaw, { cup: i % 2 === 0, wave: i === 6 || i === 3 ? t * 3 + i : null, sway: Math.sin(t * 1.3 + i), head: 0.3 * Math.sin(t * 0.7 + i * 2) }); return; }
     if (m === 'toast') { stand(f, p, Math.atan2(-x, -z + 0.3), { cup: true, sway: Math.sin(t * 1.3 + i) }); const a = f.ar[1]; a.s.rotation.x = -1.2 - 0.25 * Math.sin(t * 2 + i); return; }
     // hook: flinch back from the table, hands up, lean away
@@ -143,8 +144,13 @@ function buildParty(L) {
     for (let i = 0; i < 4; i++) { const f = add(h, new THREE.CapsuleGeometry(0.011, 0.04, 4, 8), skin, -0.03 + i * 0.02, -0.02, 0.055); f.rotation.x = 1.0; }
     const s = add(h, new THREE.CylinderGeometry(0.045, 0.05, 0.4, 16), slv, 0, 0.04, -0.24); s.rotation.x = Math.PI / 2; h.visible = false; return h; });
   K.gu = GU.map((g) => new Fig(R, g[2])); K.host = new Fig(R, 661);
+  // (round 3, owner: more detail on the people) party costume: striped cone hats, a flute in the right hand
+  const HC = ['#ff4b8a', '#ffd23f', '#3fb6ff', '#7b56ff', '#36d17a'];
+  K.gu.forEach((f, i) => { if (i !== 8) { const ht = tex(64, 64, (g, w, h) => { g.fillStyle = HC[i % 5]; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; for (let k = 0; k < 4; k++) g.fillRect(0, k * 16 + 4, w, 5); });
+      const hat = add(f.hd, new THREE.ConeGeometry(0.075, 0.2, 18), mat(0xffffff, { map: ht, roughness: 0.6 }), 0.02, 0.37, -0.01); hat.rotation.z = -0.12 + 0.2 * hash(i, 1); add(f.hd, new THREE.SphereGeometry(0.022, 10, 8), mat(0xffffff), 0.03, 0.475, -0.01); }
+    f.cupG = flute(f.ar[1].e, v3(0, -0.3, 0.035)); f.cupG.rotation.x = 0.0; f.cupG.scale.setScalar(1.15); });
   K.party = { lamp: new THREE.PointLight(0xffc98a, 0, 9, 1.3), lamp2: new THREE.PointLight(0xff9ad0, 0, 8, 1.4) }; K.party.lamp.position.set(-1.5, 2.6, 1.2); K.party.lamp2.position.set(2.2, 2.4, -2.5); R.add(K.party.lamp, K.party.lamp2);
-  K.conf = new Confetti(R); K.cork = [0, 1, 2, 3, 4, 5].map(() => flyingCork(L.scene));
+  K.fly = flute(R, v3(0, 0, 0)); K.fly.visible = false; K.conf = new Confetti(R); K.cork = [0, 1, 2, 3, 4, 5].map(() => flyingCork(L.scene));
 }
 function buildStudio(L) {
   const R = (K.st = new THREE.Group()); R.position.copy(STU); L.scene.add(R);
@@ -194,22 +200,59 @@ function particles(t) { K.foam.update(t); K.shards.update(t); }
 
 // ================= the hook: corks firing on their own (party, no cages) =================
 // pops: [bottle, time, velocity]; corks fly up and away from the front camera (never at the lens)
-const POPS = [[3, -0.06, v3(-0.5, 4.6, -1.6)], [1, 0.42, v3(0.6, 4.4, -1.8)], [4, 0.9, v3(1.0, 4.2, -1.2)], [0, 1.36, v3(-0.9, 4.0, -1.5)], [5, 1.86, v3(0.8, 4.4, -1.9)], [2, 2.32, null]];
-const HITGLASS = 2, THIT = 2.56;
-function hook(L, T) { mode(L, 'party'); life(T); guests(T, 'hook'); K.bt.forEach((b) => b.set({ cage: 0, shake: 1, t: T + b.base.x }));
+// (round 3, owner 28 Dec: "everyone's standing still ... I want the cork hitting someone ... no POP word") — the hook is a moving party that turns to chaos:
+// frame 0 a cork is already in the air heading for a man's forehead while everyone dances; it smacks him at 0.2 s (head snaps back, flute flies);
+// a second cork shatters a woman's flute in her hand at 0.6 s; then cork after cork, people duck, flee, cover their faces; nobody is shown injured.
+const HP = [[-1.25, -0.9], [-0.25, -0.95], [0.3, -0.9], [1.15, -0.95], [-1.85, 0.05], [1.8, 0.1], [-0.9, -2.0], [0.8, -2.1], [0.0, -2.5], [1.9, -1.7]];
+const REACT = ['duck', 'hitglass', 'hit', 'duck', 'flee', 'flee', 'cover', 'cover', 'cover', 'flee'];
+const TA = 0.2, TBG = 0.6, THIT = 2.56, HITGLASS = 2;
+const POPS = [[3, -0.18, 'A'], [1, 0.42, 'B'], [4, 0.9, v3(0.5, 3.2, -2.6)], [0, 1.36, v3(-0.4, 3.0, -2.4)], [5, 1.86, v3(0.9, 3.6, -1.4)], [2, 2.32, 'G']];
+function celebrate(f, t, i) { const w = t * 6.5 + i * 1.7; f.pose('walk', 0); f.b.position.y = 0.035 * Math.abs(Math.sin(w)); f.b.rotation.z = 0.06 * Math.sin(w * 0.5); f.sp.rotation.z = 0.07 * Math.sin(w * 0.5 + 1);
+  f.ar[1].s.rotation.set(i === 2 ? -1.05 - 0.15 * Math.sin(w) : -2.2 - 0.3 * Math.sin(w), 0, -0.25); f.ar[1].e.rotation.x = -0.35; f.ar[0].s.rotation.set(-0.9 - 0.6 * Math.sin(w + 1), 0, 0.35); f.ar[0].e.rotation.x = -1.0;
+  f.lg.forEach((l, k) => { l.h.rotation.x = -0.22 * Math.max(0, Math.sin(w * 0.5 + k * Math.PI)); l.k.rotation.x = 0.4 * Math.max(0, Math.sin(w * 0.5 + k * Math.PI)); }); f.hd.rotation.z = 0.12 * Math.sin(w * 0.5); f.expr(0.15); }
+function recoil(f, u, t) { const e = ease(u); f.pose('walk', 0); f.b.rotation.x = -0.18 * e; f.sp.rotation.x = -0.32 * e; f.hd.rotation.x = -0.55 * e * (1 - 0.3 * clamp(u - 1)); f.hd.rotation.y = 0.25 * e;
+  f.ar.forEach((a, k) => { a.s.rotation.set(lerp(-1.0, -2.75, e), 0, (k ? -1 : 1) * 0.25); a.e.rotation.x = lerp(-0.5, -2.2, e) + 0.1 * Math.sin(t * 20 + k) * e; }); f.lg[0].h.rotation.x = 0.45 * e; f.lg[0].k.rotation.x = 0.3 * e; f.expr(e); }
+function duck(f, u, t) { const e = ease(u); f.pose('walk', 0); f.b.position.y = -0.38 * e; f.lg.forEach((l) => { l.h.rotation.x = -1.25 * e; l.k.rotation.x = 2.0 * e; }); f.sp.rotation.x = 0.75 * e;
+  f.ar.forEach((a, k) => { a.s.rotation.set(-2.9 * e, 0, (k ? -1 : 1) * 0.5 * e); a.e.rotation.x = -1.9 * e; }); f.hd.rotation.x = 0.45 * e; f.expr(e); }
+function cover(f, u, t, i) { const e = ease(u); f.pose('walk', 0); f.r.rotation.y += 2.4 * e * (i % 2 ? 1 : -1) * 0.5; f.sp.rotation.x = 0.35 * e; f.b.rotation.x = 0.1 * e;
+  f.ar.forEach((a, k) => { a.s.rotation.set(-2.5 * e, 0, (k ? -1 : 1) * 0.15); a.e.rotation.x = -2.3 * e; }); f.hd.rotation.x = 0.4 * e; f.expr(e); }
+const _q = new THREE.Quaternion(); function upright(f) { if (!f.cupG) return; f.r.updateMatrixWorld(true); f.ar[1].e.getWorldQuaternion(_q); f.cupG.quaternion.copy(_q.invert()); }
+const cupW = (f) => { f.r.updateMatrixWorld(true); return f.cupG.localToWorld(v3(0, 0.19, 0)); };
+function hookPeople(T) { K.gu.forEach((f, i) => { const [x, z] = HP[i], re = REACT[i]; f.r.visible = true; f.cupG.visible = true; f.r.position.set(x, 0, z); f.r.rotation.set(0, Math.atan2(-x * 0.25, 1) + 0.15 * Math.sin(i), 0);
+    const tr = re === 'hit' ? TA : re === 'hitglass' ? TBG : 0.28 + 0.09 * i + (i > 5 ? 0.15 : 0), u = (T - tr) / 0.24;
+    if (u < 0) { celebrate(f, T, i); return; }
+    if (re === 'hit' || re === 'hitglass') { recoil(f, u, T); f.r.position.z -= 0.35 * ease(u / 2); f.cupG.visible = false; return; }
+    if (re === 'duck') { duck(f, u, T); return; }
+    if (re === 'cover') { cover(f, u, T, i); return; }
+    const k = clamp((T - tr) / 2.4), dir = Math.sign(x); f.pose('run', (T - tr) * 10, { back: 0.9 * dir }); f.expr(1); f.r.rotation.set(0, dir * 1.35, 0); f.r.position.set(x + dir * 2.4 * k, 0, z - 0.4 * k); }); K.gu.forEach(upright); }
+// the man's forehead and the woman's flute, measured with their pose at the moment of impact
+function targets() { hookPeople(TA); const f = K.gu[2]; f.r.updateMatrixWorld(true); const A = f.hd.localToWorld(v3(0, 0.205, 0.115)); hookPeople(TBG); const B = cupW(K.gu[1]); return { A, B }; }
+function hook(L, T, pre) { if (!pre) { hook(L, T - 0.07, true); K.cork.forEach((k) => (k.userData.prev = k.visible ? k.position.clone() : null)); } mode(L, 'party'); life(T); const tg = targets(); K.tg = tg; hookPeople(T); K.bt.forEach((b) => b.set({ cage: 0, shake: 1, t: T + b.base.x }));
+  const cupFly = [[2, TA], [1, TBG]];
   POPS.forEach(([bi, t0, v], k) => { const b = K.bt[bi], u = T - t0; if (u < -0.35) { b.set({ cage: 0, wob: 1, t: T, lift: 0.003 * clamp(1 + u / 0.35) }); return; } if (u < 0) { b.set({ cage: 0, wob: 1, t: T, lift: 0.006 * (1 + u / 0.35) }); return; }
-    b.set({ cage: 0, noCork: true }); const p0 = b.W(0, 0.31, 0), c = K.cork[k];
-    let vv = v; if (!vv) { const tg = K.fl[HITGLASS].position.clone().add(v3(0, 0.19, 0)), dt = THIT - t0; vv = tg.sub(p0).add(v3(0, 4.9 * dt * dt, 0)).divideScalar(dt); }
-    const uu = k === 5 ? Math.min(u, THIT - t0) : u; c.visible = u < 1.6; c.position.set(p0.x + vv.x * uu, Math.max(0.79, p0.y + vv.y * uu - 4.9 * uu * uu), p0.z + vv.z * uu); c.rotation.set(uu * 14, uu * 5, uu * 9);
-    K.foam.emit(p0, v3(0, 1, 0), t0, 40, 0.9); });
+    b.set({ cage: 0, noCork: true }); const p0 = b.W(0, 0.31, 0), c = K.cork[k]; c.visible = u < 2.2; K.foam.emit(p0, v3(0, 1, 0), Math.max(t0, -0.6), 70, 1.15);
+    if (v === 'A' || v === 'B' || v === 'G') { const tg2 = v === 'A' ? tg.A : v === 'B' ? tg.B : K.fl[HITGLASS].position.clone().add(v3(0, 0.19, 0)), th = v === 'A' ? TA : v === 'B' ? TBG : THIT, d = th - t0;
+      if (T < th) { const s2 = u / d; c.position.copy(p0).lerp(tg2, s2); c.position.y += 0.06 * Math.sin(Math.PI * s2); c.rotation.set(u * 25, u * 9, 0); }
+      else { const w = T - th, dir = tg2.clone().sub(p0).normalize(); c.position.copy(tg2).add(v3(-dir.x * 0.9 * w, 1.6 * w - 4.9 * w * w, -dir.z * 0.9 * w)); c.position.y = Math.max(0.79, c.position.y); c.rotation.set(w * 30, w * 12, 0); } return; }
+    c.position.set(p0.x + v.x * u, p0.y + v.y * u - 4.9 * u * u, p0.z + v.z * u); if (c.position.y < 0.03) c.position.y = 0.03; c.rotation.set(u * 22, u * 6, u * 11); });
+  // flutes knocked out of hands: the man's spins to the floor, the woman's shatters in her hand
+  const fa = K.fly; const ua = T - TA; if (ua >= 0 && ua < 2.5) { fa.visible = true; const p = tg.A.clone().add(v3(0.05, -0.35, 0.15)); fa.position.set(p.x + 0.5 * ua, Math.max(0.02, p.y + 1.2 * ua - 4.9 * ua * ua), p.z + 0.6 * ua); fa.rotation.set(ua * 9, 0, ua * 6); if (ua > 0.62) fa.visible = false; } else fa.visible = false;
+  K.shards.burst(tg.B, TBG, 50, 1.3, 1, null, 0.765); K.shards.burst(tg.A.clone().add(v3(0.36, -1.55, 0.5)), TA + 0.62, 40, 1.2, 1, null, 0.02);
   K.fl[HITGLASS].visible = T < THIT; K.shards.burst(K.fl[HITGLASS].position.clone().add(v3(0, 0.15, 0)), THIT, 60, 1.5, 1, null, 0.765); particles(T); }
+// motion trail behind each flying cork (2D, from where it was 0.07 s ago) so a 3 cm cork reads on a phone
+// impact burst where the cork strikes (spiky ring, no text)
+function impact(L, T) { const tg = K.tg; if (!tg) return; [[tg.A, TA, 1], [tg.B, TBG, 0.8]].forEach(([p, t0, g]) => { const u = T - t0; if (u < 0 || u > 0.3) return; const q = pt(L, p); if (!q) return; const c = L.ctx, k = u / 0.3; c.save(); c.globalAlpha = 1 - k; c.strokeStyle = '#ffffff'; c.lineWidth = 9 * g; c.lineCap = 'round';
+  for (let i = 0; i < 10; i++) { const a = i * 0.628 + 0.3, r0 = 30 + 120 * k, r1 = r0 + 45 * g * (1 - k * 0.5); c.beginPath(); c.moveTo(q[0] + Math.cos(a) * r0, q[1] + Math.sin(a) * r0); c.lineTo(q[0] + Math.cos(a) * r1, q[1] + Math.sin(a) * r1); c.stroke(); } c.restore(); }); }
+function streaks(L, T) { impact(L, T); const c = L.ctx; K.cork.forEach((k) => { if (!k.visible || !k.userData.prev) return; const a = pt(L, k.position), b = pt(L, k.userData.prev); if (!a || !b) return; const g = c.createLinearGradient(b[0], b[1], a[0], a[1]); g.addColorStop(0, 'rgba(255,240,200,0)'); g.addColorStop(1, 'rgba(255,240,200,0.85)'); c.save(); c.strokeStyle = g; c.lineWidth = 14; c.lineCap = 'round'; c.beginPath(); c.moveTo(b[0], b[1]); c.lineTo(a[0], a[1]); c.stroke(); c.restore(); }); }
+const shakeAt = (T) => [[TA, 1], [TBG, 0.7], [THIT, 0.6]].reduce((s, [t0, a]) => s + (T > t0 ? a * Math.exp(-(T - t0) * 9) : 0), 0) * 0.035;
 const S = [];
-S[0] = (L, t) => { hook(L, t); const k = ease(t / BAR), b = K.bt[3].W(0, 0.2, 0);
-  cam(L, b.clone().add(v3(lerp(0.16, 0.1, k), lerp(-0.02, 0.02, k), lerp(0.72, 0.6, k))), b.clone().add(v3(lerp(-0.15, -0.1, k), lerp(0.32, 0.3, k), -0.6)), 50);
-  return () => { POPS.slice(0, 4).forEach(([, t0], i) => { if (t >= t0 && t < t0 + 0.42) huge(L, 'POP!', i % 2 ? 470 : 330, 150 + 20 * (i % 2), i % 2 ? '#ffd23f' : '#ff4b3a', t, Math.max(0, t0)); }); }; };
+S[0] = (L, t) => { hook(L, t); const k = ease(t / BAR), sh = shakeAt(t), j = v3(sh * Math.sin(t * 61), sh * Math.sin(t * 47), 0);
+  cam(L, v3(lerp(0.78, 0.95, k), lerp(1.12, 1.2, k), lerp(1.0, 1.3, k)).add(j), v3(lerp(0.2, 0.0, k), lerp(1.3, 1.25, k), -0.6), lerp(54, 58, k));
+  return () => { streaks(L, t); }; };
 S[1] = (L, t) => { const T = BAR + t; if (t >= 1.18) { calm(L, t - 1.18); return () => { L.ctx.fillStyle = `rgba(4,6,10,${1 - clamp((t - 1.18) / 0.2)})`; L.ctx.fillRect(0, 0, 1080, 1920); }; }
-  hook(L, T); const k = ease(t / 1.1); cam(L, v3(lerp(1.3, 1.7, k), lerp(1.45, 1.6, k), lerp(2.6, 3.0, k)), v3(0.05, lerp(1.05, 1.15, k), -0.4), 54);
-  return () => { if (T >= 1.86 && T < 2.2) huge(L, 'POP!', 330, 150, '#ff4b3a', T, 1.86); if (T >= 2.32 && T < 2.56) huge(L, 'POP!', 470, 150, '#ffd23f', T, 2.32); if (T >= THIT) { flash(L, T - THIT, 0.35); huge(L, 'SMASH!', 400, 170, '#ffffff', T, THIT); } cutBlack(L, t, 1.04, 1.12); }; };
+  hook(L, T); const k = ease(t / 1.1), sh = shakeAt(T) + 0.006, j = v3(sh * Math.sin(T * 53), sh * Math.sin(T * 41), 0);
+  cam(L, v3(lerp(0.6, 0.9, k), lerp(1.75, 1.85, k), lerp(3.0, 3.4, k)).add(j), v3(0.1, lerp(1.0, 1.05, k), -0.8), 56);
+  return () => { streaks(L, T); if (T >= THIT) flash(L, T - THIT, 0.25); cutBlack(L, t, 1.04, 1.12); }; };
 // calm: the same table, every bottle caged, guests chatting; push in to the nearest cage
 function calm(L, u) { mode(L, 'party'); life(u + 4); guests(u + 4, 'calm'); K.conf.update(u + 4, 1); const k = ease(u / (BAR * 1.82)), c = K.bt[3].W(0, 0.3, 0);
   cam(L, c.clone().add(v3(lerp(0.5, 0.04, k), lerp(0.25, 0.14, k), lerp(1.2, 0.12, k))), c.clone().add(v3(lerp(-0.15, 0, k), lerp(-0.15, -0.01, k), lerp(-0.4, 0, k))), lerp(52, 46, k)); }
@@ -262,7 +305,7 @@ const TS = 1.55;
 S[8] = (L, t) => { stu(L, 5 * BAR + t, { cage: 0, noCork: true }); const c = K.cork[0], g0 = K.sf.position.clone().add(STU).add(v3(0, 0.3, 0)), s0 = v3(STU.x + 0.2, 1.15, -0.1), u = clamp(t / TS);
   c.visible = t < TS + 0.05; c.position.copy(s0.clone().lerp(g0, u)).add(v3(0, 0.25 * Math.sin(u * Math.PI), 0)); c.rotation.set(t * 8, t * 3, t * 6); K.sf.visible = t < TS;
   K.shards.burst(g0, TS, 90, 1.8, 1.6, null, 0.63); particles(t); cam(L, v3(STU.x + 1.2, 1.08, 0.95), v3(STU.x + 1.5, 0.92, -0.6), 48);
-  return () => { if (t >= TS) { flash(L, t - TS, 0.45); huge(L, 'SMASH!', 400, 180, '#ffffff', t, TS); } src(L, 'American Academy of Ophthalmology · ScienceDaily'); }; };
+  return () => { if (t >= TS) flash(L, t - TS, 0.45); src(L, 'American Academy of Ophthalmology · ScienceDaily'); }; };
 S[9] = (L, t) => { stu(L, 6 * BAR + t, { cage: 0, noCork: true }); K.sf.visible = false; K.shards.burst(K.sf.position.clone().add(STU).add(v3(0, 0.3, 0)), -2, 90, 1.8, 1.6, null, 0.63); particles(t); const k = ease(t / BAR);
   cam(L, v3(STU.x + lerp(1.0, 0.8, k), lerp(1.3, 1.2, k), lerp(2.2, 1.9, k)), v3(STU.x + 1.0, 0.8, -0.5), 48);
   return () => { eye(L, seg(t, 0.05, 0.3)); label(L, 'EYE DOCTORS WARN', 540, 760, seg(t, 0.3, 0.55), '#ffd23f', 44); src(L, 'AAO · BMJ (Univ. of Cambridge)'); }; };
@@ -291,7 +334,7 @@ S[14] = (L, t) => { const T = 14 * BAR + t; rack(L, T, 'cel'); const k = ease(t 
   return () => { sepia(L); }; };
 S[15] = (L, t) => { const T = 15 * BAR + t; rack(L, T, 'dim'); K.rack.forEach((b) => b.g.visible = b.g.visible); const k = ease(t / BAR), p = K.rack[BI].base.clone().add(CEL);
   cam(L, v3(p.x + 1.3, p.y + lerp(0.25, 0.2, k), p.z + lerp(0.9, 0.75, k)), p.clone().add(v3(0.1, -0.05, -0.1)), 48);
-  return () => { sepia(L, 0.4); if (T >= RB + 0.35) { flash(L, T - RB - 0.35, 0.35, '255,220,180'); huge(L, 'BANG!', 400, 170, '#ff4b3a', T, RB + 0.35); } }; };
+  return () => { sepia(L, 0.4); if (T >= RB + 0.35) flash(L, T - RB - 0.35, 0.35, '255,220,180'); }; };
 function strain(L, T, u) { cel(L, T, 'dim'); K.cb.set({ string: true, cage: 0, lift: 0.004 + 0.012 * u, wob: 0.5 + u, t: T, shake: 0.3 * u }); K.candle[0].intensity = 1.0 + 0.3 * Math.sin(T * 13); }
 S[16] = (L, t) => { const T = 16 * BAR + t; strain(L, T, (t / BAR) * 0.5); const b = K.cb.W(0, 0.3, 0), k = ease(t / BAR);
   cam(L, b.clone().add(v3(lerp(0.2, 0.16, k), 0.02, lerp(0.3, 0.24, k))), b.clone().add(v3(0, 0.005, 0)), 46); return () => { sepia(L, 0.3); pushUp(L, K.cb, 0.55 + 0.3 * k, T); }; };

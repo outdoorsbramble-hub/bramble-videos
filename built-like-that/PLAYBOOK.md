@@ -1,5 +1,5 @@
 # Built Like That — producer playbook
-> **START HERE: the 2026-12-27 MUSIC-HOOK FORMAT + HOOK LAB sections override older format rules.**
+> **START HERE: the 2026-12-28 evening HOOK direction (physical hit on a person, everyone moving, no POP words), then the 2026-12-27 MUSIC-HOOK FORMAT + HOOK LAB sections, override older rules.**
 > **UPLOADS CHANGED 2026-12-28 19:35 (owner: "I've linked the Built Like That YouTube now via Windsor AI. Can you use that instead of Buffer?"):
 > YouTube = Windsor account `286774` (connector `youtube`, login sannshopify@gmail.com, channel name "Built Like That"). Instagram stays on Buffer.
 > The Buffer 1-a-day YouTube cap no longer matters. This overrides every older line about Buffer for YouTube, "never upload with Windsor", id 203257 and the
@@ -44,6 +44,20 @@ Blueprint-style animated Shorts on the engineering behind everyday things: why i
 Each episode answers one "why is X shaped/built like that?" question with real history, real physics.
 Audience goal: monetisation via YouTube Partner Program, so every episode must be original, educational,
 clearly different from the last, with a real narrative (YouTube's inauthentic-content rules).
+
+## OWNER DIRECTION 2026-12-28 evening (after ep31 v1) — THE HOOK MUST BE PHYSICAL DRAMA WITH PEOPLE IN MOTION. Overrides anything softer below.
+Owner: "Why is the first hook on the video, everyone's standing still? ... add way more detail to the people ... I want like the champagne bottle hitting someone's eye or hitting
+someone ... You don't need to add like the word pop ... You really need to hook something with a dramatic start, and you're failing to do that."
+- Frame 0: the failure is already ON its way into a person (mid-air, mid-fall, mid-burst), and it STRIKES someone within ~0.3 s: a cork in the face, a lid on the foot, spray in the eyes.
+  Show the hit and the reaction (head snaps back, hands to face, stagger, something knocked out of their hand). Shown as a knock, not an injury: no blood, wounds or lingering pain
+  (advertiser-friendly; the "nobody shown hurt" hard rule still means no injury on screen).
+- EVERYONE moves from frame 0: dancing/working/chatting with real motion, then each reacts at their own moment (duck, flee, cover face, recoil). No frozen poses in the hook, ever.
+- No sound-effect words on screen (POP!, BANG!, SMASH!, HISS...). Let the picture, the impact burst and the sound do it. Captions only.
+- People with more detail: the kit Fig now has eye whites, brows, nose, ears and `f.expr(k)` (0 calm .. 1 shocked: brows up, mouth open); give them costume/props for the setting
+  (ep31: striped party hats, a flute in hand kept upright with `upright()`). Medium shots that show faces reacting are wanted in the hook (no extreme face close-ups).
+- Make small fast objects readable: a 2D motion streak behind them and a spiky impact burst where they land (ep31 `streaks()` / `impact()`); camera shake on each hit.
+- Reference: episodes/ep31-champagne-cage/lowpoly/scene.js `celebrate()`, `recoil()`, `duck()`, `cover()`, `hookPeople()`, `targets()` (measures where a head/hand will be at the
+  impact time so the object really hits it).
 
 ## OWNER DIRECTION 2026-12-27 — MUSIC-HOOK FORMAT, EVERY NEW EPISODE. Overrides every older structure, hook, soundtrack, caption, ending and person rule below.
 Owner sent a viral example, had a sample built (Citicorp, `episodes/sample-beat/`), and approved version 2 ("that's much better… apply this to future Built

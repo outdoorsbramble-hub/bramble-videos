@@ -1711,3 +1711,19 @@ Kit: beat_music.py fx `cork`, `shatter`, `clink`; beat_mix.py optional music-gai
 cork plug + mushroom, plaque, 4-leg wire cage with neck ring + twist loop and partial build, hand-tied string that stretches, lift/wobble/spin/tilt), flyingCork, flute, `Foam`,
 `Shards` (instanced glass), `Confetti`, New Year living-room set (night windows, banner, fairy lights, balloons, sofa, table, ice bucket), warm-cream studio with pedestals,
 candlelit chalk cellar (vault, racks of 72 bottles, bench, candles, worker), bars() pressure comparison, eye() icon, spinArrow(), sepia().
+
+## ep31 v2 — new hook after owner feedback (2026-12-28 evening, live chat)
+Owner: "Why is the first hook on the video, everyone's standing still? ... you've put no effort into the start ... add way more detail to the people ... I want the champagne
+bottle hitting someone's eye or hitting someone ... You don't need to add the word pop ... you're failing to do that."
+He is right: v1's hook was six corks flying past people frozen in one arms-up pose, with POP! words doing the work; nothing hit anyone. Fixed for this episode before it went out:
+- Frame 0 now: the party is dancing (bounce, sway, flutes raised) and a cork, with a motion streak, is already on its way into a man's face; it strikes at 0.2 s (impact burst +
+  knock sound + camera shake): his head snaps back, hands to his face, he staggers and his flute flies and shatters on the floor. A second cork shatters a woman's flute in
+  her hand at 0.6 s. Then everyone reacts on their own beat: two duck under the table edge, three flee, the back row turn away covering their faces; corks keep firing.
+  Shown as a knock, no injury on screen.
+- People: kit Fig got eye whites, brows, nose, ears and a shock expression (`expr`); striped party hats and flutes in hand (kept upright).
+- No sound-effect words anywhere (removed POP!, SMASH!, BANG!; kept the 50 MPH fact).
+- Re-rendered the 16 bars with people or those words; audio re-made with the new hit timing (kit fx `bonk`); voice now 6.9 dB over the music; −14.0 LUFS.
+- Instagram post 6b328ad526472f34b86670f5 (21:00 tonight) now carries v2 (asset 6b32bf54b9f28b2a7143e9d4). YouTube: another session had already scheduled v1 via Windsor
+  (P6wds3ttnOc, Tue 29 Dec 12:30); swapping it needs the owner's OK (asked).
+Gate v2: hook 8 (a real hit on a person at 0.2 s, everyone moving; still toy-like figures), clarity 8, visuals 7, pacing 8, ending 7, accuracy 10.
+Standing rule written into PLAYBOOK ("OWNER DIRECTION 2026-12-28 evening").

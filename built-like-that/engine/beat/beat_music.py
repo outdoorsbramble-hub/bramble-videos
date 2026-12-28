@@ -8,7 +8,7 @@ beat.json music fields (change them EVERY episode, never reuse a tune):
   intro: bars before the hit    sections: [["drop",8],["big",8],["quiet",4],["big",10]]; what is left of "bars" is the outro
   fx: [["ping",sec],["boom",sec],["rumble",0,4.4],["hum",0,5.3],["ding",sec]]  story sounds (rumble = growing roar + bending steel, stops dead;
       hum = mains hum + fan that grows and stops dead; ding = appliance bell; ["clatter",0,2.95(,period)] = escalator motor + step clacks, stops dead;
-      ["steam",t0,t1] = relief-valve pop + hiss that fades by t1; ["cork",sec,gain] champagne pop; ["shatter",sec,gain] glass; ["clink",sec] metal tap)
+      ["steam",t0,t1] = relief-valve pop + hiss that fades by t1; ["cork",sec,gain] champagne pop; ["shatter",sec,gain] glass; ["clink",sec] metal tap; ["bonk",sec] knock)
 Writes track.wav."""
 import sys,json,numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -136,6 +136,8 @@ for x in G.get('fx',[]):
         for j in range(26):
             o=.01+.5*rng.random()**1.6; w=3000+5000*rng.random(); k=int(o*SR); tt=T(.25); y[k:k+len(tt)]+=np.sin(2*np.pi*w*tt)*np.exp(-tt/.03)*.22*(1-o)
         i=int(x[1]*SR); n=min(len(y),L-i); FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.8*g
+    elif x[0]=='bonk':     # (ep31) a cork knocking into someone / something solid: hollow low knock; ["bonk",sec]
+        t=T(.35); y=np.sin(2*np.pi*np.cumsum(190+260*np.exp(-t/.01))/SR)*np.exp(-t/.06)+hp(rng.standard_normal(len(t)),1200)*np.exp(-t/.004)*.6; i=int(x[1]*SR); n=min(len(y),L-i); FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.95
     elif x[0]=='clink':    # (ep31) small metal tap (wire / cap); ["clink",sec]
         t=T(.4); y=sum(np.sin(2*np.pi*w*t)*np.exp(-t*d) for w,d in ((2100,14),(3350,20),(5200,30)))*.25; i=int(x[1]*SR); n=min(len(y),L-i); FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.8
     elif x[0]=='rumble':

@@ -934,18 +934,18 @@
   "date": "2026-12-28",
   "slot": "evening 21:00 (Mon) on Instagram; YouTube Wed 30 Dec 21:15 (Buffer free plan: 1 YouTube Short per 24 h) - lands the evening before New Year's Eve",
   "length_s": 64.0,
-  "version": 1,
+  "version": 2,
   "format": "MUSIC-HOOK (4th episode); HOOK LAB change: STAGING SCALE - frame 0 is a macro of a hand-sized object people own (champagne bottle filling the frame, cork already firing) with party guests flinching right behind; drop kept at 6.0 s (ep29-ep31 earlier-drop test)",
   "voice": "am_michael 1.08",
-  "buffer_asset": "6b328ab74fa709dd83874aaf",
+  "buffer_asset": "6b32bf54b9f28b2a7143e9d4",
   "posts": {
    "youtube": "6b328ae4308dc3a0c62adb0c",
    "instagram": "6b328ad526472f34b86670f5",
    "tiktok": null
   },
   "tiktok_note": "no TikTok channel in the Buffer org (list_channels 28 Dec 15:45 lists only YouTube + Instagram)",
-  "person": "Fig kit guests seeds 512, 527, 542, 557, 572, 587, 602, 617, 632, 647 (New Year party); host 661; cellar worker 707; no face close-ups",
-  "hook": "IMAGINE (worded 'could'): New Year's party, macro of an uncaged bottle on the table, its cork already firing at frame 0 with foam, guests behind flinching hands-up; a chain of six POPs ~0.5 s apart; wide: corks flying, one smashes a flute (SMASH 2.56 s); black ~3.1 s; calm: same table, every bottle caged, push in to the cage (ring) 'What stops them? Twisted wire.'; DROP 6.0 s on the bright warm-cream x-ray studio",
+  "person": "Fig kit guests seeds 512, 527, 542, 557, 572, 587, 602, 617, 632, 647 (New Year party); host 661; cellar worker 707; no face close-ups; v2: kit Fig eye whites/brows/nose/ears + expr(), party hats, flutes in hand",
+  "hook": "v2 (owner feedback): party dancing at frame 0 while a cork (motion streak) flies into a man's face; it strikes at 0.2 s (impact burst, knock, shake), head snaps back, hands to face, his flute flies and shatters; 0.6 s a second cork shatters a woman's flute in her hand; then everyone reacts (duck, flee, cover faces) as corks keep firing; wide chaos; black ~3.1 s; calm caged bottles, 'What stops them? Twisted wire.'; DROP 6.0 s. No POP words. Knock shown, no injury.",
   "music": "original: 120 BPM (60 frames/bar), G minor Gm-Eb-Bb-F, drums break, lead pluck, seed 31; NEW kit fx 'cork' (x6 in the hook, 1 on the studio launch), 'shatter' (flute 2.56 s, studio glass 17.55 s, cellar bottle 30.35 s), 'clink' (metal cap 36.22 s, cage 39.3 s, glasses on the logo 55.56 s)",
   "hits": "drop 6.0 s (bar 3), quiet dip bars 15-17 (dim candlelit cellar: a bottle bursts, a string-tied cork strains and creeps), second drop 36.0 s (bar 18: 1844 metal cap lands)",
   "comment_question": "UNREVEALED NUMBER GUESS, captioned, held 3.7 s: 'Guess: how many half-turns open the cage?' Answer (six) only in the YouTube description",
@@ -961,6 +961,8 @@
    "fix_rounds": 1,
    "fixed": "b23/b25 hand close-ups (sleeves clipped across the frame, bottle seemed to point at guests) re-rendered"
   },
-  "audio": "voice -17.4 dB vs music under him -25.3 dB (7.9 dB) with beat_mix.py music gain 1.4; -14.0 LUFS final"
+  "audio": "voice -17.4 dB vs music under him -25.3 dB (7.9 dB) with beat_mix.py music gain 1.4; -14.0 LUFS final",
+  "buffer_asset_v1": "6b328ab74fa709dd83874aaf",
+  "youtube_note": "YouTube moved to Windsor 286774 by another session at 19:35: v1 scheduled as P6wds3ttnOc Tue 29 Dec 12:30; Buffer YouTube copy is a draft. Swap to v2 awaiting owner OK."
  }
 ]
