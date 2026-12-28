@@ -33,6 +33,9 @@
 - [x] Clay numbers stay clear of other objects: now on their own sign board (ep02)
 
 ## Numbers
+- **2026-12-28, 08:02 UK:** ep01 BANANA 1,309 views, 8 likes. ep02 WATER 20, 1 like. ep03 SCREEN TIME 1,331, 7 likes. ep04 WALKING (37 hours) 648, 6 likes. **ep05 SUGAR (13 hours) 52 views, 0 likes.** 0 comments on all five.
+- **First watch data for ep03 (its first day):** 760 of 1,209 counted views were engaged (63 %; ep01 had 34 % on its first day). Average view 58 % of 60 seconds, about 37 seconds. For ep01 (31 seconds long) YouTube says 85 % and 31 seconds on its first day; those two do not quite fit together, so treat both as rough. So ep03 stopped more people and held them longer in seconds, but lost more of them before the end.
+- What this shows: a face changing in the first second (square eyes) stopped more people than ep01's opening did. What it does not show: why ep02 and ep05 were hardly shown at all. Both opened on a swelling belly, but that is two videos and may be chance, and ep05 is only half a day old. No conclusions on topic, length or time of day.
 - **2026-12-27, 08:12 UK:** ep01 BANANA (4 days) 1,309 views, 8 likes. ep02 WATER (2.5 days) 19 views, 1 like. ep03 SCREEN TIME (37 hours) 1,316 views, 7 likes. **ep04 WALKING (13 hours) 603 views, 5 likes.** 0 comments on all four. Channel 3 subscribers, all from ep01.
 - Watch data still only covers ep01: 84 % watched on day one, 71 % on day two (24 of 31 seconds). 452 of 1,311 counted views were "engaged" (about a third). Nothing yet for ep03 or ep04.
 - What this shows: ep04 has about half the views ep03 had at the same age (603 against 1,182 at 13 hours). ep01 and ep03 both flattened out around 1,300, which looks like the size of YouTube's first test audience, not a verdict on either. What it does not show: whether ep04 is slower because of the video, the day (Boxing Day evening) or chance. Four videos, so no conclusions.

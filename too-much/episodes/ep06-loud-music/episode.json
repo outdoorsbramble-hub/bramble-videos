@@ -1,0 +1,220 @@
+{
+ "slug": "ep06-loud-music",
+ "word": "LOUD MUSIC",
+ "title": [
+  "What happens if you listen to",
+  "TOO MUCH",
+  "LOUD MUSIC?"
+ ],
+ "END": 58.2,
+ "title_until": 2.6,
+ "caption_y": 390,
+ "source_y": 1440,
+ "counter": [
+  [
+   2.7,
+   5.9,
+   "1 SPEAKER",
+   ""
+  ],
+  [
+   5.9,
+   8.2,
+   "10 SPEAKERS",
+   "all on at once"
+  ],
+  [
+   8.2,
+   13.9,
+   "100 SPEAKERS",
+   "all on at once"
+  ],
+  [
+   14.2,
+   21.2,
+   "1,000 SPEAKERS",
+   "all on at once"
+  ],
+  [
+   21.2,
+   35.4,
+   "1 MILLION SPEAKERS",
+   "all on at once"
+  ],
+  [
+   35.4,
+   42.7,
+   "10 BILLION SPEAKERS",
+   "all on at once"
+  ],
+  [
+   42.7,
+   49.7,
+   "100 BILLION SPEAKERS",
+   "all on at once"
+  ]
+ ],
+ "VO": {
+  "n1": 0.05,
+  "n2": 2.9,
+  "n3": 6.1,
+  "n4": 8.4,
+  "n5": 14.1,
+  "n6": 21.4,
+  "n7": 26.75,
+  "n8": 28.6,
+  "n9": 32.85,
+  "n10": 35.6,
+  "n11": 39.65,
+  "n12": 42.9,
+  "n13": 51.2,
+  "n14": 56.0
+ },
+ "captions": {
+  "n2": [
+   "One speaker?",
+   "You're FINE",
+   "for 40 HOURS",
+   "a week."
+  ],
+  "n3": [
+   "Ten?",
+   "Now it's 4 HOURS."
+  ],
+  "n4": [
+   "A HUNDRED?",
+   "20 MINUTES.",
+   "And part of your ear",
+   "now thinks the FLOOR",
+   "is MOVING."
+  ],
+  "n5": [
+   "A THOUSAND speakers!",
+   "Tiny THREADS",
+   "inside your ears",
+   "start to SNAP.",
+   "So everything",
+   "goes MUFFLED."
+  ],
+  "n6": [
+   "A MILLION?",
+   "Now the cells",
+   "you hear with",
+   "just DIE.",
+   "And yours NEVER",
+   "grow back."
+  ],
+  "n7": [
+   "A CHICKEN'S do."
+  ],
+  "n8": [
+   "Next, the BASS",
+   "shakes your chest",
+   "so hard,",
+   "a LUNG can",
+   "spring a LEAK."
+  ],
+  "n9": [
+   "RARE.",
+   "But it's happened,",
+   "at REAL concerts."
+  ],
+  "n10": [
+   "Ten BILLION?",
+   "The air hits",
+   "so hard, your",
+   "EARDRUMS burst."
+  ],
+  "n11": [
+   "A VOLCANO once did",
+   "that to SAILORS,",
+   "40 MILES away."
+  ],
+  "n12": [
+   "And at a",
+   "hundred BILLION,",
+   "sound BREAKS.",
+   "The air can't",
+   "shake any harder.",
+   "So it stops",
+   "being music,",
+   "and becomes a BLAST."
+  ],
+  "n13": [
+   "DON'T panic.",
+   "No concert",
+   "gets close.",
+   "But if your",
+   "ears RING,",
+   "take a BREAK."
+  ],
+  "n14": [
+   "Or be",
+   "a CHICKEN."
+  ]
+ },
+ "sources": [
+  [
+   3.4,
+   8.1,
+   "Source: World Health Organization"
+  ],
+  [
+   8.9,
+   10.5,
+   "Source: World Health Organization"
+  ],
+  [
+   10.9,
+   13.8,
+   "Sources: Univ. of Manchester, Noise & Health journal"
+  ],
+  [
+   15.9,
+   21.1,
+   "Sources: US Nat. Institutes of Health, Univ. of Kentucky"
+  ],
+  [
+   22.7,
+   28.3,
+   "Sources: Stanford Medicine, Univ. of Rochester"
+  ],
+  [
+   28.9,
+   35.3,
+   "Source: Thorax medical journal, 2004"
+  ],
+  [
+   39.6,
+   42.6,
+   "Sources: Nautilus, BBC Wildlife (Krakatoa, 1883)"
+  ],
+  [
+   43.2,
+   50.9,
+   "Sources: Nautilus, BBC Science Focus"
+  ]
+ ],
+ "cuts": [
+  2.7,
+  5.9,
+  8.2,
+  10.6,
+  13.9,
+  15.7,
+  19.1,
+  21.2,
+  22.55,
+  26.5,
+  28.4,
+  32.6,
+  35.4,
+  36.65,
+  39.4,
+  42.7,
+  45.4,
+  47.35,
+  51.0,
+  55.8
+ ]
+}
