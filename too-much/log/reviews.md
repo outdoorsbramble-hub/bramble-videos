@@ -34,6 +34,11 @@
 - [x] Stronger last line: ep02 ends on a joke with a surprise (the duck has the toilet)
 - [x] Clay numbers stay clear of other objects: now on their own sign board (ep02)
 
+## Sample: NEW LAYOUT + music hook, loud music again (28 Dec 2026, afternoon; not posted, waiting for the owner)
+57 s, 28 shots, 22 lines of 3 to 12 words. Best: the calm shot before the drop into "1 speaker"; the whole table blown away at the end. Worst: the 3 seconds after "at real concerts" (Benny waving, nothing new). "MIN" on the little board is hard to read: use bigger letters or only the number. The wide "1 million" shot shows a plain band of sky: give it a backdrop.
+Compared with ep06: far easier to follow, each step looks bigger than the last, one idea at a time. Less variety of places, on purpose.
+Next time: 5 steps instead of 6 (aim for 50 s), one word fewer per line, and move the best fact before 35 s.
+
 ## ep06 LOUD MUSIC (28 Dec 2026), scored on the finished file
 Hook 9, clear with the sound off 8, Benny affected 9, funny 8, variety 9 (11 different places, 8 of them new), pace 7, the climb 9, clean image 8, facts 10, would I stop 8, **interesting 9**, **detail 8**. Length 58 s: small amounts (1, 10, 100) take 11 s, a thousand and beyond 37 s.
 - **Best shot:** the hook, Benny held up in the air by a giant speaker, cheeks flapping. It is the real end of the story, so nothing needs explaining later. Close second: the chicken.
