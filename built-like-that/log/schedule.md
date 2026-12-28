@@ -859,7 +859,7 @@ Instagram followers: **7** (was 5 on 27 Dec 15:45). YouTube subscribers: not rea
   plan, 3 on a paid plan**; a channel is back under the limit 24 h after the earliest post in the window. A shareNow retry at 12:43 failed too (a 3/24 h cap would have
   passed then: only 17:00 + 21:00 Sun were inside 24 h), so this org is on the 1/24 h Free cap (get_account: 3-channel org limit, 1 member). Last YouTube Short sent
   Sun 27 Dec 21:00:40 → ep29 YouTube moved to **Mon 21:05**. Instagram ep29 went out normally at 12:31. Owner notified by push at ~12:46.
-- **YOUTUBE QUEUE RULE (until the cap lifts or the plan changes):** one Short per rolling 24 h, in episode order, at ~21:00 + 5 min per day so each is ≥24 h after the
+- **[VOID since 2026-12-28 19:35] YOUTUBE QUEUE RULE (until the cap lifts or the plan changes):** one Short per rolling 24 h, in episode order, at ~21:00 + 5 min per day so each is ≥24 h after the
   previous one's send time (Mon 21:05 ep29, Tue 21:10 ep30, Wed 21:15 ep31, …; once it drifts past ~22:00, skip a day's YouTube post to reset to 21:05). Never
   schedule two Built Like That YouTube posts less than 24 h 5 min apart (they will error). Instagram keeps the owner's 3/day at 12:30 / 17:00 / 21:00.
   Honest flag: at 3 episodes a day only 1 can reach YouTube (the main money platform); the backlog grows by 2 a day. Options for the owner: a paid Buffer plan (3/24 h),
@@ -914,3 +914,8 @@ Instagram followers: **7** (unchanged). YouTube subscribers: not readable (last 
   ~26k / 3M, public uploads 28/3 ✓. Capped at 1 YouTube Short a day by Buffer's free plan. From 1 Feb 2027 new applicants need 20M / 90 d.
 - TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
 - Instagram: ~19.9k views across 29 reels, 7 followers. No UK Reels payout; audience building only.
+
+### 2026-12-28 19:35 (owner chat): YouTube moved from Buffer to Windsor 286774
+- Scheduled: ep29 tonight 21:00 (6Dq1HO1Yrpg), ep31 Tue 29 Dec 12:30 (P6wds3ttnOc, New Year topic first), ep30 Tue 17:00 (mMKcCOWGfb0). Buffer copies turned into drafts.
+- Next free YouTube slot: Tue 29 Dec 21:00. The YOUTUBE QUEUE RULE and cap notes above are void. Instagram unchanged (Buffer, 12:30 / 17:00 / 21:00).
+- YouTube now readable: 22 subscribers, 28,786 views.

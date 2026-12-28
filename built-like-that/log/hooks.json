@@ -68,11 +68,12 @@
     "ig_shares": 0,
     "ig_saves": 0,
     "age_h": 15.7,
-    "yt_views": "0 per Buffer (metrics 27 Dec 21:04, not refreshed)",
-    "yt_retention": "unavailable (no Built Like That YouTube in Windsor)",
+    "yt_views": "1122 at 22.5 h",
+    "yt_retention": "available from Windsor 286774 after ~2 days",
     "read": "2026-12-28 12:50 UK",
     "vs_baseline": "skip 25.7 vs 26.7 mean (slightly better); avg watch 27.1 s vs 25.1 s mean (better); views 1,223 at 12.6 h in line with the 1.2-1.4k owned-object reels. One data point.",
-    "settled": "flat since 09:50 (1,223 -> 1,225): treat as final"
+    "settled": "flat since 09:50 (1,223 -> 1,225): treat as final",
+    "yt_likes": 39
    }
   },
   {
@@ -157,5 +158,142 @@
   }
  },
  "read_note_2026-12-28_12:50": "ep28 IG settled at 1,225 / skip 25.7 % / avg 27.1 s (one music-hook reel vs old mean 26.7 % / 25.1 s). ep29 too new. YouTube retention still unavailable.",
- "read_note_2026-12-28_15:45": "ep29 early read is poor (skip 43.7 %, avg 12.8 s, 193 views at <3 h) - its slow-snag frame 0 in a public place matches the old lesson that slow hazards and non-owned settings get skipped. ep30 posts 17:00 (not read). YouTube retention still unavailable (no Built Like That YouTube in Windsor get_connectors)."
+ "read_note_2026-12-28_15:45": "ep29 early read is poor (skip 43.7 %, avg 12.8 s, 193 views at <3 h) - its slow-snag frame 0 in a public place matches the old lesson that slow hazards and non-owned settings get skipped. ep30 posts 17:00 (not read). YouTube retention still unavailable (no Built Like That YouTube in Windsor get_connectors).",
+ "baseline_old_format_youtube": {
+  "read": "2026-12-28 19:32 UK, Windsor 286774",
+  "mean_average_view_pct": 58.1,
+  "engaged_views_share_pct": 66.4,
+  "videos": [
+   {
+    "topic": "cooling towers",
+    "views": 1302,
+    "engaged_views": 909,
+    "avg_view_pct": 72.8,
+    "subs_gained": 2
+   },
+   {
+    "topic": "track gaps",
+    "views": 1242,
+    "engaged_views": 781,
+    "avg_view_pct": 60.2,
+    "subs_gained": 1
+   },
+   {
+    "topic": "train wheels",
+    "views": 1315,
+    "engaged_views": 852,
+    "avg_view_pct": 44.2,
+    "subs_gained": 1
+   },
+   {
+    "topic": "tyres",
+    "views": 1304,
+    "engaged_views": 798,
+    "avg_view_pct": 63.7,
+    "subs_gained": 1
+   },
+   {
+    "topic": "concrete",
+    "views": 1209,
+    "engaged_views": 779,
+    "avg_view_pct": 59.1,
+    "subs_gained": 2
+   },
+   {
+    "topic": "power lines",
+    "views": 1208,
+    "engaged_views": 769,
+    "avg_view_pct": 57.7,
+    "subs_gained": 4
+   },
+   {
+    "topic": "window holes",
+    "views": 1148,
+    "engaged_views": 786,
+    "avg_view_pct": 62.6,
+    "subs_gained": 0
+   },
+   {
+    "topic": "dams",
+    "views": 1304,
+    "engaged_views": 814,
+    "avg_view_pct": 64.7,
+    "subs_gained": 2
+   },
+   {
+    "topic": "track stones",
+    "views": 1216,
+    "engaged_views": 839,
+    "avg_view_pct": 43.9,
+    "subs_gained": 2
+   },
+   {
+    "topic": "lifts",
+    "views": 1037,
+    "engaged_views": 655,
+    "avg_view_pct": 56.9,
+    "subs_gained": 1
+   },
+   {
+    "topic": "oil tankers",
+    "views": 612,
+    "engaged_views": 391,
+    "avg_view_pct": 51.7,
+    "subs_gained": 0
+   },
+   {
+    "topic": "chimneys",
+    "views": 1278,
+    "engaged_views": 846,
+    "avg_view_pct": 52.4,
+    "subs_gained": 2
+   },
+   {
+    "topic": "cranes",
+    "views": 1223,
+    "engaged_views": 850,
+    "avg_view_pct": 52.1,
+    "subs_gained": 0
+   },
+   {
+    "topic": "crumple",
+    "views": 1057,
+    "engaged_views": 613,
+    "avg_view_pct": 60.5,
+    "subs_gained": 1
+   },
+   {
+    "topic": "plane wings",
+    "views": 787,
+    "engaged_views": 487,
+    "avg_view_pct": 57.0,
+    "subs_gained": 1
+   },
+   {
+    "topic": "fizzy bottles",
+    "views": 1220,
+    "engaged_views": 990,
+    "avg_view_pct": 56.4,
+    "subs_gained": 1
+   },
+   {
+    "topic": "Citicorp",
+    "views": 1111,
+    "engaged_views": 787,
+    "avg_view_pct": 70.6,
+    "subs_gained": 0
+   },
+   {
+    "topic": "bullet train",
+    "views": 1129,
+    "engaged_views": 809,
+    "avg_view_pct": 59.5,
+    "subs_gained": 0
+   }
+  ],
+  "channel": {
+   "subs": 22,
+   "views": 28786
+  }
+ }
 }

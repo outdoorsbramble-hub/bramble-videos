@@ -1,7 +1,24 @@
 # Built Like That — producer playbook
 > **START HERE: the 2026-12-27 MUSIC-HOOK FORMAT + HOOK LAB sections override older format rules.**
-> **YOUTUBE CAP (found 2026-12-28): Buffer's free plan publishes only 1 YouTube Short per rolling 24 h. Schedule each Built Like That YouTube post ≥24 h 5 min after
-> the previous one was SENT (queue at ~21:05, +5 min a day; see "Updates 2026-12-28 (ep30)" and log/schedule.md). Instagram keeps 3/day.**
+> **UPLOADS CHANGED 2026-12-28 19:35 (owner: "I've linked the Built Like That YouTube now via Windsor AI. Can you use that instead of Buffer?"):
+> YouTube = Windsor account `286774` (connector `youtube`, login sannshopify@gmail.com, channel name "Built Like That"). Instagram stays on Buffer.
+> The Buffer 1-a-day YouTube cap no longer matters. This overrides every older line about Buffer for YouTube, "never upload with Windsor", id 203257 and the
+> one-per-24-h YouTube queue.**
+
+## YouTube via Windsor (2026-12-28)
+- Before every upload: `get_data` (connector youtube, accounts ["286774"], field account_name) must return exactly "Built Like That". If not, upload nothing to
+  YouTube, still post Instagram, and tell the owner. NEVER use 251835, 252044, 252121 or 252156: those are other channels.
+- `youtube_upload_video`: commit-SHA raw.githubusercontent.com URL of the mp4 (max 100 MB; keep it in the repo until the upload AND the Buffer asset are done),
+  title "<Question>? #shorts", the usual sourced description, tags, category_id "27", made_for_kids false, privacy_status "private", publish_at = the slot (ISO 8601).
+  If the slot is under 15 min away use privacy_status "public" without publish_at.
+- NEVER also create a YouTube post in Buffer: it would publish twice. Three old ones (ep29-31) sit in Buffer as DRAFTS on purpose; leave them.
+- YouTube slots are 12:30 / 17:00 / 21:00 UK, max 3 a day. `log/youtube_queue.json` is the record of what is booked (Windsor does not show publish times).
+  A new episode takes its own Instagram slot, and on YouTube the EARLIEST FREE slot after the last booked one. Because of the old cap YouTube runs two slots behind
+  Instagram; that is fine. Do not squeeze in extra posts to catch up (owner is wary of posting too close together).
+- If Windsor refuses (daily limit or error): do not loop. Leave the mp4 in videos/, set the queue row to "failed" with the exact error, tell the owner; the next run
+  uploads waiting videos first.
+- RETENTION IS NOW AVAILABLE for this channel: average_view_percentage, average_view_duration, engaged_views / views, subscribers_gained, and the curve
+  (`audience_watch_ratio` by `elapsed_video_time_ratio`, one video at a time with a `video` filter). Analytics lag about 2 days. Use it in HOOK LAB every run.
 
 Everything for the channel **Built Like That** lives in `built-like-that/`. Never touch Bramble Outdoors files
 outside this folder, and never use Bramble's YouTube account.
