@@ -5,11 +5,21 @@
 ## NEW LAYOUT + MUSIC HOOK (owner, 28 Dec 2026), every new episode from 29 Dec
 He sent a 61 s reference (a see-through skeleton at one table drinking 2, 4, 8, 12, 16 bottles) and said: "this is how I sort of want these videos to be set out... concise and informative", plus "the music thing that we did with Built Like That". Worked sample: `episodes/sample-new-layout/` (loud music again). **Check FEEDBACK.md for his verdict on it first; his words win.** Keep: Benny, clay, this narrator, real sources, danger in proportion. Never copy the reference's character, or its "lethal dose" ending.
 
+**PACE (owner, 28 Dec evening; beats every other rule about length or beats):** no length target, never "under 60". The first sample put 22 facts in 57 s and he said nothing went in. Now:
+- Voice speed **0.86-0.88**, never above 0.9.
+- **One idea per shot, 3.5 to 7 s a shot.** She speaks about half a second after the cut; the thing happens **as she says it**, not before; then at least half a second to a second of just watching it before the next cut (longer after a big moment). Speech should fill no more than about 65 % of the video.
+- Say the amount alone first ("Ten billion speakers."), let people look, then say what it does.
+- Full, simple sentences that explain why ("Those tiny hairs are joined by threads. And now, the threads start to snap."), not clipped notes.
+- `plan.py` in `episodes/sample-new-layout/` does this: it lays shots out around the voice, puts every cut on the beat, and times each event to the word. Use it. The first version (57 s) came from squeezing lines into a fixed beat grid: never do that again.
+- Half-time drums (`"drums":"half"`) so the music doesn't push. Same for the two bullets below: "one shot per bar" and "7 to 9 s a step" are gone.
+- Length is whatever that gives (the slow sample is 2:00). To make it shorter, cut a whole fact, never the pauses. Keep the file under 95 MB (`"kbps":5400` in episode.json for 2 minutes).
+- Before showing him anything: watch the small preview as someone who has never heard the facts. Could you repeat each one back?
+
 **The layout**
 1. **One clean blue studio, one table, Benny in the middle, the same action at every step** (loud music: he turns the volume knob; sleep: he pulls the duvet up; carrots: he crunches). `studio()` + `SIT(b)` in sets6.py. Leave the studio only to go inside the body, or for one short real-world story.
 2. **A green-to-red meter down the left side** with a pointer and the amount. It moves at every step (`"meter"` in episode.json).
-3. **Every step has the same shape:** the amount and a two or three word verdict ("One speaker. Easy.") on Benny, then straight inside the body for one or two close-ups, one fact each. About 5 or 6 steps, 7 to 9 s each at most.
-4. **Very short sentences:** 4 to 9 words, one idea each. No filler, no jokes that need a sentence.
+3. **Every step has the same shape:** the amount and a two or three word verdict ("One speaker. Easy.") on Benny, then straight inside the body for one or two close-ups, one fact each. About 5 or 6 steps.
+4. **Short, simple sentences**, one idea each. No filler, no jokes that need a sentence.
 5. **One big word on screen at a time**, low in the frame, in time with the voice. Numbers and key words yellow (write them in CAPITALS in `"words"`; join a number to its noun with `_`: `40_HOURS`).
 6. **A fast sideways whip-blur between steps** (`"whip"`), plain cuts inside a step, and a slow push-in on every shot (`push(cam,...)`).
 7. The full question stays at the top from frame 0 while it is spoken (older rule, still on).
@@ -25,7 +35,7 @@ He sent a 61 s reference (a see-through skeleton at one table drinking 2, 4, 8, 
 Let the music act out the story where it can (muffled, cut dead, snapped back).
 
 **Build it**
-- `lines.json` -> voice.py (speed 0.93-0.97) -> place the lines on the beat grid in `mkj.py` (it warns about overlaps) -> episode.json.
+- `lines.json` -> voice.py (speed 0.86-0.88) -> `plan.py` lays out shots and voice -> `build.py` + `mkj.py` -> episode.json.
 - `beat.json` -> `python3 $E/beat/beat_music.py beat.json` -> track.wav -> `mix.py` (copy the sample's) -> mixn.wav -> `voice.py . hear`.
 - `shots.py` from the sample; `from sets6 import *`. Set `sets5.BT` and `beat` at the top so speakers and people pump on this grid.
 - Whole episode small first (`TM_SCALE=.25`, separate folder, 15-17 min), `comp2.py` on it, look at it, then the full render.

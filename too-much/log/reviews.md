@@ -3,7 +3,7 @@
 ## Fix next (take at least one per episode)
 - [ ] **Keep the 26 Dec rules every time:** natural question, half the video on literally way too much, each step causing the next, only facts worth telling a friend, no unexplained jokes. ep05 is the first one built on them: wait for the owner's verdict before calling it solved
 - [ ] Inside-the-body shots: ep05 had 5 of 17, ep06 3 of 21 (two in the same ear). Aim for two
-- [ ] Still 58 s (ep05 was 60). Aim for 50. ep03's viewers watched 37 seconds on average, so everything after 40 s is seen by few: put the best fact before then. ep06 still has its biggest idea at 43 s
+- [ ] **Slow down (owner, 28 Dec): no length target.** One idea per shot, 3.5-7 s, a pause after each. ep03's viewers watched 37 s on average, so the best facts still belong early
 - [ ] When a line gives a length of time ("40 hours", "in hours"), show it (sky, clock, sign), not only the caption. ep05 and ep06 both only say it
 - [ ] Next hook: not a night concert and not floating in the air. No park, concert, space or ear next time
 - [x] The amount arrives instead of popping in (ep06: speakers fall from the sky with a thud, rise out of the stage, ten planets of them)
@@ -37,7 +37,7 @@
 ## Sample: NEW LAYOUT + music hook, loud music again (28 Dec 2026, afternoon; not posted, waiting for the owner)
 57 s, 28 shots, 22 lines of 3 to 12 words. Best: the calm shot before the drop into "1 speaker"; the whole table blown away at the end. Worst: the 3 seconds after "at real concerts" (Benny waving, nothing new). "MIN" on the little board is hard to read: use bigger letters or only the number. The wide "1 million" shot shows a plain band of sky: give it a backdrop.
 Compared with ep06: far easier to follow, each step looks bigger than the last, one idea at a time. Less variety of places, on purpose.
-Next time: 5 steps instead of 6 (aim for 50 s), one word fewer per line, and move the best fact before 35 s.
+**Owner's verdict: looks good, far too fast, nothing went in.** My mistake: I aimed at 50 s, which he never asked for, and put 22 facts in 57 s. Remade slower the same evening (2:00, 28 lines, about 63 % speech).
 
 ## ep06 LOUD MUSIC (28 Dec 2026), scored on the finished file
 Hook 9, clear with the sound off 8, Benny affected 9, funny 8, variety 9 (11 different places, 8 of them new), pace 7, the climb 9, clean image 8, facts 10, would I stop 8, **interesting 9**, **detail 8**. Length 58 s: small amounts (1, 10, 100) take 11 s, a thousand and beyond 37 s.
