@@ -1,5 +1,37 @@
 # Too Much: playbook
 
+> **START HERE: the 28 Dec 2026 NEW LAYOUT + MUSIC HOOK section overrides every older rule about scenes, counters, captions, pace and endings.**
+
+## NEW LAYOUT + MUSIC HOOK (owner, 28 Dec 2026), every new episode from 29 Dec
+He sent a 61 s reference (a see-through skeleton at one table drinking 2, 4, 8, 12, 16 bottles) and said: "this is how I sort of want these videos to be set out... concise and informative", plus "the music thing that we did with Built Like That". Worked sample: `episodes/sample-new-layout/` (loud music again). **Check FEEDBACK.md for his verdict on it first; his words win.** Keep: Benny, clay, this narrator, real sources, danger in proportion. Never copy the reference's character, or its "lethal dose" ending.
+
+**The layout**
+1. **One clean blue studio, one table, Benny in the middle, the same action at every step** (loud music: he turns the volume knob; sleep: he pulls the duvet up; carrots: he crunches). `studio()` + `SIT(b)` in sets6.py. Leave the studio only to go inside the body, or for one short real-world story.
+2. **A green-to-red meter down the left side** with a pointer and the amount. It moves at every step (`"meter"` in episode.json).
+3. **Every step has the same shape:** the amount and a two or three word verdict ("One speaker. Easy.") on Benny, then straight inside the body for one or two close-ups, one fact each. About 5 or 6 steps, 7 to 9 s each at most.
+4. **Very short sentences:** 4 to 9 words, one idea each. No filler, no jokes that need a sentence.
+5. **One big word on screen at a time**, low in the frame, in time with the voice. Numbers and key words yellow (write them in CAPITALS in `"words"`; join a number to its noun with `_`: `40_HOURS`).
+6. **A fast sideways whip-blur between steps** (`"whip"`), plain cuts inside a step, and a slow push-in on every shot (`push(cam,...)`).
+7. The full question stays at the top from frame 0 while it is spoken (older rule, still on).
+"Build one new location" now means one new inside-the-body set, organ or table prop, not a new place for Benny.
+
+**The music hook (same rules as Built Like That)**
+1. **Pre-drop, 0 to 5-8 s:** quiet melody, no drums, a riser, 0.1 s of silence. Frame 0 is the worst moment already happening; two or three fast shots; then one calm shot with a twist line ("By the end, it isn't even sound").
+2. **THE DROP lands exactly on the cut to step one.** No voice across it, about 0.5 s of nothing but music after it.
+3. **Cuts sit on the beat.** 55 frames per bar at 30 fps = 1.8333 s = 22 of our 12 fps frames, one beat = 5.5 frames. Write shot lengths in beats.
+4. **Quiet dip** about 60 % in, on the tensest step, then **a second drop** on the first "way too much" step.
+5. **The question is last, alone, and stays up at least 2 s after she stops talking.** Nothing over it.
+6. Voice always 6-9 dB over the music (mix.py prints it). A new tune, chords or drum pattern every episode; original only.
+Let the music act out the story where it can (muffled, cut dead, snapped back).
+
+**Build it**
+- `lines.json` -> voice.py (speed 0.93-0.97) -> place the lines on the beat grid in `mkj.py` (it warns about overlaps) -> episode.json.
+- `beat.json` -> `python3 $E/beat/beat_music.py beat.json` -> track.wav -> `mix.py` (copy the sample's) -> mixn.wav -> `voice.py . hear`.
+- `shots.py` from the sample; `from sets6 import *`. Set `sets5.BT` and `beat` at the top so speakers and people pump on this grid.
+- Whole episode small first (`TM_SCALE=.25`, separate folder, 15-17 min), `comp2.py` on it, look at it, then the full render.
+- `python3 $E/comp2.py .` replaces comp.py (word captions, meter, whips, held question). It writes the upload-ready 7 Mbit file itself.
+- Log every episode in `log/hooks.json`: opening picture, twist line, drop time, bpm, key, tune, steps, and later engaged views as a share of views and average view %. Change one main thing at a time, judge it on 3+ episodes.
+
 YouTube Shorts channel. Each episode answers **"What happens if you [do/have/eat] TOO MUCH ___?"** with Benny, a clay kid, in real 3D (Blender) clay stop-motion. ~30 s.
 
 ## Accounts and posting

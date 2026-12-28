@@ -1,0 +1,39 @@
+{
+ "note": "See NEW LAYOUT + MUSIC HOOK in PLAYBOOK.md. null = not measured yet.",
+ "old_format_first_day": {
+  "ep01 banana": {
+   "views": 1115,
+   "engaged_pct": 34,
+   "avg_view_pct": 84.5
+  },
+  "ep03 screen time": {
+   "views": 1209,
+   "engaged_pct": 63,
+   "avg_view_pct": 58.1
+  }
+ },
+ "episodes": [
+  {
+   "ep": "sample (loud music, new layout)",
+   "posted": false,
+   "opening": "Benny at the table, giant speaker behind him, mugs flying; ear hairs snapping; lung leaking; then calm",
+   "twist": "By the end, it isn't even sound",
+   "drop_s": 5.5,
+   "second_drop_s": 36.67,
+   "bpm": 130.9,
+   "key": "E minor (Em-C-G-D)",
+   "drums": "four",
+   "lead": "pluck",
+   "steps": [
+    "1",
+    "100",
+    "1,000",
+    "1 million",
+    "10 billion",
+    "100 billion"
+   ],
+   "owner": null,
+   "results": null
+  }
+ ]
+}

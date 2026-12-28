@@ -112,14 +112,17 @@ class Lung:
         s.sx=sx; s.g=empty('lg',parent); s.M=clay('lung','#ff8fa6',rough=.4); ball('lgb',(.62,.42,1.0),s.M,s.g,seg=44,shape=lambda p:Vector((p.x*(1-.28*p.z)+sx*.10*(1-p.z),p.y,p.z+.12*p.x*sx*-1))); s.f=Face(s.g,(sx*.05,-.36,-.12),.42,s.M,gap=.44,browc='#b8385a')
         s.pl=empty('lpl',s.g,(sx*.2,-.40,.42)); rbox('pl1',(.62,.09,.24),clay('plas','#f3c79a'),s.pl,bev=.05,sub=2); rbox('pl2',(.2,.07,.2),clay('white','#f7f3ea'),s.pl,(0,-.05,0),bev=.03,sub=1); s.pl.rotation_euler=(0,.5,0)
     def pose(s,loc,sc=1.,sq=1.,rot=(0,0,0),pl=0.,wd=1.,**f): s.g.location=loc; s.g.scale=(sc*wd,sc*wd,sc*sq); s.g.rotation_euler=rot; s.f.pose(**f); show(s.pl,pl>.02); s.pl.scale=(max(.01,pl),)*3
-def xray():
+def xray(bare=False):
     "clinic tent: X-ray screen in front of Benny (screen centre (0,-1.25,2.35), 3.0 x 2.9). Benny stands at y=.2"
-    M=clay; rbox('fl',(16,12,.2),M('xfl','#f2b84b'),None,(0,0,-.1)); rbox('w',(16,.3,14),M('xw','#2f9e8f'),None,(0,3.6,6.9)); [rbox('wp',(.9,.12,14),M('xw2','#3fb3a3'),None,(-6.3+i*1.8,3.42,6.9),bev=.05) for i in range(8)]
-    rbox('cr1',(1.5,.14,.5),M('red','#d8352e'),None,(2.7,3.3,7.4),bev=.07); rbox('cr2',(.5,.14,1.5),M('red','#d8352e'),None,(2.7,3.28,7.4),bev=.07); ball('crb',(1.15,.1,1.15),M('white','#f7f3ea'),None,(2.7,3.4,7.4),seg=30)
+    M=clay
+    if not bare:
+        rbox('fl',(16,12,.2),M('xfl','#f2b84b'),None,(0,0,-.1)); rbox('w',(16,.3,14),M('xw','#2f9e8f'),None,(0,3.6,6.9)); [rbox('wp',(.9,.12,14),M('xw2','#3fb3a3'),None,(-6.3+i*1.8,3.42,6.9),bev=.05) for i in range(8)]
+        rbox('cr1',(1.5,.14,.5),M('red','#d8352e'),None,(2.7,3.3,7.4),bev=.07); rbox('cr2',(.5,.14,1.5),M('red','#d8352e'),None,(2.7,3.28,7.4),bev=.07); ball('crb',(1.15,.1,1.15),M('white','#f7f3ea'),None,(2.7,3.4,7.4),seg=30)
     g=empty('xr',None,(0,-1.25,1.95)); g.scale=(.88,)*3; rbox('xf',(3.5,.34,3.3),M('xfr','#e8e2d4'),g,bev=.2,seg=5); rbox('xs',(3.05,.12,2.85),gloss('xsc','#10307a',.5,.55),g,(0,-.17,0),bev=.05,lmp=0); R_=gloss('xrb','#a9d8ff',.6,.8)
     for i in range(4):
         for sx in(-1,1): Tube('xrr',.055,R_,g,n=4,radii=[1,1,1,.7]).update([(sx*.12,-.27,1.02-.52*i),(sx*.7,-.27,1.18-.52*i),(sx*1.18,-.27,.94-.52*i),(sx*1.3,-.27,.62-.52*i)])
     Tube('xsp',.1,R_,g,n=2).update([(0,-.27,1.3),(0,-.27,-1.3)]); [rbox('xl',(.24,.3,2.6),M('metal2','#8794a8'),None,(x,-1.15,.2),bev=.06) for x in(-1.3,1.3)]
+    if bare: return g
     world('#d8f2ea',.5); area((-4.5,-7,9),(0,0,2.6),3,1000,(1,.9,.76)); area((6,-6,5),(0,0,2.6),5,330,(.8,.88,1)); area((2.5,1,9),(0,2.5,4),3,320,(1,.95,.88)); return g
 # ---------- characters
 class Chicken:
