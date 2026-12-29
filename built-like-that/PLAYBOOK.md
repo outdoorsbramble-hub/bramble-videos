@@ -1,4 +1,7 @@
 # Built Like That — producer playbook
+
+> **READ `/INNOVATION.md` (repo root) FIRST, owner's priority since 2026-12-29: every episode must visibly change, based on where viewers left and what better Shorts do. It overrides older format rules here, except the owner's LOCKED list in it.**
+
 > **START HERE: the 2026-12-28 evening HOOK direction (physical hit on a person, everyone moving, no POP words), then the 2026-12-27 MUSIC-HOOK FORMAT + HOOK LAB sections, override older rules.**
 > **UPLOADS CHANGED 2026-12-28 19:35 (owner: "I've linked the Built Like That YouTube now via Windsor AI. Can you use that instead of Buffer?"):
 > YouTube = Windsor account `286774` (connector `youtube`, login sannshopify@gmail.com, channel name "Built Like That"). Instagram stays on Buffer.

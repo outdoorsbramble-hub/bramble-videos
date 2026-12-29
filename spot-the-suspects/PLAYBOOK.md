@@ -1,5 +1,7 @@
 # Spot the Suspects: daily producer playbook
 
+> **READ `/INNOVATION.md` (repo root) FIRST, owner's priority since 2026-12-29: every episode must visibly change, based on where viewers left and what better Shorts do. It overrides older format rules here, except the owner's LOCKED list in it.**
+
 This is the playbook for the daily automated run. It makes **one** new episode of the YouTube Shorts channel **Spot the Suspects**, uploads it with Windsor.ai, and logs everything.
 
 The folder `spot-the-suspects/` belongs only to this channel. Never touch Bramble Outdoors files (the repo root, `engine/`, `episodes/`, `log/`) or anything in `built-like-that/`.

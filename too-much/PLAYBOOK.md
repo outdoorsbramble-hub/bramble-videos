@@ -1,5 +1,7 @@
 # Too Much: playbook
 
+> **READ `/INNOVATION.md` (repo root) FIRST, owner's priority since 2026-12-29: every episode must visibly change, based on where viewers left and what better Shorts do. It overrides older format rules here, except the owner's LOCKED list in it.**
+
 > **START HERE: the 28 Dec 2026 NEW LAYOUT + MUSIC HOOK section overrides every older rule about scenes, counters, captions, pace and endings.**
 
 ## NEW LAYOUT + MUSIC HOOK (owner, 28 Dec 2026), every new episode from 29 Dec
