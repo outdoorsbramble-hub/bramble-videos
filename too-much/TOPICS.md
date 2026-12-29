@@ -3,7 +3,6 @@ Every fact still needs researching. The notes are ideas, not checked facts. The 
 Before choosing, check the topic has a surprising "way too much" end. If all you can find is what everybody knows, move it down and take the next one.
 Alternate the type: don't do two food or two body episodes in a row.
 
-- [ ] **NEXT, 29 Dec: SPICY FOOD (food)** "What happens when you eat too much spicy food?": script, facts and storyboard ready in episodes/ep07-spicy-food/ (owner has the storyboard; follow FEEDBACK.md)
 - [ ] SLEEP (body): can you oversleep? "What happens if you sleep too much?"
 - [ ] CARROTS (food) "What happens if you eat too many carrots?": turning orange
 - [ ] SUNSHINE (outdoors) "What happens if you get too much sun?"
@@ -25,3 +24,4 @@ Alternate the type: don't do two food or two body episodes in a row.
 - [x] WALKING (body): ep04. Next should not be a body one, so SUGAR is right. Left out on purpose: shoes wearing out (no room), "most people need to walk more" (in the description instead, WHO: 31 % of adults move too little)
 - [x] SUGAR (food): ep05. Left out on purpose: tooth decay (everybody knows), weight and fat (never list), "sugar gives you diabetes" (not that simple), thirst from sugary wee (true, but nobody would tell a friend). Next should not be a food one, so SLEEP or LOUD MUSIC
 - [x] LOUD MUSIC (everyday): ep06, picked before SLEEP because its far end is much more surprising (sound itself runs out at about 194 decibels) and it can be counted in speakers. Left out on purpose: the muscle that stiffens in your ear when it gets loud (true and good, no room), rockets drowning their own noise in water (good, needs a better source), any decibel level for a burst eardrum (sources disagree, 150 to 185). Next: SLEEP, or a food one (CARROTS, SPICY FOOD)
+- [x] SPICY FOOD (food): ep07, for 29 Dec 19:00. Next should not be a food one: SLEEP (real amounts: hours a night)
