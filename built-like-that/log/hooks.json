@@ -223,7 +223,20 @@
    "results": {
     "ig_views": 0,
     "note": "posted 12:31; Windsor shows 0 at 12:45 (10 min old). Read at the 15:41 and next-day runs.",
-    "yt": "FwxD7HtgQrU publishes Tue 21:00"
+    "yt": "FwxD7HtgQrU publishes Tue 21:00",
+    "ig_read_2026-12-29_15:45": {
+     "ig_views": 1116,
+     "ig_reach": 1010,
+     "ig_skip_rate_pct": 22.0,
+     "ig_avg_watch_s": 25.1,
+     "ig_likes": 16,
+     "ig_comments": 0,
+     "ig_shares": 0,
+     "ig_saves": 0,
+     "age_h": 3.2,
+     "source": "Windsor builtlikethat_ig (cache)",
+     "vs_baseline": "back to the old format's level (1.2k / 26.7 % / 25.1 s) after ep29-31 stalled at ~200 / 34-47 %: first point FOR the question-first line"
+    }
    }
   },
   {
@@ -240,6 +253,24 @@
    "shots_before_hit": 4,
    "people": true,
    "one_change_vs_reference": "DROP TIME back to 7.2 s (4 bars at 133 BPM; ep28's winning 7.5 s, the sample's 7.2 s) instead of ep29-ep32's ~6.0-6.4 s: the ~6 s drop is now 0 for 3 on Instagram (ep29-ep31 all stalled at ~200 views, skip 34-47 %) while ep28 (7.5 s) held 1,226 / 25.7 %. The first line stays ep32's curiosity question about an object people own, so ep32-ep34 still judge the first-line test.",
+   "results": {
+    "note": "IG posts 17:00 Tue; YouTube aQIlT77cEW0 Wed 12:30. Not readable at 15:45."
+   }
+  },
+  {
+   "ep": 34,
+   "topic": "revolving doors (stack effect)",
+   "staging": "WINTER LOBBY, imagine normal doors: frame 0 a gale already pouring snow and leaflets through the doors into a busy lobby; at 0.3 s the left door, pushed by the pressure, slams onto a courier's stack of parcels (they fly, he staggers in); 0.55 s a man's hat is ripped off; 0.75 s a leaflet slaps into a woman's face; the receptionist and a woman by the lifts shield themselves; wide high shot of the whole lobby in the gale; outside through the glass: a man in a beanie and scarf strains to push the other door open against the wind; black / calm: the same lobby with a brass revolving door turning in falling snow, people strolling through",
+   "first_line": "Why do tall buildings have revolving doors?",
+   "twist": "This one never opens.",
+   "hit_s": 6.93,
+   "bpm": 138.5,
+   "key": "B minor (Bm-G-D-A)",
+   "drums": "twostep (new: kick 1, the 'a' of 2 and 3, swung hats)",
+   "lead": "square (new chip-style lead)",
+   "shots_before_hit": 4,
+   "people": true,
+   "one_change_vs_reference": "STAGING: a public-building, weather-driven hook (gale through a lobby door hitting several people) instead of an owned object; the FIRST LINE stays the curiosity question (ep32's format, which recovered IG to 1.1k / 22 % skip) and the drop stays near 7 s (6.93 s, 4 bars) so ep32-ep34 keep judging the question-first line.",
    "results": null
   }
  ],

@@ -1807,3 +1807,40 @@ episode should change the structure after the drop (INNOVATION.md).
 Kit: beat_music.py drums 'skip', lead 'marimba', `punch` (kick sub + sub-drop), fx 'creak', 'splash', 'clunk'; beat_mix.py lighter ducking (4-6 dB target). ep33 scene.js kits: detailed `Chair`
 (n legs, morphing legs, tip over the support edge in any direction, swivel, recline, edge()), seated `sit()` with flail/kick, detailed office desks + room, peach studio, BIFMA test lab with disks
 and ram, 2D poly()/reach()/edgeArrow()/ghostSeat()/plumb()/card()/pct()/gauge().
+
+## ep34 Why do tall buildings have revolving doors? — 2026-12-29 15:41 run (music-hook #7, first full INNOVATION.md episode)
+WHERE VIEWERS LEAVE / account analysis (Windsor IG builtlikethat_ig + YouTube 286774, Buffer):
+1. YouTube curves (newest with data are still old-format; music-hook Shorts not in Windsor yet): ep24 padlock (66.8 s) holds ~1.05 to 5 s, then slides 1.02 -> 0.64 between 5.3 and 20 s, all inside
+   the time-lapse REWIND explanation (s1 end + s2), steepest 6-10.7 s; a second big loss 50-60 s (0.34 -> 0.12) across the side-by-side comparison + slogan/end card. ep23 silos (75 s): steady
+   slide 5-15 s, a sharp step 37.5-40.5 s (0.59 -> 0.50) inside the 1977 HISTORY scene (s7), and 64-67 s (0.36 -> 0.24) at the slogan/end. ep25 (09:47 read): biggest loss at the slogan/logo card.
+   On three videos: people leave during the slow explanation straight after the hook, in long history beats, and when the slogan says it is over.
+2. Instagram: ep32 (question as the first line) reached 1,116 views / skip 22.0 % / avg 25.1 s in ~3 h, the old format's level, after ep29-31 stalled at ~200 / 34-47 %. First data point FOR the
+   question-first line; also proves Monday's stall was not 3 a day (same slots, same frequency). ep33 (17:00) not readable yet.
+3. Benchmarks: not refreshed (today's entry exists; 3-day rule), so no new outside pattern; used the owner's INNOVATION ideas (answer by 15 s; a wrong answer busted).
+LESSONS APPLIED: (a) the story after the drop is a quiz with two busted guesses, the surprising answer lands by 17.6 s (vs ~25 s+ on recent episodes); (b) no history block in the middle: the 1888
+patent is one busted guess and the 1942 fire is one card after the slogan; (c) the slogan + logo moved to the middle (39 s), so the end is a stat straight into the question.
+EXPERIMENT (logged in experiments.json before building): WRONG GUESSES BUSTED + SLOGAN IN THE MIDDLE. Also different from ep33: winter night city + x-ray tower (vs office/peach/lab), vertical crane
+camera up the tower, guess cards + NOPE/CLOSER stamps + air-flow particles + plan view, B minor 138.5 BPM with NEW 'twostep' drums + NEW 'square' lead, ending without the slogan, hook staging a
+public building in a gale. Sameness test on stills (log/sheets/ep34.jpg vs ep33.jpg): pass.
+Topic test: pass ("revolving doors are there because a tall tower in winter is a chimney that sucks freezing air in at the bottom, sometimes harder than you can push a door"). Topic 8/10.
+Hook score before writing 7.5/10 (a gale through a lobby, a door slamming onto a courier's parcels, a leaflet in a face; honest 'imagine').
+Quality gate (4 still rounds, then the full render; re-rendered b04-b06 + b27-b28 after the first stills check; final frames every 0.5 s for 0-8 s and 66-70.5 s, every 3 s between — all viewed):
+- Fixed before/while rendering: snowflakes and air particles passing the lens showed as giant hexagons (now culled near the camera, updated after the camera is set); street shots looked away from
+  the walkers (vertical frames are only ~29° wide: re-aimed along the pavement); the x-ray tower was hidden behind the city (front-quadrant blocks capped at 24 m); plan views were too close and had
+  transom bars across them; the drop shot (b04) was the same framing as the calm shot before it → new low, bright, golden reverse angle so the drop lands on a clearly new picture.
+- Drop check: hook ends 6.62 s, black 5.04-5.12 and 6.83-6.90, cut + flash + hit 6.93 s, next line 7.45 s. Second hit 46.8 s on "Push hard, and the wings fold flat" (BOOK-FOLD).
+- Frame 0: the courier in the doorway with three parcels, snow streaming past people already moving; the door hits the parcels at 0.3 s (impact burst, shake). Nobody shown hurt.
+- Captions within 900 px; the question block sits above y 1350, alone, held 2.9 s after he stops.
+- Audio: voice −17.3 dB vs music under him −23.4 dB = 6.1 dB (meets both the routine's 6-9 and the owner's newer 4-6 at the shared edge); music alone jumps −21.3 → −11.1 dB at the drop;
+  final −14 LUFS two-pass. Not listened to by ear ("M I T" is spelt out for the voice).
+- Facts: every spoken/on-screen fact in sources.md with ≥2 sources (Energy Vanguard, NRC CBD 107, WBEZ, Wikipedia x2, BNP Media/Boon Edam, MIT Facilities, Slate). The hook's gale is an honest
+  "imagine". Accuracy 10.
+- Monetisation checklist: 71.1 s ✓ (62-85); clearly distinct from ep31-ep33 ✓; original researched script, sources on screen + description ✓; synthesised music/SFX, generic "TOWER ONE", no logos
+  or real brands ✓; the 1942 fire is a text card only (no people, no flames) ✓; YouTube made_for_kids false, category 27; IG AI flag unset; TikTok: no channel.
+Scores: hook 8, clarity 8, visuals 8, pacing 8, ending 7, freshness 9, accuracy 10 → PASS.
+Would I stop scrolling? Yes: snow and leaflets blasting into a lobby and a door slamming onto someone's parcels reads in a second. Weak spots: frame 0 is busy and its lower third is a dark mat; the
+x-ray chimney is clear but small on a phone; the fire dip's smoke barely reads; the plan view still shows the facade line as a dark band; 71 s is at the long end.
+Kit: beat_music.py drums 'twostep' (swung hats), lead 'square', fx 'gale'. ep34 scene.js kits: `Revolver` (4-wing revolving door with curved drum walls, brass posts/rails, canopy + downlights,
+push bars, `set(th, fold)` with book-fold), `swingDoor()`, glass tower lobby (lifts with indicators, reception desk, turnstiles, columns, plants, leaflet stand, directory), solid curtain-wall tower +
+x-ray version (slabs, core, lift cars), snowy street (kerb, snow banks, bollards, lamp posts with lights, bus shelter, shopfronts) + instanced night city, instanced snow with gale streaming through a
+gap, `airX()` stack-effect particles, `airDoor()` draught particles, `through()` people walking round a revolving door in step with the wings, scarf/beanie/coat/hi-vis add-ons for Fig.

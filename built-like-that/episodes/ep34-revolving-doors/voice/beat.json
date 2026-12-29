@@ -1,0 +1,313 @@
+{
+ "frames_per_bar": 52,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "hold": 2.6,
+ "lines": [
+  {
+   "at": 0.04,
+   "cap": "Why do tall buildings|have y:revolving y:doors?",
+   "say": "Why do tall buildings have revolving doors?"
+  },
+  {
+   "at": 1.52,
+   "cap": "Imagine r:normal r:doors|on a r:freezing r:day...",
+   "say": "Imagine normal doors, on a freezing day."
+  },
+  {
+   "at": 2.97,
+   "cap": "This one|g:never g:opens.",
+   "say": "This one never opens."
+  },
+  {
+   "at": 4.3,
+   "cap": "Guess one:|they look y:fancy?",
+   "say": "Guess one: they look fancy?"
+  },
+  {
+   "at": 5.25,
+   "cap": "r:Nope! The 1888 patent|called it a y:storm y:door.",
+   "say": "Nope! The first patent, in eighteen eighty-eight, called it a storm door."
+  },
+  {
+   "at": 7.56,
+   "cap": "Guess two:|to keep the y:wind out?",
+   "say": "Guess two: to keep the wind out?"
+  },
+  {
+   "at": 8.51,
+   "cap": "g:Closer! But the draught|comes from the r:building r:itself.",
+   "say": "Closer! But the draught comes from the building itself."
+  },
+  {
+   "at": 10.14,
+   "cap": "In winter, warm air|y:rises up the tower,",
+   "say": "In winter, warm air rises up the tower,"
+  },
+  {
+   "at": 11.62,
+   "cap": "like smoke|up a y:chimney.",
+   "say": "like smoke up a chimney."
+  },
+  {
+   "at": 12.4,
+   "cap": "It leaks out|at the y:top...",
+   "say": "It leaks out at the top,"
+  },
+  {
+   "at": 13.18,
+   "cap": "and sucks r:freezing air|in at the r:bottom.",
+   "say": "and sucks freezing air in at the bottom."
+  },
+  {
+   "at": 14.4,
+   "cap": "Taller tower, colder day:|it pulls y:harder.",
+   "say": "The taller the tower, and the colder the day, the harder it pulls."
+  },
+  {
+   "at": 16.45,
+   "cap": "In a very tall tower,|a lobby door can need",
+   "say": "In a very tall tower, a lobby door can need"
+  },
+  {
+   "at": 18.03,
+   "cap": "more force than|r:most r:people r:have!",
+   "say": "more force than most people have!"
+  },
+  {
+   "at": 19.08,
+   "cap": "A revolving door is|y:never open straight through.",
+   "say": "A revolving door is never open straight through."
+  },
+  {
+   "at": 20.69,
+   "cap": "There's always a y:wing in the way,",
+   "say": "There's always a wing in the way,"
+  },
+  {
+   "at": 21.65,
+   "cap": "so the air|g:can't g:rush g:in.",
+   "say": "so the air can't rush in."
+  },
+  {
+   "at": 22.6,
+   "cap": "It's built like that|for a y:reason.",
+   "say": "It's built like that, for a reason."
+  },
+  {
+   "at": 24.1,
+   "cap": "But what if there's a r:fire,|and everyone needs out?",
+   "say": "But what if there's a fire, and everyone needs out, fast?"
+  },
+  {
+   "at": 27.05,
+   "cap": "Push hard, and the wings|g:fold g:flat, like a book.",
+   "say": "Push hard, and the wings fold flat, like a book."
+  },
+  {
+   "at": 28.75,
+   "cap": "That rule came after a|r:1942 nightclub fire in Boston,",
+   "say": "That rule came after a nineteen forty-two nightclub fire in Boston,"
+  },
+  {
+   "at": 31.11,
+   "cap": "where the main door,|a revolving one, r:jammed.",
+   "say": "where the main door, a revolving one, jammed."
+  },
+  {
+   "at": 32.62,
+   "cap": "Now there's always a|y:normal y:door beside it.",
+   "say": "Now there's always a normal door beside it."
+  },
+  {
+   "at": 34.07,
+   "cap": "MIT found a normal door|let in up to y:8x more air.",
+   "say": "M I T found a normal door let in up to eight times more air."
+  },
+  {
+   "at": 36.41,
+   "cap": "Yet most people still|took the y:side y:door!",
+   "say": "Yet most people still took the side door!"
+  },
+  {
+   "at": 37.71,
+   "cap": "Guess: what share|of people used the|y:revolving y:door?",
+   "say": "Guess. What share of people used the revolving door?"
+  }
+ ],
+ "key": 0,
+ "seed": 34,
+ "drums": "twostep",
+ "lead": "square",
+ "intro": 4,
+ "sections": [
+  [
+   "drop",
+   4
+  ],
+  [
+   "big",
+   16
+  ],
+  [
+   "quiet",
+   3
+  ],
+  [
+   "big",
+   10
+  ]
+ ],
+ "chords": [
+  [
+   47,
+   [
+    59,
+    62,
+    66
+   ]
+  ],
+  [
+   43,
+   [
+    59,
+    62,
+    67
+   ]
+  ],
+  [
+   50,
+   [
+    57,
+    62,
+    66
+   ]
+  ],
+  [
+   45,
+   [
+    57,
+    61,
+    64
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   71,
+   71,
+   0,
+   74,
+   0,
+   78,
+   76,
+   0
+  ],
+  [
+   71,
+   71,
+   0,
+   74,
+   0,
+   79,
+   78,
+   0
+  ],
+  [
+   71,
+   71,
+   0,
+   74,
+   0,
+   78,
+   76,
+   0
+  ],
+  [
+   78,
+   0,
+   76,
+   0,
+   74,
+   73,
+   71,
+   0
+  ]
+ ],
+ "hook2": [
+  [
+   83,
+   0,
+   0,
+   0,
+   86,
+   0,
+   0,
+   0
+  ],
+  [
+   83,
+   0,
+   0,
+   0,
+   86,
+   0,
+   85,
+   0
+  ],
+  [
+   83,
+   0,
+   0,
+   0,
+   86,
+   0,
+   0,
+   0
+  ],
+  [
+   90,
+   0,
+   88,
+   0,
+   86,
+   85,
+   83,
+   0
+  ]
+ ],
+ "punch": 1.5,
+ "fx": [
+  [
+   "gale",
+   0.0,
+   5.15
+  ],
+  [
+   "bonk",
+   0.3
+  ],
+  [
+   "clunk",
+   0.33
+  ],
+  [
+   "bonk",
+   0.75
+  ],
+  [
+   "latch",
+   47.35
+  ],
+  [
+   "clunk",
+   47.400000000000006
+  ],
+  [
+   "gale",
+   27.833333333333336,
+   32.903333333333336
+  ]
+ ],
+ "bars": 41
+}

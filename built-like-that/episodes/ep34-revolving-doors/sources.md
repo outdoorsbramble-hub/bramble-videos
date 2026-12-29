@@ -1,0 +1,13 @@
+# ep34 Why do tall buildings have revolving doors? — sources (checked 2026-12-29, two per fact)
+
+1. Stack effect: in winter warm air rises through a tall building and escapes at the top, pulling cold air in at the bottom; stronger the taller the building and the bigger the temperature difference.
+   - Energy Vanguard, "The Surprising Building Science History Behind the Revolving Door": https://energyvanguard.com/blog/the-surprising-building-science-history-behind-the-revolving-door
+   - NRC Canada, Canadian Building Digest 107 (infiltration at lower levels, exfiltration at upper levels, worst in cold weather): https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd107_e.html
+   - WBEZ Curious City, "The swinging times of Chicago's revolving doors" (2016): https://www.wbez.org/curious-city/2016/11/11/the-swinging-times-of-chicagos-revolving-doors
+2. A lobby door can need more force than people have: NRC CBD 107 — above 0.6 in. of water across a 20 sq ft door the opening force exceeds what an average adult can apply; a 600 ft building with a 100 F difference gives ~0.8 in. WBEZ: the low pressure "makes it difficult to pull swing doors open".
+3. Revolving doors block the rush of air (always a wing in the way, an airlock): Wikipedia "Revolving door" ("act as an airlock to prevent drafts"); WBEZ ("they block air that would otherwise rush in"); Energy Vanguard (inside and outside not directly connected).
+4. 1888 patent called a "Storm-Door Structure": Wikipedia "Revolving door" (Theophilus Van Kannel, US patent 387,571, 7 Aug 1888); WBEZ ("In 1888, Theophilus Van Kannel of Philadelphia filed a U.S. patent"); National Inventors Hall of Fame (invent.org).
+5. Wings fold flat ("book-fold") when pushed hard, for emergencies; a swing door beside it: Wikipedia "Revolving door" (bookfold; Massachusetts 1943 law: flank with an outward swinging hinged door); BNP Media / Boon Edam CE course "The Ins and Outs of Revolving Doors" p.5 (codes require bookfolding wings; a swing door next to it).
+6. 1942 Cocoanut Grove nightclub fire, Boston (28 Nov 1942, 492 died); the main entrance was a single revolving door, which jammed: Wikipedia "Cocoanut Grove fire"; BNP Media / Boon Edam CE course p.5; Wikipedia "Revolving door".
+7. MIT (2006, building E25): swing doors let in up to 8 times more air; only 23 % of visitors used the revolving doors (most used the side door): MIT Facilities "Resolve to Revolve"; Slate Green Lantern (July 2008); Boon Edam summary of the MIT study.
+Left out: "doors blown open / ripped off by the stack effect" (the hook is an honest 'imagine'); Van Kannel's anecdote about holding doors for women (one-sided sources); energy savings figures in kWh.

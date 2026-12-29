@@ -1036,5 +1036,29 @@
    "fixed": "stopped the first full render after the owner's 13:13 feedback: detailed chairs + office props, louder/catchier music; earlier still rounds: lunging colleague blocked the hook camera, overhead swivel shots showed a giant head (person removed, ghost seat drawn), lab posts blocked the frame, dim dip too dark, line-up overlapped labels, 'don't lean back' label over a face"
   },
   "audio": "voice -17.3 dB vs music under him -21.9 dB (4.6 dB, owner's new 4-6 dB target); music alone jumps -21.5 -> -12.0 dB RMS at the drop; final -14 LUFS two-pass"
+ },
+ {
+  "ep": 34,
+  "slug": "ep34-revolving-doors",
+  "title": "Why do tall buildings have revolving doors?",
+  "date": "2026-12-29",
+  "slot": "21:00 (Tue) on Instagram; YouTube Wed 30 Dec 17:00 (next free YouTube slot after ep33's Wed 12:30)",
+  "length_s": 71.1,
+  "version": 1,
+  "format": "MUSIC-HOOK (7th episode); INNOVATION experiment: the story after the drop is a QUIZ (two wrong guesses busted on the beat: 'they look fancy?' NOPE -> 1888 'storm door' patent; 'keep the wind out?' CLOSER -> the draught comes from the building itself), the real answer (tower = chimney, x-ray) by ~17.6 s, the slogan + logo moved to the MIDDLE (39 s), a second story after it (fire: wings fold flat like a book, 1942), question straight after the MIT side-door fact; drop 6.93 s; first line = curiosity question",
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b33e2a32a84d7a2711d0fca",
+  "posts": {
+   "youtube_windsor": "RrkOPoUU-GE",
+   "instagram": "6b33e2ab816c717eb731f68c",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 29 Dec 15:42 lists only YouTube + Instagram)",
+  "person": "Fig kit: courier 3401 (hi-vis), leaflet-in-face woman 3417, hat man 3433, receptionist 3452, woman by the lifts 3468, man at the door 3486 (beanie + scarf), street walkers 3503/3557, door users 3521/3540; coats/scarves/beanies added; no face close-ups",
+  "hook": "WHAT IF ('Imagine normal doors, on a freezing day'): frame 0 a gale already pouring snow and leaflets into a winter lobby; 0.3 s the left door, pushed shut by the pressure, slams onto a courier's parcels (they fly, he staggers in); 0.55 s a hat is ripped off; 0.75 s a leaflet slaps into a woman's face; wide high shot of the lobby in the gale; through the glass a man in a beanie strains against the other door; black 5.12 s; calm: the same lobby with a brass revolving door turning in falling snow, 'This one never opens.'; DROP 6.93 s on a bright low golden reverse angle of the door. Nobody shown hurt.",
+  "music": "original: 138.5 BPM (52 frames/bar), B minor Bm-G-D-A, one-bar syncopated riff answered on bar 4 + counter-line, NEW drums 'twostep' (swung garage), NEW lead 'square', punch 1.5, seed 34; fx NEW 'gale' (x2), bonk, clunk, latch; beat_mix music gain 1.13 -> voice 6.1 dB over the music",
+  "hits": "drop 6.93 s (bar 4), quiet dip bars 24-26 (fire alarm, dim red lobby), second drop 46.8 s (bar 27: BOOK-FOLD)",
+  "comment_question": "UNREVEALED share guess, captioned, held 2.9 s: 'Guess: what share of people used the revolving door?' Answer (23 %, MIT 2006) only in the YouTube description",
+  "cta_test": "no NEXT teaser, no follow ask; slogan + logo in the middle (39 s)"
  }
 ]

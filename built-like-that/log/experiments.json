@@ -16,6 +16,30 @@
    "setting: open-plan office + peach studio + grey test lab"
   ],
   "sameness_test": "by scene list (no saved stills of ep31/ep32): same skeleton as ep32 (hook / studio / dim dip / cards / calm wide ending) but a different middle (test, diagrams) and no history. A stranger might still call the outer shape a template: the next episode should change the structure after the drop (e.g. a race or a failed fix).",
+  "result": {
+   "read": "2026-12-29 15:45 UK",
+   "ig": "posts 17:00 today: no data yet",
+   "yt": "publishes Wed 30 Dec 12:30: no data yet"
+  },
+  "verdict": "UNCLEAR (too early; judge with ep34-ep35 at >=36 h)"
+ },
+ {
+  "ep": 34,
+  "date": "2026-12-29",
+  "written": "15:50, before any scene code (voice + music only)",
+  "leak": "YouTube curves (old format, newest with data): ep24 padlock (66.8 s) holds ~1.05 to 5 s, then slides 1.02 -> 0.64 between 5.3 s and 20 s, all inside the time-lapse REWIND explanation (s1 end + s2, 'how it got like this'), steepest 6-10.7 s; second big loss 50-60 s (0.34 -> 0.12) across the side-by-side comparison and the slogan/end card. ep23 silos (75 s): steady slide 5-15 s, then a sharp step 37.5-40.5 s (0.59 -> 0.50) inside the 1977 Westwego HISTORY scene (s7), and 64-67 s (0.36 -> 0.24) at the slogan/end. ep25 coins (read 09:47): biggest loss at the slogan/logo card. Pattern on 3 videos: people leave while we EXPLAIN slowly right after the hook, in long history beats, and as soon as the slogan tells them it is ending. Instagram: ep32 (question-first line) recovered to 1,116 views / skip 22.0 % / 25.1 s avg after ep29-31 stalled at ~200 / 34-47 %.",
+  "borrowed_pattern": "none newly measured (benchmarks.md is from today and found nothing usable; not refreshed: 3-day rule). Used the owner's INNOVATION.md evidence instead: 'get to the surprising answer by 15 s' and 'a wrong answer that gets busted'.",
+  "experiment": "WRONG GUESSES BUSTED + SLOGAN IN THE MIDDLE. Right after the drop the story is told as a quiz: 'Guess one: they look fancy?' -> NOPE (1888 storm-door patent), 'Guess two: keep the wind out?' -> CLOSER, the draught comes from the building itself; the real answer (the tower is a chimney) lands at ~17.6 s. The brand line + logo moves from the end to the middle (39 s), and a second story (fire: the wings fold flat like a book, 1942) runs after it, so the slogan no longer signals 'it's over'. Ending = MIT side-door fact straight into the question.",
+  "prediction": "YouTube audience_watch_ratio at 20 s >= 0.75 (ep24 0.64, ep23 ~0.79 at 20 %) and no step > 0.08 around the slogan (39-41 s); IG skip <= 25 % and avg watch >= 24 s at 36 h",
+  "also_different": [
+   "setting + palette: snowy winter night city, amber glass lobby and an x-ray tower (vs ep33 office / peach studio / grey lab)",
+   "camera: tall vertical crane moves up and down the x-ray tower with the air (vs ep33 top-down plan views)",
+   "graphics: guess cards with NOPE / CLOSER stamps, blue/orange air-flow particles, a patent-style plan drawing (vs ep33 support polygons + percentages)",
+   "music: B minor, 138.5 BPM, NEW 'twostep' swung garage drums, NEW 'square' chip lead (vs A minor 133 skip marimba)",
+   "ending: question comes straight after a surprising stat, the slogan is no longer at the end; length 71 s (+4 %)",
+   "hook staging: a winter gale bursting through a lobby (public building) instead of an owned object; first line stays the curiosity question (ep32's winner)"
+  ],
+  "sameness_test": "on stills (log/sheets/ep34.jpg vs ep33.jpg; ep32 by scene list): night winter lobby + x-ray tower + plan view + cards vs ep33 office/peach plan polygons/lab and ep32 motorway/mint studio/drive. Structure differs too: quiz busts, answer by 17.6 s, slogan mid-video, fire story after it. A stranger would not call it the same template. PASS",
   "result": null,
   "verdict": null
  }

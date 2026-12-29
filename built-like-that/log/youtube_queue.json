@@ -34,6 +34,13 @@
    "publish_at": "2026-12-30T12:30:00+00:00",
    "status": "scheduled",
    "note": "uploaded 29 Dec 13:35 via Windsor (private + publish_at); account_name checked = Built Like That"
+  },
+  {
+   "ep": 34,
+   "video_id": "RrkOPoUU-GE",
+   "publish_at": "2026-12-30T17:00:00+00:00",
+   "status": "scheduled",
+   "note": "uploaded 29 Dec 16:40 via Windsor (private + publish_at); account_name checked = Built Like That"
   }
  ]
 }

@@ -1,0 +1,15 @@
+Why do tall buildings have revolving doors? Not to look fancy: in winter a tall tower works like a chimney. Warm air rises and leaks out at the top, and freezing air gets sucked in at the bottom, so hard that a normal lobby door can need more force than most people have. A revolving door is never open straight through. And in a fire, push hard and the wings fold flat like a book.
+
+Guess: what share of people at MIT used the revolving door? Answer: just 23% (the rest took the side door).
+
+Sources:
+- Energy Vanguard, the building science behind the revolving door: https://energyvanguard.com/blog/the-surprising-building-science-history-behind-the-revolving-door
+- NRC Canada, Canadian Building Digest 107 (stack effect, door opening forces): https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd107_e.html
+- WBEZ Curious City, Chicago's revolving doors: https://www.wbez.org/curious-city/2016/11/11/the-swinging-times-of-chicagos-revolving-doors
+- Wikipedia, Revolving door (1888 patent 387,571 "Storm-Door Structure", bookfold, codes): https://en.wikipedia.org/wiki/Revolving_door
+- Wikipedia, Cocoanut Grove fire (Boston, 1942): https://en.wikipedia.org/wiki/Cocoanut_Grove_fire
+- BNP Media / Boon Edam CE course, The Ins and Outs of Revolving Doors: https://continuingeducation.bnpmedia.com/courses/boon-edam/the-ins-and-outs-of-revolving-doors/5
+- MIT Facilities, Resolve to Revolve (2006 study): https://web.mit.edu/Facilities/environmental/docs/resolve_to_revolve_%208.5x11.pdf
+- Slate, Are revolving doors more energy efficient? (2008): https://www.slate.com/articles/health_and_science/the_green_lantern/2008/07/are_revolving_doors_more_energy_efficient.html
+
+#engineering #howthingswork #architecture #shorts #builtlikethat

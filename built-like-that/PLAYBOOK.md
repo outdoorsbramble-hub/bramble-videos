@@ -689,3 +689,14 @@ No copyrighted characters, logos or other channels' content. Every episode clear
   close-ups inside a solid body, hiding the shell (`Car.set({ cut: 1 })`) reads cleaner than a transparent body.
 - Any hook that may be read as "one failure = disaster" must not contradict the twist (ep32 round 1: "Lose one ... driving blind" vs "the second one saves you" → "If one let go ... you'd be blind").
 - Engine: beat_music.py drums 'gallop', lead 'brass', fx 'road', 'slam', 'skid', 'latch'. ep32 kits listed in reviews.md (Car with hinged bonnet + latch parts, seated Fig, motorway, drive, car park).
+
+## Updates 2026-12-29 (ep34, music-hook #7, first full INNOVATION.md episode)
+- RETENTION, three old-format curves agree (ep23, ep24, ep25): viewers leave in the slow explanation right after the hook (5-20 s), in long HISTORY scenes, and at the slogan/end card. So by default:
+  reach the surprising answer by ~15-18 s, keep history to one beat or one card, and do not end on the slogan (ep34 put it mid-video). Judge on ep34-ep36's curves before calling it proven.
+- Instagram: ep32's question-first line brought IG back to 1.1k / 22 % skip after three stalls; keep the curiosity question as the first spoken line until ep33-ep35 say otherwise.
+  Monday's stall was not caused by 3 a day (Tuesday's 12:30 recovered in the same slot pattern).
+- Vertical frames are only ~29° wide at fov 50: aim street shots ALONG the pavement, with people walking towards the camera, not across it.
+- Instanced particles (snow, air) must be updated AFTER the camera is set and culled within ~2 m of the lens, or they render as giant blobs (ep34 `doSnow()` / `doAir()` in the SCENES wrapper).
+- The drop shot must be a new picture, not the calm shot's framing: ep34's first drop shot repeated the calm angle and was re-rendered as a low, bright reverse angle.
+- Engine: beat_music.py drums 'twostep', lead 'square', fx 'gale'. ep34 kits listed in reviews.md (Revolver with book-fold, swing doors, glass-tower lobby + x-ray tower, snowy street + city,
+  airX/airDoor particles, through()).
