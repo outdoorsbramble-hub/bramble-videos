@@ -1,6 +1,9 @@
 # Self-reviews
 
 ## Fix next (take at least one per episode)
+- [ ] **When a true story is attached to a step, the step must be what that person really had.** ep07 says "a plate of ghost peppers", but the man in the 23-day story ate a burger with ghost pepper purée in a contest. Put corrections in the script, not only in the description
+- [ ] Keep signs and props right of x = -1, clear of the meter label (ep07: it covers CHILLI CONTEST)
+- [ ] Arteries should look like tubes with blood in them, not a red frame (ep07)
 - [ ] **Keep the 26 Dec rules every time:** natural question, half the video on literally way too much, each step causing the next, only facts worth telling a friend, no unexplained jokes. ep05 is the first one built on them: wait for the owner's verdict before calling it solved
 - [ ] Inside-the-body shots: ep05 had 5 of 17, ep06 3 of 21 (two in the same ear). Aim for two
 - [ ] **Slow down (owner, 28 Dec): no length target.** One idea per shot, 3.5-7 s, a pause after each. ep03's viewers watched 37 s on average, so the best facts still belong early
@@ -40,6 +43,7 @@ First episode built on the owner's reference script. 66 s, 149 words, five steps
 - **Worst shot:** the arteries round the brain. It holds nearly 2 s after she stops, and the arteries look like a red frame more than like arteries.
 - **Small faults to fix next time:** the pointer label covers part of the CHILLI CONTEST sign (keep signs right of x = -1); the man's hair pokes through his cap; the tummy's peppers slide down the outside of the pipe.
 - **Compared with ep06:** a different class. One idea per step, real amounts, something new every 2 to 3 seconds.
+- **Second look before upload (29 Dec, 05:45, about 50 frames):** scores stand except facts, 10 down to 9. The narration is true as worded, but the "plate" picture lets you think the hospital man ate a plateful (it was purée on a burger, then six big glasses of water, and the vomiting did the damage). Now spelled out in the description. The two peppers held up beside Benny's face (habanero, ghost pepper) also cover part of his cheek.
 - **Process fault:** the owner was first sent a script test with placeholder pictures and took it for the video. Never again: words as text, or real animation.
 
 ## Sample: NEW LAYOUT + music hook, loud music again (28 Dec 2026, afternoon; not posted, waiting for the owner)
@@ -56,6 +60,10 @@ Hook 9, clear with the sound off 8, Benny affected 9, funny 8, variety 9 (11 dif
 - **Risk:** 16 lines of facts is a lot. If the owner finds it too full, drop the thousand step to one line.
 
 ## Numbers
+- **2026-12-29, 08:05 UK:** ep01 BANANA 1,310 views, 8 likes. ep02 WATER 20, 1 like. ep03 SCREEN TIME 1,342, 7 likes. ep04 WALKING 654, 6 likes. ep05 SUGAR (37 hours) 97, 2 likes. **ep06 LOUD MUSIC (13 hours) 2 views, 0 likes.** 0 comments on all six. Channel 3 subscribers.
+- Watch data (engaged views as a share of views, average % watched, average seconds): ep01 453 of 1,309 (35 %), 83 %, 30 s. ep02 9 of 19, too few to mean anything. ep03 817 of 1,322 (62 %), 59 %, 38 s. ep04 252 of 615 (41 %), 70 %, 42 s. Nothing yet for ep05 and ep06.
+- What this shows: once people stay, they watch 30 to 42 seconds. Half the episodes (01, 03, 04) were shown to hundreds of people and half (02, 05, 06) to almost nobody. What it does not show: why. ep06 with 2 views after 13 hours looks like ep02 did (20 and never recovered), so that is YouTube not showing it, not viewers disliking it. Full watch data exists for three videos only, so no conclusions about topic, length, hook or 7pm.
+- Watch next: whether ep07 (first one in the owner's new layout) gets shown. If it also sits near zero after a day, suggest trying another time of day to the owner, one change at a time.
 - **2026-12-28, 08:02 UK:** ep01 BANANA 1,309 views, 8 likes. ep02 WATER 20, 1 like. ep03 SCREEN TIME 1,331, 7 likes. ep04 WALKING (37 hours) 648, 6 likes. **ep05 SUGAR (13 hours) 52 views, 0 likes.** 0 comments on all five.
 - **First watch data for ep03 (its first day):** 760 of 1,209 counted views were engaged (63 %; ep01 had 34 % on its first day). Average view 58 % of 60 seconds, about 37 seconds. For ep01 (31 seconds long) YouTube says 85 % and 31 seconds on its first day; those two do not quite fit together, so treat both as rough. So ep03 stopped more people and held them longer in seconds, but lost more of them before the end.
 - What this shows: a face changing in the first second (square eyes) stopped more people than ep01's opening did. What it does not show: why ep02 and ep05 were hardly shown at all. Both opened on a swelling belly, but that is two videos and may be chance, and ep05 is only half a day old. No conclusions on topic, length or time of day.
