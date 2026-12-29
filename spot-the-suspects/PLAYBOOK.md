@@ -36,7 +36,11 @@ The folder `spot-the-suspects/` belongs only to this channel. Never touch Brambl
   > #spotthesuspects #puzzle #findthem #shorts
 - **One upload per run.** Windsor's daily upload allowance is shared with Bramble Outdoors on the same login. If Windsor refuses the upload because of a limit or quota, don't retry in a loop and don't use another service. Log it, keep the video in `videos/`, and tell the owner exactly what the error said. The next run can upload the waiting video first instead of making a new one.
 
-## 2. Standing format rules (set by the owner, all still in force)
+## 2. Old standing format (an OPTION since 2026-12-29, not a rule)
+
+> The owner dropped the fixed format on 29 Dec: 80 s, the thumbnail-card opening, 15/12/10 s rounds, four suspects, the chase outro, the series story and "S2 Ep N" titles are no longer required (INNOVATION.md). What still holds from this section: people at `U = 1.01` shown at `ZOOM = 1.1`, a fixed camera while viewers search, jointed people, near-miss look-alikes, burned-in captions, 18:00 UK, and the upload settings. Titles are now plain and about the puzzle (no episode or series number).
+>
+> **One-target format (E13, 29 Dec):** `harbour.py` (scene with `CFG['skip'/'only']`), `ep19.py` (timeline, slim teal header with round portrait, fake-out ring, `cam_at()` zoom after the search, loop ending), `audio19.py` (ticking tension pulse + harbour ambience), `render19.py a|b` (two parallel halves), `preview19.py`, `ob19.py <name> <times>` (occlusion), `ht.py` (scene test). Render takes about 2.5 minutes for 27 s.
 
 ### Look and camera
 

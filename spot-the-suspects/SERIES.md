@@ -25,7 +25,9 @@ The engine's `overhead2` holds `SID`, `LOLA` and `ZIGGY` (the in-scene outfits),
 
 Final scoreboard after E7: SLY FAMILY 6 - 1 OFFICER PIP, "CASE CLOSED". MAP PIECES 6/6. The E7 end card says "NEW SUSPECTS NEXT TIME!". **Series 1 is finished** (S1E7 published 2026-12-23).
 
-## Series 2: Captain Redbeard's Crew and the Lost Treasure (7 episodes). NEXT UP: S2E6 The Harbour
+> **PAUSED 2026-12-29 (owner):** the series story is on hold. Episodes are now stand-alone puzzles; reuse the cast only when they serve the puzzle. E13 (29 Dec, one-target format) used Redbeard and Squawk at a harbour, with no story.
+
+## Series 2: Captain Redbeard's Crew and the Lost Treasure (7 episodes, paused after S2E5). Was next: S2E6 The Harbour
 
 **The goal:** the legendary chest of Captain Goldtooth is buried somewhere on the coast. Its location is stamped across **6 golden doubloons**, scattered around the city long ago. Each doubloon shows a picture of where the next one is hidden. Pirate captain Redbeard and his crew are hunting them down, one per episode. Officer Pip (back after his first win, now with a magnifying glass) chases them. In E7 the crew reach the treasure at the lighthouse, and Pip catches them.
 
