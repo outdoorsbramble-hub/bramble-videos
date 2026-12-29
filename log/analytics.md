@@ -312,3 +312,31 @@ Windsor account changed to **251835** (owner's new login, 12-23); `account_name`
   Kept: Biscuit named on screen at 0.7 s and in the VO (he brings the dry socks), one slapstick beat (hopping stomp → topples onto his bum → Biscuit pounces to
   lick his face), running stakes gauge (a "TOES" bar from numb to toasty, after ep11's UV meter and ep12's match counter), question on the payoff shot, no end card.
   New location: frozen lakeshore camp at sunrise (granite boulders, dome tent) → starry night with the tent glowing → bright morning.
+
+## 2026-12-29 — ep14 run (10:23 UK)
+`account_name` for Windsor 251835 = "Bramble Outdoors". Data 12-14 → 12-26 (lag ~3 days; ep11's publish day is in, nothing yet for ep12/ep13):
+| video | publish (UK) | views | engaged | avg view % | avg dur | likes | first-day views |
+|---|---|---|---|---|---|---|---|
+| ep03 eating snow (54 s) | Wed ~11:30 | 1,223 | 603 | 54.6 % | 32.8 s | 11 | — |
+| ep05 moss myth (40 s) | Sun 20:00 | 887 | 381 | 82.0 % | 41.7 s | 8 | 870 |
+| **ep06 fire on snow (37 s)** | Mon 21:00 | **1,220** | **620** | **91.4 %** | 37.1 s | 6 | 1,035 |
+| ep07 cold ground (44 s) | Tue 23:00 | 545 | 271 | 60.4 % | 28.6 s | 6 | 242 |
+| ep08 north star (43 s) | Wed 21:00 | 6 | 2 | 65.3 % | 30.0 s | 0 | 6 |
+| ep09 cotton hoodie (44 s) | Thu 23:00 | 101 | 36 | 34.9 % | 18.3 s | 2 | 101 |
+| ep10 fox tracks (40 s) | Fri 22:00 (Christmas Day) | 74 | 30 | 57.7 % | 26.0 s | 1 | 73 |
+| ep11 snow blind (43 s, UV meter) | Sat 20:00 | 105 | 43 | 42.7 % | 23.7 s | 2 | 105 |
+(ep01 172, ep02 447, ep04 60: unchanged.)
+- **ep11 retention** (43 engaged viewers): holds 1.12 to 10 % (~4.3 s), then **falls to 0.49 by 20 % (~8.6 s)** and to 0.35 by 35 %, then flat at ~0.33–0.26 to the
+  end (relative retention rises from 0.33 to 0.79 later on: those who stay, stay). In ep11 the 7.1 s hook line was still running at 4.3 s ("It's winter. What harm
+  can the sun do?") and the drop runs through the switch to the explanation at 7.4 s. ep10 shows the same shape (holds to ~5 s, then slides). ep06 (91 %) had a
+  4.4 s hook: one short question, then straight into the visible cause.
+- **Reach is the problem, not the slot**: ep09/ep10/ep11 took 101/73/105 first-day views across three different slots (Thu 23:00, Fri 22:00, Sat 20:00), against
+  242–1,035 for ep05–ep07. Holidays explain part of it; the other part is that the 4–9 s window keeps losing half the audience, which tells the feed to stop pushing.
+- Comments: nothing new (the ep07 cold-night comment only). Not replied to.
+- **Changes tested in ep14 (max two):**
+  1. **Short hook**: one 4.2 s question line ("Bramble's snow hut just caved in, and it's nearly dark. What went wrong?"), failure already on screen in frame 1
+     (roof caved in, his legs sticking out of the door), cause stated at 4.7 s. No running stakes gauge this time (ep11 UV meter / ep12 matches / ep13 toes bar
+     did not stop the 4–9 s slide in the data we have).
+  2. **New topic family: snow-shelter building (quinzhee)**, a hands-on snow skill with a big visible failure — the lane of the three 1,000-view videos.
+  Kept: Biscuit named on screen at 0.7 s and twice in the VO, one slapstick beat (Biscuit steals a depth stick, Bramble belly-flops after him), question on the
+  payoff shot, ~35 s (ep06 length). New location: river valley with a frozen river and a frozen waterfall on the headwall, sunset → blue hour → night.

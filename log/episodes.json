@@ -347,5 +347,33 @@
   ],
   "experiment": "1) new topic family (camp gear routine) kept in the hands-on-snow-skill lane, audible failure in frame 1 (boot clonks like a rock); 2) forward-only time jump (morning → night → next morning) to separate 'flashback' from 'any time jump' after ep09",
   "thumbnail": "refused (channel not verified)"
+ },
+ {
+  "number": 14,
+  "slug": "ep14-quinzhee",
+  "title": "Why Did His Snow Hut Cave In? Biscuit Stole a Stick ❄️ #shorts",
+  "topic": "Quinzhee (snow-pile hut): dug too soon and it caved in; let it sinter, depth sticks, vent, bed above the door",
+  "format": "goes wrong → fix, strictly forward (failure already in frame 1: roof caved in with Bramble's legs out of the door), short 4.2 s hook, '1 hour later' forward jump",
+  "video_id": "ebs_uHuxOUs",
+  "url": "https://youtu.be/ebs_uHuxOUs",
+  "date": "2026-12-29",
+  "publish_at": "2026-12-29T21:00:00Z",
+  "slot": "Tue 21:00 UK (4 pm ET, 22:00 CET)",
+  "length_s": 35.4,
+  "facts": [
+   "Shoveling breaks the snowflakes' points; edges melt and refreeze so the pile bonds into a solid mass; 60-90 min in most conditions (AMC); 'an hour or more' = sintering (NOLS); at least 2 h (Wikipedia)",
+   "Sticks pushed a foot deep show when the wall is thick enough; walls at least a foot thick (AMC); 30-35 cm sticks as thickness guides (Wikipedia)",
+   "A small ventilation hole through the ceiling (Wikipedia, NOLS, Scout Life)",
+   "Sleeping platforms higher than the bottom of the entrance tunnel help retain heat (NOLS)",
+   "'Quinzhee' is of Athabaskan origin (Wikipedia; description only)"
+  ],
+  "sources": [
+   "https://www.outdoors.org/resources/amc-outdoors/outdoor-resources/how-to-build-a-quinzee-aka-snow-cave/",
+   "https://www.nols.edu/?p=744225",
+   "https://scoutlife.org/outdoors/outdoorarticles/2992/how-to-build-a-quinzee-snow-shelter/",
+   "https://en.wikipedia.org/wiki/Quinzhee"
+  ],
+  "experiment": "1) short hook: one 4.2 s question line (ep06 had 4.4 s) instead of 6-7 s, aimed at the 4-9 s drop seen in ep10/ep11; 2) new topic family: snow-shelter building (quinzhee) in the hands-on snow-skill lane",
+  "thumbnail": "refused (channel not verified)"
  }
 ]

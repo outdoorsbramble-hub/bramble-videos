@@ -11,19 +11,18 @@ const camera = new THREE.PerspectiveCamera(50, W / H, 0.05, 700);
 
 // ---------------- timeline ----------------
 export const SCENES = [
-  ['hook', 0, 6.4], ['why', 6.4, 14.4], ['gag', 14.4, 18.8], ['fix', 18.8, 26.2], ['night', 26.2, 33.6], ['end', 33.6, 39.4]];
-const L13 = JSON.parse(`{
- "hook": "Day two of the trip, and Bramble's boots froze solid outside the tent. He can't even get his foot in.",
- "why": "Feet have about 250,000 sweat glands. All day, that sweat soaks into your boots. Overnight, it freezes.",
- "gag": "He tries to force it anyway. Biscuit thinks it's a game.",
- "fix": "Knock the ice off first. Then Biscuit brings dry socks, because moisture pulls the heat right out of your feet.",
- "night": "That night, he does it right. Boots in a plastic bag, inside the sleeping bag. Liners and insoles in there too.",
- "end": "Next morning: warm boots, happy feet. Where do your boots sleep?"
-}
-`);
-const VO = { hook: [0.15, 5.81, L13.hook], why: [6.55, 7.5, L13.why], gag: [14.5, 3.36, L13.gag], fix: [18.9, 6.8, L13.fix], night: [26.35, 6.82, L13.night], end: [33.75, 3.76, L13.end] };
+  ['hook', 0, 4.6], ['why', 4.6, 11.8], ['fix', 11.8, 17.0], ['gag', 17.0, 21.0], ['dig', 21.0, 28.4], ['end', 28.4, 35.4]];
+const L14 = {
+ "hook": "Bramble's snow hut just caved in, and it's nearly dark. What went wrong?",
+ "why": "He dug it out right after piling it. Shoveled snow needs an hour or more to freeze back into one solid mass.",
+ "fix": "Try two. Pile it, shape a dome, and push foot-long sticks in all over it.",
+ "gag": "Biscuit! Those are measuring sticks, not fetch sticks.",
+ "dig": "An hour later, he digs it out. Hit a stick? Stop. That wall is a foot thick. Then poke a vent in the roof.",
+ "end": "Keep the bed higher than the door, to hold the warm air. Biscuit took the bed. Would you sleep in one?"
+};
+const VO = { hook: [0.15, 4.15, L14.hook], why: [4.72, 6.83, L14.why], fix: [11.92, 4.3, L14.fix], gag: [17.12, 2.78, L14.gag], dig: [21.12, 6.54, L14.dig], end: [28.52, 5.83, L14.end] };
 // transition into each scene: flash | whip | dip | none
-const TRANS = { why: 'flash', gag: 'whip', fix: 'flash', night: 'dip', end: 'flash' };
+const TRANS = { why: 'flash', fix: 'whip', gag: 'whip', dig: 'dip', end: 'dip' };
 window.TIMELINE = { SCENES, VO };
 
 // ---------------- helpers ----------------
@@ -561,7 +560,7 @@ const slabWhite = mesh(jitter(new THREE.BoxGeometry(1.6, 1, 1.4, 3, 2, 2), 0.02,
 const water = mesh(new THREE.BoxGeometry(9, 0.5, 3.2), new THREE.MeshPhongMaterial({ color: 0x1f4a66, shininess: 60, flatShading: true }), 0, -0.25, 0); scene.add(water);
 function hideExtra() {
   lake.visible = auger.visible = fire.visible = slabClear.visible = slabWhite.visible = water.visible = false; leash.forEach(l => l.visible = false);
-  if (typeof kitHide === 'function') kitHide(); if (typeof kitHide7 === 'function') kitHide7(); if (typeof kitHide8 === 'function') kitHide8(); if (typeof kitHide9 === 'function') kitHide9(); if (typeof kitHide10 === 'function') kitHide10(); if (typeof kitHide11 === 'function') kitHide11(); if (typeof kitHide12 === 'function') kitHide12(); if (typeof kitHide13 === 'function') kitHide13();
+  if (typeof kitHide === 'function') kitHide(); if (typeof kitHide7 === 'function') kitHide7(); if (typeof kitHide8 === 'function') kitHide8(); if (typeof kitHide9 === 'function') kitHide9(); if (typeof kitHide10 === 'function') kitHide10(); if (typeof kitHide11 === 'function') kitHide11(); if (typeof kitHide12 === 'function') kitHide12(); if (typeof kitHide13 === 'function') kitHide13(); if (typeof kitHide14 === 'function') kitHide14();
   mugO.visible = false; collar.visible = true; camp.visible = pot.visible = bowl.visible = bottle.visible = pour.visible = snowball.visible = false;
   forest.visible = mapM.visible = cloth.visible = whistle.visible = false; if (typeof mossKit !== 'undefined') mossKit.visible = compass.visible = false; torches.forEach(g => g.visible = false); if (typeof headlamp === 'function') headlamp(0);
   plinth.visible = waterSlab.visible = false; slices.forEach(m => m.visible = false); pot.scale.setScalar(1); snowball.scale.setScalar(1); man.root.scale.setScalar(1); dog.root.scale.setScalar(1); man.walkAmt = 0.15; inMan.walkAmt = 0.15; dog.root.position.y = 0;
@@ -1754,139 +1753,257 @@ function playBow(d, k) { d.legs[0].rotation.x = d.legs[1].rotation.x = -1.0 * k;
 function seat(o = {}) { place13(man, SEATP.x, SEATP.z, 0); sitBench(man, 1, o); }
 function footPos(p, side) { p.root.updateMatrixWorld(true); return (side === 'L' ? p.legL : p.legR).ank.localToWorld(V(0, -0.1, 0.06)); }
 const knockY = (u, hits) => { let y = 1; for (const h of hits) y = Math.min(y, Math.pow(clamp(Math.abs(u - h) / 0.32), 1.4)); return y; };
+// ---------------- river-valley kit (ep14): snowy valley floor, frozen river, far bank rising to a rock headwall with a frozen waterfall ----------------
+// Camp at the origin (quinzhee, door to +z). The frozen river crosses behind at z ~ -9, a frozen stream runs from it up to the icefall FW on the
+// headwall (z ~ -31), valley walls rise at |x| > 22. Cameras on +z looking -z get dome + river + icefall; look ±x for the valley walls.
+const rv = new THREE.Group(); scene.add(rv);
+const rivZ = (x) => -9 + 1.6 * Math.sin(x * 0.07 + 0.4) + 0.6 * Math.sin(x * 0.19);
+const strX = (z) => 3 + 1.1 * Math.sin(z * 0.22 + 1);
+const FW = V(3, 0, -31);
+function rvH(x, z) {
+  const r = Math.hypot(x, z), dr = z - rivZ(x);
+  let h = (vnoise(x * 0.09 + 3, z * 0.09) - 0.5) * 0.6 * sstep(5, 10, r) + (vnoise(x * 0.4, z * 0.4 + 5) - 0.5) * 0.05;
+  h -= 0.55 * (1 - sstep(1.9, 3.2, Math.abs(dr)));
+  if (z < -11 && z > -29.5) h -= 0.3 * (1 - sstep(0.7, 1.6, Math.abs(x - strX(z))));
+  h += sstep(13, 28.5, -z) * (8 + 4 * vnoise(x * 0.05, z * 0.05 + 2));
+  h += sstep(29.2, 31.6, -z) * (13 + 3 * vnoise(x * 0.08 + 6, 0.5));
+  h += sstep(22, 55, Math.abs(x)) * (10 + 16 * vnoise(x * 0.04 + 1, z * 0.04));
+  h += sstep(18, 60, z) * 6 + sstep(90, 170, r) * (14 + 30 * vnoise(x * 0.012 + 1, z * 0.012));
+  return h;
+}
+const g14 = (v, dy = 0) => V(v.x, rvH(v.x, v.z) + dy, v.z);
+{
+  const g = new THREE.PlaneGeometry(340, 340, 210, 210); g.rotateX(-Math.PI / 2);
+  const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, rvH(x, z) + (hash(x, z) - 0.5) * 0.04); }
+  const n = g.toNonIndexed(); n.computeVertexNormals(); const P_ = n.attributes.position, N_ = n.attributes.normal;
+  const col = new Float32Array(P_.count * 3); const c = new THREE.Color(), ice = new THREE.Color(0x9cc0d8), rock = new THREE.Color(0x6c6772);
+  for (let i = 0; i < P_.count; i += 3) { const x = (P_.getX(i) + P_.getX(i + 1) + P_.getX(i + 2)) / 3, z = (P_.getZ(i) + P_.getZ(i + 1) + P_.getZ(i + 2)) / 3;
+    const ny = (N_.getY(i) + N_.getY(i + 1) + N_.getY(i + 2)) / 3;
+    c.set(0xf5f8fc).lerp(new THREE.Color(0xd3deec), vnoise(x * 0.25, z * 0.25) * 0.6);
+    const r0 = Math.hypot(x, z - 2.6); if (r0 < 4.5) c.lerp(new THREE.Color(0xc9d2de), 0.35 * (1 - r0 / 4.5));   // trodden round the camp
+    if (Math.abs(z - rivZ(x)) < 2.1) c.copy(ice).lerp(new THREE.Color(0xeef4fa), sstep(0.6, 0.75, vnoise(x * 0.3 + 4, z * 0.3)) * 0.8).lerp(new THREE.Color(0x6f98b8), sstep(0.6, 0.8, vnoise(x * 0.2 + 1, z * 0.6)) * 0.6);
+    if (z < -11 && z > -29.5 && Math.abs(x - strX(z)) < 0.85) c.copy(ice).lerp(new THREE.Color(0xeef4fa), 0.3 * vnoise(x, z));
+    if (ny < 0.55) c.copy(rock).lerp(new THREE.Color(0x857f8a), vnoise(x * 0.5, z * 0.5)).lerp(new THREE.Color(0xf2f6fb), ny > 0.4 ? 0.5 : 0);
+    for (let k = 0; k < 3; k++) col.set([c.r, c.g, c.b], (i + k) * 3); }
+  n.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  rv.add(mesh(n, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), 0, 0, 0, false));
+  // glassy sheen on the frozen river: a thin shiny ribbon just above the ice
+  const rg = new THREE.PlaneGeometry(220, 3.6, 220, 1); const rp = rg.attributes.position;
+  for (let i = 0; i < rp.count; i++) { const x = rp.getX(i) - 20, w = rp.getY(i); rp.setXYZ(i, x, 0, rivZ(x) + w); }
+  for (let i = 0; i < rp.count; i++) rp.setY(i, rvH(rp.getX(i), rp.getZ(i)) + 0.03);
+  const rib = new THREE.Mesh(rg, new THREE.MeshPhongMaterial({ color: 0xa8c8de, shininess: 90, specular: 0x9a9a9a, transparent: true, opacity: 0.55, flatShading: true, side: THREE.DoubleSide, depthWrite: false })); rib.receiveShadow = true; rv.add(rib);
+  // headwall rocks (skip the icefall) + side crags
+  const RK = [0x5d5864, 0x6c6772, 0x4e4a55];
+  for (let i = 0; i < 170; i++) { const x = -34 + hash(i, 301) * 70, y = 7 + hash(i, 302) * 15, s = 0.9 + hash(i, 303) * 2.0; if (Math.abs(x - FW.x) < 3.2 && y < 21) continue;
+    const z = -30.2 - hash(i, 304) * 1.6 + (y - 7) * -0.05; const r_ = mesh(jitter(new THREE.IcosahedronGeometry(s, 0), 0.25 * s, false), M(RK[i % 3]), x, y + rvH(x, -27) * 0 , z, false);
+    r_.scale.set(1.3, 0.8, 0.6); r_.rotation.set(hash(i, 5), hash(i, 6) * 6, hash(i, 7)); rv.add(r_);
+    if (hash(i, 308) > 0.55) { const cap = mesh(jitter(new THREE.IcosahedronGeometry(s * 0.8, 0), 0.08 * s, false), M(0xf3f7fc), x, y + s * 0.55, z + 0.25, false); cap.scale.set(1.3, 0.28, 0.7); rv.add(cap); } }
+  // the frozen waterfall: a curtain of blue-white icicle columns down the gap, a fat central column, an ice cone at its foot
+  const iceM = new THREE.MeshLambertMaterial({ color: 0xbfe2f4, flatShading: true, emissive: 0x16303f }), iceM2 = new THREE.MeshLambertMaterial({ color: 0x8fc3e0, flatShading: true, emissive: 0x10263a });
+  const top = rvH(FW.x, -33.5), bot = rvH(FW.x, -29.2);
+  for (let i = 0; i < 46; i++) { const x = FW.x + (hash(i, 311) - 0.5) * 5.6, len = (top - bot) * (0.35 + hash(i, 312) * 0.65), r_ = 0.22 + hash(i, 313) * 0.55;
+    const ic = mesh(new THREE.ConeGeometry(r_, len, 6), i % 3 ? iceM : iceM2, x, top - len / 2 + 0.3, -30.6 + hash(i, 314) * 0.6 - Math.abs(x - FW.x) * 0.15, false); ic.rotation.x = Math.PI; rv.add(ic); }
+  const col_ = mesh(jitter(new THREE.CylinderGeometry(1.0, 1.5, top - bot, 7, 4), 0.18, false), iceM, FW.x, (top + bot) / 2, -30.3, false); rv.add(col_);
+  const cone = mesh(jitter(new THREE.IcosahedronGeometry(2.4, 1), 0.3, false), iceM, FW.x, bot + 0.2, -29.4, false); cone.scale.set(1.4, 0.75, 0.9); rv.add(cone);
+  // spruces on the slopes, kept out of the +z camera corridor, the camp, the river/stream and the view up to the icefall
+  let ns = 0; for (let i = 0; ns < 150 && i < 2400; i++) {
+    const a = hash(i, 321) * 6.28, r = 8 + Math.pow(hash(i, 322), 0.8) * 62, x = Math.sin(a) * r, z = Math.cos(a) * r;
+    if (z > -4 && z < 26 && Math.abs(x) < 7 + z * 0.8) continue; if (z > -4 && r < 15) continue; if (Math.abs(z - rivZ(x)) < 3.6) continue; if (z < -27.5 && z > -33) continue;
+    if (Math.abs(x - FW.x) < 7 && z < -10 && z > -29) continue; if (z < -11 && z > -29 && Math.abs(x - strX(z)) < 2.5) continue;
+    const s_ = spruce(x, z, 0.8 + hash(i, 323) * 1.0); s_.position.y = rvH(x, z) - 0.2; s_.rotation.y = hash(i, 324) * 6; rv.add(s_); ns++; }
+  // boulders: in and along the river, a few in the camp foreground for depth
+  const GR = [0x7f7984, 0x928b96, 0x6d6874];
+  for (const [x, z, s] of [[-6.5, -8.0, 1.2], [-2.8, -10.4, 0.7], [1.9, -7.4, 0.9], [6.2, -9.6, 1.4], [9.5, -8.2, 0.8], [-10, -9.5, 1.5], [12, -10.8, 1.1],
+    [-4.4, 4.8, 0.7], [4.9, 6.6, 0.6], [-5.6, -1.4, 1.0], [5.6, -3.2, 0.9], [-2.2, 9.5, 0.5], [7.4, 1.4, 0.8]]) {
+    const g2 = new THREE.Group(); g2.position.set(x, rvH(x, z) - 0.15 * s, z); g2.rotation.y = hash(x, z) * 6;
+    for (let k = 0; k < 2 + (s > 1 ? 1 : 0); k++) { const r_ = mesh(jitter(new THREE.IcosahedronGeometry(0.55 * s * (1 - k * 0.25), 1), 0.08 * s, false), M(GR[k % 3]), (k - 0.6) * 0.55 * s, 0.32 * s * (1 - k * 0.2), (hash(k, x) - 0.5) * 0.4 * s); r_.scale.y = 0.62; g2.add(r_); }
+    const cap = mesh(jitter(new THREE.IcosahedronGeometry(0.42 * s, 1), 0.04 * s, false), M(0xf6f9fd), -0.15 * s, 0.6 * s, 0, false); cap.scale.y = 0.28; g2.add(cap); rv.add(g2); }
+  // a fallen snowy log in the left foreground
+  const lg = new THREE.Group(); lg.position.set(-3.6, rvH(-3.6, 6.2) + 0.2, 6.2); lg.rotation.y = 0.5; rv.add(lg);
+  { const t_ = mesh(new THREE.CylinderGeometry(0.22, 0.26, 3.2, 8), M(0x5a3d2b), 0, 0, 0); t_.rotation.z = Math.PI / 2; lg.add(t_); const sn = mesh(jitter(new THREE.BoxGeometry(2.8, 0.09, 0.3, 3, 1, 1), 0.02, false), M(0xf6f9fd), 0, 0.22, 0, false); lg.add(sn); }
+}
+MOODS.rvDusk = { bg: gradTex('#34508e', '#e7906e', '#ffcf96'), fog: [0xd6b6bc, 40, 260], hemi: [0xf6e2dc, 0x8a90b8, 1.8], sun: [0xff9c5a, 2.45, [-24, 7, 6]] };
+MOODS.rvBlue = { bg: gradTex('#17264d', '#3d5a96', '#8ea3cf'), fog: [0x6f86b4, 30, 220], hemi: [0xb4c6ea, 0x3a4a72, 1.7], sun: [0xa9c0ee, 1.0, [-14, 16, 10]] };
+MOODS.rvNight = { bg: gradTex('#040815', '#0f1c40', '#233a66'), fog: [0x16264a, 22, 160], hemi: [0x7489c0, 0x141c34, 1.25], sun: [0x9fb8ee, 0.7, [-10, 20, 8]] };
+function rvBase(md, focus) { mood(md, focus); rv.visible = true; qz.visible = true; stars.visible = md === 'rvNight'; if (stars.visible) stars.material.size = 2.6; }
+function place14(p, x, z, ry) { p.root.visible = true; p.root.position.set(x, rvH(x, z) - 0.08, z); p.root.rotation.y = ry; }
+function dog14(d, x, z, ry) { d.root.visible = true; dogReset(d); d.root.position.set(x, rvH(x, z), z); d.root.rotation.y = ry; }
+
+// ---------------- quinzhee kit (ep14): a piled-snow dome that grows while it is shovelled up, sags + caves in, gets a door, depth sticks, a vent, and glows at night ----------------
+const QR = 2.6, QH = 2.3;
+const qz = new THREE.Group(); rv.add(qz);
+const qzM = new THREE.MeshLambertMaterial({ color: 0xf1f6fc, flatShading: true, emissive: 0x000000 });
+const qzG = new THREE.SphereGeometry(1, 30, 12, 0, Math.PI * 2, 0, Math.PI / 2);
+{ const p = qzG.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); const n = hash(Math.round(x * 40), Math.round(z * 40) + Math.round(y * 40) * 7);
+  const k = 1 + (n - 0.5) * 0.05 * Math.min(1, y * 6); p.setXYZ(i, x * k, y * (1 + (n - 0.5) * 0.04), z * k); } }
+const qzBase = Float32Array.from(qzG.attributes.position.array);
+const qzDome = mesh(qzG, qzM, 0, 0, 0); qzDome.scale.set(QR, QH, QR); qzDome.frustumCulled = false; qz.add(qzDome);
+let qzKey = '';
+function qzShape(build = 1, sag = 0) {   // build 0..1 = pile growing (rough, low) -> full smooth dome; sag 0..1 = roof slumps into a crater
+  const key = build.toFixed(3) + '|' + sag.toFixed(3); if (key === qzKey) return; qzKey = key;
+  const p = qzG.attributes.position;
+  for (let i = 0; i < p.count; i++) { let x = qzBase[i * 3], y = qzBase[i * 3 + 1], z = qzBase[i * 3 + 2];
+    const n = hash(Math.round(x * 40) + 3, Math.round(z * 40) + Math.round(y * 40) * 7);
+    const sc = lerp(0.62, 1, build); y = y * lerp(0.5, 1, build) * (1 + (1 - build) * 0.25 * (n - 0.5)); x *= sc; z *= sc;
+    if (sag > 0) { const d = sag * 0.85 * sstep(0.35, 1, y); y = y - d + sag * 0.08 * (n - 0.5) * sstep(0.3, 0.8, y); const b = 1 + 0.08 * sag * (1 - y); x *= b; z *= b; }
+    p.setXYZ(i, x, Math.max(0, y), z); }
+  p.needsUpdate = true;
+}
+const qzDoorM = new THREE.MeshBasicMaterial({ color: 0x0e1626 });
+const qzDoor = new THREE.Group(); qz.add(qzDoor); qzDoor.position.set(0, 0, QR + 0.06); qzDoor.rotation.x = -0.22;
+{ qzDoor.add(mesh(new THREE.CircleGeometry(0.72, 18, 0, Math.PI), qzDoorM, 0, 0, 0, false));
+  const hood = mesh(new THREE.TorusGeometry(0.8, 0.13, 5, 14, Math.PI), M(0xe9f0f8), 0, 0, 0.02, false); qzDoor.add(hood); }
+const qzTrench = mesh(jitter(new THREE.BoxGeometry(1.5, 0.05, 1.3, 3, 1, 3), 0.02, false), M(0xb9c6d8), 0, 0.01, QR + 0.6, false); qz.add(qzTrench);
+const qzSpoil = []; for (const s of [-1, 1]) { const m_ = mesh(jitter(new THREE.IcosahedronGeometry(0.7, 1), 0.12, false), M(0xeaf1f9), s * 1.75, 0.05, QR + 1.0, true); m_.scale.set(1.2, 0.45, 1.0); qz.add(m_); qzSpoil.push(m_); }
+function qzDig(k) { qzDoor.visible = qzTrench.visible = k > 0.03; qzDoor.scale.setScalar(Math.max(0.05, k)); qzSpoil.forEach(m_ => { m_.visible = k > 0.08; m_.scale.set(1.2 * k, 0.45 * k, 1.0 * k); }); }
+// depth sticks: foot-long sticks pushed in all over the dome (outer ends show); QST = the one Biscuit steals (front-right, low)
+const qzSticks = []; const stickM = M(0x6b4a2e);
+const QSTD = [[0.55, 0.3], [1.15, 0.32], [1.75, 0.35], [2.45, 0.3], [3.1, 0.34], [-2.5, 0.32], [-1.8, 0.33], [-1.15, 0.3], [-0.55, 0.32], [0.0, 0.75], [1.0, 0.8], [2.0, 0.75], [3.0, 0.8], [-2.0, 0.78], [-1.0, 0.8], [1.6, 1.15], [-1.6, 1.15]];
+function qzSurf(az, el, out = 0) { const p = V(QR * Math.cos(el) * Math.sin(az), QH * Math.sin(el), QR * Math.cos(el) * Math.cos(az)); const n = V(p.x / (QR * QR), p.y / (QH * QH), p.z / (QR * QR)).normalize(); return { p: p.addScaledVector(n, out), n }; }
+for (const [az, el] of QSTD) { const { p, n } = qzSurf(az, el, 0.1); const s_ = mesh(new THREE.CylinderGeometry(0.03, 0.035, 0.5, 5), stickM, p.x, p.y, p.z, false); s_.quaternion.setFromUnitVectors(V(0, 1, 0), n); qz.add(s_); qzSticks.push(s_); }
+const QST = 0;
+function qzStickN(n) { qzSticks.forEach((s_, i) => s_.visible = i < n); }
+const qzVent = mesh(new THREE.CircleGeometry(0.13, 10), qzDoorM, 0, 0, 0, false); qz.add(qzVent);
+{ const { p, n } = qzSurf(1.45, 0.95, 0.012); qzVent.position.copy(p); qzVent.lookAt(p.clone().add(n)); }
+const QVENT = qzSurf(1.45, 0.95, 0).p;
+// collapse rubble on the crater floor
+const qzRub = []; for (let i = 0; i < 12; i++) { const a = i / 12 * 6.28 + hash(i, 41), r = 0.3 + hash(i, 42) * 1.4; const m_ = mesh(jitter(new THREE.IcosahedronGeometry(0.18 + hash(i, 43) * 0.22, 0), 0.05, false), M(0xeef3fa), Math.sin(a) * r, 0, Math.cos(a) * r, true); qz.add(m_); qzRub.push(m_); }
+function qzRubble(k) { qzRub.forEach((m_, i) => { m_.visible = k > 0.05; const r = Math.hypot(m_.position.x, m_.position.z); m_.position.y = lerp(QH * 0.9, QH * (0.16 + 0.25 * sstep(0.6, 1.6, r)) + 0.1, k); m_.rotation.set(i + k * 3, i * 2, 0); }); }
+const qzL = new THREE.PointLight(0xffa050, 0, 9, 1.5); scene.add(qzL);
+function qzGlow(k) { qzM.emissive.setHex(0xff8a3a).multiplyScalar(0.2 * k); qzDoorM.color.setHex(k > 0.1 ? 0xffb868 : 0x0e1626); qzL.intensity = 6 * k; qzL.position.set(0, 0.7, QR + 1.2); }
+// props: a stick in Bramble's right mitt, the stolen stick across Biscuit's mouth
+const stickHand = mesh(new THREE.CylinderGeometry(0.03, 0.035, 0.75, 5), stickM, 0, -0.62, 0.06, false); man.armR.fore.add(stickHand);
+const stickDog = mesh(new THREE.CylinderGeometry(0.03, 0.035, 0.5, 5), stickM, 0, -0.12, 0.36, false); stickDog.rotation.z = Math.PI / 2; dog.head.add(stickDog);
+function kitHide14() { rv.visible = qz.visible = false; qzGlow(0); stickHand.visible = stickDog.visible = false; qzVent.visible = false; qzRubble(0); man.root.rotation.order = 'XYZ'; }
+// prone: lying face down along the facing direction ry (feet at the root). Used for the head-in-the-door dig and the belly-flop dive
+function prone(p, k, ry, o = {}) { p.root.rotation.order = 'YXZ'; p.root.rotation.set(Math.PI / 2 * k, ry, 0); p.root.position.y += 0.22 * k; pose(p, { aL: -2.7 * k, aR: -2.7 * k, aLz: 0.25, aRz: -0.25, hx: -0.6 * k, ...o }); }
+function chunkArc(i, from, to, a) {   // snow chunk i flying from -> to on a parabola, a 0..1
+  const c = chunks[i]; c.visible = a > 0 && a < 1; if (!c.visible) return; c.position.copy(from).lerp(to, a); c.position.y += 1.2 * Math.sin(a * Math.PI); c.rotation.set(a * 7 + i, a * 5, 0); c.scale.setScalar(0.9 + 0.3 * hash(i, 1)); }
+
+// ---------------- scenes (ep14: the quinzhee that caved in, river valley at sunset -> blue hour -> night) ----------------
+const DOORZ = QR + 0.06;
 S.hook = (u, t) => {
-  shoreBase('shoreDawn', SEATP); feet13(man, 'grey'); bootFrost(1);
-  dog13(dog, DGP.x, DGP.z, 0.55); sitDog(dog);
-  if (u < 3.8) {
-    seat({ hx: 0.12 }); bootHR.visible = true; bootG.visible = true; bootG.position.copy(g13(BOOTG)); bootG.rotation.y = -0.4;
-    const hits = [0.45, 1.2, 1.95]; const y = knockY(u, hits); const hk = hits.some(h => u > h && u < h + 0.25);
-    if (u < 2.4) reach(man, 'R', g13(V(SEATP.x + 0.62, 0, SEATP.z + 0.12), 0.95 + 0.36 * y));
-    else reach(man, 'R', rl(man, V(0.35, 1.3, 0.45)));
-    reach(man, 'L', rl(man, V(-0.25, 0.6, 0.45)));
-    man.head.rotation.y += 0.45; man.head.rotation.x += 0.12; if (hk) shake(0.012, t);
-    dog.head.rotation.set(-0.1, 0.5, 0.3 * Math.sin(u * 2)); dogFace(dog, 0, hk ? -0.8 : 0.4);
-    if (u > 0.45) chipFx(g13(V(SEATP.x + 0.62, 0, SEATP.z + 0.12), 0.5), (u - 0.45) * 1.4); if (u > 1.95) chipFx(g13(V(SEATP.x + 0.62, 0, SEATP.z + 0.12), 0.5), (u - 1.95) * 1.4);
-    shots(u, [[0, { from: [g13(V(2.1, 0, 5.8), 1.25), g13(V(0.45, 0, 0.6), 0.95)], to: [g13(V(1.8, 0, 5.2), 1.15), g13(V(0.45, 0, 0.6), 0.9)], fov: 42 }],
-      [2.4, { from: [g13(V(6.0, 0, 9.0), 3.4), g13(V(-0.6, 0, -3.0), 0.9)], to: [g13(V(5.0, 0, 7.8), 2.6), g13(V(-0.6, 0, -3.0), 1.0)], fov: 50 }]], 3.8);
-  } else {   // tries to push his foot in: the boot won't flex, the foot bounces off the cuff
-    const k = u - 3.8; const jab = Math.max(0, Math.sin(k * 7.5)) * sstep(0.2, 0.5, k) * (1 - sstep(2.2, 2.5, k));
-    seat({ lR: -1.5, kR: 0.25, hx: 0.38, lean: 0.12 });
-    const f = footPos(man, 'R'); bootG.visible = true; bootG.position.copy(f).add(V(0, -0.45, -0.02)); bootG.rotation.set(0, 0, 0);
-    man.legR.knee.rotation.x += 0.18 * jab; reach(man, 'R', man.legR.knee.localToWorld(V(0.05, 0.05, 0.2))); reach(man, 'L', man.legL.knee.localToWorld(V(-0.05, 0.05, 0.2)));
-    man.upper.rotation.x += 0.05 * jab; if (jab > 0.9) shake(0.006, t); man.squint = 0.5 * sstep(0.3, 0.6, k);
-    dog.head.rotation.set(-0.15, 0.6, 0.35); dogFace(dog, 0, 0.6); dog.tail.rotation.z = 0.25 * Math.sin(t * 9);
-    shots(u, [[3.8, { arc: { c: g13(V(SEATP.x + 0.1, 0, SEATP.z + 0.4)), r: 5.0, h: 0.75, a0: 0.9, a1: 0.65 }, tgt: g13(V(SEATP.x + 0.2, 0, SEATP.z + 0.6), 0.6), fov: 42 }]], 6.4);
+  rvBase('rvDusk', V(0, 0, 2)); qzDig(0.9); qzStickN(0);
+  const sag = 0.5 + 0.5 * easeOut(clamp(u / 0.45)); qzShape(1, sag); qzRubble(0.45 + 0.55 * sstep(0, 0.5, u));
+  if (u < 1.2) powderFx(V(0, QH * 0.75, 0.4), 0.15 + u * 0.9);
+  if (u < 0.4) shake(0.05 * (1 - u / 0.4), t);
+  if (u < 2.4) {   // head and shoulders inside the hut, legs kicking out of the door; then he wriggles out backwards
+    const out = sstep(1.45, 2.3, u); place14(man, 0.05, DOORZ + 1.75 + 1.7 * out, 0); prone(man, 1, Math.PI, { lL: 0.25 * Math.sin(u * 15) * (u < 1.4 ? 1 : 0.4), lR: -0.25 * Math.sin(u * 15) * (u < 1.4 ? 1 : 0.4) });
+    snowHat.visible = out > 0.6;
+    dog14(dog, 2.2, 2.9, -1.4); sitDog(dog); dog.head.rotation.set(-0.1, 0.2, 0.35 * Math.sin(u * 2.2)); dogFace(dog, u > 0.4 && u < 1.2 ? 0.3 : 0, u > 0.4 && u < 1.0 ? -0.9 : 0.6);
+    shots(u, [[0, { from: [V(7.4, 2.0, 8.2), V(0.2, 1.1, 2.0)], to: [V(6.8, 1.9, 7.6), V(0.2, 1.1, 2.1)], fov: 46 }]], 2.4);
+  } else {         // wide: sat in the snow next to the caved-in hut, valley + frozen waterfall + sunset behind
+    const k = u - 2.4; place14(man, 0.5, DOORZ + 2.4, 0.35); sitFall(man, 1, { hy: 0.35 * Math.sin(k * 9) * (1 - sstep(0.6, 1.0, k)) - 0.4 * sstep(1.0, 1.4, k), hx: 0.1 });
+    snowHat.visible = k < 0.9; if (k > 0.3 && k < 1.3) powderFx(man.head.localToWorld(V(0, 0.7, 0)), (k - 0.3) * 1.1);
+    const w = sstep(0.4, 1.4, k); const dp = V(2.2, 0, 2.9).lerp(V(1.6, 0, DOORZ + 2.7), w);
+    dog14(dog, dp.x, dp.z, lerp(-1.2, -0.9, w)); if (w > 0 && w < 1) dog.root.position.y += dogTrot(dog, k, 0.7); else if (w >= 1) sitDog(dog);
+    dog.head.rotation.set(-0.15, 0.2, 0.3); dogFace(dog, 0.2, 0.6); dog.tail.rotation.z = 0.5 * Math.sin(t * 11);
+    shots(u, [[2.4, { from: [V(2.8, 4.8, 16.0), V(1.2, 3.6, -10)], to: [V(2.4, 4.0, 14.2), V(1.0, 3.2, -10)], fov: 50 }]], 4.6);
   }
   breath2(man, t, 2.3, 0.4, 0.6);
 };
 S.why = (u, t) => {
-  shoreBase('shoreDawn', SEATP); feet13(man, 'grey'); bootFrost(1); seat({ hx: -0.05, hy: 0.2 });
-  bootHR.visible = true; const turn = Math.sin(u * 0.9) * 0.6; reach(man, 'R', rl(man, V(0.28, 1.42, 0.5))); man.armR.fore.rotation.y = turn; reach(man, 'L', rl(man, V(0.05, 1.3, 0.55)));
-  bootG.visible = true; bootG.position.copy(g13(BOOTG)); bootG.rotation.y = -0.4;
-  // Biscuit pads over to the other boot, sniffs it, sneezes
-  const walk = sstep(1.0, 2.6, u); const dp = DGP.clone().lerp(V(BOOTG.x - 0.15, 0, BOOTG.z + 0.75), walk);
-  dog13(dog, dp.x, dp.z, lerp(0.55, Math.PI * 0.95, sstep(0.6, 1.2, u)) ); if (u > 1.0 && u < 2.6) dog.root.position.y += dogTrot(dog, u, 0.7);
-  if (u >= 2.6) { dog.head.rotation.x = 0.45 * sstep(2.6, 3.0, u); const sn = u > 5.6 && u < 6.3; if (sn) { dog.head.rotation.x -= 0.5 * Math.sin((u - 5.6) / 0.7 * Math.PI); dogFace(dog, 0.4, -0.6); } dog.tail.rotation.z = 0.3 * Math.sin(t * 8); }
-  if (u > 5.6 && u < 6.4) powderFx(g13(V(BOOTG.x - 0.1, 0, BOOTG.z + 0.3), 0.2), (u - 5.6) * 1.3);
-  shots(u, [[0, { from: [g13(V(-1.1, 0, 6.6), 1.0), g13(V(0.7, 0, 0.6), 1.55)], to: [g13(V(-0.8, 0, 6.1), 1.0), g13(V(0.7, 0, 0.6), 1.5)], fov: 44 }],
-    [4.2, { from: [g13(V(-2.4, 0, 6.8), 1.0), g13(V(1.4, 0, 0.9), 1.85)], to: [g13(V(-2.0, 0, 6.3), 1.0), g13(V(1.4, 0, 0.9), 1.85)], fov: 44 }]], 8.0);
+  rvBase('rvDusk', V(0, 0, 2)); qzDig(0.9); qzStickN(0); qzShape(1, 1); qzRubble(1);
+  const MP = V(0.5, 0, DOORZ + 2.4);
+  if (u < 3.6) {   // gets up, pats the snow off his sleeves, turns to the crater and scratches his head
+    const up1 = sstep(0.3, 0.9, u), up2 = sstep(0.9, 1.5, u); const ry = lerp(0.35, Math.PI - 0.25, sstep(2.0, 2.8, u));
+    place14(man, MP.x, MP.z, ry);
+    if (up1 < 1) sitFall(man, 1 - up1); else crouchK(man, 1 - up2, { aL: -0.4 - 0.5 * Math.max(0, Math.sin(u * 14)) * sstep(1.5, 1.7, u) * (1 - sstep(1.9, 2.0, u)), aR: -0.6, eR: -1.4 });
+    if (u > 1.5 && u < 2.0) reach(man, 'R', man.armL.fore.localToWorld(V(0.15, -0.15, 0.15)));
+    if (u > 2.8) { reach(man, 'R', man.head.localToWorld(V(0.18, 0.55, 0.05))); man.armR.fore.rotation.z += 0.25 * Math.sin(u * 16); man.head.rotation.x -= 0.15; }
+    man.head.rotation.y += 0.25 * sstep(1.8, 2.2, u) * (1 - sstep(2.8, 3.0, u));
+    dog14(dog, -1.0, DOORZ + 1.9, 1.0); sitDog(dog); dog.head.rotation.set(-0.15, 0.25 * Math.sin(u * 0.9), 0.3); dogFace(dog, 0.2, 0.5);
+    shots(u, [[0, { from: [V(3.2, 2.0, 13.6), V(0.4, 2.3, 4.4)], to: [V(2.8, 2.0, 12.8), V(0.4, 2.3, 4.4)], fov: 42 }]], 3.6);
+  } else {         // high arc round the slumped dome: Biscuit sniffs the rubble, Bramble crouches and peers in
+    const k = u - 3.6; place14(man, 2.3, 2.6, faceTo(V(2.3, 0, 2.6), V(0, 0, 0.6))); crouchK(man, 0.8, { hx: 0.35 });
+    reach(man, 'R', rl(man, V(0.3, 0.9, 0.5))); reach(man, 'L', rl(man, V(-0.3, 0.85, 0.5)));
+    dog14(dog, -1.1, DOORZ + 0.6, Math.PI - 0.4); dog.head.rotation.x = 0.4 + 0.1 * Math.sin(k * 9); dog.tail.rotation.z = 0.4 * Math.sin(t * 9); dogFace(dog, 0, 0.4);
+    if (k > 1.6 && k < 2.6) { dog.head.rotation.x -= 0.6 * Math.sin((k - 1.6) * Math.PI); }
+    shots(u, [[3.6, { arc: { c: V(0, 0, 1.8), r: 9.0, h: 4.4, a0: -0.5, a1: -0.25 }, tgt: V(1.1, 1.2, 1.9), fov: 46 }]], 7.2);
+  }
   breath2(man, t, 2.4, 0.1, 0.6);
 };
-S.gag = (u, t) => {
-  shoreBase('shoreDawn', SEATP); feet13(man, 'grey'); bootFrost(1);
-  const STP = V(0.75, 0, 1.15), fall = 2.35;
-  bootG.visible = true;
-  if (u < fall) {   // hops on one sock, stomping his right foot at the rigid boot
-    place13(man, STP.x, STP.z, 0); const st = [0.45, 1.05, 1.65].map(h => Math.exp(-Math.pow((u - h) / 0.12, 2))).reduce((a, b) => a + b, 0);
-    const wob = sstep(1.9, fall, u);
-    pose(man, { lL: 0, kL: 0.08, lR: -0.75, kR: 0.85, lean: 0.08 - 0.3 * wob, hx: 0.35 - 0.3 * wob, aL: -0.3 - 1.8 * wob, aR: -0.2 - 2.0 * wob, aLz: 0.5 + 0.5 * wob, aRz: -0.5 - 0.5 * wob });
-    const f = footPos(man, 'R'); bootG.position.set(f.x, shoreH(f.x, f.z), f.z + 0.02); bootG.rotation.set(0, 0, 0);
-    man.legR.rotation.x += 0.28 * st; man.legR.knee.rotation.x -= 0.25 * st; man.root.position.y += 0.06 * Math.abs(Math.sin(u * 6)) * (1 - wob); man.root.position.z -= 0.25 * wob;
-    man.root.rotation.z = 0.08 * Math.sin(u * 5); if (st > 0.8) shake(0.008, t);
-    dog13(dog, DGP.x - 0.2, DGP.z + 0.2, 0.7); playBow(dog, sstep(0.3, 0.7, u)); dog.tail.rotation.z = 0.6 * Math.sin(t * 14); dogFace(dog, 0.5, 0.8); dog.head.rotation.y += 0.3;
-  } else {          // topples onto his bum; Biscuit pounces in to lick his face
-    const k = u - fall, f = easeOut(clamp(k / 0.4));
-    place13(man, STP.x, STP.z - 0.25 - 0.15 * f, 0);
-    pose(man, { lL: lerp(0, -1.5, f), lR: lerp(-0.75, -1.45, f), kL: lerp(0.08, 0.3, f), kR: lerp(0.85, 0.45, f), lean: lerp(-0.22, -0.4, f), hx: lerp(0.05, -0.15, f),
-      aL: lerp(-2.1, 0.75, f), aR: lerp(-2.2, 0.7, f), aLz: lerp(1.0, 0.3, f), aRz: lerp(-1.0, -0.3, f), eL: -0.1, eR: -0.1 });
-    man.root.position.y -= 0.8 * f; if (k > 0.35) { man.head.rotation.y += 0.25 * Math.sin(k * 9) * sstep(0.9, 1.0, k); }
-    bootG.position.copy(g13(V(STP.x + 0.35, 0, STP.z + 0.55))); bootG.rotation.set(Math.PI / 2 * f, 0.6, 0); bootG.position.y += 0.13 * f;
-    if (k < 1.0) powderFx(g13(V(STP.x, 0, STP.z - 0.35), 0.05), k * 1.2); if (k < 0.2) shake(0.03, t);
-    const jump = sstep(0.35, 0.85, k); const dp = V(DGP.x - 0.2, 0, DGP.z + 0.2).lerp(V(STP.x - 0.7, 0, STP.z + 0.05), jump);
-    dog13(dog, dp.x, dp.z, lerp(0.7, 1.2, jump)); dog.root.position.y += 0.35 * Math.sin(jump * Math.PI); dog.root.rotation.x = -0.25 * Math.sin(jump * Math.PI);
-    if (k > 0.85) { dog.root.rotation.x = -0.35; dog.legs[0].rotation.x = dog.legs[1].rotation.x = -0.9; dog.head.rotation.set(-0.35 + 0.15 * Math.sin(k * 16), 0.35, 0); dogFace(dog, 0.6 + 0.3 * Math.sin(k * 16), 0.6); man.squint = 0.8; }
-    dog.tail.rotation.z = 0.7 * Math.sin(t * 15);
+S.fix = (u, t) => {
+  rvBase('rvDusk', V(0, 0, 2)); qzDig(0); qzRubble(0);
+  dog14(dog, u < 2.6 ? 0.3 : 0.6, u < 2.6 ? DOORZ + 2.2 : DOORZ + 1.8, u < 2.6 ? 0.6 : 0.4); sitDog(dog); dog.tail.rotation.z = 0.4 * Math.sin(t * 9);
+  if (u < 2.6) {   // try two: shovels a fresh pile up, scoop -> toss, chunks land on the growing mound
+    qzShape(sstep(-0.4, 2.6, u), 0); qzStickN(0); shovel.visible = true;
+    const MP = V(3.6, 0, 1.2); place14(man, MP.x, MP.z, faceTo(MP, V(0, 0, 0)));
+    const ph = (u % 0.85) / 0.85, sw = ph < 0.45 ? ease(ph / 0.45) : 1 - ease((ph - 0.45) / 0.55);
+    pose(man, { lL: -0.25, lR: 0.25, kL: 0.35, kR: 0.2, lean: lerp(0.55, -0.05, sw), aR: lerp(-0.4, -1.9, sw), aL: lerp(-0.5, -1.6, sw), eR: -0.3, eL: -0.6, hx: lerp(0.3, -0.1, sw) });
+    for (let j = 0; j < 4; j++) { const t0 = j * 0.85 + 0.38; const a = (u - t0) / 0.55; for (let q = 0; q < 3; q++) chunkArc(j * 3 + q, handPos(man, 'R').add(V(0, 0, 0)), V(-0.4 + q * 0.4, QH * 0.7, 0.2 - q * 0.3), a - q * 0.08); }
+    dog.head.rotation.set(-0.1, 0.35 * Math.sin(u * 4.5), 0.2); dogFace(dog, 0.3, 0.6);
+    shots(u, [[0, { from: [V(1.6, 1.9, 8.4), V(2.4, 1.3, 0.9)], to: [V(1.8, 1.8, 7.8), V(2.4, 1.3, 0.9)], fov: 44 }]], 2.6);
+  } else {         // shapes the dome, then pushes foot-long sticks in all over it
+    const k = u - 2.6; qzShape(1, 0); const n = Math.min(QSTD.length - 2, 3 + Math.floor(k / 0.32)); qzStickN(n);
+    const MP = V(3.5, 0, 0.5); place14(man, MP.x, MP.z, faceTo(MP, V(0, 0, 0)));
+    const ph = (k % 0.32) / 0.32; const nx = qzSurf(1.45, 0.45, 0.25 + 0.2 * (1 - sstep(0, 0.6, ph))).p;
+    stand(man, { hx: -0.1, lean: 0.15 }); reach(man, 'R', nx); stickHand.visible = ph < 0.6; reach(man, 'L', rl(man, V(-0.3, 1.0, 0.45)));
+    dog.head.rotation.set(-0.15, 0.3, 0.2); dogFace(dog, 0.2, 0.5);
+    shots(u, [[2.6, { from: [V(2.2, 1.8, 8.0), V(2.5, 1.35, 0.5)], to: [V(2.4, 1.7, 7.4), V(2.5, 1.35, 0.5)], fov: 42 }]], 5.2);
   }
-  shots(u, [[0, { from: [g13(V(-1.5, 0, 6.8), 1.4), g13(V(0.35, 0, 1.0), 1.1)], to: [g13(V(-1.2, 0, 6.3), 1.35), g13(V(0.35, 0, 1.0), 1.1)], fov: 46 }],
-    [fall + 0.35, { from: [g13(V(3.1, 0, 4.6), 0.6), g13(V(0.45, 0, 0.8), 0.6)], to: [g13(V(2.9, 0, 4.3), 0.6), g13(V(0.45, 0, 0.8), 0.6)], fov: 44 }]], 4.4);
+  breath2(man, t, 2.2, 0.2, 0.6);
+};
+S.gag = (u, t) => {
+  rvBase('rvDusk', V(0, 0, 2)); qzDig(0); qzRubble(0); qzShape(1, 0);
+  const pop_ = 1.45; qzStickN(QSTD.length - 2); qzSticks[QST].visible = u < pop_;
+  const st = qzSurf(QSTD[QST][0], QSTD[QST][1], 0.35); const nh = V(st.n.x, 0, st.n.z).normalize();
+  const grab = st.p.clone().addScaledVector(nh, 0.78); grab.y = 0;
+  const d0 = V(0.6, 0, DOORZ + 1.8), away = V(-0.5, 0, DOORZ + 2.4);
+  if (u < 0.8) { const w = sstep(0, 0.8, u); const dp = d0.clone().lerp(grab, w); dog14(dog, dp.x, dp.z, faceTo(d0, grab) * (1 - w) + Math.atan2(-nh.x, -nh.z) * w); dog.root.position.y += dogTrot(dog, u, 0.8); dogFace(dog, 0.2, 0.6); }
+  else if (u < pop_) { const tug = Math.max(0, Math.sin((u - 0.8) * 10)); const dp = grab.clone().addScaledVector(nh, 0.12 * tug); dog14(dog, dp.x, dp.z, Math.atan2(-nh.x, -nh.z)); dogBrace(dog, u, 0.8 * tug); dog.head.rotation.x = 0.3; dogFace(dog, 0.15, -0.3); stickDog.visible = false; }
+  else { const k = u - pop_; const w = sstep(0.1, 1.1, k); const from = grab.clone().addScaledVector(nh, 0.3); const dp = from.clone().lerp(away, w);
+    dog14(dog, dp.x, dp.z, w < 1 ? faceTo(from, away) : lerp(faceTo(from, away), 1.9, sstep(1.1, 1.5, k))); stickDog.visible = true;
+    if (w < 1) { dog.root.position.y += dogTrot(dog, k, 1.1) + 0.12 * Math.max(0, Math.sin(k * 7)); dog.tail.rotation.x = -1.0; } else { playBow(dog, sstep(1.2, 1.5, k)); }
+    dog.tail.rotation.z = 0.8 * Math.sin(t * 16); dogFace(dog, 0.12, 0.9); dog.head.rotation.x -= 0.15;
+    if (k < 0.5) powderFx(st.p, k * 1.6); }
+  // Bramble: still pushing sticks, turns (head first), dives after Biscuit and belly-flops in the snow
+  const MP = V(3.5, 0, 0.5), dir = faceTo(MP, away);
+  if (u < 1.9) { const turn = sstep(1.3, 1.85, u); place14(man, MP.x, MP.z, lerp(faceTo(MP, V(0, 0, 0)), dir, turn)); stand(man, { hy: 0.6 * sstep(1.1, 1.4, u) * (1 - turn), lean: 0.15 - 0.1 * turn });
+    if (turn < 0.3) reach(man, 'R', qzSurf(1.45, 0.45, 0.3).p); else pose(man, { aL: -0.4, aR: -0.6, lean: 0.05, hy: 0.15 }); stickHand.visible = u < 1.3; }
+  else { const k = u - 1.9; const f = easeOut(clamp(k / 0.55)); const at = MP.clone().add(V(Math.sin(dir), 0, Math.cos(dir)).multiplyScalar(1.6 * f));
+    place14(man, at.x, at.z, dir); if (f < 1) { prone(man, f * f, dir, { lL: 0.4 * (1 - f), lR: -0.2, kL: 0.4 * (1 - f), kR: 0.5 * (1 - f) }); man.root.position.y += 0.6 * Math.sin(f * Math.PI) * (1 - f * 0.5); }
+    else { prone(man, 1, dir, { hx: -0.6 - 0.35 * sstep(0.9, 1.3, k), lL: 0.15 * Math.sin(k * 4), aR: -2.7 + 1.2 * sstep(1.2, 1.6, k) }); }
+    if (k > 0.5 && k < 1.6) powderFx(at.clone().setY(rvH(at.x, at.z) + 0.1).add(V(Math.sin(dir), 0, Math.cos(dir)).multiplyScalar(1.0)), (k - 0.5) * 1.0); if (k > 0.5 && k < 0.7) shake(0.03, t); }
+  shots(u, [[0, { from: [V(7.2, 2.4, 13.2), V(1.5, 0.9, 2.4)], to: [V(6.8, 2.3, 12.4), V(1.0, 0.8, 2.8)], fov: 48 }]], 4.0);
   breath2(man, t, 2.1, 0.2, 0.6);
 };
-S.fix = (u, t) => {
-  shoreBase('shoreDawn', SEATP);
-  if (u < 2.6) {   // knocks the two boots together: ice flies off, frost fades
-    feet13(man, 'grey'); bootFrost(1 - 0.75 * sstep(0.4, 2.2, u)); seat({ hx: 0.15 }); bootHR.visible = bootHL.visible = true;
-    const hits = [0.45, 1.05, 1.65, 2.25]; const y = knockY(u, hits); const c = rl(man, V(0, 1.05, 0.62));
-    reach(man, 'R', c.clone().add(V(0.1 + 0.28 * y, 0.5 + 0.1 * y, 0))); reach(man, 'L', c.clone().add(V(-0.1 - 0.28 * y, 0.5 + 0.1 * y, 0)));
-    hits.forEach(h => { if (u > h) chipFx(c.clone().add(V(0, 0.05, 0.05)), (u - h) * 1.6); });
-    dog13(dog, DGP.x, DGP.z, 0.55); sitDog(dog); dog.head.rotation.set(-0.15, 0.45, 0.2); dogFace(dog, 0, hits.some(h => u > h && u < h + 0.2) ? -0.7 : 0.3);
-    shots(u, [[0, { arc: { c: g13(V(SEATP.x, 0, SEATP.z)), r: 5.2, h: 1.1, a0: -0.25, a1: 0.05 }, tgt: g13(V(SEATP.x, 0, SEATP.z + 0.3), 1.0), fov: 42 }]], 2.6);
-  } else if (u < 5.0) {   // Biscuit trots out of the tent with dry socks; Bramble takes them
-    const k = u - 2.6; feet13(man, 'grey'); bootFrost(0.25); seat({ hx: 0.1, hy: -0.4 * sstep(0.1, 0.6, k) }); bootG.visible = bootG2.visible = true;
-    bootG.position.copy(g13(V(SEATP.x + 0.55, 0, SEATP.z + 0.75))); bootG.rotation.set(0, -0.3, 0); bootG2.position.copy(g13(V(SEATP.x + 0.85, 0, SEATP.z + 0.6))); bootG2.rotation.set(0, -0.15, 0);
-    const p0 = g13(TN).add(V(0.5, 0, 1.7)), p1 = V(SEATP.x - 0.45, 0, SEATP.z + 0.85); const w = sstep(0, 1.5, k); const dp = p0.clone().lerp(p1, w);
-    dog13(dog, dp.x, dp.z, faceTo(p0, p1) * (1 - sstep(1.4, 1.8, k)) + 1.6 * sstep(1.4, 1.8, k)); if (w < 1) dog.root.position.y += dogTrot(dog, k, 0.9); else { sitDog(dog); dog.tail.rotation.z = 0.6 * Math.sin(t * 13); }
-    const take = 1.95; sockDog.visible = k < take; sockHand.visible = k >= take; dogFace(dog, k < take ? 0.25 : 0.4, 0.5); dog.head.rotation.x = -0.1;
-    if (k > 1.3) reach(man, 'L', k < take ? dog.head.localToWorld(V(0, -0.13, 0.38)) : rl(man, V(-0.1, 1.15, 0.55))); else reach(man, 'L', rl(man, V(-0.25, 0.62, 0.45)));
-    reach(man, 'R', rl(man, V(0.25, 0.62, 0.45)));
-    shots(u, [[2.6, { from: [g13(V(1.6, 0, 6.2), 1.7), g13(V(-1.0, 0, -0.2), 0.75)], to: [g13(V(1.4, 0, 5.6), 1.5), g13(V(0.0, 0, 0.5), 0.85)], fov: 46 }]], 5.0);
-  } else {   // dry red socks, then the boots go on and he stands up with a stamp
-    const k = u - 5.0; const on = k > 0.55; const booted = k > 1.25; feet13(man, booted ? 'boots' : on ? 'red' : 'grey'); bootFrost(0.25);
-    const up = ease(clamp((k - 1.35) / 0.55));
-    place13(man, SEATP.x, SEATP.z + 0.25 * up, 0);
-    if (up <= 0) { sitBench(man, 1, { hx: 0.35, lean: 0.25 }); reach(man, 'L', footPos(man, 'L').add(V(-0.05, 0.12, 0.08))); reach(man, 'R', footPos(man, 'R').add(V(0.05, 0.12, 0.08))); }
-    else { sitBench(man, 1 - up, { hx: 0.1 - 0.15 * up, aL: -0.3 - 1.6 * sstep(0.4, 0.9, up), aR: -0.3 - 1.6 * sstep(0.4, 0.9, up), aLz: 0.4, aRz: -0.4 }); man.root.position.y += 0.05 * Math.sin(clamp((k - 1.9) / 0.3) * Math.PI); }
-    bootG.visible = bootG2.visible = !booted; if (!booted) { bootG.position.copy(g13(V(SEATP.x + 1.05, 0, SEATP.z + 0.75))); bootG2.position.copy(g13(V(SEATP.x + 1.35, 0, SEATP.z + 0.6))); }
-    if (k > 0.5 && k < 0.62) shake(0.004, t);
-    dog13(dog, SEATP.x - 1.2, SEATP.z + 0.6, 1.4); sitDog(dog); dog.tail.rotation.z = 0.6 * Math.sin(t * 13); dog.head.rotation.set(-0.2, -0.3, 0.2); dogFace(dog, 0.3, 0.6);
-    if (k > 1.9) { const hop = Math.max(0, Math.sin((k - 1.9) * 9)); dog.root.position.y += 0.12 * hop; }
-    shots(u, [[5.0, { from: [g13(V(2.4, 0, 4.7), 0.7), g13(V(SEATP.x, 0, SEATP.z + 0.8), 0.45)], to: [g13(V(2.2, 0, 5.4), 1.0), g13(V(SEATP.x - 0.2, 0, SEATP.z + 0.5), 1.2)], fov: 44 }]], 7.4);
+S.dig = (u, t) => {
+  rvBase('rvBlue', V(0, 0, 2)); qzShape(1, 0); qzRubble(0); qzStickN(QSTD.length - 2); qzSticks[QST].visible = false;
+  dog14(dog, -2.0, DOORZ + 1.9, 0.9); lieDog(dog); dog.root.position.y -= 0.28; stickDog.visible = true; dog.head.rotation.set(0.25 + 0.08 * Math.sin(t * 7), 0.2, 0.25 * Math.sin(t * 3)); dogFace(dog, 0.15 + 0.1 * Math.sin(t * 7), 0.4);
+  if (u < 2.6) {   // kneels at the door and digs in, snow flying out to the spoil heaps
+    qzDig(sstep(0, 2.4, u) * 0.85 + 0.15); shovel.visible = true; place14(man, 0.15, DOORZ + 1.05, Math.PI); kneelK(man, 1, { lean: 0.45, hx: 0.25 });
+    const ph = (u % 0.7) / 0.7, th = ph < 0.5 ? ease(ph / 0.5) : 1 - ease((ph - 0.5) / 0.5); reach(man, 'R', rl(man, V(0.2, lerp(0.75, 1.15, th), lerp(0.85, 0.35, th)))); reach(man, 'L', rl(man, V(-0.15, lerp(0.8, 1.1, th), lerp(0.8, 0.4, th))));
+    for (let j = 0; j < 4; j++) { const a = (u - (j * 0.7 + 0.45)) / 0.5; for (let q = 0; q < 2; q++) chunkArc(j * 2 + q, V(0.1, 0.4, DOORZ + 0.3), V((j % 2 ? 1 : -1) * 1.8, 0.3, DOORZ + 1.0), a - q * 0.1); }
+    shots(u, [[0, { from: [V(7.0, 1.5, 5.0), V(0.0, 1.0, 3.2)], to: [V(6.6, 1.45, 4.7), V(0.0, 1.0, 3.2)], fov: 42 }]], 2.6);
+  } else if (u < 5.2) {   // inside digging: legs out of the door again, but this time the roof holds; the section panel shows the stick rule
+    const k = u - 2.6; qzDig(1); place14(man, 0.05, DOORZ + 1.75, 0); prone(man, 1, Math.PI, { lL: 0.2 * Math.sin(k * 9), lR: -0.2 * Math.sin(k * 9) });
+    for (let j = 0; j < 3; j++) { const a = (k - (j * 0.75 + 0.2)) / 0.45; chunkArc(10 + j, V(0.3, 0.3, DOORZ), V(1.3 - j * 0.9, 0.25, DOORZ + 1.3), a); }
+    shots(u, [[2.6, { from: [V(1.4, 1.7, 11.8), V(0.2, 1.3, 0.8)], to: [V(1.2, 1.6, 10.8), V(0.2, 1.3, 0.8)], fov: 46 }]], 5.2);
+  } else {         // pokes the vent hole near the top with a stick
+    const k = u - 5.2; qzDig(1); qzVent.visible = k > 0.9; const MP = V(3.2, 0, 0.35); place14(man, MP.x, MP.z, faceTo(MP, V(0, 0, 0)));
+    const jab = k > 0.4 && k < 1.2 ? Math.sin((k - 0.4) / 0.8 * Math.PI) : 0; stand(man, { lean: 0.2, hx: -0.35 });
+    stickHand.visible = true; reach(man, 'R', QVENT.clone().add(V(0.75 - 0.3 * jab, 0.45 - 0.15 * jab, 0.1))); man.armR.fore.rotation.x -= 0.5; reach(man, 'L', rl(man, V(-0.3, 1.1, 0.45)));
+    if (k > 0.8 && k < 1.6) powderFx(QVENT, (k - 0.8) * 1.2);
+    shots(u, [[5.2, { from: [V(4.8, 2.2, 8.2), V(1.9, 1.8, 0.3)], to: [V(4.5, 2.1, 7.6), V(1.9, 1.8, 0.3)], fov: 44 }]], 7.4);
   }
   breath2(man, t, 2.4, 0.3, 0.6);
 };
-S.night = (u, t) => {
-  shoreBase('shoreNight', TN); tentGlow(1); feet13(man, 'grey');
-  const DOOR = tent13.localToWorld(V(0, 0, 2.05)); const fw = faceTo(DOOR, g13(TN));
-  if (u < 3.2) {   // kneels at the door, slides the bagged boots inside
-    place13(man, DOOR.x, DOOR.z, fw); kneelK(man, 1, { hx: 0.2, lean: 0.25 }); const push = sstep(1.2, 2.4, u);
-    bagHand.visible = push < 0.98; reach(man, 'R', rl(man, V(0.1, lerp(1.05, 0.65, push), lerp(0.45, 0.95, push)))); reach(man, 'L', rl(man, V(-0.25, 0.85, 0.55)));
-    dog13(dog, DOOR.x + 1.0, DOOR.z + 0.2, -1.2); sitDog(dog); dog.head.rotation.set(-0.2, 0.3 * Math.sin(u), 0.2); dogFace(dog, 0, 0.5);
-    const side = V(Math.cos(fw), 0, -Math.sin(fw)); const mid = DOOR.clone().add(V(0, 0, 0)).addScaledVector(side, 0.3);
-    shots(u, [[0, { from: [g13(mid.clone().addScaledVector(side, 6.0).add(V(0, 0, 1.0)), 1.2), g13(mid, 0.75)], to: [g13(mid.clone().addScaledVector(side, 5.4).add(V(0, 0, 0.8)), 1.15), g13(mid, 0.75)], fov: 42 }]], 3.2);
-  } else {         // wide of the glowing tent under the stars; Biscuit curled up by the door
-    dog13(dog, DOOR.x + 0.8, DOOR.z + 0.3, -0.9); curlDog(dog, 0);
-    shots(u, [[3.2, { from: [g13(V(TN.x + 2.2, 0, TN.z + 9.5), 1.6), g13(TN, 1.6)], to: [g13(V(TN.x + 1.6, 0, TN.z + 7.6), 1.4), g13(TN, 1.7)], fov: 46 }]], 7.4);
+S.end = (u, t) => {
+  rvBase('rvNight', V(0, 0, 2)); qzShape(1, 0); qzRubble(0); qzDig(1); qzStickN(QSTD.length - 2); qzSticks[QST].visible = false; qzVent.visible = true; qzGlow(1);
+  if (u < 5.0) {   // Bramble kneels at the glowing door; Biscuit's head pops out: he has the bed
+    place14(man, 1.7, DOORZ + 0.7, -1.75); kneelK(man, 1, { lean: 0.1 });
+    const shrug = sstep(3.6, 4.0, u); if (u < 3.2) { reach(man, 'R', rl(man, V(0.3, 0.75, 0.45))); reach(man, 'L', rl(man, V(-0.3, 0.75, 0.45))); man.head.rotation.y -= 0.3; }
+    else pose(man, { lL: -1.35, kL: 1.45, lR: 0.15, kR: 1.55, aL: -0.5 * shrug, aR: -0.5 * shrug, aLz: 0.9 * shrug, aRz: -0.9 * shrug, eL: -1.4 * shrug, eR: -1.4 * shrug, hx: 0.15, hy: 0.25 * Math.sin(u * 3) });
+    const pk = sstep(3.25, 3.6, u); dog14(dog, 0.0, DOORZ - 0.75 + 0.5 * pk, 0); lieDog(dog); dog.root.position.y -= 0.28; dog.root.visible = u > 3.2; dog.head.rotation.set(-0.1, 0.25 * Math.sin(u * 1.5), 0.2); dogFace(dog, 0.25, 0.7); dog.squint = 0.4;
+    shots(u, [[0, { from: [V(1.9, 1.6, 12.4), V(0.9, 2.2, 1.0)], to: [V(1.7, 1.5, 11.4), V(0.9, 2.1, 1.2)], fov: 46 }],
+      [3.2, { from: [V(-2.4, 1.2, DOORZ + 6.8), V(0.8, 0.85, DOORZ + 0.3)], to: [V(-2.2, 1.15, DOORZ + 6.2), V(0.8, 0.85, DOORZ + 0.3)], fov: 42 }]], 5.0);
+  } else {         // wide crane up: the glowing hut under the stars, icefall above the river
+    const k = u - 5.0; place14(man, 1.7, DOORZ + 0.7, -1.75); kneelK(man, 1, { lean: 0.1 }); reach(man, 'R', rl(man, V(0.3, 0.75, 0.45))); reach(man, 'L', rl(man, V(-0.3, 0.75, 0.45)));
+    dog14(dog, 0.0, DOORZ - 0.25, 0); lieDog(dog); dog.root.position.y -= 0.28; dogFace(dog, 0.2, 0.6);
+    shots(u, [[5.0, { from: [V(4.0, 1.9, 12.5), V(0.5, 1.6, -2)], to: [V(6.2, 5.6, 17.5), V(0.8, 2.4, -6)], fov: 48, fov1: 52 }]], 7.0);
   }
   breath2(man, t, 2.6, 0.6, 0.5);
-};
-S.end = (u, t) => {
-  shoreBase('shoreAM', SEATP); bootFrost(0);
-  if (u < 2.6) {   // next morning: warm boot slides straight on, big grin, he stands
-    const slide = sstep(0.35, 0.9, u), up = ease(clamp((u - 1.4) / 0.6));
-    feet13(man, slide > 0.95 ? 'boots' : 'red');
-    place13(man, SEATP.x, SEATP.z + 0.25 * up, 0);
-    if (up <= 0) { seat({ lR: -1.5, kR: 0.25, hx: 0.3, lean: 0.12 }); if (slide < 0.95) { const f = footPos(man, 'R'); bootG.visible = true; bootG.position.copy(f).add(V(0, -0.52 + 0.47 * slide, -0.02)); bootG.rotation.set(0, 0, 0);
-        reach(man, 'R', man.legR.knee.localToWorld(V(0.05, 0.05, 0.2))); reach(man, 'L', man.legL.knee.localToWorld(V(-0.05, 0.05, 0.2))); } else { reach(man, 'R', rl(man, V(0.3, 0.62, 0.45))); reach(man, 'L', rl(man, V(-0.3, 0.62, 0.45))); } }
-    else { sitBench(man, 1 - up, { hx: 0.05, aL: -0.2 - 2.0 * up, aR: -0.2 - 2.0 * up, aLz: 0.5, aRz: -0.5 }); }
-    dog13(dog, DGP.x, DGP.z, 0.55); if (u < 1.4) sitDog(dog); else { dog.root.position.y += 0.15 * Math.max(0, Math.sin((u - 1.4) * 8)); }
-    dog.tail.rotation.z = 0.7 * Math.sin(t * 14); dog.head.rotation.set(-0.15, 0.45, 0.15); dogFace(dog, 0.4, 0.7);
-    shots(u, [[0, { from: [g13(V(2.4, 0, 5.2), 0.7), g13(V(SEATP.x + 0.2, 0, SEATP.z + 0.6), 0.5)], to: [g13(V(2.0, 0, 5.6), 1.1), g13(V(SEATP.x, 0, SEATP.z + 0.3), 1.1)], fov: 44 }]], 2.6);
-  } else {         // walks off along the shore with Biscuit, camera cranes up wide
-    const k = u - 2.6; feet13(man, 'boots'); const p0 = V(SEATP.x, 0, SEATP.z + 0.3), p1 = V(6.5, 0, -3.5); const w = clamp(k / 4.2); const at = p0.clone().lerp(p1, w);
-    place13(man, at.x, at.z, faceTo(p0, p1)); man.root.position.y += walker(man, k, 0.9);
-    const dp = at.clone().add(V(-0.7, 0, 0.6)); dog13(dog, dp.x, dp.z, faceTo(p0, p1)); dog.root.position.y += dogTrot(dog, k, 0.9);
-    shots(u, [[2.6, { from: [g13(V(-1.0, 0, 6.0), 1.6), g13(V(2.0, 0, -0.5), 1.0)], to: [g13(V(-2.6, 0, 9.5), 4.2), g13(V(3.4, 0, -2.5), 0.6)], fov: 48, fov1: 52 }]], 5.8);
-  }
-  breath2(man, t, 2.6, 0.9, 0.5);
 };
 
 
@@ -2287,40 +2404,96 @@ function bagPlan(u, a) {
 }
 const SKIN13 = '#eab48e';
 const toesAt = (t) => t < 14.4 ? lerp(0.5, 0.3, sstep(1, 14, t)) : t < 21.5 ? lerp(0.3, 0.15, sstep(14.4, 17, t)) : lerp(0.15, 0.75, sstep(23.5, 25.5, t));
+// ---- ep14 overlays: snow-crystal bonding panel, quinzhee cross-section (stick rule / bed above the door) ----
+function grain(x, y, r, a, broken = false, rot = 0) {   // a snow grain: whole = rounded hexagon, broken = jagged shard
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath();
+  const n = broken ? 5 : 6; for (let i = 0; i < n; i++) { const an = i / n * Math.PI * 2, rr = r * (broken ? (i % 2 ? 0.55 : 1.0) : 1); ctx[i ? 'lineTo' : 'moveTo'](Math.cos(an) * rr, Math.sin(an) * rr); }
+  ctx.closePath(); ctx.fillStyle = '#e8f4ff'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#2d5b85'; ctx.stroke(); ctx.restore();
+}
+function crystalPanel(u, a) {   // left: just piled (broken, loose grains) -> right: an hour+ later (grains joined by necks = one solid mass)
+  if (a <= 0) return; const x0 = 90, y0 = 235, w = 900, h = 450; panelBg(x0, y0, w, h, a);
+  txt('JUST PILED', x0 + 225, y0 + 62, 50, '#0b0f1a', { alpha: a, stroke: 0 }); txt('1 HOUR+', x0 + 675, y0 + 62, 50, GOOD, { alpha: a, stroke: 0 });
+  const G = [[-90, -40], [-10, -70], [70, -30], [-60, 40], [20, 20], [95, 60], [-110, 110], [-20, 110], [60, 130]];
+  const jig = Math.sin(u * 9) * 3;
+  G.forEach(([gx, gy], i) => grain(x0 + 225 + gx * 1.05 + jig * (i % 2 ? 1 : -1), y0 + 250 + gy * 0.95, 26, a, true, i * 0.7 + u * 0.3));
+  const bond = sstep(1.0, 3.2, u);
+  // necks between neighbouring grains on the right grow with time
+  ctx.save(); ctx.globalAlpha = a; ctx.lineCap = 'round';
+  for (let i = 0; i < G.length; i++) for (let j = i + 1; j < G.length; j++) { const d = Math.hypot(G[i][0] - G[j][0], G[i][1] - G[j][1]); if (d > 105) continue;
+    const ax = x0 + 675 + G[i][0] * 0.82, ay = y0 + 250 + G[i][1] * 0.82, bx = x0 + 675 + G[j][0] * 0.82, by = y0 + 250 + G[j][1] * 0.82;
+    ctx.lineWidth = 6 + 22 * bond; ctx.strokeStyle = '#2d5b85'; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+    ctx.lineWidth = 2 + 18 * bond; ctx.strokeStyle = '#e8f4ff'; ctx.stroke(); }
+  ctx.restore();
+  G.forEach(([gx, gy], i) => grain(x0 + 675 + gx * 0.82, y0 + 250 + gy * 0.82, 26 + 4 * bond, a, false, i * 0.5));
+  arrow(x0 + 400, y0 + 250, x0 + 500, y0 + 250, a);
+  txt(bond > 0.6 ? 'ONE SOLID MASS' : 'BONDING...', x0 + 675, y0 + 410, 40, bond > 0.6 ? GOOD : '#2d5b85', { alpha: a, stroke: 0 }); txt('LOOSE', x0 + 225, y0 + 410, 40, BAD, { alpha: a, stroke: 0 });
+}
+function qzSection(u, mode, a) {   // cross-section of the hut: 'stick' = dig until you hit a stick (wall 30 cm); 'bed' = bed above the door, warm air stays, cold sinks out
+  if (a <= 0) return; const x0 = 90, y0 = 230, w = 900, h = 560; panelBg(x0, y0, w, h, a);
+  const cx = x0 + w / 2, gy = y0 + h - 95, R = 330, Hh = 330, wall = 56;
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.fillStyle = '#dfe9f4'; ctx.fillRect(x0 + 20, gy, w - 40, 70);
+  ctx.beginPath(); ctx.ellipse(cx, gy, R, Hh, 0, Math.PI, 2 * Math.PI); ctx.fillStyle = '#f4f8fc'; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = '#0b0f1a'; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(cx, gy, R - wall, Hh - wall, 0, Math.PI, 2 * Math.PI); ctx.fillStyle = mode === 'bed' ? '#3a2a3a' : '#1c2c48'; ctx.fill(); ctx.lineWidth = 4; ctx.stroke();
+  // sticks through the wall
+  for (const an of [0.35, 0.75, 1.2, 1.6, 2.0, 2.4, 2.8]) { const ca = Math.cos(an), sa = Math.sin(an);
+    const o = [cx - ca * (R + 34), gy - sa * (Hh + 34)], i_ = [cx - ca * (R - wall - 2), gy - sa * (Hh - wall - 2)];
+    ctx.lineWidth = 11; ctx.strokeStyle = '#6b4a2e'; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...o); ctx.lineTo(...i_); ctx.stroke(); }
+  if (mode === 'stick') {
+    // the shovel scrapes outward until it touches a stick tip
+    const an = 1.2, k = sstep(0.2, 1.3, u); const ca = Math.cos(an), sa = Math.sin(an);
+    const tip = [cx - ca * (R - wall - 2), gy - sa * (Hh - wall - 2)], st = [cx - ca * 110, gy - sa * 110];
+    const p = [lerp(st[0], tip[0], k), lerp(st[1], tip[1], k)];
+    ctx.lineWidth = 9; ctx.strokeStyle = '#8a5a34'; ctx.beginPath(); ctx.moveTo(cx, gy - 30); ctx.lineTo(p[0], p[1]); ctx.stroke();
+    ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(Math.atan2(p[1] - gy + 30, p[0] - cx)); ctx.fillStyle = '#d83b2c'; ctx.fillRect(-6, -26, 34, 52); ctx.lineWidth = 4; ctx.strokeStyle = '#0b0f1a'; ctx.strokeRect(-6, -26, 34, 52); ctx.restore();
+    if (k > 0.98) { ring(tip[0], tip[1], 30 + 6 * Math.sin(u * 12), GOLD, 1, 7); }
+    // wall thickness dimension on the right side
+    const a2 = 2.4, c2 = Math.cos(a2), s2 = Math.sin(a2); const o2 = [cx - c2 * (R + 6), gy - s2 * (Hh + 6)], i2 = [cx - c2 * (R - wall - 6), gy - s2 * (Hh - wall - 6)];
+    ctx.lineWidth = 6; ctx.strokeStyle = BAD; ctx.beginPath(); ctx.moveTo(...o2); ctx.lineTo(...i2); ctx.stroke();
+    ctx.restore(); txt('30 cm', o2[0] + 90, o2[1] - 30, 46, BAD, { alpha: a, stroke: 10 }); txt('= 1 FOOT', o2[0] + 90, o2[1] + 18, 36, '#0b0f1a', { alpha: a, stroke: 0 });
+    if (k > 0.98) stamp('STOP!', cx, gy - 140, 92, BAD, u - 1.3, -0.08);
+  } else {
+    // door tunnel low on the left, bed platform raised on the right, vent at the top
+    ctx.fillStyle = '#1c2c48'; ctx.fillRect(cx - R - 40, gy - 85, 150, 85); ctx.fillStyle = '#f4f8fc'; ctx.fillRect(cx + 10, gy - 120, 260, 120); ctx.lineWidth = 4; ctx.strokeStyle = '#0b0f1a'; ctx.strokeRect(cx + 10, gy - 120, 260, 120);
+    ctx.fillStyle = '#c8312a'; ctx.fillRect(cx + 30, gy - 150, 220, 30);
+    ctx.fillStyle = '#1c2c48'; ctx.fillRect(cx - 12, gy - Hh - 4, 24, wall + 8);
+    ctx.restore();
+    // warm air (orange) rising and pooling in the dome, cold air (blue) sinking out of the low door
+    for (let i = 0; i < 3; i++) { const ph = (u * 0.7 + i / 3) % 1; heatWave(cx + 60 + i * 70, gy - 160 - ph * 110, a * Math.sin(ph * Math.PI), WARMC); }
+    for (let i = 0; i < 3; i++) { const ph = (u * 0.6 + i / 3) % 1; const x = lerp(cx - 120, cx - R - 30, ph), y = gy - 40 + 10 * Math.sin(ph * 6); ctx.save(); ctx.globalAlpha = a * Math.sin(ph * Math.PI); ctx.fillStyle = FROSTC; ctx.beginPath(); ctx.arc(x, y, 14, 0, 6.28); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#0b0f1a'; ctx.stroke(); ctx.restore(); }
+    txt('BED', cx + 140, gy - 60, 44, '#0b0f1a', { alpha: a, stroke: 0 }); txt('DOOR', cx - R + 30, gy + 40, 40, '#0b0f1a', { alpha: a, stroke: 0 });
+    txt('WARM AIR STAYS UP', cx, y0 + 50, 46, WARMC, { alpha: a, stroke: 10 }); txt('COLD AIR OUT', cx - R + 70, gy - 125, 38, FROSTC, { alpha: a, stroke: 9 });
+    if (u > 1.4) chip('BED ABOVE THE DOOR', cx, y0 + h + 50, 50, GOOD, '#fff', { scale: pop(u - 1.4), rot: -0.02 });
+  }
+}
+function heatWave(x, y, a, col) { ctx.save(); ctx.globalAlpha = a; ctx.lineCap = 'round'; ctx.lineWidth = 12; ctx.strokeStyle = '#0b0f1a'; const path = () => { ctx.beginPath(); for (let k = 0; k <= 10; k++) { const yy = y + 40 - k * 8, xx = x + 10 * Math.sin(k * 0.9); k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } };
+  path(); ctx.stroke(); ctx.lineWidth = 6; ctx.strokeStyle = col; path(); ctx.stroke(); ctx.restore(); }
 OV.hook = (u) => {
-  toesBar(toesAt(u), Math.min(1, u * 4));
-  if (u < 2.4) { const p = 1 + Math.sin(u * 5) * 0.015; txt('FROZEN', W / 2, 390, 140, FROSTC, { scale: p * pop(u + 0.3), stroke: 26 }); txt('SOLID!', W / 2, 525, 150, '#ffffff', { scale: p * pop(u + 0.2), stroke: 28 });
-    if (u > 0.7) { const q = projV(dog.root.position.clone().add(V(0, 1.2, 0))); chip('BISCUIT', clamp(q.x, 200, 880), clamp(q.y, 700, 1180), 50, '#14857f', '#fff', { scale: pop(u - 0.7), rot: 0.05 }); }
-  } else if (u < 3.8) { const k = u - 2.4; chip('DAY 2 OF THE TRIP', W / 2, 390, 60, '#101828', GOLD, { scale: pop(k), rot: -0.03 }); }
-  else { const k = u - 3.8; if (k > 0.8) stamp("WON'T GO IN!", W / 2, 420, 110, BAD, k - 0.8, -0.08); }
+  if (u < 2.4) { const p = 1 + Math.sin(u * 5) * 0.015; txt('CAVED', W / 2, 390, 150, '#ffffff', { scale: p * pop(u + 0.3), stroke: 28 }); txt('IN!', W / 2, 530, 170, BAD, { scale: p * pop(u + 0.2), stroke: 30 });
+    if (u > 0.7) { const q = projV(dog.root.position.clone().add(V(0, 1.25, 0))); chip('BISCUIT', clamp(q.x, 200, 880), clamp(q.y, 680, 1180), 50, '#14857f', '#fff', { scale: pop(u - 0.7), rot: 0.05 }); } }
+  else { const k = u - 2.4; chip('NEARLY DARK', W / 2, 400, 64, '#101828', GOLD, { scale: pop(k), rot: -0.03 }); }
 };
-OV.why = (u) => { toesBar(toesAt(6.4 + u), 1); sweatPanel(u, Math.min(1, u * 5) * (1 - sstep(7.7, 8.0, u))); };
-OV.gag = (u) => {
-  toesBar(toesAt(14.4 + u), 1, u > 2.6 ? 'NUMB!' : null);
-  if (u > 0.3 && u < 2.35) chip('JUST... SQUEEZE... IN', W / 2, 400, 56, '#101828', '#fff', { scale: pop(u - 0.3), rot: -0.03 });
-  if (u > 0.9 && u < 2.35) { const q = projV(dog.head.localToWorld(V(0, 0.4, 0))); chip('GAME ON?!', clamp(q.x, 200, 880), clamp(q.y - 90, 600, 1150), 46, GOLD, '#0b0f1a', { scale: pop(u - 0.9), rot: 0.06 }); }
-  if (u > 2.35) { stamp('WHUMP!', W / 2, 420, 130, BAD, u - 2.35, -0.12); }
-};
+OV.why = (u) => { crystalPanel(u, Math.min(1, (u - 0.3) * 5) * (1 - sstep(6.6, 6.9, u))); if (u > 0.3 && u < 3.6) chip('DUG TOO SOON', W / 2, 760, 54, BAD, '#fff', { scale: pop(u - 0.4), rot: -0.03 }); };
 OV.fix = (u) => {
-  const t = 18.8 + u; toesBar(toesAt(t), 1, u > 6.8 ? 'WARMING UP' : null);
-  if (u < 2.6) { if (u > 0.2) chip('1. KNOCK THE ICE OFF', W / 2, 400, 58, GOOD, '#fff', { scale: pop(u - 0.2), rot: -0.03 }); }
-  else if (u < 5.0) { const k = u - 2.6; if (k > 0.2) chip('2. DRY SOCKS', W / 2, 400, 64, GOOD, '#fff', { scale: pop(k - 0.2), rot: -0.03 });
-    if (k > 1.95) { const q = projV(dog.head.localToWorld(V(0, 0.35, 0))); chip('GOOD BOY!', clamp(q.x, 200, 880), clamp(q.y - 80, 560, 1150), 46, '#14857f', '#fff', { scale: pop(k - 1.95), rot: 0.05 }); } }
-  else { const k = u - 5.0; if (k > 0.15 && k < 1.35) { txt('DAMP SOCKS', W / 2, 400, 84, '#fff', { scale: pop(k - 0.15), stroke: 18 }); txt('STEAL HEAT', W / 2, 500, 84, FROSTC, { scale: pop(k - 0.3), stroke: 18 }); }
-    if (k > 1.3) stamp('BOOTS ON!', W / 2, 440, 110, GOOD, k - 1.3, -0.08); }
+  if (u < 2.6) { if (u > 0.1) chip('TRY TWO', W / 2, 390, 70, GOOD, '#fff', { scale: pop(u - 0.1), rot: -0.03 }); }
+  else { const k = u - 2.6; chip('FOOT-LONG STICKS', W / 2, 390, 62, '#101828', GOLD, { scale: pop(k - 0.05), rot: -0.03 }); if (k > 0.5) chip('= DEPTH GAUGES', W / 2, 480, 48, '#ffffff', '#0b0f1a', { scale: pop(k - 0.5), rot: 0.02 }); }
 };
-OV.night = (u) => {
-  if (u < 3.2) { chip('THAT NIGHT', W / 2, 300, 62, '#101828', GOLD, { scale: pop(u - 0.05), rot: -0.03 });
-    if (u > 0.6 && u < 2.4) { const q = projV(handPos(man, 'R').add(V(0, -0.3, 0))); chip('PLASTIC BAG', clamp(q.x, 220, 860), clamp(q.y - 200, 480, 1100), 46, '#ffffff', '#0b0f1a', { scale: pop(u - 0.6), rot: 0.04 }); } }
-  else bagPlan(u - 3.2, Math.min(1, (u - 3.2) * 5));
+OV.gag = (u) => {
+  if (u > 1.5 && u < 3.0) { const q = projV(dog.head.localToWorld(V(0, 0.45, 0))); chip('FETCH?!', clamp(q.x, 200, 880), clamp(q.y - 70, 560, 1150), 52, GOLD, '#0b0f1a', { scale: pop(u - 1.5), rot: 0.06 }); }
+  if (u > 2.45) stamp('SPLAT!', W / 2, 420, 130, BAD, u - 2.45, -0.12);
+};
+OV.dig = (u) => {
+  if (u < 2.6) chip('1 HOUR LATER', W / 2, 390, 66, '#101828', GOLD, { scale: pop(u - 0.05), rot: -0.03 });
+  else if (u < 5.2) { const k = u - 2.6; qzSection(k, 'stick', Math.min(1, k * 5) * (1 - sstep(2.4, 2.6, k))); txt('HIT A STICK?', W / 2, 895, 70, '#ffffff', { scale: pop(k - 0.1), stroke: 16 }); }
+  else { const k = u - 5.2; if (k > 0.9) { const q = projV(QVENT.clone()); chip('VENT HOLE', clamp(q.x - 60, 200, 880), clamp(q.y - 120, 500, 1100), 54, GOOD, '#fff', { scale: pop(k - 0.9), rot: -0.04 }); } }
 };
 OV.end = (u) => {
-  toesBar(lerp(0.75, 1, sstep(0.4, 1.2, u)), 1, u > 0.9 ? 'TOASTY' : null);
-  if (u < 2.6) { chip('NEXT MORNING', W / 2, 390, 60, '#101828', GOLD, { scale: pop(u - 0.05), rot: -0.03 }); if (u > 0.95) stamp('WARM BOOTS!', W / 2, 530, 100, GOOD, u - 0.95, 0.06); }
-  else { const s = pop(u - 2.7); txt('WHERE DO YOUR', W / 2, 390, 84, '#fff', { scale: s }); txt('BOOTS SLEEP?', W / 2, 500, 104, GOLD, { scale: s, stroke: 22 }); chip('TELL US BELOW', W / 2, 625, 50, '#ffffff', '#0b0f1a', { scale: pop(u - 3.0) }); }
+  if (u < 3.2) qzSection(u, 'bed', Math.min(1, u * 5) * (1 - sstep(3.0, 3.2, u)));
+  else if (u < 5.0) { const k = u - 3.2; if (k > 0.45) { const q = projV(dog.head.localToWorld(V(0, 0.5, 0))); chip("BISCUIT'S BED NOW", clamp(q.x, 260, 820), clamp(q.y - 90, 520, 1100), 52, '#14857f', '#fff', { scale: pop(k - 0.45), rot: 0.04 }); } }
+  else { const s = pop(u - 5.1); txt('WOULD YOU', W / 2, 390, 92, '#fff', { scale: s }); txt('SLEEP IN ONE?', W / 2, 505, 100, GOLD, { scale: s, stroke: 22 }); chip('TELL US BELOW', W / 2, 630, 50, '#ffffff', '#0b0f1a', { scale: pop(u - 5.4) }); }
 };
-const HIL = new Set(['BOOTS', 'FROZE', 'SOLID', 'FOOT', 'IN.', '250,000', 'SWEAT', 'GLANDS.', 'SOAKS', 'FREEZES.', 'FORCE', 'BISCUIT', 'GAME.', 'ICE', 'DRY', 'SOCKS,',
-  'MOISTURE', 'HEAT', 'FEET.', 'RIGHT.', 'PLASTIC', 'BAG,', 'SLEEPING', 'BAG.', 'LINERS', 'INSOLES', 'WARM', 'BOOTS,', 'HAPPY', 'SLEEP?']);
+const HIL = new Set(['SNOW', 'HUT', 'CAVED', 'IN,', 'DARK.', 'DUG', 'RIGHT', 'PILING', 'HOUR', 'MORE', 'FREEZE', 'SOLID', 'MASS.', 'TWO.', 'DOME,', 'FOOT-LONG', 'STICKS',
+  'BISCUIT!', 'MEASURING', 'FETCH', 'STICKS.', 'LATER,', 'STICK?', 'STOP.', 'FOOT', 'THICK.', 'VENT', 'ROOF.', 'BED', 'HIGHER', 'DOOR,', 'WARM', 'AIR.', 'BISCUIT', 'BED.', 'SLEEP', 'ONE?']);
 
 
 // ---------------- frame ----------------
@@ -2369,11 +2542,11 @@ window.staging = () => {
 };
 window.renderThumb = () => {
   const bw_ = 1280, bh = 720; renderer.setSize(bw_, bh, false); out.width = bw_; out.height = bh; camera.aspect = bw_ / bh;
-  T_ = 1.2; hideAll(); S.hook(1.2, 1.2); faceAnim(man, 1, 0); man.squint = 0.4;
-  look(g13(V(2.6, 0, 3.4), 1.25), g13(V(0.35, 0, 0.6), 0.95), 40);
+  T_ = 0.7; hideAll(); S.hook(0.7, 0.7); faceAnim(man, 1, 0);
+  look(V(5.6, 1.9, 8.4), V(-0.6, 1.0, 1.6), 44);
   renderer.render(scene, camera); ctx.drawImage(renderer.domElement, 0, 0);
   const T = (s_, x, y, size, fill, sw, rot = 0) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = `${size}px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = sw; ctx.strokeStyle = '#0b0f1a'; ctx.strokeText(s_, 0, 0); ctx.fillStyle = fill; ctx.fillText(s_, 0, 0); ctx.restore(); };
-  T('FROZEN', 40, 120, 120, '#9fd8ff', 24, -0.04); T('SOLID?!', 40, 260, 130, '#ffffff', 26, -0.04);
+  T('CAVED', 40, 120, 130, '#ffffff', 26, -0.04); T('IN?!', 40, 265, 150, '#e8362d', 28, -0.04);
   return out.toDataURL('image/jpeg', 0.92);
 };
 window.renderBrand = (kind) => {

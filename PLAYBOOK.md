@@ -191,6 +191,9 @@ description. Avoid medical treatment instructions, weapons, and anything that co
   (`bootG/bootG2` on the ground, `bootHR/bootHL` hanging from the mitts) + `bootFrost(k)`, `feet13(p, 'grey'|'red'|'boots')` socks, `sockDog/sockHand`, `bagHand`
   (plastic bag with boots), `chipFx()`, `playBow(d,k)`, `footPos(p, side)`; overlays `toesBar()`, `sweatPanel()`, `bagPlan()`, `boot2D()`, `drop2D()`, `flake2D()`;
   audio `iceknock()`, `crinkle()`, `sneeze()`. Staging check also flags Bramble's hat cropped. Camera scale: seated full body 5–6 m at fov 42–44.
+- **River-valley + quinzhee kit (ep14)**: `rvBase('rvDusk'|'rvBlue'|'rvNight', focus)`, `rvH(x,z)`, `g14()`, `place14/dog14`, frozen river `rivZ(x)`, icefall at `FW` (headwall z ~ -31);
+  quinzhee at the origin (door +z, `DOORZ`): `qzShape(build, sag)`, `qzRubble(k)`, `qzDig(k)`, `qzSurf(az, el, out)`, `qzStickN(n)` (`QST` = stealable stick), `qzVent`/`QVENT`,
+  `qzGlow(k)`; `prone(p, k, ry)` face-down pose, `chunkArc()`, `stickHand/stickDog`; overlays `crystalPanel()`, `qzSection(u, 'stick'|'bed')`. Prone poses trip the "faces away" check (ignore).
 - Each frame: `hideAll()` then `S[scene](u, t)` (u = seconds into scene, t = global), then `OV[scene](u)`,
   captions from `VO` automatically (`HIL` words in yellow), white flash at scene starts.
 - Overlay helpers: `txt(text,x,y,size,fill,opts)`, `chip(text,x,y,size,bg,fg,{scale,rot})`, `pop(dt)`, `proj(vec3)`.

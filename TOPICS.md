@@ -6,7 +6,7 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - ✅ ep06 Fire on snow — fire built straight on snow sinks and drowns; snowy branch overhead — bare ground or a raft of wet logs; look up first
 - ✅ ep03 Water from snow (myth vs fact) — Bramble eats snow — melt it in a pot, splash of water first, boil
 - ✅ ep09 Cotton in the cold — sweaty cotton hoodie makes Bramble freeze — layering, wool/synthetics, vent before you sweat
-- Quinzhee (snow-pile hut) — hollows it out too soon, it slumps — wait for the snow to settle/harden (sinter)
+- ✅ ep14 Quinzhee (snow-pile hut) — hollows it out too soon, it caves in — let it sinter an hour+, foot-long depth sticks, vent, bed above the door (AMC, NOLS, Scout Life, Wikipedia)
 - ✅ ep02 Ice safety on a frozen lake — checked once at the shore, Biscuit refuses near a stream inlet — check often, avoid inlets, white ice = double
 - ✅ ep04 Lost at dusk (Would you survive? quiz) — hurries on / keeps searching / shouts — STOP, stay put at nightfall, 3 whistle blasts, bright marker
 - ✅ ep10 Tracking animals in snow (fox vs dog) — Bramble follows the neat straight trail, finds a fox — fox = one straight line of single prints, narrow diamond print; dog = zigzag, rounder bigger prints
@@ -44,3 +44,5 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Content rule from ep08/ep09 data: no flashbacks, and no long shots without a character in frame
 
 - Boot follow-ups (if ep13 does well): vapor-barrier liner socks (AMC mentions them; needs care with the facts), gaiters keep snow out (REI), hot-water bottle in the sleeping bag (REI: hard plastic, not metal), why tight boots make cold feet (REI: too-thick socks)
+
+- Quinzhee follow-ups (if ep14 does well): why the door faces downwind (AMC), keep a shovel inside the shelter, candle-lit snow hut glow + why not to let it get above freezing inside (Wikipedia: warm interior weakens it), quinzhee vs tent warmth (needs a temperature source)

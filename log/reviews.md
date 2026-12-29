@@ -3,6 +3,11 @@ After every upload: an honest critique of the episode, analytics vs prediction o
 improvements to make. At least one engine improvement per run when practical.
 
 ## Engine improvement backlog (top = next)
+-8. **ep14 findings**: the staging check flags "faces away" for every prone pose (legs-out-of-the-door, belly-flop): skip the facing test when `root.rotation.x`
+   is large. Shoveling and kneel-digging both read best in profile; my first pass filmed both from behind. Ask before each shot "where is his face pointing?" and
+   put the camera 60–90° off that line. The 2D crystal/section panels work but sit above characters only if the camera target is ~1 m above chest height
+   (characters drop into the lower half). Fix A (13 s) still crops Bramble at the right edge. Biscuit's head poking out of the glowing door is the best
+   character shot of the episode: more "peek out of a shelter" shots. The quinzhee collapse is a vertex-sag on a dome: a real crack line + falling slabs would sell it more.
 -7. **ep13 findings**: first camera pass was too close again (seated Bramble filled 118–137 % of the frame): a seated full body needs 5–6 m at fov 42-44, a
    standing one 6–7 m. A seated foot can't reach a boot on the ground (shin hangs to ~0.1 m): straighten the knee (kR ~0.25) and film it 3/4 side-on; the hands
    can't reach the foot either (put them on the knees). Feet swap from grey socks to red socks to boots instantly: a pull-on action (hands at the ankle, foot
@@ -48,6 +53,14 @@ improvements to make. At least one engine improvement per run when practical.
 7. Moss patches are still chunky "leaves" up close: a fuzzier moss (many tiny flat quads or a noise texture) would read better.
 8. Big physical events read small in wide portrait shots (ep06's snow dump lands low in frame, half under the caption band): add a quick insert/close-up camera for impacts.
 9. Bramble's crouch hides his legs/feet in a dark lump at the bottom; a kneel pose (one knee down) would read better side-on.
+Done: **ep14**: **river-valley location kit** `rv` (`rvH()`: valley floor, frozen river `rivZ(x)` with a glossy ice ribbon, frozen stream `strX(z)` up to a rock
+headwall with a **frozen waterfall** at `FW` (46 icicle columns, central ice column, ice cone at its foot), 170 headwall rocks, side valley walls, 150 spruces kept off
+the camera corridor/river/icefall view, river + foreground boulders, fallen log), moods `rvDusk` (pink sunset, cool hemi so the snow stays white) / `rvBlue` / `rvNight`;
+**quinzhee kit** `qz`: dome that grows while shovelled (`qzShape(build, sag)`, vertex-deformed each frame) and caves into a crater (`sag`), `qzRubble(k)`, door + hood +
+trench + spoil heaps `qzDig(k)`, 17 depth sticks on the ellipsoid (`qzSurf(az, el, out)`, `qzStickN(n)`), `qzVent`, night glow `qzGlow(k)` (emissive dome + warm door +
+point light); props `stickHand`, `stickDog`; pose `prone(p, k, ry)` (face-down along a heading: head-in-the-door dig, belly-flop dive); `chunkArc()` thrown snow;
+overlays `crystalPanel()` (loose broken grains → bonded "one solid mass"), `qzSection(u, 'stick'|'bed')` (wall thickness/stick rule; bed above the door, warm air
+stays, cold air out), `grain()`, `heatWave()`. **tools/finish.sh: two-pass loudnorm** (measured values, linear) — ep14 lands at -14.2 LUFS vs ep13's -14.8.
 Done: **ep12**: **birch-wood location kit** `bw` (`bwH()`, sunset mood `bwSun` → blue hour `bwDusk`, 150 birches + spruces kept out of camera corridors, rocks,
 snowy bushes, light snowfall through `bwBase(md, focus, snow)`), hero spruce `heroSp` with dead lower twigs and a snappable `snapTw`, fallen birch `fallen` with
 loose curls and a peelable `peel` strip, fire set `fireSet` (stick raft, wet `badPile` + `pileStick()`, bark `nest`, `teepeeK(k)` twig teepee that builds stick by
@@ -115,6 +128,25 @@ leg, crouch/sit poses (ep03); **reach() IK-lite** so mitts land on props (snow t
 winter-camp kit: tent, fire grate, pot with fill/snow heap/boil bubbles, bottle + pour stream, bowl, log seat (ep03);
 `tools/sheet.sh` contact-sheet helper (ep03).
 
+
+## ep14 — Why Did His Snow Hut Cave In? Biscuit Stole a Stick (quinzhee, 35.4 s, ebs_uHuxOUs, publishes Tue 29 Dec 21:00 UK)
+Format: goes wrong → fix, strictly forward; failure in frame 1; 4.2 s hook. Watched 8 frames of the final file + three still passes (36 stills).
+- **Hook**: frame 1 = caved-in dome with Bramble's legs sticking out of the door, rubble + powder, "CAVED IN!", Biscuit named at 0.7 s. The question is asked and
+  done by 4.3 s; the answer starts at 4.7 s with him on his feet. Weak: the first shot is a bit flat/pink and the crater reads better at 1–2 s than at 0 s.
+- **Story/pacing**: a cut, move or new action every 1.5–3 s; gag (stick theft + belly-flop SPLAT) at 18.5–19.5 s as the mid-video lift; payoff = the same
+  legs-out-of-the-door image at 23 s, but this time the roof holds (nice rhyme), then Biscuit's head pops out of the glowing door "BISCUIT'S BED NOW".
+- **Facts**: 4 on screen (sinter an hour+, foot-long sticks / wall a foot thick, vent, bed above the door) from AMC, NOLS, Scout Life, Wikipedia; safety line
+  about collapse risk and never digging alone in the description. The "hour or more" wording is the conservative overlap of the sources (60–90 min to 2 h).
+- **Camera**: 3+ shot sizes, the 2.4 s wide shows the valley, frozen river and the frozen waterfall. First pass had 6 shots from behind Bramble (fixed);
+  fix A (13 s) still crops him at the right edge, the gag wide makes the dive small in frame.
+- **Lighting**: sunset → blue hour → night with the hut glowing from inside: the night shots are the prettiest of the run. Sunset snow is still a little beige.
+- **Animation**: shovel scoop/toss cycle and stick pushes are readable; the collapse is a smooth sag (no cracks/slabs); Biscuit's tug-and-pop reads well; the
+  belly-flop dive is quick but clear; kneel-dig is stiff (only arms move).
+- **Sound**: collapse WHUMP, shovel scrapes and thumps, muffled digging inside, stick clink, yips, owl at night; loudness now -14.2 LUFS (two-pass).
+- **Prediction**: if the short hook fixes the 4–9 s slide, retention at 10 s should be ≥ 0.7 (ep11: 0.49) and avg view % ≥ 70 %; reach 300–1,000 if the
+  holiday dip is over. If retention holds but reach stays ~100, the problem is the feed (topic/title/first frame), not the pacing.
+- **Analytics on older episodes**: ep11 (snow blind): 105 views, 42.7 %, drop from 1.12 to 0.49 between 4.3 s and 8.6 s (the 7 s hook line + switch to explanation).
+- **Next**: keep the hook to one short line; real crack/slab collapse; fix the "faces away" false positive for prone poses (backlog -8).
 
 ## ep13 — Why Did His Boots Freeze Solid Overnight? (QWZZ26Mn0yM, publishes Mon 28 Dec 21:00 UK)
 - **Hook**: strongest cover yet for the "physical failure" lane: frame 1 has Bramble clonking a rimed boot on the log, ice chips in the air, FROZEN SOLID!, Biscuit
