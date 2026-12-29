@@ -112,7 +112,18 @@
     "ig_shares": 0,
     "ig_saves": 0,
     "vs_baseline": "stalled: 235 views at 21 h vs 1.2-1.3k for Sunday's reels; skip 46.9 % vs old mean 26.7 %; avg 13.1 s vs 25.1 s",
-    "yt": "6Dq1HO1Yrpg published Mon 21:00 via Windsor; no analytics yet (lag ~2 days)"
+    "yt": "6Dq1HO1Yrpg published Mon 21:00 via Windsor; no analytics yet (lag ~2 days)",
+    "ig_read_2026-12-29_12:45": {
+     "ig_views": 240,
+     "ig_reach": 216,
+     "ig_skip_rate_pct": 47.0,
+     "ig_avg_watch_s": 13.0,
+     "ig_likes": 0,
+     "age_h": 24.2,
+     "source": "2026-12-29 12:45 UK (Windsor builtlikethat_ig, cache ~3 h / refresh)",
+     "settled": "flat since the 09:45 read: treat as final",
+     "yt": "no Windsor analytics yet (lag ~2 days; newest Short with data = ep25)"
+    }
    }
   },
   {
@@ -141,7 +152,18 @@
     "age_h": 16.6,
     "read": "2026-12-29 09:45 UK",
     "vs_baseline": "stalled: 184 views; skip 34.1 % vs 26.7 %; avg 10.4 s vs 25.1 s",
-    "yt": "mMKcCOWGfb0 publishes Tue 29 Dec 17:00 via Windsor"
+    "yt": "mMKcCOWGfb0 publishes Tue 29 Dec 17:00 via Windsor",
+    "ig_read_2026-12-29_12:45": {
+     "ig_views": 187,
+     "ig_reach": 174,
+     "ig_skip_rate_pct": 34.1,
+     "ig_avg_watch_s": 10.3,
+     "ig_likes": 0,
+     "age_h": 19.6,
+     "source": "2026-12-29 12:45 UK (Windsor builtlikethat_ig, cache ~3 h / refresh)",
+     "settled": "flat since the 09:45 read: treat as final",
+     "yt": "no Windsor analytics yet (lag ~2 days; newest Short with data = ep25)"
+    }
    }
   },
   {
@@ -170,7 +192,18 @@
     "age_h": 12.6,
     "read": "2026-12-29 09:45 UK",
     "note": "IG carries v2 (cork hits a guest, owner's hook direction); YouTube P6wds3ttnOc (v1) publishes Tue 12:30",
-    "vs_baseline": "stalled: 227 views; skip 37.7 %; avg 16.3 s"
+    "vs_baseline": "stalled: 227 views; skip 37.7 %; avg 16.3 s",
+    "ig_read_2026-12-29_12:45": {
+     "ig_views": 230,
+     "ig_reach": 202,
+     "ig_skip_rate_pct": 37.8,
+     "ig_avg_watch_s": 16.4,
+     "ig_likes": 0,
+     "age_h": 15.7,
+     "source": "2026-12-29 12:45 UK (Windsor builtlikethat_ig, cache ~3 h / refresh)",
+     "settled": "flat since the 09:45 read: treat as final",
+     "yt": "no Windsor analytics yet (lag ~2 days; newest Short with data = ep25)"
+    }
    }
   },
   {
@@ -187,6 +220,26 @@
    "shots_before_hit": 4,
    "people": true,
    "one_change_vs_reference": "FIRST LINE: the hook opens on the curiosity question about an object the viewer owns ('Why does your bonnet have two catches?', like the old format's frame-0 title question, IG skip 18-26 %) instead of a line describing the danger (ep29 'A loose lace can get dragged...', ep30 'A water heater can blast through a roof', ep31 'Imagine champagne with no cage'). Drop kept near the tested time (6.4 s, 3 bars at 112.5 BPM).",
+   "results": {
+    "ig_views": 0,
+    "note": "posted 12:31; Windsor shows 0 at 12:45 (10 min old). Read at the 15:41 and next-day runs.",
+    "yt": "FwxD7HtgQrU publishes Tue 21:00"
+   }
+  },
+  {
+   "ep": 33,
+   "topic": "office chair five legs",
+   "staging": "open-plan office: frame 0 a man on a FOUR-legged swivel chair already tipping back, arms windmilling, feet up; at 0.3 s the backrest knocks the mug out of a passing colleague's hand and coffee splashes him (impact burst, shake); wide: everyone reacts (a colleague lunges to grab the chair, a typist spins round, the printer user jumps, two at the whiteboard throw hands up), papers in the air, he teeters on two castors; low from behind: the chair goes over towards us, black before he reaches the floor / calm: same office, five-legged chairs, he leans right back with his hands behind his head and nothing happens; push in to the base",
+   "first_line": "Why does your office chair have five legs?",
+   "twist": "On five? You stay up.",
+   "hit_s": 7.2,
+   "bpm": 133.3,
+   "key": "A minor (Am-F-C-G)",
+   "drums": "skip (new: kick 1, and-of-2, 3.5; claps 2, 4 + pickup)",
+   "lead": "marimba (new)",
+   "shots_before_hit": 4,
+   "people": true,
+   "one_change_vs_reference": "DROP TIME back to 7.2 s (4 bars at 133 BPM; ep28's winning 7.5 s, the sample's 7.2 s) instead of ep29-ep32's ~6.0-6.4 s: the ~6 s drop is now 0 for 3 on Instagram (ep29-ep31 all stalled at ~200 views, skip 34-47 %) while ep28 (7.5 s) held 1,226 / 25.7 %. The first line stays ep32's curiosity question about an object people own, so ep32-ep34 still judge the first-line test.",
    "results": null
   }
  ],

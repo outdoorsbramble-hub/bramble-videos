@@ -1,0 +1,346 @@
+{
+ "frames_per_bar": 54,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "hold": 2.6,
+ "lines": [
+  {
+   "at": 0.02,
+   "cap": "Why does your office chair|have y:five y:legs?",
+   "say": "Why does your office chair have five legs?"
+  },
+  {
+   "at": 1.4,
+   "cap": "Lean back on r:four, too far...|and r:over r:you r:go!",
+   "say": "Lean back on four, too far, and over you go!"
+  },
+  {
+   "at": 3.0,
+   "cap": "On y:five?|You g:stay g:up.",
+   "say": "On five? You stay up."
+  },
+  {
+   "at": 4.3,
+   "cap": "Every chair tips|over an y:edge:",
+   "say": "Every chair tips over an edge:"
+  },
+  {
+   "at": 5.28,
+   "cap": "the line between|y:two y:feet.",
+   "say": "the line between two feet."
+  },
+  {
+   "at": 6.1,
+   "cap": "Keep your weight inside,|and you're g:fine.",
+   "say": "Keep your weight inside it, and you're fine."
+  },
+  {
+   "at": 7.23,
+   "cap": "Lean back, and your|weight r:slides r:out.",
+   "say": "Lean back, and your weight slides out."
+  },
+  {
+   "at": 8.3,
+   "cap": "Past the line?|r:Over r:you r:go.",
+   "say": "Past the line? Over you go."
+  },
+  {
+   "at": 9.3,
+   "cap": "With y:four legs,|the edge is r:close:",
+   "say": "With four legs, the edge is close:"
+  },
+  {
+   "at": 10.33,
+   "cap": "just y:71% of the way|out to the feet.",
+   "say": "just seventy-one percent of the way out to the feet."
+  },
+  {
+   "at": 11.87,
+   "cap": "And it r:swivels.|Sooner or later,|a r:gap is r:behind r:you.",
+   "say": "And it swivels. So sooner or later, a gap is right behind you."
+  },
+  {
+   "at": 14.17,
+   "cap": "Add a y:fifth leg,",
+   "say": "Add a fifth leg,"
+  },
+  {
+   "at": 14.76,
+   "cap": "and the edge moves out|to g:81%.",
+   "say": "and the edge moves out to eighty-one percent."
+  },
+  {
+   "at": 15.99,
+   "cap": "g:More g:room to lean|before you tip.",
+   "say": "More room to lean, before you tip."
+  },
+  {
+   "at": 17.06,
+   "cap": "And smaller gaps,|g:whichever g:way you face.",
+   "say": "And smaller gaps, whichever way you face."
+  },
+  {
+   "at": 18.37,
+   "cap": "Chair makers|have to y:prove it.",
+   "say": "Chair makers have to prove it."
+  },
+  {
+   "at": 19.27,
+   "cap": "Testers stack|y:weights on the seat,",
+   "say": "Testers stack weights on the seat,"
+  },
+  {
+   "at": 20.2,
+   "cap": "and r:push the back.",
+   "say": "and push the back."
+  },
+  {
+   "at": 20.75,
+   "cap": "r:Harder...|r:harder...",
+   "say": "Harder. Harder."
+  },
+  {
+   "at": 22.05,
+   "cap": "It must g:not g:tip.",
+   "say": "It must not tip."
+  },
+  {
+   "at": 22.91,
+   "cap": "The rules don't|y:demand five legs,",
+   "say": "The rules don't demand five legs,"
+  },
+  {
+   "at": 24.02,
+   "cap": "but with normal legs,|y:five makes it easy.",
+   "say": "but with normal-length legs, five is the easy way to pass."
+  },
+  {
+   "at": 26.06,
+   "cap": "US safety officials call|y:four legs a r:tipping r:risk,",
+   "say": "US safety officials call four legs a tipping risk,"
+  },
+  {
+   "at": 27.83,
+   "cap": "and the US military's|rules say y:five.",
+   "say": "and the US military's design rules say five."
+  },
+  {
+   "at": 29.36,
+   "cap": "Why not y:six?|Only a r:little better,",
+   "say": "Why not six? It's only a little better,"
+  },
+  {
+   "at": 30.67,
+   "cap": "for more parts. Five is|the g:sweet g:spot.",
+   "say": "for more parts. Five is the sweet spot."
+  },
+  {
+   "at": 32.13,
+   "cap": "Got four legs?|r:Don't r:lean r:back.",
+   "say": "Got four legs? Don't lean back."
+  },
+  {
+   "at": 33.12,
+   "cap": "It's built like that|for a y:reason.",
+   "say": "It's built like that, for a reason."
+  },
+  {
+   "at": 34.1,
+   "cap": "Guess: how many legs|push the edge|out to y:90%?",
+   "say": "Guess. How many legs would push the edge out to ninety percent?"
+  }
+ ],
+ "key": 0,
+ "seed": 33,
+ "drums": "skip",
+ "lead": "marimba",
+ "intro": 4,
+ "sections": [
+  [
+   "drop",
+   4
+  ],
+  [
+   "big",
+   11
+  ],
+  [
+   "quiet",
+   3
+  ],
+  [
+   "big",
+   11
+  ]
+ ],
+ "chords": [
+  [
+   45,
+   [
+    57,
+    60,
+    64
+   ]
+  ],
+  [
+   41,
+   [
+    57,
+    60,
+    65
+   ]
+  ],
+  [
+   48,
+   [
+    55,
+    60,
+    64
+   ]
+  ],
+  [
+   43,
+   [
+    55,
+    59,
+    62
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   69,
+   69,
+   72,
+   69,
+   76,
+   0,
+   74,
+   72
+  ],
+  [
+   69,
+   69,
+   72,
+   69,
+   77,
+   0,
+   76,
+   74
+  ],
+  [
+   69,
+   69,
+   72,
+   69,
+   76,
+   0,
+   74,
+   72
+  ],
+  [
+   72,
+   74,
+   76,
+   0,
+   79,
+   77,
+   76,
+   74
+  ]
+ ],
+ "fx": [
+  [
+   "creak",
+   0.0,
+   5.25
+  ],
+  [
+   "bonk",
+   0.3
+  ],
+  [
+   "splash",
+   0.31,
+   1.0
+  ],
+  [
+   "creak",
+   14.8,
+   15.9
+  ],
+  [
+   "clunk",
+   34.5125
+  ],
+  [
+   "clunk",
+   34.825
+  ],
+  [
+   "clunk",
+   35.1375
+  ],
+  [
+   "clunk",
+   35.45
+  ],
+  [
+   "clunk",
+   35.7625
+  ],
+  [
+   "creak",
+   36.3,
+   39.53
+  ],
+  [
+   "clunk",
+   39.620000000000005
+  ]
+ ],
+ "bars": 38,
+ "hook2": [
+  [
+   81,
+   0,
+   0,
+   0,
+   88,
+   0,
+   86,
+   84
+  ],
+  [
+   81,
+   0,
+   0,
+   0,
+   89,
+   0,
+   88,
+   86
+  ],
+  [
+   81,
+   0,
+   0,
+   0,
+   88,
+   0,
+   86,
+   84
+  ],
+  [
+   84,
+   86,
+   88,
+   0,
+   91,
+   89,
+   88,
+   86
+  ]
+ ],
+ "punch": 1.45
+}

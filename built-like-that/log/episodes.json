@@ -1001,5 +1001,40 @@
   "audio": "voice -17.4 dB vs music under him -24.6 dB (7.2 dB) with music gain 1.45; gaps -20.6 dB; -14.3 LUFS final",
   "structure": "b00 hook (front 3/4 bonnet flies up + slam / back-seat red wall + cracks / side view faces) -> b01 wide braking swerve, black -> b02 calm drive push-in -> DROP b03 studio: hinge at the back, opens at the front -> b04 oncoming air -> b05 cutaway CATCH 1 (jaw + striker) -> b06 lever pulled, jaw opens -> b07 pops up -> b08 CATCH 2 hook catches -> b09-b10 freed by hand at the front, propped -> b11 BOTH MUST FAIL -> b12 first catch released by accident -> b13 motorway 70 mph -> dip b14-15 (dusk/dim: bonnet trembling, from the back seat) -> SECOND DROP b16 HELD -> b17 back seat: road still visible -> b18 US standard 113 card, THE LAW -> b19 bonnet up blocks the view = SECOND CATCH -> b20-21 car park 2021 RECALLED -> b22 misaligned hook misses -> b23 realigned -> b24 drop from 30 cm -> b25 check it -> b26 not shut? DON'T DRIVE -> b27 slogan + logo + latch click over the drive -> b28-30 held question",
   "facts_left_out": "aerodynamic lift explanation (no simple two-source wording); 'most bonnets' (Wikipedia: front or rear hinged); MOT (DVSA: secondary catches not inspected); brand names on screen"
+ },
+ {
+  "ep": 33,
+  "slug": "ep33-chair-legs",
+  "title": "Why does your office chair have five legs?",
+  "date": "2026-12-29",
+  "slot": "17:00 (Tue) on Instagram; YouTube Wed 30 Dec 12:30 (next free YouTube slot after ep32's Tue 21:00)",
+  "length_s": 68.4,
+  "version": 1,
+  "format": "MUSIC-HOOK (6th episode); HOOK LAB change: DROP back to 7.2 s (4 bars at 133 BPM) after the ~6 s drop went 0 for 3; first line kept as the curiosity question (ep32 test); middle told as tests (lean test, plan diagrams, BIFMA lab test), no history; owner 13:13: far more model detail + louder, catchier music",
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b33b71b2a84d7a2711cac7d",
+  "posts": {
+   "youtube_windsor": "aQIlT77cEW0",
+   "instagram": "6b33b724ee76f8b08ef56af2",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 29 Dec 12:43 lists only YouTube + Instagram)",
+  "person": "Fig kit: hero 1201 (tips back), passer-by with mug 1219, lunging colleague 1236, typist 1254, printer 1270, whiteboard 1288 + 1305, studio sitter 1322; no face close-ups",
+  "hook": "WHAT IF (honest 'lean back on four, too far'): frame 0 an open-plan office, a man on a four-legged chair already tipping back, arms windmilling; 0.3 s the backrest knocks a passing colleague's mug, coffee splashes him (impact burst, shake), papers fly; wide: everyone reacts; low from behind: the chair goes over, black 5.28 s before he lands; calm: five-legged chairs, he leans right back and nothing happens; DROP 7.2 s on the bright peach studio. Nobody shown hurt.",
+  "music": "original: 133.3 BPM (54 frames/bar), A minor Am-F-C-G, one-bar repeating riff answered on bar 4 + counter-line, NEW drums 'skip', NEW lead 'marimba', punch 1.45 (NEW: kick sub + sub-drop at hits), seed 33; fx creak/bonk/splash/clunk (NEW creak, splash, clunk); beat_mix gain 1.35 with the lighter ducking -> voice 4.6 dB over the music",
+  "hits": "drop 7.2 s (bar 4), quiet dip bars 19-21 (dim lab: 60 kg of disks, the push, the chair creaks and lifts a few mm), second drop 39.6 s (bar 22: NO TIP)",
+  "comment_question": "UNREVEALED NUMBER GUESS, captioned, held 3.9 s: 'Guess: how many legs push the edge out to 90%?' Answer (7) only in the YouTube description",
+  "cta_test": "no NEXT teaser, no follow ask",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 8,
+   "pacing": 8,
+   "ending": 7,
+   "accuracy": 10,
+   "fix_rounds": 1,
+   "fixed": "stopped the first full render after the owner's 13:13 feedback: detailed chairs + office props, louder/catchier music; earlier still rounds: lunging colleague blocked the hook camera, overhead swivel shots showed a giant head (person removed, ghost seat drawn), lab posts blocked the frame, dim dip too dark, line-up overlapped labels, 'don't lean back' label over a face"
+  },
+  "audio": "voice -17.3 dB vs music under him -21.9 dB (4.6 dB, owner's new 4-6 dB target); music alone jumps -21.5 -> -12.0 dB RMS at the drop; final -14 LUFS two-pass"
  }
 ]

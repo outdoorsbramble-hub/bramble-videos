@@ -1,0 +1,16 @@
+Why does your office chair have five legs? Every chair tips over an edge: the line between two of its feet. Keep your weight inside it and you're fine; lean back and your weight slides towards it. With four legs, the edge in the gap behind you is only 71% of the way out to the feet, and because the seat swivels, sooner or later a gap ends up right behind you. Add a fifth leg and that edge moves out to 81%, with smaller gaps whichever way you face. Chair makers have to prove it: in the BIFMA rear stability test, weights are stacked on the seat and the chair is pushed backwards, and it must not tip. The rules don't demand five legs, but with normal-length legs five is the easy way to pass. US workplace safety officials (OSHA) call four legs a tipping risk, and the US military's design criteria say five. Six legs? Only a little better, for more parts. Got four legs? Don't lean back.
+
+Guess: how many legs would push the edge out to 90%? Comment your number! (Answer: 7. The edge sits at cos(180°/legs) of the leg length: 3 = 50%, 4 = 71%, 5 = 81%, 6 = 87%, 7 = 90%.)
+
+Sources:
+- OSHA eTool, Computer Workstations: Chairs: https://www.osha.gov/etools/computer-workstations/components/chairs
+- DoD Ergonomics Working Group News, Issue 19 (Feb 2003), MIL-STD-1472 design criteria: https://www.denix.osd.mil/ergo-wg/denix-files/sites/58/2016/04/19DODEWGNews.pdf
+- US Army Public Health Center, Ergonomic chair fact sheet (five-leg base): https://ph.health.mil/PHC%20Resource%20Library/Ergo%20Chair%20FS%2088-004-0311.pdf
+- Laughing Squid (6 Mar 2026), Why office chairs have five legs (Emily Zhang, Rabbit Hole; BIFMA stability tests): https://laughingsquid.com/why-office-chairs-have-five-legs/
+- Engines of Our Ingenuity 2533 (University of Houston), legs and stability: https://engines.egr.uh.edu/episode/2533
+- Flexispot, Why do office chairs have five wheels? (centre-to-edge geometry): https://www.flexispot.com/blog/why-do-office-chairs-have-five-wheels
+- ANSI/BIFMA X5.1 test report (rear stability test): https://cdn.shopify.com/s/files/1/0827/5574/8120/files/cert_files_orca_with_fabric_seat_bifma_pdf.pdf
+- US patent 6,626,404 B2, Chair base (2003): https://patents.google.com/patent/US6626404B2/en
+- Emory University EHSO, Reducing chair-related injuries: https://ehso.emory.edu/sso/documents/toolbox-training_reducing-chair-related-injuries.pdf
+
+#engineering #howthingswork #shorts #officechair #physics

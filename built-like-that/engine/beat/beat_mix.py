@@ -1,6 +1,7 @@
 """beat_mix.py — voice over music: run in the voice folder after beat_voice.py + beat_music.py; writes mix.wav.
 Music sits low and steps down about 5 dB more (plus a dip in the speech range) whenever he talks, so the hits only bloom in the gaps
-(owner 2026-12-27: narration always, music quieter). Target printed below: voice 6-9 dB above the music under him.
+(owner 2026-12-27: narration always, music quieter). OWNER 2026-12-29: 'you can barely hear it' -> target voice only 4-6 dB above the music under him
+(music must be clearly audible and catchy; still never over him).
 Usage: python3 beat_mix.py [music_gain]  (e.g. 1.3 if the printed gap is over 9 dB)."""
 import numpy as np, subprocess, sys
 MG=float(sys.argv[1]) if len(sys.argv)>1 else 1.0   # (ep31) music gain: raise/lower the whole track to land voice 6-9 dB above the music under him
@@ -21,7 +22,7 @@ for i in range(len(a2)):
 duck=np.interp(np.arange(n),np.arange(len(o))*st,o)
 bar=1.8; base=np.full(n,.50)
 low=sosfilt(butter(2,[700/(sr/2),4500/(sr/2)],'band',output='sos'),m,axis=0)   # also dip the speech range under him
-m2=(m-.45*low*duck[:,None])*(base*(1-duck*.54))[:,None]
+m2=(m-.35*low*duck[:,None])*(base*(1-duck*.40))[:,None]   # (ep33) lighter ducking: music stays audible under him
 mix=m2+(v*.80)[:,None]; mix/=max(1,np.abs(mix).max()/.97)
 wavfile.write('mix.wav',sr,(mix*32767).astype(np.int16))
 rm=lambda z,mk:20*np.log10(np.sqrt((z[mk]**2).mean())+1e-9)

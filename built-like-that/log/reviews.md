@@ -1768,3 +1768,42 @@ but plain), the side-on studio shots are a little empty, and the law card/recall
 Kit: beat_music.py drums 'gallop', lead 'brass', fx 'road', 'slam', 'skid', 'latch'. ep32 scene.js kits: `Car` (extruded low-poly hatchback with glasshouse, interior, seats, wheel, lights, hinged
 bonnet with striker + safety hook, slam panel + jaw, engine bay, x-ray and `cut` cutaway modes), seated Fig `seat()`, motorway set (lanes, barriers, instanced trees, lamp posts, traffic both ways),
 mint studio, home drive with brick house, car park row, 2D cracks()/impact()/wind()/speedo()/lawCard()/tick()/cross().
+
+## ep33 Why does your office chair have five legs? — 2026-12-29 12:41 run (music-hook #6)
+HOOK LAB / account analysis first (Windsor IG builtlikethat_ig + YouTube 286774, Buffer):
+1. Monday's three music-hook reels are settled and all stalled: ep29 240 views / 47.0 % skip / 13.0 s, ep30 187 / 34.1 % / 10.3 s, ep31 230 / 37.8 % / 16.4 s, 0 likes each (16-24 h). ep28
+   (7.5 s drop) 1,226 / 25.7 % / 27.1 s; old format 26.7 % / 25.1 s. The ~6 s drop has now lost three times out of three, so it is dropped: ep33 goes back to 7.2 s. (Skip is decided early,
+   so the first line / frame 0 is still the bigger suspect: ep32's question-first test continues and is judged on ep32-ep34.)
+2. ep32 (question first line) had 0 views at 10 minutes: no read yet. A whole day stalling in every slot remains possible distribution trouble; flagged in schedule.md, judged on ep32-ep34.
+3. YouTube: Windsor still has no Short newer than ep25 (lag), so no music-hook retention yet; the ep25 curve (biggest loss at the slogan/logo card) stands. The new INNOVATION.md evidence
+   (fizzy bottles: steady fall 8-20 s, steepest 16-19.5 s in the explanation) points at the middle, so ep33 tells the middle as tests (lean test, plan diagrams, lab push test) with no history.
+ONE MAIN CHANGE in the hook: DROP TIME back to 7.2 s (4 bars at 133 BPM). Logged in hooks.json + experiments.json (written after the build: INNOVATION.md appeared at 13:01 mid-build).
+Topic test: pass ("four legs tip because the edge behind you is only 71 % of the way out, and the seat swivels so a gap always ends up behind you; five pushes it to 81 %"). Topic 7.5/10 (everyone
+sits on one; most think 'stability' vaguely, nobody knows the gap/swivel reason or the push test). Hook score before writing 8/10 (someone tipping back in an office is a fear everyone has had;
+coffee knocked over a colleague at 0.3 s).
+OWNER LIVE 13:13 (after watching ep32): "the detail on the stuff is so bad ... one plank of bonnet ... add as much detail as you can" and the music "you can barely hear it ... not even that
+catchy ... the beat drop sucks". He is right: the ep32 bonnet was an extruded slab and I passed it. Applied to ep33 before the full render (the first render was stopped): chairs rebuilt
+(padded seat + back with piping, curved back on a shell, T-armrests, mechanism + lever, gas-lift bellows, ribbed tapered legs, twin-wheel castors), office props everywhere (keyboards with keys,
+mice + mats, phones, paper stacks, pen pots, sticky notes, monitors with UI, pedestals, cables, pictures, clock, notice board, ceiling grid, water cooler); music now 4.6 dB under the voice
+(was 7.2), a repeating one-bar riff + counter-line, and `punch` (kick sub, sub-drop, bigger boom/crash): music alone jumps ~9.5 dB at the drop. Default in PLAYBOOK from now on.
+Format: hook over the A-minor pre-drop (marimba riff, chair creak, knock + splash at 0.3 s) → black 5.16-5.28 → calm five-legged office "On five? You stay up." (ends 6.71 s) → DROP 7.20 s exactly on
+the cut to the bright peach studio (flash), narrator silent 6.71-7.74 s; one shot per bar at 133 BPM with NEW 'skip' drums + NEW 'marimba' lead; quiet dip bars 19-21 (dim lab: disks stacked,
+push, creak) → second drop 39.6 s "It must not tip." (NO TIP); rule cards (BIFMA, OSHA, DoD), six legs + 3/4/5/6 line-up, don't lean back; slogan + logo; question last, alone, held 3.9 s.
+Distinct from ep30-ep32: office / peach studio / grey lab (vs garden, party, motorway); A minor / skip / marimba / 133 BPM (vs Cm four piano 124, Gm break pluck 120, F#m gallop brass 112.5);
+plan-view geometry graphics are new to the channel.
+Quality gate (4 still rounds, then the full render; final frames every 0.5 s for 0-8 s and 63.4-68.4 s, every 3 s between — all viewed):
+- Drop check: hook ends 6.71 s, black 5.16-5.28 and 7.10-7.17, cut + flash + hit 7.20 s, next line 7.74 s. Second hit 39.6 s on "It must not tip." (line starts 39.69).
+- Frame 0: the man already tipping back with arms up and feet in the air, the passer-by right behind him with the mug, colleagues moving: drama + people from frame 0 ✓. Hit at 0.3 s ✓.
+- Captions fit 900 px and clear the Shorts UI; question block raised to 1330 ✓. Nobody shown hurt (a knocked mug and a splash; we cut before he lands) ✓.
+- Audio: voice −17.3 dB vs music under him −21.9 dB (4.6 dB: the owner's new 4-6 target, outside the task's older 6-9 on purpose); gaps −21.4 dB; final −14 LUFS. Not listened to by ear.
+- Facts: every spoken/on-screen fact in sources.md with ≥2 sources (OSHA, DoD EWG, US Army PHC, Laughing Squid/Rabbit Hole, Engines of Our Ingenuity, Flexispot, BIFMA X5.1 report, US 6,626,404,
+  Emory EHSO; geometry checked by hand: cos 60/45/36/30). Left out: any date for the switch to five legs (only a second-hand patent mention), injury statistics. Accuracy 10.
+- Monetisation checklist: 68.4 s ✓; distinct from ep30-ep32 ✓; original researched script, sources on screen + in the description ✓; synthesised music/SFX, generic screens, no logos ✓; YouTube
+  made_for_kids false, category 27; IG AI flag unset; TikTok: no channel.
+Scores: hook 8, clarity 8, visuals 8 (big step up in detail), pacing 8, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Yes: a man going over backwards in his chair while knocking a colleague's coffee is instantly readable. Weak spots: the hook teeters longer than a real chair would (cartoon
+timing), the Figs are still simple next to the new chairs, the swivel diagrams are abstract, and the outer skeleton (hook / studio / dim dip / cards / calm ending) is close to ep32's: the next
+episode should change the structure after the drop (INNOVATION.md).
+Kit: beat_music.py drums 'skip', lead 'marimba', `punch` (kick sub + sub-drop), fx 'creak', 'splash', 'clunk'; beat_mix.py lighter ducking (4-6 dB target). ep33 scene.js kits: detailed `Chair`
+(n legs, morphing legs, tip over the support edge in any direction, swivel, recline, edge()), seated `sit()` with flail/kick, detailed office desks + room, peach studio, BIFMA test lab with disks
+and ram, 2D poly()/reach()/edgeArrow()/ghostSeat()/plumb()/card()/pct()/gauge().

@@ -950,3 +950,35 @@ Instagram followers: **7**. YouTube: **22 subscribers**, 28,804 channel views (W
   ~17k / 3M, public uploads ✓. From 1 Feb 2027 new applicants need 20M / 90 d.
 - TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
 - Instagram: ~20.4k views across 31 reels, 7 followers. No UK Reels payout; audience building only.
+
+## 2026-12-29 12:41 run — ep33 office chair five legs → Instagram Tue 29 Dec 17:00; YouTube Wed 30 Dec 12:30 (music-hook #6)
+- Slot check (Buffer list_posts 12:43, Instagram scheduled/sending/error: none; ep32 went out at 12:31). Earliest open Instagram slot ≥2 h away and <30 h = today 17:00 (4 h 17 min away; 12:30 → 17:00 =
+  4.5 h ✓; before 23:00 ✓). YouTube: last booked in log/youtube_queue.json = ep32 Tue 21:00 → next free slot Wed 30 Dec 12:30. ep31 v2 mp4 in videos/ is the owner-awaited swap, not a failed upload:
+  left alone. Next: today 21:00 Instagram (15:41 run → ep34; its YouTube copy goes to Wed 17:00).
+- TIMING: no nudge. Monday's three music-hook reels are now settled (24 h / 20 h / 16 h) at 240 / 187 / 230 views with 0 likes in every slot, while Sunday's 12:30 / 17:00 / 21:00 all reached 1.2-1.3k:
+  the slot is not the variable. Honest flag kept: if ep32-ep34 also stall at ~200, 3 a day (or reels looking alike) may be capping Instagram reach, and I will tell the owner plainly.
+- OWNER LIVE 13:13 (after watching ep32): far more model detail, music louder (he could barely hear it) and catchier with a drop that hits. Applied to ep33 before its render (stopped and re-rendered):
+  detailed chairs + office props; voice now ~4.6 dB over the music (was 7.2 on ep32), one-bar riff + counter-line, `punch` 1.45. Written into PLAYBOOK as the new default.
+- CHANNELS: Buffer lists only YouTube + Instagram. No TikTok post.
+
+### Analytics snapshot 2026-12-29 12:45 UK (IG: Windsor builtlikethat_ig; YouTube: Windsor 286774, data to ~27 Dec)
+| ep | slot | YT views | YT engaged | YT avg view % | YT likes | IG views | IG reach | IG skip | IG avg watch | IG likes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 23 grain silos | Sat 12:30 | 1,336 | 952 | 56 % | 29 | 542 | 504 | 24.8 % | 22.7 s | 5 |
+| 24 padlock hole | Sat 17:00 | 945 | 686 | 50 % | 39 | 1,201 | 1,088 | 26.0 % | 21.7 s | 26 |
+| 25 coin ridges | Sat 21:00 | 1,194 | 854 | 59 % | 28 | 1,308 | 1,210 | 26.4 % | 29.9 s | 21 |
+| 26 jeans rivets | Sun 12:30 | n/a yet | | | | 1,273 | 1,159 | 19.7 % | 22.2 s | 15 |
+| 27 food-can ridges | Sun 17:00 | n/a yet | | | | 1,337 | 1,205 | 23.6 % | 48.9 s (?) | 18 |
+| 28 microwave mesh (music hook, 7.5 s drop) | Sun 21:00 | n/a yet | | | | 1,226 | 1,076 | 25.7 % | 27.1 s | 18 |
+| 29 escalator brushes (6.0 s drop) | Mon 12:30 | Mon 21:00, n/a | | | | 240 (24 h) | 216 | 47.0 % | 13.0 s | 0 |
+| 30 water heater valve (5.8 s drop) | Mon 17:00 | Tue 17:00 | | | | 187 (20 h) | 174 | 34.1 % | 10.3 s | 0 |
+| 31 champagne cage v2 (6.0 s drop) | Mon 21:00 | Tue 12:30 (v1) | | | | 230 (16 h) | 202 | 37.8 % | 16.4 s | 0 |
+| 32 bonnet catches (6.4 s drop, question first line) | Tue 12:30 | Tue 21:00 | | | | 0 (10 min) | | | | |
+Instagram followers: **7**. YouTube: **22 subscribers** (Windsor account_name "Built Like That", 30 videos). YouTube retention: no new Shorts with data since ep25 (lag), so the curve read on
+ep25 at 09:45 stands (biggest loss at the slogan/logo end card); no music-hook episode is readable yet.
+
+### Monetisation progress (2026-12-29 12:45)
+- YouTube YPP: 22 / 1,000 subs; engaged (qualified-type) Shorts views ≈ 16.8k across the 25 Shorts Windsor reports (90-day window covers all) / 10M. Early tier: 22/500 subs, ~17k / 3M, public uploads ✓.
+  From 1 Feb 2027 new applicants need 20M / 90 d.
+- TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
+- Instagram: ~20.4k views across 32 reels, 7 followers. No UK Reels payout; audience building only.

@@ -2,7 +2,7 @@
 
 > **READ `/INNOVATION.md` (repo root) FIRST, owner's priority since 2026-12-29: every episode must visibly change, based on where viewers left and what better Shorts do. It overrides older format rules here, except the owner's LOCKED list in it.**
 
-> **START HERE: the 2026-12-28 evening HOOK direction (physical hit on a person, everyone moving, no POP words), then the 2026-12-27 MUSIC-HOOK FORMAT + HOOK LAB sections, override older rules.**
+> **START HERE: the 2026-12-29 DETAIL + MUSIC direction, the 2026-12-28 evening HOOK direction (physical hit on a person, everyone moving, no POP words), then the 2026-12-27 MUSIC-HOOK FORMAT + HOOK LAB sections, override older rules.**
 > **UPLOADS CHANGED 2026-12-28 19:35 (owner: "I've linked the Built Like That YouTube now via Windsor AI. Can you use that instead of Buffer?"):
 > YouTube = Windsor account `286774` (connector `youtube`, login sannshopify@gmail.com, channel name "Built Like That"). Instagram stays on Buffer.
 > The Buffer 1-a-day YouTube cap no longer matters. This overrides every older line about Buffer for YouTube, "never upload with Windsor", id 203257 and the
@@ -48,6 +48,19 @@ Each episode answers one "why is X shaped/built like that?" question with real h
 Audience goal: monetisation via YouTube Partner Program, so every episode must be original, educational,
 clearly different from the last, with a real narrative (YouTube's inauthentic-content rules).
 
+## OWNER DIRECTION 2026-12-29 midday (after watching ep32) — FAR MORE DETAIL ON EVERY MODEL + LOUDER, CATCHIER MUSIC WITH A REAL DROP. Overrides anything plainer below.
+Owner: "the detail on the stuff is so bad ... we're looking at one plank of bonnet ... what even am I looking at? ... add as much detail as you can." And: "you can barely hear [the music], and it's not
+even that catchy ... the beat drop sucks ... make one that sounds good."
+- DETAIL: no hero object may be a plain box/slab. Model what makes it recognisable: rounded/bevelled shapes (ExtrudeGeometry + bevel, smooth normals), seams/piping, panel lines, fixings,
+  hinges, labels/textures (canvas textures for screens, keys, notices), secondary parts (ep33 chair: padded seat + backrest with piping, curved back on a plastic shell, T-armrests,
+  mechanism + lever, gas-lift bellows, ribbed tapered legs, twin-wheel hooded castors). Sets get props everywhere (ep33 office: keyboards with keys, mice + mats, phones, paper stacks, pen pots,
+  sticky notes, monitors with UI, drawer pedestals, cables, pictures, clock, notice board, ceiling grid, water cooler). GATE QUESTION on every close-up still: "can a stranger tell what this is
+  and which part we are looking at?" If not, add detail or label it before the full render.
+- MUSIC: voice only 4-6 dB above the music under him (beat_mix.py now ducks less; was 6-9 dB). A short catchy RIFF (one bar, repeated, answered on bar 4) rather than a wandering melody, plus a
+  higher counter-line (hook2) in the big sections. The DROP must hit: beat_music.py `punch` (default 1.35, ep33 1.45) scales the kick, adds a sub under it and a sub-drop sweep + bigger boom/crash
+  at each hit. Check by numbers: music alone should jump ~9 dB at the drop (ep33: -21.5 -> -12.0 dB RMS) and the mix ~4 dB.
+- ep32 (bonnet) is the example of what not to do: the bonnet and car were plain extrusions with no panel gaps, badge, wipers, lights detail or engine-bay parts.
+
 ## OWNER DIRECTION 2026-12-28 evening (after ep31 v1) — THE HOOK MUST BE PHYSICAL DRAMA WITH PEOPLE IN MOTION. Overrides anything softer below.
 Owner: "Why is the first hook on the video, everyone's standing still? ... add way more detail to the people ... I want like the champagne bottle hitting someone's eye or hitting
 someone ... You don't need to add like the word pop ... You really need to hook something with a dramatic start, and you're failing to do that."
@@ -80,7 +93,7 @@ Like That"). Episodes already made or scheduled stay as they are: never re-make 
 5. "It's built like that for a reason" + logo stamp. A spoken NEXT teaser is optional and comes BEFORE the question.
 6. **The question is last, captioned, alone, and HELD at least 2 s after he stops talking** (owner: "I want to ask it, and then it stays up there for a couple
    of seconds so people can ponder"). No logo, pill, teaser, answer or fade over it; soft music underneath. `beat_voice.py` enforces this.
-**Sound:** narration ALWAYS (am_michael). Music clearly under him (6-9 dB), blooming only in the gaps. Original music only; a new tune every episode.
+**Sound:** narration ALWAYS (am_michael). Music under him at 4-6 dB (owner 2026-12-29: was too quiet at 6-9), blooming in the gaps. Original music only; a new tune every episode.
 **People:** use `Fig` from the kit (he approved the smooth toy figures' video); no face close-ups. Vary seeds. More of them, in more shots, beats one hero.
 **Length** 62-75 s. Truthfulness, sources and the monetisation checklist are unchanged. No two episodes in a row may share hook staging, tune or drum pattern.
 **Build** (cheap: reuse the kit, do not rebuild it)

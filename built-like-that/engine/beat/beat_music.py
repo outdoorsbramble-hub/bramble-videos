@@ -4,17 +4,18 @@ Quiet melody under the hook -> riser -> 0.1 s gap -> THE HIT -> driving section 
 beat.json music fields (change them EVERY episode, never reuse a tune):
   frames_per_bar 48-60 at 30 fps (54 = 133 BPM; one shot per bar)   key: semitones to transpose (-5..6)
   chords: 4 x [bass midi, [3 chord midis]]   hook: 4 bars x 8 eighth notes (midi, 0 = rest)   hook2: optional higher counter-melody
-  drums: four | half | break | gallop    lead: bell | piano | pluck | brass
+  drums: four | half | break | gallop | skip    lead: bell | piano | pluck | brass | marimba
   intro: bars before the hit    sections: [["drop",8],["big",8],["quiet",4],["big",10]]; what is left of "bars" is the outro
   fx: [["ping",sec],["boom",sec],["rumble",0,4.4],["hum",0,5.3],["ding",sec]]  story sounds (rumble = growing roar + bending steel, stops dead;
       hum = mains hum + fan that grows and stops dead; ding = appliance bell; ["clatter",0,2.95(,period)] = escalator motor + step clacks, stops dead;
       (ep32) ["road",t0,t1] cabin roar that stops dead, ["slam",sec,gain] bonnet into windscreen, ["skid",t0,t1] braking squeal, ["latch",sec] catch clicks;
-      ["steam",t0,t1] = relief-valve pop + hiss that fades by t1; ["cork",sec,gain] champagne pop; ["shatter",sec,gain] glass; ["clink",sec] metal tap; ["bonk",sec] knock)
+      ["steam",t0,t1] = relief-valve pop + hiss that fades by t1; ["cork",sec,gain] champagne pop; ["shatter",sec,gain] glass; ["clink",sec] metal tap; ["bonk",sec] knock;
+      (ep33) ["creak",t0,t1] chair tipping creak, ["splash",sec,gain] mug of coffee, ["clunk",sec] heavy weight set down)
 Writes track.wav."""
 import sys,json,numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 from scipy.io import wavfile
-G=json.load(open(sys.argv[1])); SR=44100; BAR=G['frames_per_bar']/30; B=BAR/4; N=G['bars']; I=G['intro']; DR=G.get('drums','four'); LEAD=G.get('lead','bell')
+G=json.load(open(sys.argv[1])); SR=44100; BAR=G['frames_per_bar']/30; B=BAR/4; N=G['bars']; I=G['intro']; DR=G.get('drums','four'); LEAD=G.get('lead','bell'); PU=G.get('punch',1.35)   # (ep33, owner: 'the beat drop sucks') punch scales kick, sub and the drop impacts
 L=int(SR*(N*BAR+1.5)); rng=np.random.default_rng(G.get('seed',7)); X=G.get('key',0)
 CH=[(r+X,[n+X for n in c]) for r,c in G['chords']]; HOOK=[[n+X if n else 0 for n in h] for h in G['hook']]
 HOOK2=[[n+X if n else 0 for n in h] for h in G['hook2']] if G.get('hook2') else [[n+12 if n and n<76+X else 0 for n in h] for h in HOOK]
@@ -48,6 +49,9 @@ def piano(m,d=1.6):
 def brass(m,d=.45):   # (ep32) punchy saw-brass stab: bright attack that closes down to a darker body
     t=T(d); w=f(m); x=sum(saw(w*(1+k*.004),t,rng.random()) for k in (-1,0,1))/3; y=lp(x,4200)*np.exp(-t/.09)+lp(x,1200)*.7
     return y*np.minimum(1,t/.01)*np.minimum(1,(d-t)/.03)*.42
+def marimba(m,d=.55):   # (ep33) wooden mallet: fundamental + 4x partial, fast decay, soft knock on the attack
+    t=T(d); w=f(m); x=np.sin(2*np.pi*w*t)*np.exp(-t/.22)+.35*np.sin(2*np.pi*w*3.93*t)*np.exp(-t/.035)+.15*np.sin(2*np.pi*w*9.2*t)*np.exp(-t/.012)
+    x+=hp(rng.standard_normal(len(t)),1500)*np.exp(-t/.003)*.15; return x*np.minimum(1,t/.0015)*np.minimum(1,(d-t)/.02)*.55
 def riser(d,c0=400,c1=9000):
     t=T(d); n=rng.standard_normal((len(t),2)); out=np.zeros_like(n); K=24; 
     for k in range(K):
@@ -62,8 +66,8 @@ K,C,H,HO,TK=kick(),clap(),hat(),hat(.11),tick()
 def chord(b): return CH[(b-I)%4]
 def drop(b,big):
     t0=b*BAR; r,c=chord(b); h=HOOK[(b-I)%4]; h2=HOOK2[(b-I)%4]
-    ks,cs={'four':((0,1,2,3),(1,3)),'half':((0,1.5,2.75),(2,)),'break':((0,.75,2.5),(1,3)),'gallop':((0,.5,2,2.5),(1,3))}[DR]   # (ep32) gallop = double kick on 1 and 3
-    for q in ks: put(dr,K,t0+q*B,.95); kt.append(t0+q*B)
+    ks,cs={'four':((0,1,2,3),(1,3)),'half':((0,1.5,2.75),(2,)),'break':((0,.75,2.5),(1,3)),'gallop':((0,.5,2,2.5),(1,3)),'skip':((0,1.75,2.5),(1,3,3.5))}[DR]   # (ep33) skip = kick on 1, the 'and' of 2 and 3.5; claps 2, 4 and a pickup   # (ep32) gallop = double kick on 1 and 3
+    for q in ks: put(dr,K,t0+q*B,.95*PU); put(dr,np.sin(2*np.pi*f(r-12 if r>40 else r)*T(.22))*np.exp(-T(.22)/.09)*.55*(PU-1)*2,t0+q*B); kt.append(t0+q*B)
     for q in cs: put(dr,C,t0+q*B,.85)
     for q in range(4):
         put(dr,HO,t0+(q+.5)*B,.5,.15)
@@ -75,7 +79,7 @@ def drop(b,big):
     for m in c+[c[0]+12]: x=sup(m,BAR,5,.18,2200); put(mu,x*env(len(x),.05,1,.8,.08)[:,None],t0,.07 if not big else .11)
     for s,m in enumerate(h):
         if m:
-            put(le,(piano(m,.7)*1.2 if LEAD=='piano' else brass(m,B*.46)*1.3 if LEAD=='brass' else pluck(m,.5,1.0 if LEAD=='bell' else 2.4)),t0+s*B/2,.62,-.1); x=sup(m,B*.48,5,.1,5000 if big else 3200); put(le,x*env(len(x),.004,.12,.5,.03)[:,None],t0+s*B/2,.24 if not big else .32)
+            put(le,(piano(m,.7)*1.2 if LEAD=='piano' else marimba(m)*1.25 if LEAD=='marimba' else brass(m,B*.46)*1.3 if LEAD=='brass' else pluck(m,.5,1.0 if LEAD=='bell' else 2.4)),t0+s*B/2,.62,-.1); x=sup(m,B*.48,5,.1,5000 if big else 3200); put(le,x*env(len(x),.004,.12,.5,.03)[:,None],t0+s*B/2,.24 if not big else .32)
             if big and h2[s]: put(le,pluck(h2[s],.45,.7),t0+s*B/2,.26,.35)
     if (b-I)%4==3:          # fill at the end of every 4 bars
         for s in range(4): put(dr,C,t0+(3+s/4)*B,.35+.12*s)
@@ -108,7 +112,8 @@ for q in range(OUT,N):                                   # soft bed so the quest
     if q>OUT: quiet(q,pad=True)
     for s,m in enumerate(HOOK[(q-I)%4]):
         if m and q>OUT and s%2==0 and q<N-1: put(le,piano(m,2.2),q*BAR+s*B/2,.34)
-for b in HITS: put(fx,boom(),b*BAR,.78); put(fx,crash(),b*BAR,.85)
+def subdrop(d=1.4): t=T(d); return np.sin(2*np.pi*np.cumsum(62*np.exp(-t/.5)+32)/SR)*np.exp(-t/.55)*np.minimum(1,t/.004)
+for b in HITS: put(fx,boom(),b*BAR,.78*PU); put(fx,crash(),b*BAR,.85*PU); put(fx,subdrop(),b*BAR,.7*PU)
 for k,a,b in SEC:
     if k=='big' and a not in HITS: put(fx,boom(),a*BAR,.45); put(fx,crash(),a*BAR,.5)
 def ping(w=2700): t=T(.7); return sum(np.sin(2*np.pi*w*k*t)*np.exp(-t*(7+3*i)) for i,k in enumerate((1,1.51,2.27)))*.25
@@ -158,6 +163,16 @@ for x in G.get('fx',[]):
     elif x[0]=='latch':    # (ep32) a latch / safety hook snapping into place: short metal click + low knock; ["latch",sec]
         t=T(.35); y=sum(np.sin(2*np.pi*w*t)*np.exp(-t*dd) for w,dd in ((1800,40),(2900,55)))*.35+np.sin(2*np.pi*np.cumsum(140+200*np.exp(-t/.01))/SR)*np.exp(-t/.05)*.7
         i=int(x[1]*SR); n=min(len(y),L-i); FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.9
+    elif x[0]=='creak':    # (ep33) a chair tipping: woody/metal creak that groans up in pitch; ["creak",t0,t1]
+        d=x[2]-x[1]; t=T(d); fr=95+70*(t/d)+12*np.sin(2*np.pi*3.1*t); y=np.sign(np.sin(2*np.pi*np.cumsum(fr)/SR))*(.5+.5*np.sin(2*np.pi*23*t)**2)
+        y=lp(hp(y,300),2600)*.16*np.minimum(1,t/.08)*np.minimum(1,(d-t)/.08); i=int(x[1]*SR); n=min(len(y),L-i); FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.9
+    elif x[0]=='splash':   # (ep33) a mug of coffee splashing: wet burst + droplets; ["splash",sec(,gain)]
+        t=T(.8); y=lp(hp(rng.standard_normal(len(t)),500),5000)*np.exp(-t/.09)*.7; g=x[2] if len(x)>2 else 1
+        for j in range(14): o=.03+.5*rng.random(); k=int(o*SR); tt=T(.05); y[k:k+len(tt)]+=np.sin(2*np.pi*(900+900*rng.random())*tt)*np.exp(-tt/.01)*.18
+        i=int(x[1]*SR); n=min(len(y),L-i); FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.9*g
+    elif x[0]=='clunk':    # (ep33) a heavy test weight set down: dull metal clunk; ["clunk",sec]
+        t=T(.5); y=np.sin(2*np.pi*np.cumsum(90+160*np.exp(-t/.015))/SR)*np.exp(-t/.09)+sum(np.sin(2*np.pi*w*t)*np.exp(-t*dd) for w,dd in ((520,18),(870,25)))*.2
+        i=int(x[1]*SR); n=min(len(y),L-i); FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.85
     elif x[0]=='rumble':
         d=x[2]-x[1]; t=T(d); g=(t/d)**1.3; rb=lp(rng.standard_normal((len(t),2)),110,3); rb/=np.abs(rb).max(); fall=rb*(.35+.9*g)[:,None]
         gr=np.sin(2*np.pi*np.cumsum(70+45*np.sin(2*np.pi*.6*t)+60*g+14*np.sin(2*np.pi*7*t))/SR); gr=lp(np.sign(gr)*np.abs(gr)**.4,900)*(.10+.16*g)*(.6+.4*np.sin(2*np.pi*1.1*t)); fall+=gr[:,None]

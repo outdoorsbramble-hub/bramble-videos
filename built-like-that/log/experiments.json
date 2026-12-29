@@ -1,1 +1,22 @@
-[]
+[
+ {
+  "ep": 33,
+  "date": "2026-12-29",
+  "written": "after the build (INNOVATION.md appeared at 13:01 while ep33 was already scripted and rendering); honest record, not a plan",
+  "leak": "Owner's evidence in INNOVATION.md: fizzy bottles (ep20) fell steadily from 1.02 at 8 s to 0.66 at 20 s, steepest 16-19.5 s, in the explanation; ep25 coins lost most at the slogan/logo end card (80-90 %); IG skip 34-47 % on ep29-31 (drop ~6 s) vs 25.7 % on ep28 (7.5 s)",
+  "borrowed_pattern": "none measured this run (benchmarks refresh found no usable list, see log/benchmarks.md)",
+  "experiment": "The middle is a TEST, not history + explanation: a live weight-dot lean test (side view: your weight slides back until you tip), top-down plan diagrams with the tipping edge drawn, then a real lab test (BIFMA weights + push) as the quiet dip and the second drop; no history section at all. Surprising answer (the edge behind you is only 71 % out, and swivelling puts a gap behind you) lands at 18.6-25 s.",
+  "prediction": "YouTube relative retention at 16-20 s ≥ 0.75 (vs 0.66 at 20 s on ep20); IG skip ≤ 30 % and avg watch ≥ 22 s at 36 h",
+  "also_different": [
+   "drop back to 7.2 s (4 bars)",
+   "much more model detail (owner 13:13)",
+   "music 4-6 dB under the voice with a repeating riff and harder drop (owner 13:13)",
+   "new graphic style: plan-view support polygons + percentages",
+   "no history beat; rule cards instead",
+   "setting: open-plan office + peach studio + grey test lab"
+  ],
+  "sameness_test": "by scene list (no saved stills of ep31/ep32): same skeleton as ep32 (hook / studio / dim dip / cards / calm wide ending) but a different middle (test, diagrams) and no history. A stranger might still call the outer shape a template: the next episode should change the structure after the drop (e.g. a race or a failed fix).",
+  "result": null,
+  "verdict": null
+ }
+]
