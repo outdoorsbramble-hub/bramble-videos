@@ -34,6 +34,14 @@
 - [x] Stronger last line: ep02 ends on a joke with a surprise (the duck has the toilet)
 - [x] Clay numbers stay clear of other objects: now on their own sign board (ep02)
 
+## ep07 SPICY FOOD (29 Dec 2026), scored on the finished file
+First episode built on the owner's reference script. 66 s, 149 words, five steps, 25 shots. Hook 9, clear with the sound off 9, Benny affected 9, funny 9, variety 9, pace 8, the climb 9, clean image 8, facts 10, would I stop 9, interesting 9, detail 9.
+- **Best shot:** the toilet lift-off ("so it burns again, on the way out"). Close second: the brain going from fire alarm to sunglasses.
+- **Worst shot:** the arteries round the brain. It holds nearly 2 s after she stops, and the arteries look like a red frame more than like arteries.
+- **Small faults to fix next time:** the pointer label covers part of the CHILLI CONTEST sign (keep signs right of x = -1); the man's hair pokes through his cap; the tummy's peppers slide down the outside of the pipe.
+- **Compared with ep06:** a different class. One idea per step, real amounts, something new every 2 to 3 seconds.
+- **Process fault:** the owner was first sent a script test with placeholder pictures and took it for the video. Never again: words as text, or real animation.
+
 ## Sample: NEW LAYOUT + music hook, loud music again (28 Dec 2026, afternoon; not posted, waiting for the owner)
 57 s, 28 shots, 22 lines of 3 to 12 words. Best: the calm shot before the drop into "1 speaker"; the whole table blown away at the end. Worst: the 3 seconds after "at real concerts" (Benny waving, nothing new). "MIN" on the little board is hard to read: use bigger letters or only the number. The wide "1 million" shot shows a plain band of sky: give it a backdrop.
 Compared with ep06: far easier to follow, each step looks bigger than the last, one idea at a time. Less variety of places, on purpose.

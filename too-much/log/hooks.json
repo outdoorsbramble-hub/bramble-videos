@@ -34,6 +34,31 @@
    ],
    "owner": null,
    "results": null
+  },
+  {
+   "ep": 7,
+   "posted": true,
+   "topic": "spicy food",
+   "opening": "Benny breathing fire over a burning plate of peppers; then inside the mouth, capsaicin jumping on the alarm buttons",
+   "first_line": "What happens when you eat too much spicy food?",
+   "twist": null,
+   "drop_s": 3.67,
+   "second_drop_s": 47.67,
+   "bpm": 130.9,
+   "key": "B minor",
+   "drums": "half",
+   "lead": "pluck",
+   "steps": [
+    "1 jalapeño",
+    "1 habanero",
+    "1 ghost pepper",
+    "1 Carolina Reaper",
+    "a plate of ghost peppers"
+   ],
+   "shots": 25,
+   "words": 149,
+   "owner": null,
+   "results": null
   }
  ]
 }

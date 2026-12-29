@@ -1,10 +1,10 @@
 # ep07 SPICY FOOD
-**STATUS, 29 Dec 01:40: finished script, voice, music and 25 real shots. The full-quality render is running in the owner's chat session (it started 01:40, about 3 hours) and that session will push the finished mp4 to too-much/videos/ep07-spicy-food.mp4.**
+**STATUS, 29 Dec 04:15: FINISHED and checked. The mp4 is in too-much/videos/ep07-spicy-food.mp4 (66 s, 55 MB). It only needs uploading after 08:00 UK. The owner has been sent it.**
 **Morning run (05:40): do NOT rebuild or re-render this, and do not make another episode for today.**
 1. Read FEEDBACK.md: if he asked for a change or a hold after 01:40, follow it.
 2. If log/episodes.json already lists ep 7 for today, it is uploaded: stop.
 3. If the mp4 is in too-much/videos/, look at it, wait until 08:00 UK (Windsor's YouTube quota resets then), check episodes.json once more, then upload with the title `What Happens When You Eat Too Much Spicy Food? 🌶️ #shorts` and description.txt, publish_at 19:00 UK today. Then log it and git rm the mp4.
-4. If the mp4 is not there yet, `git pull` every 10 minutes until 09:00. Only if it still is not there, build it from the files here (they are complete: render.py, mix.py, comp2.py).
+4. The owner's chat session checks at 09:30 that it was uploaded, and uploads it if not.
 ## Facts (sources opened 28 Dec)
 - Jalapeño 2,500-10,000, habanero 100,000-400,000 (so 40 times), ghost pepper 750,000-1.5 million, Reaper 1.5 million and up: https://agrilifetoday.tamu.edu/2022/01/28/is-that-chile-pepper-hot-or-not ; Reaper average 1.6 million, peak 2.2 million: https://ebsco.com/research-starters/nutrition-and-dietetics/hottest-chili-peppers . Do not call the Reaper the hottest in the world: Pepper X is hotter.
 - Capsaicin sets off the heat sensors (TRPV1), the brain reads it as burning, endorphins, sweating: https://hub.jhu.edu/magazine/2023/spring/physiology-of-chili-peppers/ and https://www.slate.com/blogs/browbeat/2012/10/22/symptoms_of_eating_hot_chilies_why_peppers_make_your_mouth_burn_nose_run.html ; heart rate, "thinks it's overheating": https://www.nbcwashington.com/news/national-international/is-spicy-food-good-for-you-this-what-happens-to-your-body-when-you-eat-it/3765051/
