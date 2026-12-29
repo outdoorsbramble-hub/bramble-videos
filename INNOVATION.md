@@ -1,6 +1,8 @@
 # INNOVATION: the first priority on every channel
 Owner, 2026-12-29: "I don't want to see the same format every single time... they analyse where they're losing the audience, and they're analysing the videos themselves compared to other Shorts that do well, and seeing how they can change and innovate... make that priority for all accounts... I want the videos to change themselves."
 
+**READ `STORY_STYLE.md` (repo root) NEXT. Owner, 29 Dec evening: he sent a viral story video and wants its style applied to our videos. It is the default style on every channel, and it overrides older look, caption-position and structure rules. The experiments below happen inside it.**
+
 What had gone wrong: runs wrote reviews, then rebuilt the same template with a new topic. A lesson that changes nothing on screen does not count.
 
 This file beats any older "always", "standing format", "keep the length" or "change ONE thing" rule in a channel's playbook. It does NOT beat: account and upload rules, safety, accuracy, monetisation, copyright, or the owner's LOCKED list for the channel (below). His newest feedback always wins.

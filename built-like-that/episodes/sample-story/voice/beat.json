@@ -1,0 +1,198 @@
+{
+ "frames_per_bar": 54,
+ "key": -2,
+ "seed": 45,
+ "voice": "am_michael",
+ "speed": 1.1,
+ "hold": 1.9,
+ "intro": 4,
+ "drums": "half",
+ "lead": "brass",
+ "punch": 1.5,
+ "chords": [
+  [
+   38,
+   [
+    62,
+    65,
+    69
+   ]
+  ],
+  [
+   34,
+   [
+    58,
+    62,
+    65
+   ]
+  ],
+  [
+   41,
+   [
+    60,
+    65,
+    69
+   ]
+  ],
+  [
+   36,
+   [
+    60,
+    64,
+    67
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   74,
+   0,
+   74,
+   77,
+   0,
+   76,
+   74,
+   0
+  ],
+  [
+   70,
+   0,
+   74,
+   77,
+   0,
+   81,
+   77,
+   0
+  ],
+  [
+   72,
+   0,
+   77,
+   81,
+   0,
+   79,
+   77,
+   0
+  ],
+  [
+   72,
+   0,
+   76,
+   79,
+   0,
+   76,
+   73,
+   0
+  ]
+ ],
+ "sections": [
+  [
+   "drop",
+   4
+  ],
+  [
+   "big",
+   2
+  ]
+ ],
+ "fx": [
+  [
+   "rumble",
+   0,
+   3.5
+  ],
+  [
+   "ping",
+   5.5
+  ],
+  [
+   "ping",
+   5.75
+  ],
+  [
+   "ping",
+   6.0
+  ],
+  [
+   "ping",
+   6.25
+  ],
+  [
+   "ping",
+   6.5
+  ],
+  [
+   "ping",
+   6.75
+  ],
+  [
+   "boom",
+   7.2
+  ],
+  [
+   "slam",
+   16.75,
+   1.0
+  ]
+ ],
+ "lines": [
+  {
+   "at": 0.03,
+   "cap": "x",
+   "say": "She's falling seventy-five floors."
+  },
+  {
+   "at": 1.05,
+   "cap": "x",
+   "say": "And the brakes are gone.",
+   "speed": 1.2
+  },
+  {
+   "at": 2.05,
+   "cap": "x",
+   "say": "An accident had damaged her lift.",
+   "speed": 1.2
+  },
+  {
+   "at": 3.05,
+   "cap": "x",
+   "say": "Then the cables started to tear.",
+   "speed": 1.25
+  },
+  {
+   "at": 5.05,
+   "cap": "x",
+   "say": "The floor dropped away."
+  },
+  {
+   "at": 6.03,
+   "cap": "x",
+   "say": "Seventy-five floors, straight down.",
+   "speed": 1.2
+  },
+  {
+   "at": 7.05,
+   "cap": "x",
+   "say": "No cables. No brakes."
+  },
+  {
+   "at": 8.03,
+   "cap": "x",
+   "say": "But the air below her had nowhere to go.",
+   "speed": 1.25
+  },
+  {
+   "at": 9.05,
+   "cap": "x",
+   "say": "And the fallen cable caught her like a spring.",
+   "speed": 1.3
+  },
+  {
+   "at": 10.45,
+   "cap": "x",
+   "say": "She lived.",
+   "speed": 0.95
+  }
+ ],
+ "bars": 12
+}

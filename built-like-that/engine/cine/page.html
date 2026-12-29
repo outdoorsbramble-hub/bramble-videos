@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/engine/lowpoly/node_modules/three/build/three.module.js"}}</script></head>
+<body><canvas id="c3"></canvas><canvas id="c2" width="1080" height="1920"></canvas><script type="module">
+import { Cine } from '/engine/cine/cine.js';
+const q=new URLSearchParams(location.search);
+const ff=new FontFace('Anton','url(/fonts/Anton-Regular.ttf)');await ff.load();document.fonts.add(ff);
+const S=await import(`/${q.get('ep')}/scene.js`);
+const K=new Cine(document.getElementById('c3'),document.getElementById('c2'),parseFloat(q.get('scale')||'1'));
+const frame=await S.default(K);
+window.DUR=S.DUR;window.F=(t,f='image/jpeg')=>{frame(t);return document.getElementById('c2').toDataURL(f,.93)};window.READY=true;
+</script></body></html>
