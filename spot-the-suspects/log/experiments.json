@@ -1,1 +1,14 @@
-[]
+[
+ {
+  "ep": "E13",
+  "date": "2026-12-29",
+  "slug": "one-pirate-harbour",
+  "leak": "Best curve with real views (Ep 5, 1,114 views, 80 s): 1.10 at 4.8 s falls to 0.86 by 8 s, as the thumbnail card and intro give way to round 1; a second step 0.71 -> 0.61 at 20-25 s (round-1 reveal, then a new round starts); only 0.17 left at the end. engaged_views / views is 0.47-0.53 on every episode, and Instagram skip rate (first 3 s) is 45-64 %: half the audience is lost before the search starts.",
+  "borrowed_pattern": "Rival puzzle Shorts with far more views use ONE target and a stated time in the title (\"One Dot Is Different. Find It in 10 Seconds\", \"Who's hiding the PUPPY?\"), start the puzzle immediately, and are short.",
+  "experiment": "One target, 27 s total, the search starts at frame 0 (no card, no intro): FIND THE PIRATE with his face in the header and a 15 s timer. Then a fake-out reveal (a red-bearded look-alike is ringed: 'Was it him? NOPE!'), the real reveal with a zoom-in, and a 3.8 s loop ending: 'His parrot is hiding too. Did you see it?' with no answer, so the end loops into frame 0 and gives a reason to rewatch and comment.",
+  "prediction": "Instagram skip rate under 40 % (last 3: 54.7 / 44.7 / 47.7 %); YouTube average view percentage above 70 % and engaged/views above 0.6; YouTube views above 60 in 48 h (last 4 episodes: 7-13).",
+  "also_different": ["length 80 s -> 27 s", "opening: live scene with search from frame 0 instead of the thumbnail card", "structure: one target + fake-out + loop, no rounds, no chase outro, no story", "camera: zoom-in on the reveal after the search (fixed while searching)", "setting and palette: a sunny harbour (sea teal, sand, bunting)", "music: ticking tension pulse instead of the jaunty groove", "graphics: slim teal header with a round portrait and timer bar, captions under it", "title: plain question, no episode number"],
+  "result": null,
+  "verdict": null
+ }
+]
