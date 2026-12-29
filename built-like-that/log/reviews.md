@@ -1727,3 +1727,44 @@ He is right: v1's hook was six corks flying past people frozen in one arms-up po
   (P6wds3ttnOc, Tue 29 Dec 12:30); swapping it needs the owner's OK (asked).
 Gate v2: hook 8 (a real hit on a person at 0.2 s, everyone moving; still toy-like figures), clarity 8, visuals 7, pacing 8, ending 7, accuracy 10.
 Standing rule written into PLAYBOOK ("OWNER DIRECTION 2026-12-28 evening").
+
+## ep32 Why does your car bonnet have two catches? — 2026-12-29 09:41 run (music-hook #5)
+HOOK LAB / account analysis first (Buffer metrics 09:31, Windsor IG + YouTube 286774):
+1. Monday's three music-hook reels (ep29 escalator, ep30 water heater, ep31 champagne v2) all stalled on Instagram at 184-235 views, skip 34-47 %, average watch 10-16 s and 0 likes, while
+   Sunday's ep28 (first music hook, 7.5 s drop) settled at 1,226 / 25.7 % / 27.1 s and the old format averages 26.7 % / 25.1 s. The ~6 s drop test now has three episodes and all three lost. But skip
+   is decided in the first ~3 s, before any drop, so the drop is unlikely to be the cause; what ep29-ep31 share in the first seconds is a first line that DESCRIBES the danger and a busy,
+   small-object frame 0. The old format's IG winners (skip 18-26 %) all opened on the curiosity question about an owned object. Lesson applied: ep32's first line is the question.
+2. A whole day stalling in every slot (and 0 likes on all three) could also be an account-level dip. Judge ep32-ep34 before blaming the format; if they also stall at ~200 whatever the hook, the
+   issue is distribution (3 a day, or reels read as too similar) and the owner hears it plainly.
+3. YouTube retention (first time readable, newest Short with data = ep25 coins, old format): the curve holds ~100 % for ~5 s, slides to 80 % by ~14 s and 63 % at halfway, and the single
+   biggest loss is 80-90 % of the video (0.47 -> 0.17) — the slogan/logo end card. Relative retention 0.33-0.47 (below similar Shorts). Keep the slogan beat short and the question straight after
+   it (ep32: slogan 58.5 s, question 61.2 s). No music-hook episode has YouTube analytics yet (lag ~2 days).
+ONE CHANGE in this hook: the FIRST LINE is the curiosity question about the viewer's own object ("Why does your bonnet have two catches?") instead of a line describing the danger. Drop kept at 6.4 s
+(3 bars at 112.5 BPM, near the tested ~6 s) so the line is the variable. Judge on IG skip rate at ≥36 h, with ep33-ep34.
+Topic test: pass ("that annoying second catch you fumble for under the bonnet is there so a released bonnet can't fly up over your windscreen at 70; in the US it's the law"). Topic 7.5/10 (everyone
+has met the catch; few know why; their own car). Hook score before writing 8/10 (a bonnet slamming onto the windscreen in front of two people at motorway speed; honestly worded "if one let go").
+Format: hook over the F#-minor pre-drop (brass/piano melody, cabin road roar, slam at 0.2 s, skid) → black 4.05 s → calm: the same car on the home drive, "The second one saves you." (ends 5.67 s) →
+DROP 6.40 s exactly on the cut to the bright mint studio (flash), narrator silent 5.67-6.93 s; one shot per bar at 112.5 BPM with NEW 'gallop' drums and NEW 'brass' lead; quiet dip bars 13-15
+(dusk / dim red motorway: first catch gone, bonnet trembling) → second drop 34.13 s "The second hook holds" (HELD, latch click); law card, recall, how to shut it; slogan + logo + latch click;
+question last, captioned, alone, held 2.6 s.
+Distinct from ep29-ep31: motorway, mint studio, home drive (vs station, garden, party); F# minor / gallop / brass / 112.5 BPM (vs Em/half/bell/120, Cm/four/piano/124, Gm/break/pluck/120); vehicle
+hook seen from outside, inside and alongside.
+Quality gate (3 still rounds; full render; final frames every 0.5 s for 0-8 s and 61-66 s, every 3 s between, frame-exact 0-7, plus the drops — all viewed):
+- Fixed before the full render: x-ray body stayed opaque (three.js needs needsUpdate when 'transparent' flips) → the catch close-ups now hide the car shell and show bonnet underside, slam panel,
+  striker, jaw and hook as a clean cutaway; the jaw was hidden inside the slam panel → moved on top; frame 0 showed the bonnet already flat (no motion) → starts lifting, hits at 0.2 s; the
+  back-seat-only hook showed backs of heads → hook is now three shots (front 3/4 with both faces / back-seat red wall + cracks / side view with faces); Figs in the drive and studio were placed in
+  world coordinates inside offset groups → local; owner close-ups too close; a roof prism floated over the house → removed; quiet-dip interior was black → brighter and from the back seat.
+- Fixed after the full render (re-rendered b00-b04, b01, b11): two lines reworded for accuracy ("Lose one at speed, and you're driving blind" contradicted the twist → "If one let go at speed,
+  you'd be blind!"; "Most bonnets open at the front" has no source for "most" → "Bonnets like this open at the front"); b01 camera closer (the car was small and calm); b11 label moved off the parts.
+- Drop check: hook ends 5.67 s, black 6.30-6.37, cut + flash + hit 6.40 s, next line 6.93 s. Second hit 34.13 s on "The second hook holds".
+- Audio: voice −17.4 dB vs music under him −24.6 dB (7.2 dB, inside 6-9 ✓, music gain 1.45); gaps −20.6 dB; −14.3 LUFS integrated. Not listened to by ear.
+- Facts: every spoken/on-screen fact in sources.md with ≥2 sources (Hyundai, Honda, Volvo, Mazda manuals; 49 CFR 571.113; NHTSA letter; Cars.com; NPR). Left out: aerodynamics of why it lifts, "most
+  bonnets", MOT. On screen: no brands (generic cars); Tesla is named only in the description's answer. Accuracy 10.
+- Monetisation checklist: 66.1 s ✓; distinct from ep29-ep31 ✓; original researched script, on-screen sources + description ✓; synthesised music and SFX, no logos ✓; nobody hurt (a knock against
+  the glass, they brake and pull over) ✓; YouTube made_for_kids false, category 27; IG AI flag unset; TikTok: no channel.
+Scores: hook 8, clarity 8, visuals 7, pacing 8, ending 7, accuracy 10 → PASS.
+Would I stop scrolling? Yes: a bonnet flying up and smashing onto the windscreen at speed, with two faces right behind it, is a fear most drivers have had. Weak spots: the boxy toy car (readable
+but plain), the side-on studio shots are a little empty, and the law card/recall stretch (b18-b21) is the least visual part.
+Kit: beat_music.py drums 'gallop', lead 'brass', fx 'road', 'slam', 'skid', 'latch'. ep32 scene.js kits: `Car` (extruded low-poly hatchback with glasshouse, interior, seats, wheel, lights, hinged
+bonnet with striker + safety hook, slam panel + jaw, engine bay, x-ray and `cut` cutaway modes), seated Fig `seat()`, motorway set (lanes, barriers, instanced trees, lamp posts, traffic both ways),
+mint studio, home drive with brick house, car park row, 2D cracks()/impact()/wind()/speedo()/lawCard()/tick()/cross().

@@ -964,5 +964,42 @@
   "audio": "voice -17.4 dB vs music under him -25.3 dB (7.9 dB) with beat_mix.py music gain 1.4; -14.0 LUFS final",
   "buffer_asset_v1": "6b328ab74fa709dd83874aaf",
   "youtube_note": "YouTube moved to Windsor 286774 by another session at 19:35: v1 scheduled as P6wds3ttnOc Tue 29 Dec 12:30; Buffer YouTube copy is a draft. Swap to v2 awaiting owner OK."
+ },
+ {
+  "ep": 32,
+  "slug": "ep32-bonnet-catches",
+  "title": "Why does your car bonnet have two catches?",
+  "date": "2026-12-29",
+  "slot": "lunch 12:30 (Tue) on Instagram; YouTube Tue 29 Dec 21:00 (next free YouTube slot after ep30's 17:00)",
+  "length_s": 66.1,
+  "version": 1,
+  "format": "MUSIC-HOOK (5th episode); HOOK LAB change: FIRST LINE = the curiosity question about an owned object ('Why does your bonnet have two catches?') instead of a line describing the danger; drop 6.4 s",
+  "voice": "am_michael 1.08",
+  "buffer_asset": "6b338883ad5661ec9cd79b45",
+  "posts": {
+   "youtube_windsor": "FwxD7HtgQrU",
+   "instagram": "6b3388982e0f5d2fa071ad33",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 29 Dec 09:45 lists only YouTube + Instagram)",
+  "person": "Fig kit: driver 805, passenger 820, blue car 845/860, studio mechanic 880, driveway owner 905, child 931, parent 950; no face close-ups",
+  "hook": "WHAT IF (honest 'if one let go'): frame 0 a red hatchback at 70 on the motorway, its bonnet already flying up in front of the two people inside (faces through the windscreen); it slams onto the windscreen at 0.2 s (impact burst, shake); back-seat view: red wall + cracks; side view: passenger hands up, driver gripping the wheel; wide from ahead: braking, swerve to the hard shoulder, blue car behind brakes (skid); black ~4.05 s; calm: same car at home on the drive, push in to the front edge; DROP 6.4 s on the bright mint studio. Nobody hurt.",
+  "music": "original: 112.5 BPM (64 frames/bar), F# minor F#m-D-A-E, NEW drums 'gallop', NEW lead 'brass', seed 32; NEW kit fx 'road' (cabin roar, stops dead at the black), 'slam' (bonnet into windscreen), 'skid', 'latch'; beat_mix music gain 1.45",
+  "hits": "drop 6.4 s (bar 3), quiet dip bars 13-15 (dusk / dim red motorway: first catch gone at 70, bonnet trembling), second drop 34.13 s (bar 16: HELD, the hook holds)",
+  "comment_question": "UNREVEALED NUMBER GUESS, captioned, held 2.6 s: 'Guess: how many cars did that recall cover?' Answer (about 119,000; 119,009 Model S) only in the YouTube description",
+  "cta_test": "no NEXT teaser, no follow ask",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 8,
+   "ending": 7,
+   "accuracy": 10,
+   "fix_rounds": 1,
+   "fixed": "b01 camera closer (car small and calm), b11 label moved off the parts; b00-b04 re-rendered after two hook/story lines were reworded for accuracy"
+  },
+  "audio": "voice -17.4 dB vs music under him -24.6 dB (7.2 dB) with music gain 1.45; gaps -20.6 dB; -14.3 LUFS final",
+  "structure": "b00 hook (front 3/4 bonnet flies up + slam / back-seat red wall + cracks / side view faces) -> b01 wide braking swerve, black -> b02 calm drive push-in -> DROP b03 studio: hinge at the back, opens at the front -> b04 oncoming air -> b05 cutaway CATCH 1 (jaw + striker) -> b06 lever pulled, jaw opens -> b07 pops up -> b08 CATCH 2 hook catches -> b09-b10 freed by hand at the front, propped -> b11 BOTH MUST FAIL -> b12 first catch released by accident -> b13 motorway 70 mph -> dip b14-15 (dusk/dim: bonnet trembling, from the back seat) -> SECOND DROP b16 HELD -> b17 back seat: road still visible -> b18 US standard 113 card, THE LAW -> b19 bonnet up blocks the view = SECOND CATCH -> b20-21 car park 2021 RECALLED -> b22 misaligned hook misses -> b23 realigned -> b24 drop from 30 cm -> b25 check it -> b26 not shut? DON'T DRIVE -> b27 slogan + logo + latch click over the drive -> b28-30 held question",
+  "facts_left_out": "aerodynamic lift explanation (no simple two-source wording); 'most bonnets' (Wikipedia: front or rear hinged); MOT (DVSA: secondary catches not inspected); brand names on screen"
  }
 ]

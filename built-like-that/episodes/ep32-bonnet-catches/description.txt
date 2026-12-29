@@ -1,0 +1,15 @@
+Why does your car bonnet (hood) have two catches? Pull the lever inside and the first catch lets go, but the bonnet only pops up a little before a second hook catches it, and you have to free that one by hand at the front. Annoying, but that's the point: the first catch can be released by accident, even while you drive, and a bonnet that opens at the front can fly up over the windscreen and leave you driving blind. So both catches have to fail before it can open. In the US it's even the law: a bonnet that could block your view must have a second catch. In 2021 one carmaker recalled cars whose second catch might not catch, and realigned the latches. Shutting yours? Let it drop from about 30 cm, then check it's really locked. Not fully shut? Don't drive.
+
+Guess: how many cars did that 2021 recall cover? Comment your number! (Answer: about 119,000 — 119,009 Model S sedans, Tesla's December 2021 recall.)
+
+Sources:
+- Hyundai owner's manual (UK), Opening the bonnet: https://ownersmanual.hyundai.com/full_webhelp/NE1N/2025/en_UK/idafeb35f5719.html
+- Honda owner's manual, Opening the bonnet: https://m.hondacarindia.com/ownersmanual/webom/eng/wr-v/2017/details/106350046-12958
+- Volvo Cars support, Opening the bonnet: https://www.volvocars.com/uk/support/car/ex60/article/4916402ad3b32145c0a8cc373244a1d4-2aea9feed3b240f2c0a8cc37748410ad-8664b2fa77a7e089c0a8296870d1a409/
+- Mazda owner's manual, Bonnet: https://owners-manual.mazda.com/gen/en/cx-5/cx-5_8ft1ee17b/contents/07030200.html
+- US Federal Motor Vehicle Safety Standard 113, Hood latch system (49 CFR 571.113): https://www.law.cornell.edu/cfr/text/49/571.113
+- NHTSA interpretation letter on Standard 113: https://www.nhtsa.gov/interpretations/nht92-953
+- Cars.com (30 Dec 2021), 119,000 Tesla Model S sedans recalled for hood latch: https://www.cars.com/articles/119000-tesla-model-s-sedans-recalled-for-hood-latch-445423
+- NPR (30 Dec 2021), Tesla recalls nearly half a million cars: https://www.npr.org/2021/12/30/1069349834/tesla-recall-rearview-safety-issues
+
+#engineering #howthingswork #shorts #cars #carsafety

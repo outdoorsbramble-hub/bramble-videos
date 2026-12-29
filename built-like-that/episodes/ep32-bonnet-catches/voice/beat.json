@@ -1,0 +1,294 @@
+{
+ "frames_per_bar": 64,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "hold": 2.6,
+ "lines": [
+  {
+   "at": 0.02,
+   "cap": "Why does your bonnet|have y:two y:catches?",
+   "say": "Why does your bonnet have two catches?"
+  },
+  {
+   "at": 0.95,
+   "cap": "If one let go at r:speed,|you'd be r:blind!",
+   "say": "If one let go at speed, you'd be blind!"
+  },
+  {
+   "at": 2.05,
+   "cap": "The y:second one|g:saves you.",
+   "say": "The second one saves you."
+  },
+  {
+   "at": 3.25,
+   "cap": "Bonnets like this|open at the y:front,",
+   "say": "Bonnets like this open at the front,"
+  },
+  {
+   "at": 4.0,
+   "cap": "facing the c:air|rushing at you.",
+   "say": "facing the air rushing at you."
+  },
+  {
+   "at": 5.0,
+   "cap": "y:One y:catch|holds it shut.",
+   "say": "One catch holds it shut."
+  },
+  {
+   "at": 5.8,
+   "cap": "Pull the y:lever inside,|and it r:lets r:go.",
+   "say": "Pull the lever inside, and it lets go."
+  },
+  {
+   "at": 6.9,
+   "cap": "But it only pops up|a y:little,",
+   "say": "But it only pops up a little,"
+  },
+  {
+   "at": 7.75,
+   "cap": "caught by a|g:second g:hook.",
+   "say": "caught by a second hook."
+  },
+  {
+   "at": 8.6,
+   "cap": "You free that one|by y:hand, at the front.",
+   "say": "You free that one by hand, at the front."
+  },
+  {
+   "at": 9.8,
+   "cap": "Annoying?|That's the y:point.",
+   "say": "Annoying? That's the point."
+  },
+  {
+   "at": 10.6,
+   "cap": "y:Both have to fail|before it can open.",
+   "say": "Both have to fail before it can open."
+  },
+  {
+   "at": 11.6,
+   "cap": "The first catch|can be released|by r:accident,",
+   "say": "The first catch can be released by accident,"
+  },
+  {
+   "at": 12.7,
+   "cap": "even r:while r:you r:drive.",
+   "say": "even while you drive."
+  },
+  {
+   "at": 13.5,
+   "cap": "At y:70, it wants|to r:fly r:open...",
+   "say": "At seventy, it wants to fly open."
+  },
+  {
+   "at": 14.7,
+   "cap": "r:Shaking...|r:lifting...",
+   "say": "Shaking. Lifting."
+  },
+  {
+   "at": 16.0,
+   "cap": "The second hook|g:holds.",
+   "say": "The second hook holds."
+  },
+  {
+   "at": 16.8,
+   "cap": "And you can still|g:see g:the g:road.",
+   "say": "And you can still see the road."
+  },
+  {
+   "at": 17.8,
+   "cap": "In the y:US,|it's even the y:law:",
+   "say": "In the US, it's even the law."
+  },
+  {
+   "at": 18.8,
+   "cap": "if it could|r:block r:your r:view,|it needs a y:second y:catch.",
+   "say": "If it could block your view, it needs a second catch."
+  },
+  {
+   "at": 20.5,
+   "cap": "In y:2021, one carmaker|r:recalled cars",
+   "say": "In twenty twenty-one, one carmaker recalled cars"
+  },
+  {
+   "at": 22.0,
+   "cap": "whose second catch|might r:not r:catch.",
+   "say": "whose second catch might not catch."
+  },
+  {
+   "at": 23.0,
+   "cap": "Their fix?|y:Realign the latch.",
+   "say": "Their fix? Realign the latch."
+  },
+  {
+   "at": 24.0,
+   "cap": "Shutting it? Let it y:drop|from about y:30_cm,",
+   "say": "Shutting it? Let it drop from about thirty centimetres,"
+  },
+  {
+   "at": 25.4,
+   "cap": "then g:check it's locked.",
+   "say": "then check it's really locked."
+  },
+  {
+   "at": 26.3,
+   "cap": "Not fully shut?|r:Don't r:drive.",
+   "say": "Not fully shut? Don't drive."
+  },
+  {
+   "at": 27.4,
+   "cap": "It's built like that|for a y:reason.",
+   "say": "It's built like that, for a reason."
+  },
+  {
+   "at": 28.7,
+   "cap": "Guess: how many|y:cars did that|recall cover?",
+   "say": "Guess. How many cars did that recall cover?"
+  }
+ ],
+ "key": 0,
+ "seed": 32,
+ "drums": "gallop",
+ "lead": "brass",
+ "intro": 3,
+ "sections": [
+  [
+   "drop",
+   6
+  ],
+  [
+   "big",
+   4
+  ],
+  [
+   "quiet",
+   3
+  ],
+  [
+   "big",
+   11
+  ]
+ ],
+ "chords": [
+  [
+   42,
+   [
+    61,
+    66,
+    69
+   ]
+  ],
+  [
+   38,
+   [
+    62,
+    66,
+    69
+   ]
+  ],
+  [
+   45,
+   [
+    61,
+    64,
+    69
+   ]
+  ],
+  [
+   40,
+   [
+    59,
+    64,
+    68
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   73,
+   0,
+   73,
+   76,
+   78,
+   0,
+   76,
+   73
+  ],
+  [
+   74,
+   0,
+   73,
+   71,
+   69,
+   0,
+   71,
+   0
+  ],
+  [
+   73,
+   76,
+   0,
+   81,
+   80,
+   76,
+   0,
+   73
+  ],
+  [
+   71,
+   0,
+   68,
+   71,
+   76,
+   0,
+   73,
+   71
+  ]
+ ],
+ "fx": [
+  [
+   "road",
+   0.0,
+   4.05
+  ],
+  [
+   "slam",
+   0.2,
+   1.0
+  ],
+  [
+   "skid",
+   1.0,
+   3.9
+  ],
+  [
+   "latch",
+   13.25
+  ],
+  [
+   "latch",
+   17.186666666666667
+  ],
+  [
+   "latch",
+   26.150000000000002
+  ],
+  [
+   "road",
+   27.733333333333334,
+   34.053333333333335
+  ],
+  [
+   "latch",
+   34.153333333333336
+  ],
+  [
+   "latch",
+   52.580000000000005
+  ],
+  [
+   "latch",
+   58.814
+  ]
+ ],
+ "bars": 31
+}

@@ -1,0 +1,32 @@
+{
+ "note": "YouTube uploads via Windsor account 286774 (owner 2026-12-28). One row per upload; slots 12:30 / 17:00 / 21:00 UK. Windsor does not show publish times: this file is the record. Created 2026-12-29 09:41 run from the 2026-12-28 19:35 schedule note.",
+ "rows": [
+  {
+   "ep": 29,
+   "video_id": "6Dq1HO1Yrpg",
+   "publish_at": "2026-12-28T21:00:00+00:00",
+   "status": "scheduled (published)",
+   "note": "booked 28 Dec 19:35"
+  },
+  {
+   "ep": 31,
+   "video_id": "P6wds3ttnOc",
+   "publish_at": "2026-12-29T12:30:00+00:00",
+   "status": "scheduled",
+   "note": "v1 (old hook); v2 swap awaited the owner's OK - not changed by this run; ep31 v2 mp4 still in videos/"
+  },
+  {
+   "ep": 30,
+   "video_id": "mMKcCOWGfb0",
+   "publish_at": "2026-12-29T17:00:00+00:00",
+   "status": "scheduled"
+  },
+  {
+   "ep": 32,
+   "video_id": "FwxD7HtgQrU",
+   "publish_at": "2026-12-29T21:00:00+00:00",
+   "status": "scheduled",
+   "note": "uploaded 29 Dec 10:16 via Windsor (private + publish_at); account_name checked = Built Like That"
+  }
+ ]
+}

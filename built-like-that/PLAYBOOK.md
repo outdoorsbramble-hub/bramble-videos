@@ -663,3 +663,13 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - beat_mix.py takes an optional music gain (python3 beat_mix.py 1.4) when the printed voice-over-music gap is outside 6-9 dB (ep31's pluck/break track sat 10.8 dB under at 1.0).
 - Engine: beat_music.py fx `cork` (pop), `shatter` (glass), `clink` (metal tap / glasses). ep31 kits listed in reviews.md (Bottle with cage/string/x-ray bubbles, Foam, Shards, Confetti,
   New Year party room, warm-cream studio, candlelit chalk cellar).
+
+## Updates 2026-12-29 (ep32, music-hook #5)
+- HOOK LAB: ep29-ep31 (all with the ~6 s drop) stalled on IG at ~200 views, skip 34-47 %, vs ep28 25.7 % and the old 26.7 %. Skip is decided before the drop, so ep32 tests the FIRST LINE: open on
+  the curiosity question about the viewer's own object ("Why does your bonnet have two catches?"), as the old format's winners did. Judge with ep33-ep34; if they stall at ~200 whatever the hook,
+  suspect distribution (3/day, or reels read as too similar) and tell the owner.
+- YouTube retention is readable (newest with data: ep25): the biggest single loss is at the slogan/logo end card (80-90 % of the video). Keep the slogan beat short and the question right after it.
+- three.js: flipping `material.transparent` after first render needs `material.needsUpdate = true` (the OPAQUE shader define is cached) — ep32's x-ray stayed solid until fixed. For mechanism
+  close-ups inside a solid body, hiding the shell (`Car.set({ cut: 1 })`) reads cleaner than a transparent body.
+- Any hook that may be read as "one failure = disaster" must not contradict the twist (ep32 round 1: "Lose one ... driving blind" vs "the second one saves you" → "If one let go ... you'd be blind").
+- Engine: beat_music.py drums 'gallop', lead 'brass', fx 'road', 'slam', 'skid', 'latch'. ep32 kits listed in reviews.md (Car with hinged bonnet + latch parts, seated Fig, motorway, drive, car park).

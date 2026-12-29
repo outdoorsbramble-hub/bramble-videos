@@ -4,10 +4,11 @@ Quiet melody under the hook -> riser -> 0.1 s gap -> THE HIT -> driving section 
 beat.json music fields (change them EVERY episode, never reuse a tune):
   frames_per_bar 48-60 at 30 fps (54 = 133 BPM; one shot per bar)   key: semitones to transpose (-5..6)
   chords: 4 x [bass midi, [3 chord midis]]   hook: 4 bars x 8 eighth notes (midi, 0 = rest)   hook2: optional higher counter-melody
-  drums: four | half | break    lead: bell | piano | pluck
+  drums: four | half | break | gallop    lead: bell | piano | pluck | brass
   intro: bars before the hit    sections: [["drop",8],["big",8],["quiet",4],["big",10]]; what is left of "bars" is the outro
   fx: [["ping",sec],["boom",sec],["rumble",0,4.4],["hum",0,5.3],["ding",sec]]  story sounds (rumble = growing roar + bending steel, stops dead;
       hum = mains hum + fan that grows and stops dead; ding = appliance bell; ["clatter",0,2.95(,period)] = escalator motor + step clacks, stops dead;
+      (ep32) ["road",t0,t1] cabin roar that stops dead, ["slam",sec,gain] bonnet into windscreen, ["skid",t0,t1] braking squeal, ["latch",sec] catch clicks;
       ["steam",t0,t1] = relief-valve pop + hiss that fades by t1; ["cork",sec,gain] champagne pop; ["shatter",sec,gain] glass; ["clink",sec] metal tap; ["bonk",sec] knock)
 Writes track.wav."""
 import sys,json,numpy as np
@@ -44,6 +45,9 @@ def pluck(m,d=.5,br=1.):   # hook sound: bell-ish pluck
     t=T(d); w=f(m); x=np.sin(2*np.pi*w*t+1.6*br*np.exp(-t/.09)*np.sin(2*np.pi*w*2*t))*np.exp(-t/.28)+.25*np.sin(2*np.pi*w*2*t)*np.exp(-t/.12); return x*np.minimum(1,t/.002)*np.minimum(1,(d-t)/.02)*.5
 def piano(m,d=1.6):
     t=T(d); w=f(m); x=sum((.62**k)*np.sin(2*np.pi*w*(k+1)*(1+.0004*k*k)*t)*np.exp(-t*(1.4+.9*k)) for k in range(7)); return x*np.minimum(1,t/.003)*np.minimum(1,(d-t)/.05)*.35
+def brass(m,d=.45):   # (ep32) punchy saw-brass stab: bright attack that closes down to a darker body
+    t=T(d); w=f(m); x=sum(saw(w*(1+k*.004),t,rng.random()) for k in (-1,0,1))/3; y=lp(x,4200)*np.exp(-t/.09)+lp(x,1200)*.7
+    return y*np.minimum(1,t/.01)*np.minimum(1,(d-t)/.03)*.42
 def riser(d,c0=400,c1=9000):
     t=T(d); n=rng.standard_normal((len(t),2)); out=np.zeros_like(n); K=24; 
     for k in range(K):
@@ -58,7 +62,7 @@ K,C,H,HO,TK=kick(),clap(),hat(),hat(.11),tick()
 def chord(b): return CH[(b-I)%4]
 def drop(b,big):
     t0=b*BAR; r,c=chord(b); h=HOOK[(b-I)%4]; h2=HOOK2[(b-I)%4]
-    ks,cs={'four':((0,1,2,3),(1,3)),'half':((0,1.5,2.75),(2,)),'break':((0,.75,2.5),(1,3))}[DR]
+    ks,cs={'four':((0,1,2,3),(1,3)),'half':((0,1.5,2.75),(2,)),'break':((0,.75,2.5),(1,3)),'gallop':((0,.5,2,2.5),(1,3))}[DR]   # (ep32) gallop = double kick on 1 and 3
     for q in ks: put(dr,K,t0+q*B,.95); kt.append(t0+q*B)
     for q in cs: put(dr,C,t0+q*B,.85)
     for q in range(4):
@@ -71,7 +75,7 @@ def drop(b,big):
     for m in c+[c[0]+12]: x=sup(m,BAR,5,.18,2200); put(mu,x*env(len(x),.05,1,.8,.08)[:,None],t0,.07 if not big else .11)
     for s,m in enumerate(h):
         if m:
-            put(le,(piano(m,.7)*1.2 if LEAD=='piano' else pluck(m,.5,1.0 if LEAD=='bell' else 2.4)),t0+s*B/2,.62,-.1); x=sup(m,B*.48,5,.1,5000 if big else 3200); put(le,x*env(len(x),.004,.12,.5,.03)[:,None],t0+s*B/2,.24 if not big else .32)
+            put(le,(piano(m,.7)*1.2 if LEAD=='piano' else brass(m,B*.46)*1.3 if LEAD=='brass' else pluck(m,.5,1.0 if LEAD=='bell' else 2.4)),t0+s*B/2,.62,-.1); x=sup(m,B*.48,5,.1,5000 if big else 3200); put(le,x*env(len(x),.004,.12,.5,.03)[:,None],t0+s*B/2,.24 if not big else .32)
             if big and h2[s]: put(le,pluck(h2[s],.45,.7),t0+s*B/2,.26,.35)
     if (b-I)%4==3:          # fill at the end of every 4 bars
         for s in range(4): put(dr,C,t0+(3+s/4)*B,.35+.12*s)
@@ -140,6 +144,20 @@ for x in G.get('fx',[]):
         t=T(.35); y=np.sin(2*np.pi*np.cumsum(190+260*np.exp(-t/.01))/SR)*np.exp(-t/.06)+hp(rng.standard_normal(len(t)),1200)*np.exp(-t/.004)*.6; i=int(x[1]*SR); n=min(len(y),L-i); FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.95
     elif x[0]=='clink':    # (ep31) small metal tap (wire / cap); ["clink",sec]
         t=T(.4); y=sum(np.sin(2*np.pi*w*t)*np.exp(-t*d) for w,d in ((2100,14),(3350,20),(5200,30)))*.25; i=int(x[1]*SR); n=min(len(y),L-i); FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.8
+    elif x[0]=='road':     # (ep32) motorway cabin: tyre roar + wind that grows, stops dead at the end (put the end on the cut to black); ["road",t0,t1]
+        d=x[2]-x[1]; t=T(d); g=(.55+.45*(t/d)); n=rng.standard_normal(len(t)); y=lp(n,380,3)*.9+hp(lp(n,2600),700)*.18*(1+.4*np.sin(2*np.pi*.7*t))
+        y=y/np.abs(y).max()*.5*g; y[-int(.02*SR):]*=np.linspace(1,0,int(.02*SR)); i=int(x[1]*SR); FALL[i:i+len(y)]+=np.stack([y,y[::-1]*0+y],1)*.8
+    elif x[0]=='slam':     # (ep32) a car bonnet slamming into the windscreen: low metal thump + panel clang + glass crack; ["slam",sec(,gain)]
+        t=T(1.2); y=np.sin(2*np.pi*np.cumsum(60+120*np.exp(-t/.02))/SR)*np.exp(-t/.14)*1.1+sum(np.sin(2*np.pi*w*t)*np.exp(-t*dd) for w,dd in ((410,9),(630,12),(1180,16)))*.25
+        y+=hp(rng.standard_normal(len(t)),2200)*np.exp(-t/.03)*.6; g=x[2] if len(x)>2 else 1
+        for j in range(10): o=.02+.25*rng.random(); k=int(o*SR); tt=T(.06); y[k:k+len(tt)]+=hp(rng.standard_normal(len(tt)),3000)*np.exp(-tt/.008)*.3
+        i=int(x[1]*SR); n=min(len(y),L-i); FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.9*g
+    elif x[0]=='skid':     # (ep32) tyres skidding under hard braking: squeal that slides down and fades; ["skid",t0,t1]
+        d=x[2]-x[1]; t=T(d); fr=1150-260*(t/d); y=np.sin(2*np.pi*np.cumsum(fr+30*np.sin(2*np.pi*13*t))/SR)*.35+hp(rng.standard_normal(len(t)),1500)*.12
+        y*=np.minimum(1,t/.05)*(1-(t/d)**2); i=int(x[1]*SR); n=min(len(y),L-i); FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.6
+    elif x[0]=='latch':    # (ep32) a latch / safety hook snapping into place: short metal click + low knock; ["latch",sec]
+        t=T(.35); y=sum(np.sin(2*np.pi*w*t)*np.exp(-t*dd) for w,dd in ((1800,40),(2900,55)))*.35+np.sin(2*np.pi*np.cumsum(140+200*np.exp(-t/.01))/SR)*np.exp(-t/.05)*.7
+        i=int(x[1]*SR); n=min(len(y),L-i); FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.9
     elif x[0]=='rumble':
         d=x[2]-x[1]; t=T(d); g=(t/d)**1.3; rb=lp(rng.standard_normal((len(t),2)),110,3); rb/=np.abs(rb).max(); fall=rb*(.35+.9*g)[:,None]
         gr=np.sin(2*np.pi*np.cumsum(70+45*np.sin(2*np.pi*.6*t)+60*g+14*np.sin(2*np.pi*7*t))/SR); gr=lp(np.sign(gr)*np.abs(gr)**.4,900)*(.10+.16*g)*(.6+.4*np.sin(2*np.pi*1.1*t)); fall+=gr[:,None]

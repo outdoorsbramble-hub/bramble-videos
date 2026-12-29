@@ -73,7 +73,15 @@
     "read": "2026-12-28 12:50 UK",
     "vs_baseline": "skip 25.7 vs 26.7 mean (slightly better); avg watch 27.1 s vs 25.1 s mean (better); views 1,223 at 12.6 h in line with the 1.2-1.4k owned-object reels. One data point.",
     "settled": "flat since 09:50 (1,223 -> 1,225): treat as final",
-    "yt_likes": 39
+    "yt_likes": 39,
+    "ig_read_2026-12-29": {
+     "ig_views": 1226,
+     "ig_reach": 1076,
+     "ig_skip_rate_pct": 25.7,
+     "ig_avg_watch_s": 27.1,
+     "source": "Buffer metrics 09:31 UK + Windsor cache",
+     "yt": "no Windsor analytics yet (lag)"
+    }
    }
   },
   {
@@ -91,20 +99,20 @@
    "people": true,
    "one_change_vs_reference": "DROP TIME: the drop lands at 6.0 s (3 bars at 120 BPM) instead of ~7.5 s (ep28) / 7.2 s (sample), so the story starts ~1.5 s sooner; the hook is two short lines. Staging stays an everyday thing in a crowded place failing on people (as ep28), with a new set, tune and drums.",
    "results": {
-    "ig_views": 193,
-    "age_h": "~0.5-3 (Windsor cache; posted 12:31, read 15:45)",
-    "read": "2026-12-28 15:45 UK",
+    "ig_views": 235,
+    "age_h": 21,
+    "read": "2026-12-29 09:45 UK (Buffer metrics updated 09:31)",
     "note": "IG posted 12:31; Windsor had no insights yet. YouTube FAILED at 12:30 (Buffer free plan: 1 Short per 24 h) and was moved to 21:05 tonight.",
     "yt_retention": "unavailable (no Built Like That YouTube in Windsor)",
-    "ig_reach": 173,
-    "ig_skip_rate_pct": 43.7,
-    "ig_avg_watch_s": 12.8,
+    "ig_reach": 212,
+    "ig_skip_rate_pct": 46.9,
+    "ig_avg_watch_s": 13.1,
     "ig_likes": 0,
     "ig_comments": 0,
     "ig_shares": 0,
     "ig_saves": 0,
-    "vs_baseline": "early: skip 43.7 % vs 26.7 % old mean and vs ep26's 22.7 % at a similar age; avg watch 12.8 s vs 25.1 s. Worst early read since ep21 (39 %). Too young to settle; re-read next run.",
-    "yt": "not sent yet (moved to Mon 21:05 by the Buffer cap)"
+    "vs_baseline": "stalled: 235 views at 21 h vs 1.2-1.3k for Sunday's reels; skip 46.9 % vs old mean 26.7 %; avg 13.1 s vs 25.1 s",
+    "yt": "6Dq1HO1Yrpg published Mon 21:00 via Windsor; no analytics yet (lag ~2 days)"
    }
   },
   {
@@ -121,7 +129,20 @@
    "shots_before_hit": 3,
    "people": true,
    "one_change_vs_reference": "FRAME-0 INTENSITY: a hard, close physical break (a roof bursting open, a tank blasting out, debris) from the first frame instead of ep28/ep29's slower hazards (glowing rings, a snagged lace). Drop time stays ~6 s (5.8 s) so ep29's earlier-drop test keeps its conditions for ep29-ep31.",
-   "results": null
+   "results": {
+    "ig_views": 184,
+    "ig_reach": 171,
+    "ig_skip_rate_pct": 34.1,
+    "ig_avg_watch_s": 10.4,
+    "ig_likes": 0,
+    "ig_comments": 0,
+    "ig_shares": 0,
+    "ig_saves": 0,
+    "age_h": 16.6,
+    "read": "2026-12-29 09:45 UK",
+    "vs_baseline": "stalled: 184 views; skip 34.1 % vs 26.7 %; avg 10.4 s vs 25.1 s",
+    "yt": "mMKcCOWGfb0 publishes Tue 29 Dec 17:00 via Windsor"
+   }
   },
   {
    "ep": 31,
@@ -137,6 +158,35 @@
    "shots_before_hit": 3,
    "people": true,
    "one_change_vs_reference": "STAGING SCALE: a hand-sized object the viewer owns, filling the frame in macro at frame 0 (the old format's IG winners were all hand-sized: bottle 18 % skip, jeans 20 %, coin/padlock 26 %), instead of ep28-ep30's room/structure scale (microwave, escalator, garage). Drop held at 6.0 s so the ep29-ep31 drop test keeps its conditions.",
+   "results": {
+    "ig_views": 227,
+    "ig_reach": 199,
+    "ig_skip_rate_pct": 37.7,
+    "ig_avg_watch_s": 16.3,
+    "ig_likes": 0,
+    "ig_comments": 0,
+    "ig_shares": 0,
+    "ig_saves": 0,
+    "age_h": 12.6,
+    "read": "2026-12-29 09:45 UK",
+    "note": "IG carries v2 (cork hits a guest, owner's hook direction); YouTube P6wds3ttnOc (v1) publishes Tue 12:30",
+    "vs_baseline": "stalled: 227 views; skip 37.7 %; avg 16.3 s"
+   }
+  },
+  {
+   "ep": 32,
+   "topic": "car bonnet second catch",
+   "staging": "motorway at 70: frame 0 a red hatchback's bonnet already flying up in front of the two people in it (front 3/4, faces through the windscreen); it slams onto the windscreen at 0.2 s (impact burst, cracks, shake), heads snap back, hands up; back-seat view: the windscreen is a red wall with cracks; side view: passenger hands up, looking out, driver gripping the wheel; wide from ahead: braking, swerving to the hard shoulder, the blue car behind brakes hard (skid); black before it reaches us / calm: the same car at home on the drive, push in to the front edge",
+   "first_line": "Why does your bonnet have two catches?",
+   "twist": "The second one saves you.",
+   "hit_s": 6.4,
+   "bpm": 112.5,
+   "key": "F# minor (F#m-D-A-E)",
+   "drums": "gallop (new: double kick on 1 and 3)",
+   "lead": "brass (new: saw-brass stab)",
+   "shots_before_hit": 4,
+   "people": true,
+   "one_change_vs_reference": "FIRST LINE: the hook opens on the curiosity question about an object the viewer owns ('Why does your bonnet have two catches?', like the old format's frame-0 title question, IG skip 18-26 %) instead of a line describing the danger (ep29 'A loose lace can get dragged...', ep30 'A water heater can blast through a roof', ep31 'Imagine champagne with no cage'). Drop kept near the tested time (6.4 s, 3 bars at 112.5 BPM).",
    "results": null
   }
  ],
@@ -295,5 +345,25 @@
    "subs": 22,
    "views": 28786
   }
+ },
+ "read_note_2026-12-29_09:45": "Monday's three music-hook reels (ep29-31, all with the ~6 s drop and 3 shots before the hit) stalled at 184-235 IG views with skip 34-47 %, avg 10-16 s and 0 likes, against ep28 (7.5 s drop) 1,226 / 25.7 % / 27.1 s and the old format's 26.7 % / 25.1 s. The earlier-drop test (3 episodes) reads as a loss, but skip is decided in the first 3 s, before any drop, so the first seconds (or an account-level dip on Monday) are the likelier cause. YouTube analytics for ep28+ not in Windsor yet (latest: ep25).",
+ "youtube_curve_ep25_coins": {
+  "video": "D8x6FA7JbPo",
+  "read": "2026-12-29 09:47 UK",
+  "audience_watch_ratio": {
+   "0.01": 1.07,
+   "0.05": 1.05,
+   "0.10": 0.96,
+   "0.20": 0.8,
+   "0.30": 0.72,
+   "0.50": 0.63,
+   "0.70": 0.54,
+   "0.80": 0.47,
+   "0.85": 0.33,
+   "0.90": 0.17,
+   "1.00": 0.08
+  },
+  "relative_retention_performance": "0.33-0.47 (below similar Shorts)",
+  "where_they_leave": "steady slide from ~5 s; the biggest single loss is 80-90 % of the video (0.47 -> 0.17), i.e. the slogan/logo and end card: the ending tells people it is over"
  }
 }
