@@ -1,0 +1,232 @@
+{
+ "frames_per_bar": 48,
+ "key": 1,
+ "seed": 151,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "hold": 2.3,
+ "intro": 5,
+ "drums": "half",
+ "lead": "pluck",
+ "punch": 1.4,
+ "chords": [
+  [
+   38,
+   [
+    62,
+    65,
+    69
+   ]
+  ],
+  [
+   34,
+   [
+    58,
+    62,
+    65
+   ]
+  ],
+  [
+   36,
+   [
+    60,
+    64,
+    67
+   ]
+  ],
+  [
+   33,
+   [
+    57,
+    61,
+    64
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   74,
+   0,
+   72,
+   69,
+   0,
+   69,
+   72,
+   74
+  ],
+  [
+   70,
+   0,
+   69,
+   65,
+   0,
+   0,
+   65,
+   67
+  ],
+  [
+   72,
+   0,
+   0,
+   67,
+   64,
+   0,
+   67,
+   72
+  ],
+  [
+   69,
+   0,
+   68,
+   69,
+   0,
+   64,
+   0,
+   0
+  ]
+ ],
+ "sections": [
+  [
+   "drop",
+   8
+  ],
+  [
+   "big",
+   5
+  ],
+  [
+   "quiet",
+   1
+  ],
+  [
+   "big",
+   4
+  ]
+ ],
+ "fx": [
+  [
+   "wind",
+   0,
+   8.1,
+   1.0
+  ],
+  [
+   "snowcrack",
+   8.0,
+   1.2
+  ],
+  [
+   "snowcrack",
+   9.8,
+   0.6
+  ],
+  [
+   "snowcrack",
+   21.2,
+   0.5
+  ],
+  [
+   "yip",
+   26.1
+  ],
+  [
+   "snowcrack",
+   27.0,
+   0.9
+  ],
+  [
+   "whumpf",
+   30.6,
+   4.5
+  ],
+  [
+   "wind",
+   34.6,
+   48,
+   0.6
+  ]
+ ],
+ "lines": [
+  {
+   "at": 0.0,
+   "cap": "he thinks he's on the mountain|he's standing on air",
+   "say": "Bramble thinks he's on the mountain. He's standing on air."
+  },
+  {
+   "at": 2.35,
+   "cap": "a whiteout hid the drop|so he and biscuit followed the edge",
+   "say": "A whiteout hid the drop. So he and Biscuit followed the edge."
+  },
+  {
+   "at": 5.25,
+   "cap": "then a crack|behind him",
+   "say": "Then... a crack. Behind him."
+  },
+  {
+   "at": 6.6,
+   "cap": "wind piled snow|past the real edge",
+   "say": "Wind had piled snow past the real edge."
+  },
+  {
+   "at": 8.15,
+   "cap": "lips like this often break|further back than you'd expect",
+   "say": "Lips like this often break further back than you'd expect."
+  },
+  {
+   "at": 10.4,
+   "cap": "slowly he steps back|onto solid rock",
+   "say": "Slowly, he steps back onto solid rock."
+  },
+  {
+   "at": 11.9,
+   "cap": "but biscuit is still out there",
+   "say": "But Biscuit is still out there."
+  },
+  {
+   "at": 13.0,
+   "cap": "going back out could break it",
+   "say": "Going back out could break it."
+  },
+  {
+   "at": 14.2,
+   "cap": "so bramble stays back|and pulls out a sausage",
+   "say": "So Bramble stays back... and pulls out a sausage."
+  },
+  {
+   "at": 16.2,
+   "cap": "biscuit runs|the crack opens",
+   "say": "Biscuit runs. The crack opens."
+  },
+  {
+   "at": 19.1,
+   "cap": "he made it",
+   "say": "He made it."
+  },
+  {
+   "at": 19.9,
+   "cap": "the whole lip broke off|right where they'd stood",
+   "say": "The whole lip broke off, right where they'd stood."
+  },
+  {
+   "at": 22.2,
+   "cap": "their footprints now lead into the air",
+   "say": "Their footprints now lead into the air."
+  },
+  {
+   "at": 23.9,
+   "cap": "on a snowy ridge|the edge you see may not be the edge",
+   "say": "On a snowy ridge, the edge you see may not be the edge."
+  },
+  {
+   "at": 25.9,
+   "cap": "stay well back",
+   "say": "Stay well back."
+  },
+  {
+   "at": 26.9,
+   "cap": "would you have spotted it",
+   "say": "Would you have spotted it?"
+  }
+ ],
+ "bars": 29
+}

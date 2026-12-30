@@ -1,1 +1,22 @@
-[]
+[
+ {
+  "ep": "ep15-cornice",
+  "date": "2026-12-30",
+  "leak": "ep12 (39.6 s, 142 views but only 24 engaged = 17 %): most viewers swipe before the story starts (frame 0 = question 'what's he doing wrong?'). Of those who stay, the steepest fall is 0.71 -> 0.42 at 13.5-17.4 s: the Biscuit giant-stick gag (12.3-16.6) hands over to the 'driest wood is dead twigs' lecture (16.6): the story stops for a joke and then a textbook line. Under 100 engaged views: noisy; ep07 (sleeping bag) showed the same shape, hook held to 5 s then fell to 12 s as the set-up began.",
+  "borrowed_pattern": "Owner's reference + 3D story Shorts: one impossible sentence on frame 0 (said = written), a cutaway that shows the danger the hero can't see, the fact happening to him instead of being explained, cuts on the beat, live tracker, black-and-quiet before the turn, loop.",
+  "experiment": "FIRST STORY-STYLE EPISODE in the cine look: frame 0 is a cutaway of Bramble and Biscuit standing on a snow cornice over the drop ('HE THINKS HE'S ON THE MOUNTAIN. HE'S ON THIN AIR.'), the viewer knows before he does; no gag-then-lecture block: each fact is a turn in the story (crack behind him -> steps back -> Biscuit still out there -> can't go back -> sausage -> lip falls).",
+  "prediction": "engaged/views >= 35 % (ep12 17 %) and audience_watch_ratio >= 0.6 at 50 % of the video (ep12 0.375)",
+  "also_different": [
+   "look: smooth glowing cine characters (Bramble + Biscuit rebuilt) instead of flat low-poly",
+   "words at the top building line by line, no bottom captions",
+   "length 35.4 s -> ~45 s (+27 %) cut on a 1.6 s beat, one new angle per bar",
+   "structure: worst moment -> how -> drop on the crack -> 4 turns -> black & quiet -> payoff -> loop to frame 0 (no 'goes wrong -> fix')",
+   "tracker strip: ridge cross-section with the crack and the two of them (red over air, green on rock)",
+   "setting: corniced ridge above a cloud sea in a violet whiteout (new location)",
+   "music: driving beat track with a hit on the crack, not the old bed",
+   "Biscuit's role: Bramble rescues him (not 'Biscuit knew better')"
+  ],
+  "result": null,
+  "verdict": null
+ }
+]
