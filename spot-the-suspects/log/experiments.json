@@ -7,7 +7,36 @@
   "borrowed_pattern": "Rival puzzle Shorts with far more views use ONE target and a stated time in the title (\"One Dot Is Different. Find It in 10 Seconds\", \"Who's hiding the PUPPY?\"), start the puzzle immediately, and are short.",
   "experiment": "One target, 27 s total, the search starts at frame 0 (no card, no intro): FIND THE PIRATE with his face in the header and a 15 s timer. Then a fake-out reveal (a red-bearded look-alike is ringed: 'Was it him? NOPE!'), the real reveal with a zoom-in, and a 3.8 s loop ending: 'His parrot is hiding too. Did you see it?' with no answer, so the end loops into frame 0 and gives a reason to rewatch and comment.",
   "prediction": "Instagram skip rate under 40 % (last 3: 54.7 / 44.7 / 47.7 %); YouTube average view percentage above 70 % and engaged/views above 0.6; YouTube views above 60 in 48 h (last 4 episodes: 7-13).",
-  "also_different": ["length 80 s -> 27 s", "opening: live scene with search from frame 0 instead of the thumbnail card", "structure: one target + fake-out + loop, no rounds, no chase outro, no story", "camera: zoom-in on the reveal after the search (fixed while searching)", "setting and palette: a sunny harbour (sea teal, sand, bunting)", "music: ticking tension pulse instead of the jaunty groove", "graphics: slim teal header with a round portrait and timer bar, captions under it", "title: plain question, no episode number"],
+  "also_different": [
+   "length 80 s -> 27 s",
+   "opening: live scene with search from frame 0 instead of the thumbnail card",
+   "structure: one target + fake-out + loop, no rounds, no chase outro, no story",
+   "camera: zoom-in on the reveal after the search (fixed while searching)",
+   "setting and palette: a sunny harbour (sea teal, sand, bunting)",
+   "music: ticking tension pulse instead of the jaunty groove",
+   "graphics: slim teal header with a round portrait and timer bar, captions under it",
+   "title: plain question, no episode number"
+  ],
+  "result": "30 Dec 13:30 UK (~19.5 h): YouTube 183 views, 0 likes (the four S2 episodes before it had 7-15 lifetime; E6-S2E1 under 60). YouTube analytics (avg view %, engaged views, retention curve) not in yet for it. Instagram: 110 views, reach 100, skip rate 70.7 % (prediction was <40 %; last 3 were 44.7-54.7 %), average watch 5.7 s of 26.8 s (21 %; the 80 s episodes held 21-23 s).",
+  "verdict": "UNCLEAR, split: YouTube KEEP signal (12x the recent views: the short plain-titled one-target format gets shown), Instagram KILL signal for the opening (frame 0 was a static wide crowd under a small header: 7 in 10 swiped in 3 s). Keep short + one target + plain title; change the first 2 seconds."
+ },
+ {
+  "ep": "E14",
+  "date": "2026-12-30",
+  "slug": "pie-thief-market",
+  "leak": "Instagram first 3 s of E13: skip rate 70.7 % and average watch 5.7 s. Frame 0 to 3 s is a static wide crowd under a slim header ('FIND THE PIRATE', small round portrait) with nothing happening; on a phone it reads as a busy still image, so people swipe before the puzzle registers. YouTube retention curve for E13 not available yet (analytics lag), so the Instagram number is the evidence.",
+  "borrowed_pattern": "STORY_STYLE.md / the owner's viral reference: frame 0 is the worst moment already happening, with big top words complete on frame 0, and the drop lands as it goes wrong. Rival puzzle Shorts keep ONE plain target.",
+  "experiment": "Crime-cam cold open: frame 0 is a close-up of the crime happening (a man in a green bobble hat grabbing the prize pie off the bakery counter), with big condensed words at the top 'HE JUST STOLE THE PRIZE PIE'. At 1.5 s a whip zoom-out with a flash drops into the full market crowd where he has already vanished; the search (12 s) starts at 1.9 s on a music drop. Reveal is a dotted trail from the bakery to where he hid, then a zoom; the ending zooms back to the bakery so the last frame matches frame 0.",
+  "prediction": "Instagram skip rate under 55 % (E13 70.7 %) and average watch above 8 s; YouTube views within 30 % of E13 (about 130-240 in the first day).",
+  "also_different": [
+   "length 26.8 s -> ~21.5 s (-20 %)",
+   "opening: close-up action instead of a static wide crowd",
+   "setting and palette: stone food market with striped awnings instead of the sunny harbour",
+   "caption style: big condensed Anton words at the top building line by line, gold/red key words, no caption boxes (E13: boxed captions under a teal header)",
+   "music: a quiet sneaky intro then a driving beat that drops when the search starts (E13: ticking tension pulse)",
+   "reveal: trail-of-crumbs path instead of a fake-out ring",
+   "ending: comment your time + zoom back to frame 0 (E13: unanswered parrot question)"
+  ],
   "result": null,
   "verdict": null
  }
