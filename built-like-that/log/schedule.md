@@ -1100,3 +1100,5 @@ Instagram followers: **8**. YouTube: **22 subscribers**. No new YouTube curve: W
 - He watched the recent videos: "not performing well... really bad". Direction: the original blueprint look + the music hook at the start (PLAYBOOK top).
 - He chose: pull the two YouTube uploads still waiting (ep36 cL-p38pnm20 Thu 12:30, ep37 dK1kRLpsp4k Thu 17:00) → both set private with no publish time. Thursday YouTube slots free again.
 - He chose: a short blueprint sample first (episodes/sample-blueprint, lift doors, 24 s, not posted). The next episode waits for his OK; Thursday 12:30 may be skipped.
+- 22:50 OWNER APPROVED the blueprint sample and set a STYLE TRIAL: ep38 + ep39 blueprint; if views are below the low-poly baseline, two low-poly episodes; then a blueprint/low-poly hybrid;
+  keep trialling in pairs and report which wins (PLAYBOOK top). Runs resume tomorrow 09:41 (ep38 for Thu 12:30 Instagram; YouTube takes the earliest free slot, Thu 31 Dec 12:30, since ep36/ep37 were pulled).

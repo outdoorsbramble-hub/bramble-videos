@@ -8,8 +8,18 @@
 > - KEEP the locked music hook: pre-drop hook with the failure hitting people from frame 0, drop on the cut to the first story shot, narrator over quieter music, question last, alone, held 2 s+, 62 s+.
 > - Kit: `episodes/sample-blueprint/render.py` (cairo, renders 24 s in ~10 s) + `engine/beat/` for voice, music and mix. Fonts: Space Grotesk (github floriankarsten/space-grotesk 2.0.0 zip,
 >   ttf/static) and JetBrains Mono (/mnt/skills/examples/canvas-design/canvas-fonts/) into ~/.fonts, `fc-cache -f`; `pip install cairocffi`.
-> - **GATE: the sample (episodes/sample-blueprint, lift doors, 24 s, never post) was sent to the owner on 30 Dec night. Until a line "OWNER APPROVED THE BLUEPRINT SAMPLE" (with his words)
->   appears here, scheduled runs make NO episode: add one line to log/schedule.md and stop.**
+> - OWNER APPROVED THE BLUEPRINT SAMPLE (30 Dec, ~22:50 UK, after watching it): "upload a couple of these, see if the views are any good. If not... the one after this one, the animation
+>   style you've made seems to be working a little bit better, but just keep trialing between them all. Ideally I'd kind of want like a mix of like this one and the one that was doing alright."
+>   (The sample itself is 24 s with no sources: never post it.)
+> - **STYLE TRIAL, in this order:**
+>   1. ep38 and ep39: BLUEPRINT (sample-blueprint look) + music hook. Full episodes, 62 s+, sourced, monetisation checklist as always.
+>   2. Judge both at ~24 h (Instagram views, skip, avg watch) and on YouTube when its data arrives, against the LOW-POLY baseline that was "doing alright": Instagram ep23-ep28 and ep32-ep33
+>      ~950-1,340 views at 24-48 h, skip 20-28 %, avg watch 21-30 s; YouTube ep20-ep28 ~1,000-1,400 views, 52-59 % average viewed. If blueprint lands below that, switch to LOW-POLY
+>      (`engine/lowpoly/`, the ep28-ep33 music-hook build with ep32/33's model detail and louder music) for the next two.
+>   3. Then a HYBRID, the owner's ideal: low-poly 3D models and people shot on a blueprint set (navy background, grid floor, cyan/white edge lines, orange for danger, mono labels,
+>      bottom caption pill) with blueprint line-diagram cut-ins for the explanation.
+>   4. Keep trialling between the three in pairs, log every pair's numbers in log/schedule.md with a verdict, and tell the owner plainly which is winning. The cine/story style is OUT
+>      unless he asks for it again. Inside a pair, keep the look fixed so the comparison is clean; vary topic, structure and staging as INNOVATION.md asks.
 > - YouTube ep36 (cL-p38pnm20) and ep37 (dK1kRLpsp4k) were pulled at his request: set back to private with no publish time (Windsor cannot delete; he can delete them in YouTube Studio). Their Thursday
 >   slots are free again: the next YouTube upload takes the earliest free slot from now, not after ep37.
 
