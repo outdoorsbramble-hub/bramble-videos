@@ -724,3 +724,15 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - Render speed: a full-frame crowd + 260 transparent fog spheres costs ~3.8 s/frame with two processes (hook), vs ~1.4 s elsewhere; budget ~35 min for 64 s, or keep fog to the hook only.
 - Engine: beat_music.py drums 'stomp', lead 'glass', fx 'decomp'. ep36 kits listed in reviews.md (airliner cabin + masks + seated poses, cockpit with live PFD, exterior airliner + clouds, cutaway oxygen
   generator, altitude tracker).
+
+## Updates 2026-12-30 (ep37, WILDCARD: first-person survival GAME)
+- New device to judge on ep37's numbers (and only reuse if it wins): A/B choice buttons + a 3-2-1 ring on the beat right after the drop, wrong pick played first, answer = the right choice on the second drop.
+  Aimed at the leak every curve shows (people leave 2-5 s after the drop). Instagram ep35 at 3 h: skip 28.7 % but avg watch 11.9 s.
+- WILDCARD counting: ep37 was the wildcard; the next one is ep41.
+- Cine-kit gotchas (cost three still rounds): first-person cameras inside a car only read looking FORWARD over the wheel; looking sideways at a door from the driver's eye, from behind a front seat, or at a switch
+  close up gives a brown blur. Use outside-at-the-waterline, front-through-the-windscreen and back-seat-centre (x ≈ +0.45, behind the passenger) angles instead. Hide only the head (`hd`) and the Hero's arms in POV
+  and draw stand-in `Arm()`s, so the body is still there.
+- Water needs a texture + an env map (equirect gradient) to read as water; a flat MeshStandard plane looks like sand. Opaque water hides what is under it properly; transparent water does not.
+- A water spray that only fires once leaves the rest of the hook static: loop it (u = (T*k + phase) % 1) on two or three instanced sprays.
+- Render speed: ~1.2 s/frame per process with two processes (64 s ≈ 20 min).
+- Engine: beat_music.py drums 'clock', lead 'kalimba', fx 'river', 'crack'. ep37 kits listed in reviews.md (buildCar(), shatter(), crackTex(), Spray(), Arm(), cards(), water tracker).

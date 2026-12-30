@@ -1918,3 +1918,41 @@ Kit: beat_music.py drums 'stomp', lead 'glass', fx 'decomp'. ep36 scene.js kits:
 swing + `hold` (follows a hand), face masks parented to any Hero's head, seated `seat()` poses (rest/up/flail/shield/face/pull/help/fumble/thumb/laugh), cabin fog, flying papers, cockpit (panel with live
 canvas PFD + altitude, yokes, seats, two pilots), exterior airliner (lathe fuselage, wings, engines, fin, window rows) + instanced clouds with camera cull, cutaway chemical oxygen generator (burn front,
 firing pin, O2 particles along a tube), altitude tracker with a green target line.
+
+## ep37 Why do car side windows shatter into cubes? — 2026-12-30 15:41 run (WILDCARD: first-person survival game, music-hook #10)
+WHERE VIEWERS LEAVE / account analysis (Windsor IG builtlikethat_ig + YouTube 286774, Buffer):
+1. YouTube: still no Short after ep28 with data (Windsor data to ~28 Dec), so the newest curve is still ep28 microwave: steepest fall 9.2-11.3 s, 2-4 s after the drop, on lecture lines. Not re-read (no new data).
+2. Instagram: ep35 seatbelt (story style #1, 12:30 today) at ~3 h: 181 views / skip 28.7 % / avg watch 11.9 s. The skip is normal, so the hook works; the watch time is the lowest since ep30, i.e. people
+   leave within ~5 s of the 6.6 s drop, in the first story shots (brake lights, her foot, her face). One 3-hour read is thin, but it points the same way as every YouTube curve: the seconds right after the
+   drop are where we lose people. Tuesday settled: bonnet 1,161, chair 1,001, revolving doors 218. Followers 8.
+3. Benchmarks: not refreshed (3-day rule; next on 1 Jan).
+LESSONS APPLIED: (a) give the viewer something to DO right after the drop: the first story shot asks them a question with two buttons and a countdown, so the seconds after the drop are a game, not a scene;
+(b) the surprising answer IS the right choice (windscreen built to hold you in, side glass built to burst so you get out), landing on the second drop at 40 s, with the slogan and a twist after it;
+(c) the comment ask is an action with a one-word answer about the viewer's own car (go check the label: laminated or tempered?).
+EXPERIMENT (logged before building): WILDCARD "YOU'RE IN THE SEAT": first-person camera at the key moments, three timed A/B choices with a 3-2-1 ring, wrong pick played out first, a WATER LEVEL tracker.
+Also different from ep36: brown river in daylight (vs cold-blue cabin), POV + front-through-the-windscreen + waterline cameras, 90 BPM 'clock' drums + 'kalimba' lead (NEW), two people (vs ensemble), ending on a
+parked car's window label (vs plane into sunset). Sameness test on stills: PASS (log/sheets/ep37.jpg).
+Topic test: pass ("your windscreen is built NOT to break, your side windows are built TO break, both on purpose"). Topic 8/10. Hook score before writing 8/10 (a car going into a river with water hitting both of
+them, an honest "imagine"). Topic choice note: a second car topic in three episodes (ep35 seatbelt), accepted because the setting, format and danger are different; avoid a third.
+Quality gate (6 still rounds, full render ~20 min, then 0-2.33 s re-rendered and spliced; final frames every 0.5 s for 0-8.5 s and 59-63.9 s, every 3 s between — all viewed):
+- Fixed before the render: the river did not read as water (flat beige; now a streaked, scrolling texture with a sky reflection), droplets looked like beige balls (now small, glassy streaks along their path),
+  many first-person shots were unreadable (camera in the door panel, behind seat backs, inside the head): rebuilt as front-through-the-windscreen, back-seat and outside-at-the-waterline shots that read, keeping
+  first person for the wheel, the tool and the windscreen hit; the bank people stood inside the bank; the street camera was behind a wall; words over faces in the window shots (re-aimed).
+- Fixed after the full render: 0.5-2.3 s was nearly static with no water hitting anyone (now water floods over the bonnet, two arcs of spray hit the windscreen and a jet from the dash hits both of them, both
+  keep moving).
+- Frame 0: the red car nose-down in the river, spray bursting, both people inside with arms up. Words complete on frame 0. Nobody hurt.
+- Drop: hook speech ends 7.12 s, black 7.7-8.0 s, cut + drop 8.0 s on first person (hands on the wheel) with choice 1, next words 8.49 s. Music alone -24.8 -> -13.4 dB at the drop. Second drop 40.0 s on the burst.
+- Words: top, auto-fit to 940 px; choice buttons x 60-990 above the tracker; the question block alone (no buttons, no tracker) held 4.7 s after he stops (59.3 -> 64.0 s).
+- Audio: voice -17.4 dB vs music under him -23.6 dB = 6.2 dB (routine 6-9 ✓; owner's 4-6 just above); final -14.1 LUFS integrated. Not listened to by ear.
+- Facts: each spoken fact with ≥2 sources in sources.md (Jalopnik, HowStuffWorks, NPR, Arnold Clark, Kids and Car Safety, AAA, Cars.com). The car, river and people are invented and framed with "Imagine".
+  "The windscreen won't break" in the hook is what a fist/escape tool meets (laminated glass cracks but stays in one piece), and the story says so at 28 s ("It cracks, but it holds"). Accuracy 10.
+- Monetisation checklist: 64.0 s ✓; clearly distinct from ep34-ep36 ✓; original researched script, sources in the description ✓; synthesised music, a generic badge-less car, an invented window label ✓;
+  nobody injured ✓; YouTube made_for_kids false, category 27; IG AI flag unset; TikTok: no channel.
+Scores: hook 7 (water hitting both from frame 0, readable car-in-river, but toy-like and busy), clarity 8 (the A/B game makes the logic obvious), visuals 6 (two murky beats: the dead window button and the
+dip; simple car; the people read less polished than ep35/36), pacing 8, ending 7, freshness 9, accuracy 10 → PASS.
+Would I stop scrolling? Probably: "IMAGINE YOUR CAR GOES INTO A RIVER" over water smashing into a car with two people inside reads at once, and the buttons ask me to play. Weak spots: interior shots are
+dimmer than the cabin of ep36; the people are smaller than in ep35/36's close-ups; the crash-hall shot is very brief.
+Kit: beat_music.py drums 'clock' (ticking 16th rims + syncopated kick), lead 'kalimba', fx 'river' (water pouring in, stops dead) and 'crack' (laminated glass crazing). ep37 scene.js kits: `buildCar()` (car as a
+function: mirrors, grille, plate, arches, door switch panel + LED, buckle, phone, escape-tool pocket, side panes per side, `crackTex()` crack web on any pane, cabin water surface), `Spray()` streak droplets,
+`shatter()` tempered pane bursting into ~420 rounded cubes, POV `Arm()` (sleeve + hand placed by two points) and `POV` camera parented to the car, `riverSet()` scrolling river with sky-reflection water,
+pressure arrows, exploded laminated layers, crash hall + dummy, street at dusk with an etched glass label, choice `cards()` with a 3-2-1 ring, WATER LEVEL `tracker()`.

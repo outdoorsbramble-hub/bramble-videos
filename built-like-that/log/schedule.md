@@ -1067,3 +1067,31 @@ Instagram followers: **8** (35 posts). YouTube: **22 subscribers** (90-day: 28,8
 - YouTube YPP: 22 / 1,000 subs; engaged (qualified-type) Shorts views ≈ 19.5k / 10M in 90 days. Early tier: 22/500 subs, ~19.5k / 3M, public uploads ✓. From 1 Feb 2027 new applicants need 20M / 90 d.
 - TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
 - Instagram: ~22.5k views across 35 reels, 8 followers. No UK Reels payout; audience building only.
+
+## 2026-12-30 15:41 run — ep37 car side windows → Instagram Wed 30 Dec 21:00; YouTube Thu 31 Dec 17:00 (WILDCARD: first-person survival game)
+- Slot check (Buffer list_posts 15:45, Instagram scheduled/sending/error: only ep36 at 17:00 today). Earliest open Instagram slot ≥2 h away and <30 h = today 21:00 (5 h 15 min away; 17:00 → 21:00 = 4 h ✓;
+  before 23:00 ✓). YouTube: last booked in log/youtube_queue.json = ep36 Thu 31 Dec 12:30 → next free slot Thu 31 Dec 17:00. ep31 v2 mp4 in videos/ is the owner-awaited swap, not a failed upload: left alone.
+  Windsor account_name re-checked right before the upload = "Built Like That". Next: Thu 31 Dec 12:30 Instagram (09:41 run → ep38; its YouTube copy goes to Thu 31 Dec 21:00).
+- TIMING: no nudge. Tuesday's 21:00 (revolving doors) settled at 218 views; 12:30 (bonnet) 1,161, 17:00 (chair) 1,001. Today's 12:30 (ep35 seatbelt) has only 181 views at ~3 h (ep32 had 1,116 at 3 h in the same slot),
+  so the weak day is about the episode, not the slot. The flag stands: if ep36-ep38's 21:00 reels also stall with owned/everyday topics, move 21:00 to 20:00 and say so.
+- Benchmarks: not refreshed (29 Dec entry; 3-day rule: next on 1 Jan).
+- CHANNELS: Buffer lists only YouTube + Instagram. No TikTok post.
+
+### Analytics snapshot 2026-12-30 15:45 UK (IG: Windsor builtlikethat_ig; YouTube: Windsor 286774, data still only to ~28 Dec, cache 3 h)
+| ep | slot | YT views | YT engaged | YT avg view % | YT likes | IG views | IG reach | IG skip | IG avg watch | IG likes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 28 microwave mesh | Sun 21:00 | 1,127 | 766 | 56 % | 39 | 1,227 | 1,077 | 25.7 % | 27.1 s | 18 |
+| 29 escalator brushes | Mon 12:30 | n/a yet | | | | 240 | 216 | 47.0 % | 13.0 s | 0 |
+| 30 water heater valve | Mon 17:00 | n/a yet | | | | 196 | 184 | 34.6 % | 10.2 s | 0 |
+| 31 champagne cage v2 | Mon 21:00 | n/a yet | | | | 249 | 213 | 39.2 % | 17.5 s | 0 |
+| 32 bonnet catches | Tue 12:30 | n/a yet | | | | 1,161 | 1,067 | 22.6 % | 26.8 s | 17 |
+| 33 office chair | Tue 17:00 | n/a yet | | | | 1,001 | 879 | 28.3 % | 21.3 s | 9 |
+| 34 revolving doors | Tue 21:00 | n/a yet | | | | 218 | 195 | 32.5 % | 23.0 s | 0 |
+| 35 seatbelt (story style #1) | Wed 12:30 | publishes Wed 21:00 | | | | 181 (~3 h) | 156 | 28.7 % | **11.9 s** | 2 |
+Instagram followers: **8**. YouTube: **22 subscribers**. No new YouTube curve: Windsor's newest Short with data is still ep28 (read on 30 Dec 09:41).
+
+### Monetisation progress (2026-12-30 15:45)
+- YouTube YPP: 22 / 1,000 subs; engaged (qualified-type) Shorts views ≈ 19.5k / 10M in 90 days (no new YouTube data since the 12:41 read). Early tier: 22/500 subs, ~19.5k / 3M, public uploads ✓.
+  From 1 Feb 2027 new applicants need 20M / 90 d.
+- TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
+- Instagram: ~22.6k views across 35 reels, 8 followers. No UK Reels payout; audience building only.

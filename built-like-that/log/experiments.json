@@ -115,7 +115,7 @@
    "cast: 'you' (POV) + your friend in the passenger seat (ep36 ensemble cabin, ep35 one driver)"
   ],
   "wildcard_note": "every-fourth-episode WILDCARD counted from ep34; ep37 is it. Next wildcard ep41.",
-  "sameness_test": null,
+  "sameness_test": "on stills (log/sheets/ep37.jpg vs ep36.jpg, ep35.jpg): a red car nose-down in a brown river in daylight, A/B choice buttons with a 3-2-1 ring, cubes of glass bursting, two heads in the water, a parked car's window label; ep36 was a cold-blue airliner cabin with masks and a diving plane, ep35 a wet red/teal night road with a macro belt reel. Words-at-top and a bottom tracker are shared on purpose (STORY_STYLE default). The game buttons + countdown are a device no earlier episode had. PASS",
   "result": null,
   "verdict": null
  }
