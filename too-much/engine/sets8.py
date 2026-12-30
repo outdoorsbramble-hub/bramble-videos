@@ -133,14 +133,21 @@ class Tap:
         Y=gloss('pee','#ffd52e',.08); s.j=Tube('jt',.44,Y,None,n=6,radii=[.95,1,1.05,1.1,1.2,1.4]); s.d=Drops(40,3,(.08,.2),Y); s.Y=Y
     def update(s,q,t,z=1.):
         s.wh.rotation_euler=(0,-q*7.5,0); s.j.o.hide_render=q<.04; w=lambda i:.05*math.sin(t*21+i*2.); s.j.radii=[max(.05,min(1,q*1.6))*r for r in(.95,1+w(1),1.0+w(2),1.05+w(3),1.15+w(4),1.5)]; s.j.update([(s.x+w(i)*.6,-.0-.10*i,3.3+(z-.2-3.3)*i/5) for i in range(6)]); s.d.fountain(t,(s.x,-.5,z+.05),2.4,3.2,9.,.75,1.5,q>.1)
+def bshaft(n=40,m=40):
+    'long bone shaft: slim waist, flared ends'
+    v=[];
+    for i in range(m+1):
+        u=-1+2*i/m; r=(.80+.46*abs(u)**2.6)*(1 if abs(u)<.9 else 1-3.2*(abs(u)-.9))
+        for j in range(n): a=2*math.pi*j/n; v.append((r*1.08*math.cos(a),r*.92*math.sin(a),2.45*u))
+    return lump(v,.03,1.2,4),[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j) for i in range(m) for j in range(n)]
 class Bone:
     "thigh bone with a face; holes 0-1 grow, chalk pours out"
     def __init__(s):
-        s.g=empty('bon'); B_=clay('bone8','#f4e3c4',bump=.6); s.b=ball('bs',(1.12,.95,2.5),B_,s.g,(0,0,0),seg=60,lmp=.02,shape=lambda p:Vector((p.x*(.92+.22*p.z*p.z),p.y*(.92+.2*p.z*p.z),p.z)))
-        for x,z,r_ in((-.78,2.45,.92),(.72,2.5,.82),(-.72,-2.45,.86),(.74,-2.42,.88)): ball('kb',r_,B_,s.g,(x,0,z),seg=36,lmp=.03)
-        s.f=Face(s.g,(0,-.95,.62),.78,B_,gap=.5,browc='#8a6a3a'); H_=clay('hole','#5a3420',var=0); s.h=[]
-        for i,(x,z,r_) in enumerate(((-.62,-.75,.34),(.40,-.62,.28),(-.12,-1.25,.32),(.66,-1.35,.30),(-.70,-1.75,.26),(-.62,1.75,.26),(.60,1.70,.30),(.05,2.0,.22),(.05,-2.0,.26),(-1.0,2.6,.28),(1.05,-2.5,.3),(-.95,-2.55,.25))):
-            y=-.90 if abs(z)<2.2 else -.82; y+=.35*x*x*(abs(z)<2.2); s.h.append((ball('hl',(r_,.13,r_*1.15),H_,s.g,(x,y,z),seg=22),Vector((x,y,z))))
+        s.g=empty('bon'); B_=clay('bone8','#f4e3c4',bump=.6); s.b=mesh('bs',*bshaft(),B_,s.g)
+        for x,z,r_ in((-.95,2.35,.88),(.90,2.62,.78),(-.95,-2.50,.80),(.92,-2.32,.90)): ball('kb',r_,B_,s.g,(x,0,z),seg=36,lmp=.03)
+        s.f=Face(s.g,(0,-.80,.55),.74,B_,gap=.5,browc='#8a6a3a'); H_=clay('hole','#5a3420',var=0); s.h=[]
+        for i,(x,z,r_) in enumerate(((-1.05,2.35,.30),(.35,-.72,.24),(-.32,-1.05,.28),(.42,-1.45,.26),(-.45,-1.75,.24),(-.48,1.75,.24),(.45,1.78,.26),(1.0,2.65,.26),(.05,-2.1,.26),(-1.05,-2.5,.28),(1.05,-2.3,.32),(.02,2.25,.20))):
+            r0=.80+.46*min(1,abs(z)/2.45)**2.6; y=-r0*.92*math.sqrt(max(.1,1-(x/(r0*1.08))**2)) if abs(x)<.8 else -.80; s.h.append((ball('hl',(r_,.13,r_*1.15),H_,s.g,(x,y,z),seg=22),Vector((x,y,z))))
         r=random.Random(4); W_=clay('chalk','#fffdf6',var=.03); s.c=[(rbox('ck',(q,q,q),W_,None,bev=q*.25,seg=2,sub=1,lmp=.01),r.randrange(len(s.h)),r.random(),r.uniform(-1.3,1.3),r.uniform(0,6)) for q in [r.uniform(.12,.24) for _ in range(70)]]
         s.a=[Tube('ba',.13,B_,s.g,n=3) for _ in(0,1)]; s.hd=[ball('bh',.23,clay('glove','#f7f3ea'),s.g,seg=20) for _ in(0,1)]
     def pose(s,loc,q,t,flow=1.,rot=(0,0,0),sc=1.,hands=((-1.9,-.7,.4),(1.9,-.7,.4)),floor=-1.,**f):

@@ -3,7 +3,7 @@ python comp3.py EPDIR [t ...]    EPDIR/episode.json:
  {"slug","END","VO":{...},
   "lines":[[key, t_end, [["ONE NIGHT","w",150],["THE SWEET SPOT","g",110]]],...]  key = voice line whose words time the reveal (number of words on screen may differ, they are spread over the line); t_end = when the block goes; colours w g r
   "title":[rows],"title_until":s,   whole from frame 0
-  "days":[[t,"DAY",n],...] counter rolls to n from t (0.7 s),  "batt":[[t,0-1],...] eased,  "track_on":[a,b],
+  "days":[[t,"DAY",n],...] counter rolls to n from t (0.7 s),  "batt":[[t,0-1],...] eased,  "track_on":[a,b], "track_off":[[a,b]] hides it (when it would cover his legs),
   "whip":[t,...],"black":[[t0,t1,amount 0-1],...] closing iris (blacks out from the edges),"question":[t0,rows]}"""
 import cv2,numpy as np,json,subprocess,sys,os,re
 from PIL import Image,ImageDraw,ImageFont
@@ -47,7 +47,7 @@ def lerpc(q):
 def tracker(t):
     n=0; pn=0; word='DAY'
     for a,w,v in J['days']:
-        if t>=a: n=pn+(v-pn)*ease((t-a)/.8); pn=v; word=w
+        if t>=a: n=pn+(v-pn)*ease((t-a)/.8) if w=='DAY' and word in('DAY','NIGHT') else v; pn=v; word=w
     b=J['batt'][0][1]
     for (a,x),(c,y) in zip(J['batt'],J['batt'][1:]):
         if t>=a: b=x+(y-x)*ease((t-a)/max(.01,c-a))
@@ -87,7 +87,7 @@ def frame(t):
             q=(t-QT[i]+.05)/.14
             if q>0: q=min(1,q); over(im,g,y_,x_,.80+.20*q+.10*np.sin(np.pi*q),min(1,q*1.6))
     a,b=J['track_on']
-    if a<=t<b: over(im,tracker(t),J.get('track_y',1440)+int(200*(1-ease((t-a)/.3))))
+    if a<=t<b and not any(p<=t<q for p,q in J.get('track_off',[])): over(im,tracker(t),J.get('track_y',1440)+int(200*(1-ease((t-a)/.3))))
     return im
 if len(sys.argv)>2:
     os.makedirs(EP+'/ct',exist_ok=True)

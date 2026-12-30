@@ -3,7 +3,7 @@ Every fact still needs researching. The notes are ideas, not checked facts. The 
 Before choosing, check the topic has a surprising "way too much" end. If all you can find is what everybody knows, move it down and take the next one.
 Alternate the type: don't do two food or two body episodes in a row.
 
-- [ ] SLEEP (body): can you oversleep? "What happens if you sleep too much?"
+- [ ] SLEEP (body): can you oversleep? "What happens if you sleep too much?" (very close to ep08: leave it at least two weeks)
 - [ ] CARROTS (food) "What happens if you eat too many carrots?": turning orange
 - [ ] SUNSHINE (outdoors) "What happens if you get too much sun?"
 - [ ] SALT (food) "What happens if you eat too much salt?"
@@ -18,6 +18,7 @@ Alternate the type: don't do two food or two body episodes in a row.
 - [ ] TIME ALONE (feelings) "What happens if you spend too much time alone?"
 - [ ] KNUCKLE CRACKING (everyday) "What happens if you crack your knuckles too much?": maybe nothing happens, which is a fun twist
 - [ ] LAUGHING (feelings) "What happens if you laugh too much?"
+- [x] STAYING IN BED (body): ep08, 30 Dec. Took the place of SLEEP at the top: sleep has no far end that climbs in real amounts, bed does (1 night to 70 days) and its last step is a true story. Left out on purpose: bedsores (grim), blood sugar changes (dull), blood clots (frightening, no room)
 - [x] BANANA (food): ep01
 - [x] WATER (body): ep02
 - [x] SCREEN TIME (everyday): ep03. Left out on purpose: "blue light keeps you awake" (Stanford says the evidence isn't there for adults)
