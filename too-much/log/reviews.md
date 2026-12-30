@@ -1,13 +1,17 @@
 # Self-reviews
 
 ## Fix next (take at least one per episode)
-- [ ] **When a true story is attached to a step, the step must be what that person really had.** ep07 says "a plate of ghost peppers", but the man in the 23-day story ate a burger with ghost pepper purée in a contest. Put corrections in the script, not only in the description
-- [ ] Keep signs and props right of x = -1, clear of the meter label (ep07: it covers CHILLI CONTEST)
+- [x] **When a true story is attached to a step, the step must be what that person really had** (ep08: 70 days is what NASA's volunteer did, three weeks is what the five students did). ep07 says "a plate of ghost peppers", but the man in the 23-day story ate a burger with ghost pepper purée in a contest. Put corrections in the script, not only in the description
+- [ ] The day and battery strip covers whatever sits at 74-80 % of the height: keep feet, signs and jars above it (ep08 loses some feet and half the seesaw)
+- [ ] Third captions row touches his hair or eyes on close shots (ep08: THEY SHRINK, TO NORMAL): two rows at most when Benny is close
+- [ ] Give the calm first step a threat or a joke inside its first 2 seconds (ep08's sleeping shot holds still for 2.7 s)
+- [ ] Render time: 20-25 s a frame, 830 frames took 5 h 20 min. Cheaper sets (fewer lights, no 5-person shots) or start straight after the small preview
+- [x] Meter down the side covering props: replaced by a strip at the bottom (ep08)
 - [ ] Arteries should look like tubes with blood in them, not a red frame (ep07)
 - [ ] **Keep the 26 Dec rules every time:** natural question, half the video on literally way too much, each step causing the next, only facts worth telling a friend, no unexplained jokes. ep05 is the first one built on them: wait for the owner's verdict before calling it solved
 - [ ] Inside-the-body shots: ep05 had 5 of 17, ep06 3 of 21 (two in the same ear). Aim for two
 - [ ] **Slow down (owner, 28 Dec): no length target.** One idea per shot, 3.5-7 s, a pause after each. ep03's viewers watched 37 s on average, so the best facts still belong early
-- [ ] When a line gives a length of time ("40 hours", "in hours"), show it (sky, clock, sign), not only the caption. ep05 and ep06 both only say it
+- [x] (ep08: sun and moon race past the window, dust, vine and hair grow, a day counter rolls) When a line gives a length of time ("40 hours", "in hours"), show it (sky, clock, sign), not only the caption. ep05 and ep06 both only say it
 - [ ] Next hook: not a night concert and not floating in the air. No park, concert, space or ear next time
 - [x] The amount arrives instead of popping in (ep06: speakers fall from the sky with a thud, rise out of the stage, ten planets of them)
 - [x] A hook that is not a swelling belly (ep06: Benny held in the air above a giant speaker)
@@ -37,6 +41,20 @@
 - [x] Stronger last line: ep02 ends on a joke with a surprise (the duck has the toilet)
 - [x] Clay numbers stay clear of other objects: now on their own sign board (ep02)
 
+## ep08 STAYING IN BED (30 Dec 2026), scored on the finished file, 138 frames
+First story-style episode and the first wildcard: one bed, one stay, damage that adds up. 69 s, 26 shots, 175 words, five steps.
+| hook | sound off | affected | funny | variety | pace | climb | clean image | facts | stop scrolling | interesting | detail |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 9 | 9 | 9 | 8 | 9 | 7 | 9 | 8 | 9 | 9 | 9 | 9 |
+
+- **Best shot:** the opening, Benny on spaghetti legs in front of the bed; it is the real end of the story and is paid off at 59 s. Close second: the seesaw, where 3 WEEKS throws 30 YEARS (and an old man) into the air.
+- **Worst shot:** the sleeping shot from above (2.8 to 5.5 s). Pretty but almost still, and it sits right where ep04 lost most of its viewers. Next worst: the beating heart at 150, six beats of the same picture.
+- **Fixed during the run:** the bone character stood upright and could be read as something rude (now tilted, clearly a dog-bone shape); a red-on-red caption; YEAR 30 shown as DAY 21; the sun shining through a gap in the floor; the edge of the yellow sea showing black; half a second of black before the drop, now shorter.
+- **Too long?** 69 s and 175 words against the 140-155 word rule. The three weeks step has three facts in a row (13 s). If viewers leave around 36 s, that is why.
+- **Facts, why 9 and not 10:** "Taller" is true but tiny, and the shot shows his feet growing past the end of the bed. "Your body stops building muscle, and they shrink" is right in direction; the study measured 3 % off the thigh in a week, the picture shows sticks. "Two weeks later, nearly back to normal" is one man's own words, and bone takes much longer (said in the description).
+- **Compared with ep07:** better opening, stronger ending, a reason to stay, much richer light. ep07 is tighter and funnier in the middle.
+- **Sameness test:** checked by scene list only, ep07 and ep06 left no stills. No shared set, camera, caption style, meter, tune or ending. From now on log/sheets/ has one strip per episode.
+
 ## ep07 SPICY FOOD (29 Dec 2026), scored on the finished file
 First episode built on the owner's reference script. 66 s, 149 words, five steps, 25 shots. Hook 9, clear with the sound off 9, Benny affected 9, funny 9, variety 9, pace 8, the climb 9, clean image 8, facts 10, would I stop 9, interesting 9, detail 9.
 - **Best shot:** the toilet lift-off ("so it burns again, on the way out"). Close second: the brain going from fire alarm to sunglasses.
@@ -60,6 +78,10 @@ Hook 9, clear with the sound off 8, Benny affected 9, funny 8, variety 9 (11 dif
 - **Risk:** 16 lines of facts is a lot. If the owner finds it too full, drop the thousand step to one line.
 
 ## Numbers
+- **2026-12-30, 08:15 UK:** public views: ep01 BANANA 1,312 (8 likes). ep02 WATER 20 (1). ep03 SCREEN TIME 1,347 (7). ep04 WALKING 653 (6). ep05 SUGAR 126 (2). ep06 LOUD MUSIC 3 after 37 hours (0). **ep07 SPICY FOOD 119 after 13 hours (0).** 0 comments on all.
+- Watch data (engaged of views, average % watched, seconds): ep01 453 of 1,309, 83 %, 30 s. ep03 827 of 1,337, 59 %, 38 s. ep04 277 of 658, 68 %, 41 s. ep05 27 of 60, 61 %, 42 s (too few). ep06 and ep07 not in yet.
+- **Where they leave, ep04:** 1.27 at 4.5 s, 0.86 at 9.5 s, then a slow slide to 0.46 near the end. The fall is the calm "one mile" step after the hook. ep03 fell in the same place (6-10 s). Two videos pointing the same way, both in the old layout.
+- What this shows: ep07 got shown more in its first night than ep05 or ep06. What it does not show: whether people liked it (no likes, no watch data). ep05-ep07 are all far below ep01 and ep03, and nobody can say from this whether that is the videos, the days after Christmas or 7pm.
 - **2026-12-29, 08:05 UK:** ep01 BANANA 1,310 views, 8 likes. ep02 WATER 20, 1 like. ep03 SCREEN TIME 1,342, 7 likes. ep04 WALKING 654, 6 likes. ep05 SUGAR (37 hours) 97, 2 likes. **ep06 LOUD MUSIC (13 hours) 2 views, 0 likes.** 0 comments on all six. Channel 3 subscribers.
 - Watch data (engaged views as a share of views, average % watched, average seconds): ep01 453 of 1,309 (35 %), 83 %, 30 s. ep02 9 of 19, too few to mean anything. ep03 817 of 1,322 (62 %), 59 %, 38 s. ep04 252 of 615 (41 %), 70 %, 42 s. Nothing yet for ep05 and ep06.
 - What this shows: once people stay, they watch 30 to 42 seconds. Half the episodes (01, 03, 04) were shown to hundreds of people and half (02, 05, 06) to almost nobody. What it does not show: why. ep06 with 2 views after 13 hours looks like ep02 did (20 and never recovered), so that is YouTube not showing it, not viewers disliking it. Full watch data exists for three videos only, so no conclusions about topic, length, hook or 7pm.

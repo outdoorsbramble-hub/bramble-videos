@@ -4,6 +4,17 @@
 
 > **START HERE: the 28 Dec 2026 NEW LAYOUT + MUSIC HOOK section overrides every older rule about scenes, counters, captions, pace and endings.**
 
+## STORY STYLE BUILD (ep08, 30 Dec): how to make the look in /STORY_STYLE.md on this channel
+Not proven yet: judge it on ep08's numbers and the owner's words. Worked example: `episodes/ep08-staying-in-bed/` (its README has the build order).
+- `python3 $E/comp3.py .` replaces comp2.py: Anton capitals at the top building word by word (white, gold, red), day counter and body battery along the bottom, glow, dark corners, closing iris (`black`), `track_off` where the strip would cover his feet. It takes 8 min for 69 s: run it with nohup. Heads must stay below 30 % of the height, feet and props above 74 %.
+- One caption block per shot, at most 2 rows when Benny is close. Red words need a blue or dark background, never red.
+- `mkj.py` splits a spoken line into two captions by the pause voice.py measured; every block must end before the next line starts.
+- Hook 6 beats (2.75 s) instead of 8: cut the first 2 beats off the track in mix.py. Quiet sections and hits must start on a beat number that leaves remainder 2 when divided by 4.
+- `from sets8 import *`: `R=Room()` (wall-sized window; `R.sky(days)` races sun and moon, `R.dark(q)` near-black, `R.grow(g)` vine, web, dust), `BED(b)`, `LIE(b)` + `TOP(cam,h)` for shots from above, `bare(b)`, `Mane(b)` growing hair, `Noodle(b)` spaghetti legs, `guy(hair,top,tash)` other people in Benny's body, `cavern(col)` body cave with coloured glow, `Spine()`, `Tap()`, `Bone()`, `Jars()`, `skeleton()`, `Seesaw()`, `notes()`, `rim()` edge light.
+- After voice.py, test stills, then a preview of every fourth frame with captions on (prev.py idea: render.py SHOT with a list of times at TM_SCALE=.3, 10 min for the whole episode). It caught eleven faults here.
+- **Look at every body character as a stranger would:** an upright pale bone with round ends looked rude. Tilt it.
+- Lights and suns show through gaps between floorboards from low cameras: hide what is behind.
+
 ## NEW LAYOUT + MUSIC HOOK (owner, 28 Dec 2026), every new episode from 29 Dec
 He sent a 61 s reference (a see-through skeleton at one table drinking 2, 4, 8, 12, 16 bottles) and said: "this is how I sort of want these videos to be set out... concise and informative", plus "the music thing that we did with Built Like That". Worked sample: `episodes/sample-new-layout/` (loud music again). **Check FEEDBACK.md for his verdict on it first; his words win.** Keep: Benny, clay, this narrator, real sources, danger in proportion. Never copy the reference's character, or its "lethal dose" ending.
 
@@ -128,7 +139,7 @@ Never: drugs, alcohol, medicines or overdoses, dieting/not eating/bingeing/weigh
 - Mouth `scream` needs `cheek` about 1.0 or below 1.1, or above 1.5; in between, the cheek pokes through the mouth.
 - To redo part of a shot: delete those frames in fr/ and run render.py again; it matches because the random seed is fixed. Only edit a shot's code when no render of that shot is running.
 - Two foreground sleeps sent in the same turn run at the same time, so send one per turn.
-- Windsor's YouTube quota resets at 08:00 UK: before that, analytics and uploads are refused. The run starts about 05:40, so make the episode first and pull the numbers while it renders (worked at 08:12 on 27 Dec).
+- Windsor's YouTube quota resets at 08:00 UK: before that, analytics and uploads are refused. The run starts about 05:40, so make the episode first and pull the numbers while it renders (worked at 08:12 on 27 Dec, refused at 08:05 and worked at 08:15 on 30 Dec).
 - Counter: in episode.json, `"counter":[[3.3,9.0,"1 GLASS",""],[9.0,20.5,"5 GLASSES","in one hour"]]` and `"caption_y":390`; then keep faces between 30 % and 65 % of the height.
 - Calm movement: wobble speeds of 2-5 (`math.sin(t*3)`), not the 9-24 used in ep01 and ep02.
 - Physics: rigid bodies work (s4 in ep01).
