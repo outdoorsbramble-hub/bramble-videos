@@ -144,3 +144,20 @@ Lifetime views per episode: E1 1176, E2 6, E3 474, E4 1259, E5 1113, E6 55 (E6 i
 - *Sound:* ticking tension pulse with a sneaky minor pluck, beeps for the last 3 s, buzzer, "wrong" buzz, bell fanfare, harbour ambience (water, gulls, rigging clinks, a far-off horn). Peak -1.4 dB, mean -17.8 dB. No voice overlaps. Not checked by ear.
 - *Honest verdict:* much easier to understand in one second than the old format, and it is a third of the length. Risks: the found moment is quick for people who spot him early (nothing to do for 10 s), and the unanswered parrot may annoy some viewers; the answer is in the description.
 - *Next:* if the skip rate falls, keep the instant start and try a different single-target shape (a race between two targets, or a "spot the change" between two frames). If not, try an even shorter 15 s version.
+
+## 2026-12-30 daily run (E14 the pie thief)
+**Analytics (Windsor, account 252044 "spotthesuspect", pulled 13:20 UK):**
+- Lifetime views: **E13 (one pirate, 27 s) 183 in ~19 h**, 0 likes. Before it: S2E5 15, S2E4 8, S2E3 13, S2E2 13, S2E1 56, S1E7 44, E6 57; E1/E4/E5 1,176/1,260/1,114.
+- YouTube analytics (retention curve, engaged views, average view %) for E13 have not arrived yet, so no curve this run. 7-day engaged/views for the old 80 s format: 0.3-0.4.
+- Instagram (read only): **E13 110 views, reach 100, skip rate 70.7 %, average watch 5.7 s** (of 26.8 s). S2E5 130 / 47.7 % / 22.7 s; S2E4 123 / 44.7 % / 21.5 s; S2E3 69 / 54.7 % / 21.1 s.
+- E13 verdict: UNCLEAR, split. YouTube likes the short one-target format (12x the recent views). Instagram hated its opening: frame 0 was a static wide crowd under a small header.
+
+**What changed:** crime-cam cold open. Frame 0 is a close-up of the thief holding the prize pie over his head at the bakery (baker pointing, gold halo), with big Anton words "HE JUST STOLE / THE PRIZE PIE" complete on frame 0. Whip zoom-out under a white flash at 1.45-2.0 s (the scene clock jumps 4 s so he has vanished), music drops at 1.9 s into a 108 bpm groove; 12 s search with a green -> gold -> red tracker; TIME'S UP; a trail of gold crumbs from the bakery to the HOT PIES queue; zoom; "HOW FAST WERE YOU? / COMMENT YOUR TIME"; the camera flies back to the frame-0 framing so it loops. 21.5 s (E13 26.8 s). New: navy top band with big condensed words (STORY_STYLE), no caption boxes, no fake-out.
+
+**Self-review of E14** (21.5 s, ~231 people, 13.7 MB):
+- *Difficulty:* medium. He stands at the front of the pie queue, 92 % visible; six look-alikes each share one or two of green bobble hat / orange top / yellow scarf (never all three). The portrait in the band shows all three, so it is fair. Honest: once you know "green hat + yellow scarf" a sharp viewer finds him in 4-6 s; harder than a lone target, easier than the old crate/ladder hides.
+- *Hook:* readable with the sound off; his face is a little covered by his raised arms in the close-up.
+- *Sameness:* stills (log/sheets/E14.jpg) vs E13: different first frame (close-up vs wide), different band and type, different reveal. The wide search frame is still "a crowd seen from above", which is the locked core.
+- *Sound:* pizzicato tiptoe, riser, drop, groove, beeps, buzzer, crumb pops, reveal chimes, market murmur, till bells, pigeons. Peak -1.5 dB, mean -17.7 dB, no voice overlaps. Not checked by ear.
+- *Weak spots:* the jump-cut loop at the end (the thief is in the queue on the last frame, at the bakery on frame 0); the wide scene is the S2E4 market minus the pirates, so a regular viewer may recognise it.
+- *Next:* if the skip rate falls, keep the action-first frame 0 and try a different shape: a "spot what changed" between two moments, or a race between two targets. If YouTube views drop well below E13, the title/one-target pattern was not the reason and the plain "One X is hiding" title should come back.
