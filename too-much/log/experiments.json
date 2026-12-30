@@ -1,1 +1,24 @@
-[]
+[
+ {
+  "ep": 8,
+  "date": "2026-12-30",
+  "topic": "staying in bed",
+  "wildcard": true,
+  "leak": "Pulled again after 08:00 UK (quota refused at 05:55). Best evidence at build time: ep03 lost most at 6-10 s (the calm small-amount steps after a strong opening); in every episode each step restarts with Benny fresh and fine, so nothing is at stake between steps.",
+  "borrowed_pattern": "Escalating time frames (1 night, 1 day, 1 week...) told on ONE person; plus the owner's reference (STORY_STYLE.md): worst moment first, words building at the top, a tracker that gets worse, near-black quiet before the turn, loop to frame 0.",
+  "experiment": "One continuous story instead of five separate tries: Benny gets into bed once and never gets out until day 70, so the damage adds up, and frame 0 (he stands up and his legs give way) is the cliffhanger that is only paid off at about 55 s.",
+  "prediction": "average view percentage above 65 % (ep03 59 %, ep04 70 %), and no fall steeper than 0.10 between 6 and 10 s",
+  "also_different": [
+   "opening: he collapses on standing up, no food, no table",
+   "jump in amount: same camera on the bed while the sky races past the window and dust, plant and hair grow",
+   "look: night blue with warm lamp and edge light instead of the bright blue studio",
+   "camera: top-down and first person (never used here)",
+   "captions: Anton capitals at the top, building line by line, instead of one word low down",
+   "tracker: day counter and body battery along the bottom instead of the side meter",
+   "music: music-box lullaby, a real quiet dark section before the last step",
+   "ending: he recovers, then loops back into frame 0"
+  ],
+  "result": null,
+  "verdict": null
+ }
+]
