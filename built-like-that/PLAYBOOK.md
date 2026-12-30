@@ -700,3 +700,16 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - The drop shot must be a new picture, not the calm shot's framing: ep34's first drop shot repeated the calm angle and was re-rendered as a low, bright reverse angle.
 - Engine: beat_music.py drums 'twostep', lead 'square', fx 'gale'. ep34 kits listed in reviews.md (Revolver with book-fold, swing doors, glass-tower lobby + x-ray tower, snowy street + city,
   airX/airDoor particles, through()).
+
+## Updates 2026-12-30 (ep35, FIRST STORY-STYLE episode on the cine kit)
+- STORY STYLE fits the locked music hook: "Imagine <it failed>" worst moment on frame 0 -> black before impact -> "two seconds earlier" calm (split with the tracker) -> black 0.1 s -> DROP on the
+  moment it goes wrong -> the whole story inside that one event, facts told as the thing saving her -> near-black countdown dip -> second drop on the turn + slogan/logo -> payoff -> question over the
+  loop back to the opening set. Judge on ep35-ep37 before calling it proven (ep28's curve: the lecture right after the drop is where people leave).
+- YouTube ep28 curve: steepest fall 2-4 s AFTER the drop, on explanation lines. Never open the story section with "how it works"; open on the next thing that happens to the person.
+- Cine-kit gotchas: `lights()` puts the rim lights at z -3 (behind a subject seen from +z); for forward-looking cameras (behind a car) move them to the sides or they flood the subject (the lorry
+  read pink). A camera inside a person renders their insides: hide the hero in POV shots and keep close-ups ≥1.2 m at fov 30-36 when they lean forward. Looking straight down needs `c.up.set(0,0,1)`.
+- Keep any tracker in step with the words (ep35 round 1 showed 0.9 m while he said "three metres"): drive it from a table keyed to the line times.
+- Render speed: ~0.37 s/frame alone, ~0.7 s/frame with two processes on 2 cores (64 s ≈ 15 min). The CRF 17 master was 140 MB: re-encode the upload with `-crf 21 -maxrate 8M -bufsize 16M` (≈40 MB).
+  Fix shots by rendering only their frame ranges and splicing with ffmpeg trim (frames = Math.round(sec * 30)).
+- Comment ask: unrevealed YEAR guess ("what year was this belt invented?", answer in the description), a variant of the number guess.
+- Kits listed in reviews.md (ep35: ribbon belt, seated driver pose, car interior + cutaway, wet night road + lorry, macro inertia reel, tracker, logo stamp for cine).

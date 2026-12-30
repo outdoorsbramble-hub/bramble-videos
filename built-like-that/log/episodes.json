@@ -1060,5 +1060,27 @@
   "hits": "drop 6.93 s (bar 4), quiet dip bars 24-26 (fire alarm, dim red lobby), second drop 46.8 s (bar 27: BOOK-FOLD)",
   "comment_question": "UNREVEALED share guess, captioned, held 2.9 s: 'Guess: what share of people used the revolving door?' Answer (23 %, MIT 2006) only in the YouTube description",
   "cta_test": "no NEXT teaser, no follow ask; slogan + logo in the middle (39 s)"
+ },
+ {
+  "ep": 35,
+  "slug": "ep35-seatbelt-lock",
+  "title": "Why does your seatbelt lock?",
+  "date": "2026-12-30",
+  "slot": "12:30 (Wed) on Instagram; YouTube Wed 30 Dec 21:00 (next free slot after ep34's Wed 17:00)",
+  "length_s": 63.8,
+  "version": 1,
+  "format": "STORY STYLE #1 (cine kit, owner's 29 Dec reference) inside the locked music-hook: 'Imagine your seatbelt didn't lock' hook (thrown forward, bag + coffee hit her at 0.3 s, black before the wheel), 'two seconds earlier' calm, DROP 6.6 s on the lorry's brake lights, the whole story inside one emergency stop with macro cuts into her belt reel (pendulum swings, pawl bites, second centrifugal lock), live DISTANCE-TO-THE-LORRY tracker 12 m -> 0.4 m, near-black quiet countdown, second drop 44.0 s 'She stops' + slogan + logo stamp, loose again, steep-drive jam, question over the loop back to the opening set",
+  "voice": "am_michael 1.1",
+  "buffer_asset": "6b34dc9f9f76bf9ccc52e628",
+  "posts": {
+   "youtube_windsor": "BIK0f6bN06s",
+   "instagram": "6b34dca483506ddadd35ff7e",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 30 Dec 09:45 lists only YouTube + Instagram)",
+  "person": "cine Hero (one invented driver): skin 0xc68a5e, dark brown long hair, mustard top, navy trousers, white trainers; 6+ face/hand close-ups; nobody hurt (cut to black before the wheel)",
+  "music": "original: 109 BPM (66 frames/bar), F# minor F#m-D-A-E, drums 'half', lead 'piano', punch 1.55, seed 35; fx road, skid, splash, bonk; voice 6.4 dB over the music; music alone -19.8 -> -10.0 dB at the drop",
+  "hits": "drop 6.6 s (bar 3), quiet dip bars 17-20 (three/two/one metres), second drop 44.0 s (bar 20: she stops)",
+  "comment_question": "UNREVEALED year guess, captioned, alone, held 2.6 s: 'Guess: what year was this belt invented?' (answer 1959 in the YouTube description)"
  }
 ]

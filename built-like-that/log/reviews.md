@@ -1844,3 +1844,38 @@ Kit: beat_music.py drums 'twostep' (swung hats), lead 'square', fx 'gale'. ep34 
 push bars, `set(th, fold)` with book-fold), `swingDoor()`, glass tower lobby (lifts with indicators, reception desk, turnstiles, columns, plants, leaflet stand, directory), solid curtain-wall tower +
 x-ray version (slabs, core, lift cars), snowy street (kerb, snow banks, bollards, lamp posts with lights, bus shelter, shopfronts) + instanced night city, instanced snow with gale streaming through a
 gap, `airX()` stack-effect particles, `airDoor()` draught particles, `through()` people walking round a revolving door in step with the wings, scarf/beanie/coat/hi-vis add-ons for Fig.
+
+## ep35 Why does your seatbelt lock? — 2026-12-30 09:41 run (FIRST STORY-STYLE episode, music-hook #8)
+WHERE VIEWERS LEAVE / account analysis (Windsor IG builtlikethat_ig + YouTube 286774, Buffer):
+1. YouTube: the first music-hook Short now has a curve. ep28 microwave (70.9 s, 1,127 views, 56.5 % avg): holds 1.10+ to 4 s, then the steepest fall of the video 0.93 -> 0.78 between 9.2 and 11.3 s,
+   2-4 s after the 7.47 s drop, on the textbook lines "Inside, a magnetron fires microwaves. They shake the water in your food" over the x-ray lab; then a steady slide to 0.55 by half way; a last step
+   at 65 s when the question starts. Same lesson as the old-format curves: people leave the moment the story turns into a lecture.
+2. Instagram (13-21 h): ep32 bonnet 1,161 / skip 22.6 % / 26.8 s; ep33 chair 958 / 28.1 % / 21.6 s; ep34 revolving doors 192 / 33.7 % / 20.6 s. Owned objects hold ~1k; the two public-building topics
+   (escalator, revolving doors) both stalled at ~200. ep34's quiz structure can't be judged apart from its topic yet.
+3. Benchmarks: not refreshed (3-day rule). The owner's reference (STORY_STYLE.md, approved sample) is the pattern applied.
+LESSONS APPLIED: (a) no lecture after the drop: every fact is the thing holding her during one emergency stop (pendulum, pawl, second lock), with a distance tracker as the reason to keep watching;
+(b) owned object (your car's belt) after two public-building stalls; (c) the question sits over the loop back to the opening set, so the end doesn't feel like an end card.
+EXPERIMENT (logged before building): one emergency stop told in slow motion, story style, macro cuts inside the reel, live distance tracker. Also different from ep34: cine look, words at the top,
+night rain road + macro, F# minor 109 BPM half-time piano, slogan on the second drop, 63.8 s. Sameness test on stills: PASS (log/sheets/ep35.jpg).
+Topic test: pass ("your belt doesn't feel you pull it; a tiny weight inside feels the CAR brake, and that's why it jams on a steep drive"). Topic 8/10. Hook score before writing 8/10 (a driver thrown
+forward, bag and coffee hitting her, an honest 'imagine').
+Quality gate (4 still rounds, full render, then 6 shots re-rendered and spliced; final frames every 0.5 s for 0-8 s and 58.8-63.7 s, every 3 s between — all viewed):
+- Fixed before the render: hook camera showed her back (moved to a front 3/4); POV shots rendered the inside of her head (she is hidden in POV shots); the lorry read pink (the kit's rim lights sit behind
+  the subject, but our cameras look forward: moved them to the sides); a foot-on-pedal close-up was unreadable (replaced by her car's own brake lights flaring); x-ray shot reframed until the glowing
+  belt clearly runs down the pillar into the reel; a stray plate hid the second-lock arm; the steep drive had a flat ground (now tilted).
+- Fixed after the full render (re-rendered 13 s): the tracker said 0.9 m while he says "three metres" (now 3 / 2 / 1 exactly on the words); words of the calm shot hung over the drop shot; a face close
+  that pushed into the lens at 2 s.
+- Frame 0: her already thrown forward with the slack belt, words complete; the bag hits her arm and the coffee bursts at 0.3 s. Nobody hurt: black at 2.85-3.25 s before the wheel.
+- Drop: speech ends 5.9 s, black 6.42-6.6 s, cut + drop 6.6 s on the brake lights, next words 7.11 s. Music alone -19.8 -> -10.0 dB at the drop; second drop 44.0 s on "She stops".
+- Words: top, building line by line, auto-fit to 940 px; the question block alone and held 2.6 s after he stops (61.2 -> 63.8 s). The tracker sits in the bottom strip like the approved sample.
+- Audio: voice -17.3 dB vs music under him -23.7 dB = 6.4 dB (routine 6-9 ✓, owner's 4-6 just above); final two-pass -14 LUFS. Not listened to by ear.
+- Facts: pendulum + pawl + ratchet, centrifugal second lock, "almost instantly", tilt on a steep incline, pendulum back to rest — each from ≥2 of HowStuffWorks / EngineerFix / ScienceInsights; 1959
+  (description only) from Volvo Group + History.com. The driver and the stop are invented and framed as "imagine" / a story. Accuracy 10.
+- Monetisation checklist: 63.8 s ✓; clearly distinct from ep32-ep34 ✓; original researched script, sources in the description ✓; synthesised music, no logos/brands (plain lorry, generic car) ✓;
+  nobody injured ✓; YouTube made_for_kids false, category 27; IG AI flag unset; TikTok: no channel.
+Scores: hook 8, clarity 8, visuals 7 (big look upgrade; the car and lorry models are still simple and two macro shots are abstract), pacing 8, ending 7, freshness 9, accuracy 10 → PASS.
+Would I stop scrolling? Yes: a woman flying out of her seat under "IMAGINE YOUR BELT DIDN'T LOCK" reads in a second. Weak spots: the car looks boxy next to the hero; the second-drop shot is a bit
+washed out by the headlights; hair still looks like tubes; 1.5-2.2 s is a very close face.
+Kit: ep35 scene.js — `ribbon()` (flat belt/strap through any points, rebuilt per frame), seated-driver `pose()` with lean/fly/brace and a belt that follows her shoulder, car with cutaway door + wipers +
+interior (dash dials, wheel, seats, cup, bag, B-pillar reel + D-ring), wet night road with scrolling dashes/lamps, brake-light reflections and rain that skips the cabin, plain lorry with flaring brake lights,
+macro inertia reel (toothed ratchet, pawl, pendulum, centrifugal arm, sparks, tilt), distance `tracker()`, logo `stamp()` for the cine kit, `splash()` droplets.

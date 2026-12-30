@@ -65,7 +65,7 @@
    "setting: rainy night road + lorry + macro inside a belt reel (ep34 snowy lobby, ep33 office)",
    "length 63.8 s (-10 % vs ep34)"
   ],
-  "sameness_test": null,
+  "sameness_test": "on stills (log/sheets/ep35.jpg vs ep33.jpg, ep34.jpg): smooth cine hero with a real face, rainy night road, red/teal grade, words at the top, distance tracker, macro reel; ep33/34 were low-poly Figs in an office/lobby with bottom word captions, cards and plan diagrams. A stranger would not call it the same template. PASS",
   "result": null,
   "verdict": null
  }

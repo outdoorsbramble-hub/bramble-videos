@@ -272,6 +272,24 @@
    "people": true,
    "one_change_vs_reference": "STAGING: a public-building, weather-driven hook (gale through a lobby door hitting several people) instead of an owned object; the FIRST LINE stays the curiosity question (ep32's format, which recovered IG to 1.1k / 22 % skip) and the drop stays near 7 s (6.93 s, 4 bars) so ep32-ep34 keep judging the question-first line.",
    "results": null
+  },
+  {
+   "ep": 35,
+   "topic": "seatbelt lock (inertia reel)",
+   "staging": "STORY STYLE: inside a car on a wet night road, 'imagine it didn't lock': frame 0 the driver already thrown forward off her seat, arms out, belt pouring out; her handbag flies off the passenger seat into her arm and her coffee bursts over her hands at 0.3 s (shake, flash); face rushing at the camera; POV wheel + lorry looming; black 3.0 s / calm: 'two seconds earlier', split with a 12 m distance tracker, then chase cam behind her car and the lorry in the rain; black 6.5 s; DROP 6.6 s on the lorry's brake lights flaring red",
+   "first_line": "Imagine your seatbelt didn't lock.",
+   "twist": "Rewind two seconds. Wet road. Lorry ahead.",
+   "hit_s": 6.6,
+   "bpm": 109.1,
+   "key": "F# minor (F#m-D-A-E)",
+   "drums": "half (half-time)",
+   "lead": "piano",
+   "shots_before_hit": 5,
+   "people": true,
+   "one_change_vs_reference": "words at the TOP (owner's story style) instead of bottom word-pop captions, and an 'Imagine...' failure line first instead of the curiosity question (ep32-34); drop 6.6 s (3 bars at 109 BPM)",
+   "results": {
+    "note": "IG posts 12:30 Wed; YouTube BIK0f6bN06s Wed 21:00. Not readable yet."
+   }
   }
  ],
  "recent_old_format": {
@@ -449,5 +467,14 @@
   },
   "relative_retention_performance": "0.33-0.47 (below similar Shorts)",
   "where_they_leave": "steady slide from ~5 s; the biggest single loss is 80-90 % of the video (0.47 -> 0.17), i.e. the slogan/logo and end card: the ending tells people it is over"
+ },
+ "youtube_curve_ep28_microwave": {
+  "read": "2026-12-30 09:50 UK, Windsor 286774",
+  "views": 1127,
+  "engaged": 766,
+  "avg_view_pct": 56.5,
+  "length_s": 70.9,
+  "curve": "1.14 at 1 % -> 1.10 at 6 % -> 0.93 at 13 % (9.2 s) -> 0.78 at 16 % (11.3 s) -> 0.72 at 20 % -> 0.64 at 30 % -> 0.55 at 50 % -> 0.44 at 70 % -> 0.32 at 92 % -> 0.28 at 93 % (65 s, question starts) -> 0.17 at 100 %",
+  "leak": "steepest fall 9.2-11.3 s, 2-4 s after the 7.47 s drop, on the textbook lines 'Inside, a magnetron fires microwaves. They shake the water in your food'"
  }
 }
