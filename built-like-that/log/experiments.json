@@ -17,11 +17,11 @@
   ],
   "sameness_test": "by scene list (no saved stills of ep31/ep32): same skeleton as ep32 (hook / studio / dim dip / cards / calm wide ending) but a different middle (test, diagrams) and no history. A stranger might still call the outer shape a template: the next episode should change the structure after the drop (e.g. a race or a failed fix).",
   "result": {
-   "read": "2026-12-29 15:45 UK",
-   "ig": "posts 17:00 today: no data yet",
-   "yt": "publishes Wed 30 Dec 12:30: no data yet"
+   "read": "2026-12-30 09:50 UK",
+   "ig": "958 views / reach 834 / skip 28.1 % / avg watch 21.6 s / 8 likes at ~16.5 h (prediction skip <=30 % met, avg >=22 s just missed)",
+   "yt": "publishes today 12:30: no data"
   },
-  "verdict": "UNCLEAR (too early; judge with ep34-ep35 at >=36 h)"
+  "verdict": "UNCLEAR (IG near the predictions; YouTube curve not yet)"
  },
  {
   "ep": 34,
@@ -40,6 +40,32 @@
    "hook staging: a winter gale bursting through a lobby (public building) instead of an owned object; first line stays the curiosity question (ep32's winner)"
   ],
   "sameness_test": "on stills (log/sheets/ep34.jpg vs ep33.jpg; ep32 by scene list): night winter lobby + x-ray tower + plan view + cards vs ep33 office/peach plan polygons/lab and ep32 motorway/mint studio/drive. Structure differs too: quiz busts, answer by 17.6 s, slogan mid-video, fire story after it. A stranger would not call it the same template. PASS",
+  "result": {
+   "read": "2026-12-30 09:50 UK",
+   "ig": "192 views / reach 181 / skip 33.7 % / avg watch 20.6 s / 0 likes at ~12.7 h (prediction skip <=25 % missed); public-building topic stalled like escalator (ep29)",
+   "yt": "publishes today 17:00: no data"
+  },
+  "verdict": "UNCLEAR, leaning KILL for public-building topics on IG (2 of 2 stalled); quiz structure itself not judged yet"
+ },
+ {
+  "ep": 35,
+  "date": "2026-12-30",
+  "written": "09:55, after voice + music, before any scene code",
+  "leak": "YouTube ep28 microwave mesh (first music-hook Short with a curve, 70.9 s, 1,127 views): holds 1.10-1.14 to 6 %, then the steepest fall of the video 0.93 -> 0.78 between 13 % and 16 % = 9.2-11.3 s, i.e. 2-4 s after the drop, on the textbook lines 'Inside, a magnetron fires microwaves. They shake the water in your food' (lab x-ray shot); then a steady slide to 0.54 by 50 %; a last step 0.32 -> 0.28 at 92-93 % = 65 s as the question starts. So in the new format people still leave the moment the story turns into a lecture right after the drop.",
+  "borrowed_pattern": "owner's reference (STORY_STYLE.md, the viral survival TikTok he sent 29 Dec): one person in one danger told as a story, words at the TOP building line by line, a live tracker, black-and-quiet before the turn, human payoff, loop to frame 0. Benchmarks not refreshed (29 Dec entry, 3-day rule).",
+  "experiment": "FIRST STORY-STYLE EPISODE (cine kit): the whole video happens inside ONE emergency stop on a wet night road, stretched in slow motion. Every fact is told as the thing that is holding her right now (the pendulum swings, the pawl bites, the second lock flies out) while a live DISTANCE-TO-THE-LORRY tracker counts down 12 m -> 0.4 m. No lab, no studio, no history beat; the mechanism shots are macro cuts INSIDE her belt reel during the stop.",
+  "prediction": "YouTube audience_watch_ratio at 11 s >= 0.88 (ep28 0.78) and >= 0.70 at 20 s (ep28 ~0.72 at 14 s); average view % >= 60; IG skip <= 25 % and avg watch >= 24 s at 36 h",
+  "also_different": [
+   "look: cine kit (smooth hero with a real face, warm key + coloured rim light, bloom, film grade) instead of the low-poly Fig world",
+   "captions: big condensed words at the TOP that build line by line (no word-pop captions at the bottom)",
+   "structure: worst moment -> rewind two seconds -> drop as it goes wrong -> hope/worse turns -> near-black quiet dip counting metres -> second drop on 'She stops' -> payoff -> steep-drive fact -> question over the loop",
+   "one hero, at least 6 close-ups of her face/hands, a new angle every cut (~2 s)",
+   "slogan lands on the second drop as the car stops (ep34: mid-video, ep33: end)",
+   "music: F# minor F#m-D-A-E, 109 BPM half-time drums, piano lead (ep34: B minor 138.5 twostep square)",
+   "setting: rainy night road + lorry + macro inside a belt reel (ep34 snowy lobby, ep33 office)",
+   "length 63.8 s (-10 % vs ep34)"
+  ],
+  "sameness_test": null,
   "result": null,
   "verdict": null
  }

@@ -1,0 +1,308 @@
+{
+ "frames_per_bar": 66,
+ "key": 0,
+ "seed": 35,
+ "voice": "am_michael",
+ "speed": 1.1,
+ "hold": 2.6,
+ "intro": 3,
+ "drums": "half",
+ "lead": "piano",
+ "punch": 1.55,
+ "chords": [
+  [
+   42,
+   [
+    66,
+    69,
+    73
+   ]
+  ],
+  [
+   38,
+   [
+    66,
+    69,
+    74
+   ]
+  ],
+  [
+   45,
+   [
+    64,
+    69,
+    73
+   ]
+  ],
+  [
+   40,
+   [
+    64,
+    68,
+    71
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   73,
+   0,
+   76,
+   73,
+   0,
+   69,
+   71,
+   0
+  ],
+  [
+   73,
+   0,
+   76,
+   73,
+   0,
+   69,
+   71,
+   0
+  ],
+  [
+   73,
+   0,
+   76,
+   78,
+   0,
+   76,
+   73,
+   0
+  ],
+  [
+   71,
+   0,
+   69,
+   68,
+   0,
+   66,
+   64,
+   0
+  ]
+ ],
+ "sections": [
+  [
+   "drop",
+   8
+  ],
+  [
+   "big",
+   6
+  ],
+  [
+   "quiet",
+   3
+  ],
+  [
+   "big",
+   7
+  ]
+ ],
+ "fx": [
+  [
+   "road",
+   0,
+   2.95
+  ],
+  [
+   "skid",
+   0.05,
+   2.9
+  ],
+  [
+   "splash",
+   0.3,
+   0.9
+  ],
+  [
+   "bonk",
+   0.33
+  ],
+  [
+   "road",
+   3.25,
+   6.5
+  ],
+  [
+   "skid",
+   6.62,
+   9.4
+  ]
+ ],
+ "lines": [
+  {
+   "at": 0.02,
+   "blk": 1,
+   "cap": "IMAGINE YOUR BELT|r:DIDN'T LOCK.",
+   "say": "Imagine your seatbelt didn't lock."
+  },
+  {
+   "at": 0.85,
+   "cap": "r:YOU'D KEEP GOING.",
+   "say": "You'd keep going.",
+   "speed": 1.15
+  },
+  {
+   "at": 1.5,
+   "blk": 1,
+   "cap": "TWO SECONDS EARLIER.",
+   "say": "Rewind two seconds.",
+   "speed": 1.15
+  },
+  {
+   "at": 2.05,
+   "cap": "WET ROAD.|LORRY AHEAD.",
+   "say": "Wet road. Lorry ahead.",
+   "speed": 1.15
+  },
+  {
+   "at": 3.25,
+   "blk": 1,
+   "cap": "THEN IT BRAKES.|r:HARD.",
+   "say": "Then it brakes. Hard."
+  },
+  {
+   "at": 4.0,
+   "cap": "SHE STAMPS|ON THE BRAKE.",
+   "say": "She stamps on the brake."
+  },
+  {
+   "at": 4.9,
+   "blk": 1,
+   "cap": "THE CAR SLOWS.|r:SHE DOESN'T.",
+   "say": "The car slows. She doesn't."
+  },
+  {
+   "at": 6.0,
+   "blk": 1,
+   "cap": "HER BELT IS JUST|A STRAP ON A SPRING.",
+   "say": "Her belt is just a strap, on a spring."
+  },
+  {
+   "at": 7.1,
+   "cap": "g:SO WHAT HOLDS HER?",
+   "say": "So what holds her?"
+  },
+  {
+   "at": 8.0,
+   "blk": 1,
+   "cap": "DEEP IN THE REEL,|g:A TINY WEIGHT",
+   "say": "Deep inside the reel, a tiny weight,"
+  },
+  {
+   "at": 9.0,
+   "cap": "HANGS FREE.",
+   "say": "hangs free."
+  },
+  {
+   "at": 9.6,
+   "blk": 1,
+   "cap": "THE CAR BRAKES.|r:THE WEIGHT DOESN'T.",
+   "say": "The car brakes. The weight doesn't."
+  },
+  {
+   "at": 10.75,
+   "blk": 1,
+   "cap": "IT SWINGS|AND KICKS A HOOK|r:INTO THE TEETH.",
+   "say": "It swings, and kicks a hook, into the teeth."
+  },
+  {
+   "at": 12.1,
+   "blk": 1,
+   "cap": "g:LOCKED.",
+   "say": "Locked."
+  },
+  {
+   "at": 12.7,
+   "cap": "ALMOST INSTANTLY.",
+   "say": "Almost instantly."
+  },
+  {
+   "at": 13.4,
+   "blk": 1,
+   "cap": "BUT THE ROAD|r:IS WET.",
+   "say": "But the road is wet."
+  },
+  {
+   "at": 14.2,
+   "blk": 1,
+   "cap": "SHE'S STILL|r:SLIDING.",
+   "say": "She's still sliding."
+  },
+  {
+   "at": 15.0,
+   "blk": 1,
+   "cap": "AND IF THE WEIGHT|r:EVER STUCK?",
+   "say": "And if the weight ever stuck?"
+  },
+  {
+   "at": 15.85,
+   "blk": 1,
+   "cap": "A YANK SPINS THE SPOOL|AND A SECOND LOCK|g:FLIES OUT.",
+   "say": "A yank spins the spool, and a second lock flies out."
+  },
+  {
+   "at": 17.3,
+   "blk": 1,
+   "cap": "r:THREE METRES.",
+   "say": "Three metres."
+  },
+  {
+   "at": 18.1,
+   "cap": "r:TWO.",
+   "say": "Two."
+  },
+  {
+   "at": 18.85,
+   "cap": "r:ONE.",
+   "say": "One."
+  },
+  {
+   "at": 20.05,
+   "blk": 1,
+   "cap": "g:SHE STOPS.",
+   "say": "She stops."
+  },
+  {
+   "at": 20.8,
+   "blk": 1,
+   "cap": "IT'S BUILT LIKE THAT|g:FOR A REASON.",
+   "say": "It's built like that, for a reason."
+  },
+  {
+   "at": 22.1,
+   "blk": 1,
+   "cap": "AND THE BELT?|g:LOOSE AGAIN.",
+   "say": "And the belt? Loose again."
+  },
+  {
+   "at": 23.2,
+   "cap": "THE WEIGHT|SWUNG BACK.",
+   "say": "The weight swung back."
+  },
+  {
+   "at": 24.1,
+   "blk": 1,
+   "cap": "THAT'S WHY YOURS|r:CAN JAM ON A STEEP DRIVE.",
+   "say": "That's why yours can jam on a steep drive."
+  },
+  {
+   "at": 25.3,
+   "blk": 1,
+   "cap": "THE WEIGHT TIPS.|r:IT THINKS YOU'RE CRASHING.",
+   "say": "The weight tips. It thinks you're crashing."
+  },
+  {
+   "at": 26.9,
+   "blk": 1,
+   "cap": "GUESS:|WHAT YEAR WAS|g:THIS BELT INVENTED?",
+   "say": "Guess. What year was this belt invented?"
+  }
+ ],
+ "bars": 29
+}
