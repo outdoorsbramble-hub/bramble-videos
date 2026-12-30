@@ -1,0 +1,176 @@
+{
+ "frames_per_bar": 72,
+ "key": 0,
+ "seed": 101,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "hold": 2.4,
+ "intro": 3,
+ "drums": "break",
+ "lead": "pluck",
+ "punch": 1.5,
+ "chords": [
+  [
+   40,
+   [
+    64,
+    67,
+    71
+   ]
+  ],
+  [
+   36,
+   [
+    64,
+    67,
+    72
+   ]
+  ],
+  [
+   43,
+   [
+    62,
+    67,
+    71
+   ]
+  ],
+  [
+   38,
+   [
+    62,
+    66,
+    69
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   76,
+   0,
+   79,
+   0,
+   76,
+   74,
+   71,
+   0
+  ],
+  [
+   76,
+   0,
+   79,
+   0,
+   81,
+   79,
+   76,
+   0
+  ],
+  [
+   76,
+   0,
+   79,
+   0,
+   76,
+   74,
+   71,
+   0
+  ],
+  [
+   74,
+   0,
+   72,
+   71,
+   0,
+   69,
+   71,
+   0
+  ]
+ ],
+ "sections": [
+  [
+   "drop",
+   4
+  ],
+  [
+   "big",
+   1
+  ]
+ ],
+ "fx": [
+  [
+   "slam",
+   0.3,
+   0.9
+  ],
+  [
+   "bonk",
+   0.35
+  ],
+  [
+   "clatter",
+   0,
+   6.9,
+   0.31
+  ],
+  [
+   "slam",
+   3.0,
+   0.6
+  ],
+  [
+   "bonk",
+   4.9
+  ],
+  [
+   "ding",
+   8.0
+  ]
+ ],
+ "lines": [
+  {
+   "at": 0.02,
+   "cap": "Imagine lift doors|that couldn't o:see o:you.",
+   "say": "Imagine lift doors that couldn't see you."
+  },
+  {
+   "at": 1.1,
+   "cap": "They'd o:close on|anyone in the way.",
+   "say": "They'd close on anyone in the way."
+  },
+  {
+   "at": 2.05,
+   "cap": "Every o:single o:time.",
+   "say": "Every single time."
+  },
+  {
+   "at": 3.2,
+   "cap": "So every lift door|has a c:curtain.",
+   "say": "So every lift door has a curtain."
+  },
+  {
+   "at": 4.0,
+   "cap": "Dozens of c:invisible c:beams,|edge to edge.",
+   "say": "Dozens of invisible beams, edge to edge."
+  },
+  {
+   "at": 5.0,
+   "cap": "Break just o:one...",
+   "say": "Break just one,"
+  },
+  {
+   "at": 5.55,
+   "cap": "and the doors|c:spring c:back open.",
+   "say": "and the doors spring back open."
+  },
+  {
+   "at": 6.4,
+   "cap": "It's built like that|for a reason.",
+   "say": "It's built like that, for a reason."
+  },
+  {
+   "at": 7.4,
+   "cap": "Have you ever|stopped a lift|with your o:hand?",
+   "say": "Have you ever stopped a lift with your hand?"
+  }
+ ],
+ "bars": 10
+}

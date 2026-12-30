@@ -1,5 +1,18 @@
 # Built Like That — producer playbook
 
+> **OWNER DIRECTION 2026-12-30, 22:35 UK (newest; overrides STORY_STYLE.md, the cine kit, the low-poly look and INNOVATION.md's story-style default FOR THIS CHANNEL):**
+> "I think we need to go back to the blueprint sort of style videos we had originally, and just simply add the music and the little hook at the start... I want to see the sort of
+> blueprint-esque and animation style like that. I've watched our recent videos and they're not performing well... they're really bad."
+> - LOOK = the original 2D blueprint (ep02 v1): navy grid, frame border, "BUILT LIKE THAT / DWG No." header, line drawings drawn in, orange = danger, cyan = the clever bit, mono labels
+>   ("ELEVATION", "PLAN", "TEST 01"), calm framing, bottom caption pill in Space Grotesk with key words coloured. People, when needed, are blueprint figures (outlined tubes).
+> - KEEP the locked music hook: pre-drop hook with the failure hitting people from frame 0, drop on the cut to the first story shot, narrator over quieter music, question last, alone, held 2 s+, 62 s+.
+> - Kit: `episodes/sample-blueprint/render.py` (cairo, renders 24 s in ~10 s) + `engine/beat/` for voice, music and mix. Fonts: Space Grotesk (github floriankarsten/space-grotesk 2.0.0 zip,
+>   ttf/static) and JetBrains Mono (/mnt/skills/examples/canvas-design/canvas-fonts/) into ~/.fonts, `fc-cache -f`; `pip install cairocffi`.
+> - **GATE: the sample (episodes/sample-blueprint, lift doors, 24 s, never post) was sent to the owner on 30 Dec night. Until a line "OWNER APPROVED THE BLUEPRINT SAMPLE" (with his words)
+>   appears here, scheduled runs make NO episode: add one line to log/schedule.md and stop.**
+> - YouTube ep36 (cL-p38pnm20) and ep37 (dK1kRLpsp4k) were pulled at his request: set back to private with no publish time (Windsor cannot delete; he can delete them in YouTube Studio). Their Thursday
+>   slots are free again: the next YouTube upload takes the earliest free slot from now, not after ep37.
+
 > **READ `/INNOVATION.md` (repo root) FIRST, owner's priority since 2026-12-29: every episode must visibly change, based on where viewers left and what better Shorts do. It overrides older format rules here, except the owner's LOCKED list in it.**
 
 > **START HERE: the 2026-12-29 DETAIL + MUSIC direction, the 2026-12-28 evening HOOK direction (physical hit on a person, everyone moving, no POP words), then the 2026-12-27 MUSIC-HOOK FORMAT + HOOK LAB sections, override older rules.**

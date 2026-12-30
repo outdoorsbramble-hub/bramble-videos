@@ -53,15 +53,15 @@
    "ep": 36,
    "video_id": "cL-p38pnm20",
    "publish_at": "2026-12-31T12:30:00+00:00",
-   "status": "scheduled",
-   "note": "uploaded 30 Dec 14:05 via Windsor (private + publish_at); account_name checked = Built Like That (get_data right before upload)"
+   "status": "pulled (private, no publish time)",
+   "note": "uploaded 30 Dec 14:05 via Windsor (private + publish_at); account_name checked = Built Like That (get_data right before upload); PULLED 30 Dec 22:40 at the owner's request (back to blueprint style): set unlisted then private via Windsor to clear publish_at; Windsor cannot delete"
   },
   {
    "ep": 37,
    "video_id": "dK1kRLpsp4k",
    "publish_at": "2026-12-31T17:00:00+00:00",
-   "status": "scheduled",
-   "note": "uploaded 30 Dec 16:33 via Windsor (private + publish_at); account_name checked = Built Like That (get_data right before upload)"
+   "status": "pulled (private, no publish time)",
+   "note": "uploaded 30 Dec 16:33 via Windsor (private + publish_at); account_name checked = Built Like That (get_data right before upload); PULLED 30 Dec 22:40 at the owner's request (back to blueprint style): set unlisted then private via Windsor to clear publish_at; Windsor cannot delete"
   }
  ]
 }

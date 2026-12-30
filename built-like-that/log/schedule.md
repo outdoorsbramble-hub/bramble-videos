@@ -1095,3 +1095,8 @@ Instagram followers: **8**. YouTube: **22 subscribers**. No new YouTube curve: W
   From 1 Feb 2027 new applicants need 20M / 90 d.
 - TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
 - Instagram: ~22.6k views across 35 reels, 8 followers. No UK Reels payout; audience building only.
+
+## 2026-12-30 22:40 — OWNER: back to the blueprint style (live in the session)
+- He watched the recent videos: "not performing well... really bad". Direction: the original blueprint look + the music hook at the start (PLAYBOOK top).
+- He chose: pull the two YouTube uploads still waiting (ep36 cL-p38pnm20 Thu 12:30, ep37 dK1kRLpsp4k Thu 17:00) → both set private with no publish time. Thursday YouTube slots free again.
+- He chose: a short blueprint sample first (episodes/sample-blueprint, lift doors, 24 s, not posted). The next episode waits for his OK; Thursday 12:30 may be skipped.
