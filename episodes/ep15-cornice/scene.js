@@ -2,6 +2,7 @@
 // World: a ridge runs along x. Solid rock up to the REAL EDGE at z=0; wind-built snow lip (cornice) overhangs the drop to z~4.3 (leeward = +z).
 // The lip breaks at the crack line z=-0.8 (further back than the edge). Bramble + Biscuit are rebuilt from the cine Hero + a new smooth husky.
 import {THREE,Hero,mat,glow,sky,lights,mesh,rbox,V,cl,ea,sg,mix,rnd,W,H,COL} from '/engine/cine/cine.js';
+import {makeBramble,makeBiscuit} from '/engine/cine/cast.js';
 export const B=1.6,DUR=46.4;
 const CZ=-0.8, PIV=[-0.62,CZ];            // crack line and the lip's hinge (y,z)
 const TOP=[[-16,-8.6],[-6,-2.75],[-2.5,-.5],[-1.2,-.02],[-.8,0],[1.5,.06],[3.2,.04],[3.9,-.05],[4.2,-.3]];
@@ -49,44 +50,8 @@ export default async function(K){
   const CH=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1,0),snowM,90),co=new THREE.Object3D();CH.frustumCulled=false;S.add(CH);
   const PW=new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshStandardMaterial({color:0xf2efff,transparent:true,opacity:.4,roughness:1,depthWrite:false}),60),po=new THREE.Object3D();PW.frustumCulled=false;S.add(PW);
 
-  // ---------- BRAMBLE (cine Hero, dressed) ----------
-  const TOPC=0xc0282a;
-  function bramble(){const h=new Hero(S,{skin:0xe6a07a,hair:0xc4561f,top:TOPC,leg:0x34384a,glove:0x3a2a26,shoe:0x3a2418,trim:0x1a1a1a,long:false,rim:0xff9a6a});
-    const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#c0282a';g.fillRect(0,0,128,128);g.fillStyle='rgba(15,10,12,.72)';for(let i=0;i<4;i++){g.fillRect(i*32+8,0,14,128);g.fillRect(0,i*32+8,128,14)}g.fillStyle='rgba(15,10,12,.4)';for(let i=0;i<4;i++){g.fillRect(i*32+25,0,3,128);g.fillRect(0,i*32+25,128,3)}
-    const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(3,3);
-    h.r.traverse(o=>{if(o.isMesh&&o.material.color&&o.material.color.getHex()===new THREE.Color(TOPC).getHex()){o.material.map=tx;o.material.color.set(0xffffff)}});
-    const hr=mat(0xa4481c,{rim:0xff9050,k:.25,roughness:.8});
-    const be=mesh(new THREE.SphereGeometry(.143,32,20,Math.PI/2-1.35,2.7,1.9,1.15),hr,h.hd,0,.175,.012);be.scale.set(1.02,1.05,1.06);const sc=mesh(new THREE.TorusGeometry(.085,.045,12,28),mat(0xe8a830,{rim:0xffe0a0,k:.5,roughness:.9}),h.sp,0,.55,.0);sc.rotation.x=Math.PI/2;
-    const mu=mesh(new THREE.CapsuleGeometry(.018,.07,4,10),hr,h.hd,0,.132,.13,false);mu.rotation.z=Math.PI/2;h.mo.position.set(0,.098,.148);
-    const fr=mat(0x222226,{rim:0x9fd0ff,k:.3,metalness:.4,roughness:.3});h.lens=new THREE.MeshStandardMaterial({color:0xddeeff,transparent:true,opacity:.18,roughness:.1});
-    for(const d of[-1,1]){const r=mesh(new THREE.TorusGeometry(.036,.0055,8,24),fr,h.hd,d*.05,.19,.133,false);const l=mesh(new THREE.CircleGeometry(.034,20),h.lens,h.hd,d*.05,.19,.131,false);const a=mesh(new THREE.CapsuleGeometry(.004,.11,3,6),fr,h.hd,d*.105,.195,.07,false);a.rotation.x=Math.PI/2}
-    const br=mesh(new THREE.TorusGeometry(.012,.004,6,10,Math.PI),fr,h.hd,0,.195,.134,false);
-    const teal=mat(0x1fa3a0,{rim:0x9ff0ff,k:.5,roughness:.85});const bn=mesh(new THREE.SphereGeometry(.152,32,16,0,Math.PI*2,0,1.55),teal,h.hd,0,.205,-.012);bn.scale.set(1,1.08,1.03);
-    const cu=mesh(new THREE.TorusGeometry(.146,.03,10,32),teal,h.hd,0,.225,-.01);cu.rotation.x=Math.PI/2-.12;mesh(new THREE.SphereGeometry(.055,16,12),mat(0xf4f0e8,{rim:0x9ff0ff,k:.5,roughness:1}),h.hd,0,.39,-.03);
-    mesh(rbox(.32,.4,.17,.05),mat(0x2f6a4a,{rim:0xffb070,k:.4}),h.sp,0,.26,-.2);mesh(new THREE.CylinderGeometry(.06,.06,.3,14),mat(0x6a3a2a),h.sp,0,.5,-.2).rotation.z=Math.PI/2;
-    h.saus=new THREE.Group();h.S[1].el.add(h.saus);h.saus.position.set(0,-.29,.04);mesh(new THREE.CapsuleGeometry(.025,.13,6,12),mat(0xb5462a,{rim:0xffd070,k:1.2,roughness:.35}),h.saus).rotation.x=Math.PI/2.4;
-    return h}
-  const BR=bramble();
-  // ---------- BISCUIT (smooth husky pup) ----------
-  function dog(){const r=new THREE.Group();S.add(r);const b=new THREE.Group();b.position.y=.38;r.add(b);
-    const gr=mat(0x7f8899,{rim:0xa8d8ff,k:.55,roughness:.7}),wh=mat(0xf4f4f8,{rim:0xbfe4ff,k:.45,roughness:.8}),dk=new THREE.MeshBasicMaterial({color:0x101018}),pk=mat(0xff8a9a,{k:.2});
-    const t=mesh(new THREE.CapsuleGeometry(.13,.3,8,18),gr,b);t.rotation.x=Math.PI/2;const be=mesh(new THREE.CapsuleGeometry(.11,.26,8,16),wh,b,0,-.045,.01);be.rotation.x=Math.PI/2;
-    mesh(new THREE.SphereGeometry(.13,20,16),wh,b,0,.01,.2).scale.set(1,1.1,.9);const col=mesh(new THREE.TorusGeometry(.085,.018,8,24),mat(0xe03a3a,{rim:0xffd070,k:.6}),b,0,.13,.25);col.rotation.x=1.1;
-    const hd=new THREE.Group();hd.position.set(0,.22,.3);b.add(hd);mesh(new THREE.SphereGeometry(.118,26,20),gr,hd).scale.set(1,.95,1.05);mesh(new THREE.SphereGeometry(.1,22,16),wh,hd,0,-.035,.045).scale.set(1.02,.85,1);
-    const mz=mesh(new THREE.CapsuleGeometry(.048,.07,6,12),wh,hd,0,-.05,.13);mz.rotation.x=Math.PI/2;mesh(new THREE.SphereGeometry(.024,12,10),dk,hd,0,-.035,.205,false);
-    const eyes=[-1,1].map(d=>{const e=mesh(new THREE.SphereGeometry(.024,16,12),glow(0x3fb2ff,1.3),hd,d*.047,.02,.098,false);mesh(new THREE.SphereGeometry(.012,10,8),dk,hd,d*.049,.02,.119,false);mesh(new THREE.SphereGeometry(.005,8,6),new THREE.MeshBasicMaterial({color:0xffffff}),hd,d*.045,.028,.124,false);mesh(new THREE.SphereGeometry(.02,10,8),wh,hd,d*.045,.06,.092,false).scale.set(1.3,.55,.5);return e});
-    const ears=[-1,1].map(d=>{const g=new THREE.Group();g.position.set(d*.062,.085,-.01);hd.add(g);mesh(new THREE.ConeGeometry(.045,.11,14),gr,g,0,.05,0);mesh(new THREE.ConeGeometry(.026,.07,10),pk,g,0,.04,.018,false);g.rotation.z=-d*.22;return g});
-    const tg=mesh(new THREE.CapsuleGeometry(.022,.04,4,8),pk,hd,0,-.1,.15,false);tg.scale.z=.5;
-    const tl=new THREE.Group();tl.position.set(0,.08,-.25);b.add(tl);const ta=mesh(new THREE.TorusGeometry(.09,.034,10,22,Math.PI*1.15),gr,tl,0,.08,0);ta.rotation.set(0,Math.PI/2,-.3);mesh(new THREE.SphereGeometry(.036,12,10),wh,tl,0,.17,.04);
-    const legs=[[-1,1],[1,1],[-1,-1],[1,-1]].map(([sx,sz])=>{const g=new THREE.Group();g.position.set(sx*.075,-.03,sz*.16);b.add(g);mesh(new THREE.CapsuleGeometry(.038,.13,4,10),sz>0?wh:gr,g,0,-.08,0);const lo=new THREE.Group();lo.position.y=-.17;g.add(lo);mesh(new THREE.CapsuleGeometry(.03,.12,4,8),wh,lo,0,-.07,0);mesh(new THREE.SphereGeometry(.04,12,8),wh,lo,0,-.16,.02).scale.set(1,.6,1.3);return{g,lo,f:sz>0}});
-    return{r,b,hd,ears,tg,tl,legs,eyes,
-      pose(t,o={}){const{run=0,walk=0,sit=0,wag=1,ear=0,tongue=0,lookX=0,lookY=0}=o;b.rotation.set(0,0,0);b.position.y=.38;
-        const ph=t*(run?15:9);legs.forEach((l,i)=>{const s=Math.sin(ph+(l.f?0:Math.PI)+(i%2)*(run?.5:Math.PI));l.g.rotation.x=(run*.75+walk*.4)*s;l.lo.rotation.x=Math.max(0,-(run*.7+walk*.35)*Math.cos(ph+(l.f?0:Math.PI)))});
-        b.position.y+=run*.05*Math.abs(Math.sin(ph))+walk*.012*Math.abs(Math.sin(ph));b.rotation.x=run*.08*Math.sin(ph);
-        if(sit){b.rotation.x=-.62*sit;b.position.y=.38-.07*sit;legs.forEach(l=>{if(l.f){l.g.rotation.x=.62*sit;l.lo.rotation.x=0}else{l.g.rotation.x=-.9*sit;l.lo.rotation.x=1.5*sit}})}
-        tl.rotation.z=.5*wag*Math.sin(t*14);tl.rotation.x=-.2;ears.forEach((e,i)=>{e.rotation.x=-.5*cl(-ear);e.rotation.z=-(i?1:-1)*(.22+.3*cl(-ear))});
-        hd.rotation.set(-lookY+.6*sit*0,lookX,0);hd.rotation.x+=.62*sit;tg.visible=tongue>0;tg.position.y=-.1-.02*tongue}}}
-  const DG=dog();DG.r.scale.setScalar(1.05);
+  const BR=makeBramble(S);
+  const DG=makeBiscuit(S);DG.r.scale.setScalar(1.05);
 
   // ---------- pose helpers ----------
   const reset=h=>{h.r.rotation.set(0,0,0);h.b.position.set(0,0,0);h.b.rotation.set(0,0,0);h.sp.rotation.set(0,0,0);h.hd.rotation.set(0,0,0);h.float(0,0);h.saus.visible=false;for(let i=0;i<2;i++){h.arm(i,0,.1,.15);h.leg(i,0,0,0)}};

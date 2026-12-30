@@ -340,3 +340,9 @@ Windsor account changed to **251835** (owner's new login, 12-23); `account_name`
   2. **New topic family: snow-shelter building (quinzhee)**, a hands-on snow skill with a big visible failure — the lane of the three 1,000-view videos.
   Kept: Biscuit named on screen at 0.7 s and twice in the VO, one slapstick beat (Biscuit steals a depth stick, Bramble belly-flops after him), question on the
   payoff shot, ~35 s (ep06 length). New location: river valley with a frozen river and a frozen waterfall on the headwall, sunset → blue hour → night.
+
+## 2026-12-30 — ep15 run (10:23 UK)
+`account_name` for 251835 = "Bramble Outdoors". Totals since launch (rows to ~12-27): ep12 142 views / **24 engaged (17 %)** / 58 % avg view; ep11 110 / 47; ep10 76 / 31; ep09 101 / 36. ep13/ep14 not in yet.
+Channel median views ≈ 157 (12 videos); ep09-ep12 sit at 76-142: weak but not three in a row under half the median (78), so no forced wildcard yet.
+**Where they leave (ep12 retention, 39.6 s):** ratio 1.29 → 1.0 by 14 % (5.5 s), steepest 0.71 → 0.42 between 34 % and 44 % (13.5-17.4 s) = the Biscuit giant-stick gag (12.3-16.6) handing over to the "driest wood is dead twigs" lecture; flat at 0.375 from 50 % to the end (those who pass 20 s finish). Only 24 engaged viewers: noisy. The bigger leak is before the curve: 83 % of ep12's viewers never became engaged views → frame 0 isn't stopping the scroll (benchmark study: good Shorts keep 70-90 % "viewed").
+**Change for ep15 (log/experiments.json):** first episode in the owner's story style: an impossible sentence said and written on frame 0 over a cutaway that shows the danger he can't see; facts happen to him as turns of the story; no gag-then-lecture block. Prediction: engaged/views ≥ 35 %, watch ratio ≥ 0.6 at 50 %.

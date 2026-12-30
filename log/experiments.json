@@ -17,6 +17,9 @@
    "Biscuit's role: Bramble rescues him (not 'Biscuit knew better')"
   ],
   "result": null,
-  "verdict": null
+  "verdict": null,
+  "video_id": "58TvzYDID2w",
+  "length_s": 46.4,
+  "sameness_test": "log/sheets/compare15.jpg: ep14/ep13 covers (flat low-poly, bottom captions, daylight camp) vs ep15 (smooth glowing cine characters, violet whiteout, words at top, cutaway diagram, black beat): not the same template"
  }
 ]

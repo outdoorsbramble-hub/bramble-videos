@@ -3,6 +3,11 @@ After every upload: an honest critique of the episode, analytics vs prediction o
 improvements to make. At least one engine improvement per run when practical.
 
 ## Engine improvement backlog (top = next)
+-9. **ep15 findings (first cine/story episode)**: cameras must be blocked around which way Bramble FACES at that moment (first pass had 6 shots on his back or on empty snow);
+   aim at the head height so faces sit mid-frame under the words (words fill y 200-800). Terrain height matters: on the windward slope add `topY(z)` to camera and target.
+   Cutaways read only from a telephoto side view (40 m out, fov 16-21) with dark violet fog in the void; a wide lens shows the extrusion receding and turns to mush.
+   The powder cloud is lumpy spheres (needs soft sprites); the footprint shot has no character in it; Biscuit's run (b17) is small in frame; the sausage glow is weak;
+   the hand/mitt is the cine kit's simple glove. Render crf 17 gave 116 MB for 46 s: finish at crf 22 (29 MB), Windsor caps uploads at 100 MB.
 -8. **ep14 findings**: the staging check flags "faces away" for every prone pose (legs-out-of-the-door, belly-flop): skip the facing test when `root.rotation.x`
    is large. Shoveling and kneel-digging both read best in profile; my first pass filmed both from behind. Ask before each shot "where is his face pointing?" and
    put the camera 60–90° off that line. The 2D crystal/section panels work but sit above characters only if the camera target is ~1 m above chest height
@@ -53,6 +58,7 @@ improvements to make. At least one engine improvement per run when practical.
 7. Moss patches are still chunky "leaves" up close: a fuzzier moss (many tiny flat quads or a noise texture) would read better.
 8. Big physical events read small in wide portrait shots (ep06's snow dump lands low in frame, half under the caption band): add a quick insert/close-up camera for impacts.
 9. Bramble's crouch hides his legs/feet in a dark lump at the bottom; a kneel pose (one knee down) would read better side-on.
+Done: **ep15**: root `engine/cine/` (copy of the cine kit, three served from bramble-deps, `render.cjs`), **`engine/cine/cast.js`**: `makeBramble(S)` (plaid texture, front-only beard, glasses + fog lens, teal bobble hat, scarf, backpack, sausage) and `makeBiscuit(S)` (smooth husky with run/walk/sit/wag/ears/tongue/look); `engine/beat/` copy with new fx `wind`, `snowcrack`, `whumpf`, `yip`; `tools/cinesheet.sh` contact sheets for cine episodes.
 Done: **ep14**: **river-valley location kit** `rv` (`rvH()`: valley floor, frozen river `rivZ(x)` with a glossy ice ribbon, frozen stream `strX(z)` up to a rock
 headwall with a **frozen waterfall** at `FW` (46 icicle columns, central ice column, ice cone at its foot), 170 headwall rocks, side valley walls, 150 spruces kept off
 the camera corridor/river/icefall view, river + foreground boulders, fallen log), moods `rvDusk` (pink sunset, cool hemi so the snow stays white) / `rvBlue` / `rvNight`;
@@ -441,3 +447,14 @@ Format: goes wrong → fix, strictly forward (no flashback), running 3-match cou
   retention at 10 s vs ep09's 0.36.
 - **Analytics on older episodes**: ep08 confirmed flop (6 views, 0 on day 2); ep09 101 views, 34.9 % avg, cliff at 4.4 s (flashback cut) — see analytics.md 12-27.
 - **Next**: hand-work close-ups from 3.5 m (backlog -6); film kneels side-on; give each fact card ≥ 3 s (cut one fact rather than rush).
+
+## ep15 — The cornice (58TvzYDID2w, 46.4 s, publishes Wed 30 Dec 21:00 UK)
+Honest review from the final file (log/sheets/ep15-cornice.jpg, contact sheets during the build):
+- **Hook**: strongest frame 0 so far: the cutaway shows him and Biscuit on a white lip with the dark drop under it, and the four lines are complete on frame 0, said and written the same. Characters are small (~13 % of the height); a closer cutaway would sell faces, but the danger is the point.
+- **Story/pacing**: no dead seconds; every bar is a new angle; the turns land (crack behind him → steps back → Biscuit still out there → can't go back → sausage → crack opens → black → he made it). The facts are spoken as story beats. Risk: 46 s is 11 s longer than ep14; the lesson block (38-43 s) is a lecture-ish coda, though short.
+- **Facts/safety**: all from CAIC, SAIS, avalanche.org, advnture (sources in the description). Conservative: he does NOT go back out on the lip; "stay well back" is the takeaway. The story never tells anyone how to escape a cornice (no source for that).
+- **Animation**: walk and kneel read; Biscuit's sit, run and jump-hug are cute and readable; the turn-around is a smooth yaw with no foot steps. Stiff arms in the fear pose. The hug arms pass through Biscuit a little.
+- **Lighting/look**: the owner's look is there (edge light, bloom, violet whiteout, warm key on faces). The snow blows out in low angles (I darkened the snow and lowered bloom, but b11/b17 are still very white).
+- **Camera**: much better after the re-block; b22 (footprints) has no character, b17 shows Biscuit too small.
+- **Sound**: driving 150 BPM beat with the hit on the crack, wind bed, snow cracks, a yip and the collapse whumpf; voice sits ~6 dB above the music (owner's 4-6 dB rule from Built Like That); -14.3 LUFS.
+- **Next improvements**: soft-sprite powder; a character in every wide; Biscuit's run filmed closer; mitt hands; a small step pattern when Bramble turns.

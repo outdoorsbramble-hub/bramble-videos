@@ -375,5 +375,32 @@
   ],
   "experiment": "1) short hook: one 4.2 s question line (ep06 had 4.4 s) instead of 6-7 s, aimed at the 4-9 s drop seen in ep10/ep11; 2) new topic family: snow-shelter building (quinzhee) in the hands-on snow-skill lane",
   "thumbnail": "refused (channel not verified)"
+ },
+ {
+  "number": 15,
+  "slug": "ep15-cornice",
+  "title": "He Thought He Was on the Mountain… He Was Standing on Air 😨 #shorts",
+  "topic": "Snow cornices: in a whiteout Bramble follows the 'edge' onto a wind-built lip over the drop; it cracks behind him; he steps back to rock, calls Biscuit back with a sausage; the lip falls",
+  "format": "STORY STYLE (first Bramble episode in the cine look): worst moment on frame 0 as a cutaway (viewer knows before he does) -> how -> drop on the crack at 8 s -> 4 turns -> black & quiet -> payoff -> loop to frame 0; words at the top, tracker strip, cuts on a 1.6 s beat",
+  "video_id": "58TvzYDID2w",
+  "url": "https://youtu.be/58TvzYDID2w",
+  "date": "2026-12-30",
+  "publish_at": "2026-12-30T21:00:00Z",
+  "slot": "Wed 21:00 UK (4 pm ET, 22:00 CET)",
+  "length_s": 46.4,
+  "facts": [
+   "Cornices form on the downwind (leeward) side of ridges from wind-drifted snow and often overhang the edge (CAIC, SAIS, avalanche.org)",
+   "From on top they are hard to detect: 'the edge might appear to be 20 feet away, but could actually be behind you' (advnture)",
+   "They often break further back than expected, even onto flat terrain (SAIS, avalanche.org)",
+   "Stay well back from corniced ridgelines; in a whiteout plan a route far from edges (CAIC, advnture)",
+   "Large cornices can be 30 ft (10 m) or taller (CAIC; description only)"
+  ],
+  "sources": [
+   "https://avalanche.state.co.us/cornice-fall",
+   "https://www.sais.gov.uk/avalanche-problems-explained/cornices",
+   "https://avalanche.org/avalanche-encylopedia/cornice",
+   "https://www.advnture.com/features/snow-cornice"
+  ],
+  "experiment": "see log/experiments.json ep15-cornice: first story-style episode (cutaway hook, dramatic irony, facts as story turns, no gag-then-lecture block)"
  }
 ]

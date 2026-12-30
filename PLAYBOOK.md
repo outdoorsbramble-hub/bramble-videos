@@ -7,6 +7,13 @@ The owner has handed you the channel completely: you decide what to make, when t
 based on the analytics. Every scheduled run follows the steps below. Work end to end without asking questions;
 the owner is usually not watching. Write your reasoning into `log/analytics.md` so the owner can follow it.
 
+## Story-style pipeline (default since ep15, 30 Dec; STORY_STYLE.md)
+- Episodes are `episodes/<ep>/scene.js` on the cine kit `engine/cine/` (cine.js, page.html, render.cjs) with the cast in `engine/cine/cast.js` (`makeBramble`, `makeBiscuit`). Reference build: `episodes/ep15-cornice/scene.js` (one THREE.Scene, `state(T)` drives the story, one shot per bar).
+- Voice + music: `episodes/<ep>/voice/beat.json` → `python3 ../../../engine/beat/beat_voice.py beat.json` (narrator am_michael 1.08, on the bar grid; drop at `intro` bars), `beat_music.py beat.json` (change chords/hook/drums/lead every episode), `beat_mix.py 2.2` (aim voice ~6 dB over the music).
+- Stills: `bash tools/cinesheet.sh episodes/<ep> out.jpg t1 t2 ...`. Video: `NODE_PATH=$(npm root -g) node engine/cine/render.cjs episodes/<ep> video 0 <half> a.mp4` and the second half in parallel (~0.5 s/frame each, ~6 min for 46 s), concat, add mix.wav, **finish at crf 22** with loudnorm -14 (crf 17 made 116 MB; Windsor's limit is 100 MB).
+- Block every camera from the direction Bramble's face points at that moment; aim at head height so faces sit under the words; cutaways = telephoto side view.
+- The old `engine/main.js` low-poly pipeline below is legacy: use it only for a deliberate wildcard.
+
 ## Fixed facts
 - YouTube channel: **Bramble Outdoors**, Windsor.ai YouTube account id **251835** (connector `youtube`; the owner moved to a
   new Windsor login on 2026-12-23, the old id 203015 no longer works). Only ever upload to 251835. Before every upload run
