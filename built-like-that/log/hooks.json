@@ -288,7 +288,8 @@
    "people": true,
    "one_change_vs_reference": "words at the TOP (owner's story style) instead of bottom word-pop captions, and an 'Imagine...' failure line first instead of the curiosity question (ep32-34); drop 6.6 s (3 bars at 109 BPM)",
    "results": {
-    "note": "IG posts 12:30 Wed; YouTube BIK0f6bN06s Wed 21:00. Not readable yet."
+    "ig_2026-12-30_15:45": "181 views / skip 28.7 % / avg 11.9 s / 2 likes at ~3.2 h",
+    "yt": "publishes 30 Dec 21:00"
    }
   },
   {
@@ -307,6 +308,24 @@
    "one_change_vs_reference": "DROP at 8.0 s (4 bars at 120 BPM; ep35 6.6 s) so the hook can play the whole failure, as the owner's reference does (drop ~8 s); first line stays an 'Imagine...' line like ep35; an ensemble hook (a whole cabin) instead of one driver",
    "results": {
     "note": "IG posts 17:00 Wed 30 Dec; YouTube Thu 31 Dec 12:30. Not readable yet."
+   }
+  },
+  {
+   "ep": 37,
+   "topic": "car windows: tempered side glass vs laminated windscreen (sinking-car escape)",
+   "staging": "'Imagine' sinking car: frame 0 the car is already nose-down in a brown river, a wave bursting over the bonnet onto the windscreen with both people inside recoiling, water jetting in from the footwell onto them at 0.3 s; outside at the waterline the driver shoving a door that will not move; the passenger hammering the windscreen, it crazes but holds; high wide of the car going down; driver's face; black; DROP on the cut to first person (your hands on the wheel, water at the side window) as choice 1 appears",
+   "first_line": "Imagine your car goes into a river.",
+   "twist": "What do you do? (hands the viewer the controls)",
+   "hit_s": 8.0,
+   "bpm": 90,
+   "key": "D minor (Dm-Bb-F-C)",
+   "drums": "clock (NEW)",
+   "lead": "kalimba (NEW)",
+   "shots_before_hit": 5,
+   "people": true,
+   "one_change_vs_reference": "the hook ends on a direct question to the viewer and the drop turns the camera into the viewer's eyes (first person), so the story after the drop is a game they play",
+   "results": {
+    "note": "IG posts 21:00 Wed 30 Dec; YouTube Thu 31 Dec 17:00. Not readable yet."
    }
   }
  ],

@@ -20,7 +20,8 @@
    "read": "2026-12-30 09:50 UK",
    "ig": "958 views / reach 834 / skip 28.1 % / avg watch 21.6 s / 8 likes at ~16.5 h (prediction skip <=30 % met, avg >=22 s just missed)",
    "yt": "publishes today 12:30: no data",
-   "ig_2026-12-30_12:45": "971 views / reach 852 / skip 28.3 % / avg 21.5 s / 9 likes at ~20 h"
+   "ig_2026-12-30_12:45": "971 views / reach 852 / skip 28.3 % / avg 21.5 s / 9 likes at ~20 h",
+   "ig_2026-12-30_15:45": "1,001 views / reach 879 / skip 28.3 % / avg 21.3 s / 9 likes at ~22.7 h (settled)"
   },
   "verdict": "UNCLEAR (IG near the predictions; YouTube curve not yet)"
  },
@@ -45,7 +46,8 @@
    "read": "2026-12-30 09:50 UK",
    "ig": "192 views / reach 181 / skip 33.7 % / avg watch 20.6 s / 0 likes at ~12.7 h (prediction skip <=25 % missed); public-building topic stalled like escalator (ep29)",
    "yt": "publishes today 17:00: no data",
-   "ig_2026-12-30_12:45": "196 views / reach 183 / skip 33.1 % / avg 21.2 s / 0 likes at ~16 h: settled; prediction missed"
+   "ig_2026-12-30_12:45": "196 views / reach 183 / skip 33.1 % / avg 21.2 s / 0 likes at ~16 h: settled; prediction missed",
+   "ig_2026-12-30_15:45": "218 views / reach 195 / skip 32.5 % / avg 23.0 s / 0 likes at ~18.7 h (settled, stalled)"
   },
   "verdict": "UNCLEAR on YouTube (publishes 30 Dec 17:00); KILL public-building topics for Instagram (2 of 2 stalled); the quiz structure is judged with ep34's YouTube curve (~1 Jan)"
  },
@@ -69,11 +71,11 @@
   ],
   "sameness_test": "on stills (log/sheets/ep35.jpg vs ep33.jpg, ep34.jpg): smooth cine hero with a real face, rainy night road, red/teal grade, words at the top, distance tracker, macro reel; ep33/34 were low-poly Figs in an office/lobby with bottom word captions, cards and plan diagrams. A stranger would not call it the same template. PASS",
   "result": {
-   "read": "2026-12-30 12:45 UK",
-   "ig": "0 views in Windsor's cache 10 min after posting",
+   "read": "2026-12-30 15:45 UK",
+   "ig": "181 views / reach 156 / skip 28.7 % / avg watch 11.9 s / 2 likes at ~3.2 h (ep32 had 1,116 at ~3 h). Skip is ordinary, but avg watch 11.9 s on a 63.8 s reel means most viewers leave within ~5 s of the 6.6 s drop",
    "yt": "publishes 30 Dec 21:00"
   },
-  "verdict": "TOO EARLY"
+  "verdict": "TOO EARLY to judge (one 3-hour read), but a WARNING: early Instagram watch time is the lowest since ep30; if ep36 (17:00) also shows avg watch < 15 s, the story-style middle is losing Instagram viewers right after the drop"
  },
  {
   "ep": 36,
@@ -93,6 +95,27 @@
   ],
   "wildcard_note": "INNOVATION's every-fourth-episode WILDCARD is counted from ep34 (first full INNOVATION.md episode): ep34, ep35, ep36, so ep37 must be a format this channel has never made.",
   "sameness_test": "on stills (log/sheets/ep36.jpg vs ep35.jpg, ep34.jpg): a bright cold-blue airliner cabin full of people with yellow masks and fog, a cutaway glowing canister, a cockpit with two masked pilots, the plane diving through golden cloud, split screens; ep35 was one driver in a car on a wet red/teal night road with a macro belt reel, ep34 low-poly Figs in a snowy lobby with quiz cards. The words-at-top + bottom tracker are shared with ep35 on purpose (the owner's STORY_STYLE default). A stranger would not call it the same template. PASS",
+  "result": null,
+  "verdict": null
+ },
+ {
+  "ep": 37,
+  "date": "2026-12-30",
+  "written": "16:05, after research, before voice, music or scene code",
+  "leak": "YouTube: Windsor still has data only to ~28 Dec, so the newest curve is still ep28 microwave (read on 30 Dec 09:41): steepest fall 9.2-11.3 s, 2-4 s after the drop, on lecture lines. Instagram today: ep35 seatbelt (story style #1) 181 views / skip 28.7 % / avg watch 11.9 s at ~3 h: people get past the hook (skip is normal) but leave within ~5 s of the 6.6 s drop, i.e. in the first story shots (brake lights flaring, foot on the brake, her face). Reason: after the drop the viewer has nothing to DO or predict; the story just runs.",
+  "borrowed_pattern": "INNOVATION.md ideas 'first person' + 'a countdown', and the 'what would you do?' survival-quiz pattern (a question the viewer answers in their head before the reveal). Benchmarks not refreshed (29 Dec entry; 3-day rule, next on 1 Jan).",
+  "experiment": "WILDCARD (never made on this channel): 'YOU'RE IN THE SEAT', a first-person survival GAME. After the drop the camera becomes the viewer's own eyes in a sinking car, and the story runs as three timed CHOICES (call for help or belt off / door or window / windscreen or side window), each with two big A/B buttons and a 3-2-1 countdown ring on the beat. The wrong pick plays out and fails on screen before the right one. The 'built like that' answer (windscreen laminated to keep you in; side windows tempered to burst into blunt cubes so you can get out) IS the answer to choice 3, landing on the second drop. A live WATER LEVEL tracker climbs DOOR -> WINDOW -> ROOF.",
+  "prediction": "Instagram avg watch >= 20 s (ep35 11.9 s at 3 h) and skip <= 28 % at ~24 h; YouTube audience_watch_ratio >= 0.85 at 12 s (ep28 0.78 at 11 s) and no fall > 0.05 inside any countdown; comments > 0 (the question asks people to check their own car)",
+  "also_different": [
+   "camera: first-person POV with the viewer's own hands in frame for most of the story (ep36 split screens and chase cameras; ep35 third person)",
+   "graphics: A/B choice buttons + a 3-2-1 countdown ring + red X / green tick, and a WATER LEVEL tracker (ep36 altitude, ep35 distance)",
+   "setting + palette: a brown-green flooded river at overcast late afternoon, murky water rising inside the cabin (ep36 cold-blue airliner, ep35 wet red/teal night road)",
+   "music: 90 BPM with NEW 'clock' drums (ticking 16th rim clicks + syncopated kick) and NEW 'kalimba' lead (ep36 120 BPM stomp + glass, ep35 109 half-time piano)",
+   "ending: the question sits over a slow push into the label in the corner of a car's side window (ep36 plane into sunset, ep35 loop to frame 0)",
+   "cast: 'you' (POV) + your friend in the passenger seat (ep36 ensemble cabin, ep35 one driver)"
+  ],
+  "wildcard_note": "every-fourth-episode WILDCARD counted from ep34; ep37 is it. Next wildcard ep41.",
+  "sameness_test": null,
   "result": null,
   "verdict": null
  }

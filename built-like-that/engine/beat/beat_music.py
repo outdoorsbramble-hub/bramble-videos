@@ -4,12 +4,13 @@ Quiet melody under the hook -> riser -> 0.1 s gap -> THE HIT -> driving section 
 beat.json music fields (change them EVERY episode, never reuse a tune):
   frames_per_bar 48-60 at 30 fps (54 = 133 BPM; one shot per bar)   key: semitones to transpose (-5..6)
   chords: 4 x [bass midi, [3 chord midis]]   hook: 4 bars x 8 eighth notes (midi, 0 = rest)   hook2: optional higher counter-melody
-  drums: four | half | break | gallop | skip | twostep | stomp    lead: bell | piano | pluck | brass | marimba | square | glass
+  drums: four | half | break | gallop | skip | twostep | stomp | clock    lead: bell | piano | pluck | brass | marimba | square | glass | kalimba
   intro: bars before the hit    sections: [["drop",8],["big",8],["quiet",4],["big",10]]; what is left of "bars" is the outro
   fx: [["ping",sec],["boom",sec],["rumble",0,4.4],["hum",0,5.3],["ding",sec]]  story sounds (rumble = growing roar + bending steel, stops dead;
       hum = mains hum + fan that grows and stops dead; ding = appliance bell; ["clatter",0,2.95(,period)] = escalator motor + step clacks, stops dead;
       (ep32) ["road",t0,t1] cabin roar that stops dead, ["slam",sec,gain] bonnet into windscreen, ["skid",t0,t1] braking squeal, ["latch",sec] catch clicks;
       ["steam",t0,t1] = relief-valve pop + hiss that fades by t1; ["cork",sec,gain] champagne pop; ["shatter",sec,gain] glass; ["clink",sec] metal tap; ["bonk",sec] knock;
+      (ep37) ["river",t0,t1] = water roaring/gurgling into a car, stops dead; ["crack",sec,gain] = laminated glass crazing (crack, no shower);
       (ep34) ["gale",t0,t1] winter gale through a door, stops dead; (ep36) ["decomp",t0,t1] cabin decompression bang + air rush; (ep33) ["creak",t0,t1] chair tipping creak, ["splash",sec,gain] mug of coffee, ["clunk",sec] heavy weight set down)
 Writes track.wav."""
 import sys,json,numpy as np
@@ -58,6 +59,9 @@ def square(m,d=.32):   # (ep34) chip-style square lead: hollow square + a touch 
 def glass(m,d=.6):   # (ep36) glassy FM bell: bright inharmonic attack (3.5x) that melts into a pure tone, light detune shimmer
     t=T(d); w=f(m); x=np.sin(2*np.pi*w*t+2.2*np.exp(-t/.06)*np.sin(2*np.pi*w*3.5*t))*np.exp(-t/.34)+.3*np.sin(2*np.pi*w*1.003*t)*np.exp(-t/.5)
     return x*np.minimum(1,t/.002)*np.minimum(1,(d-t)/.02)*.5
+def kalimba(m,d=.7):   # (ep37) thumb piano: soft tine (1x + 5.4x partial), woody thump, quick bloom then a long soft ring
+    t=T(d); w=f(m); x=np.sin(2*np.pi*w*t)*np.exp(-t/.42)+.22*np.sin(2*np.pi*w*5.4*t)*np.exp(-t/.05)+.08*np.sin(2*np.pi*w*2.01*t)*np.exp(-t/.2)
+    x+=lp(rng.standard_normal(len(t)),900)*np.exp(-t/.006)*.25; return x*np.minimum(1,t/.0015)*np.minimum(1,(d-t)/.02)*.6
 def riser(d,c0=400,c1=9000):
     t=T(d); n=rng.standard_normal((len(t),2)); out=np.zeros_like(n); K=24; 
     for k in range(K):
@@ -72,12 +76,14 @@ K,C,H,HO,TK=kick(),clap(),hat(),hat(.11),tick()
 def chord(b): return CH[(b-I)%4]
 def drop(b,big):
     t0=b*BAR; r,c=chord(b); h=HOOK[(b-I)%4]; h2=HOOK2[(b-I)%4]
-    ks,cs={'four':((0,1,2,3),(1,3)),'half':((0,1.5,2.75),(2,)),'break':((0,.75,2.5),(1,3)),'gallop':((0,.5,2,2.5),(1,3)),'skip':((0,1.75,2.5),(1,3,3.5)),'twostep':((0,1.25,2.75),(1,3)),'stomp':((0,.5,2,3.25),(1,2.5,3))}[DR]   # (ep34) twostep = UK-garage style: kick 1, the 'a' of 2, the 'a' of 3, swung hats   # (ep33) skip = kick on 1, the 'and' of 2 and 3.5; claps 2, 4 and a pickup   # (ep32) gallop = double kick on 1 and 3
+    ks,cs={'four':((0,1,2,3),(1,3)),'half':((0,1.5,2.75),(2,)),'break':((0,.75,2.5),(1,3)),'gallop':((0,.5,2,2.5),(1,3)),'skip':((0,1.75,2.5),(1,3,3.5)),'twostep':((0,1.25,2.75),(1,3)),'stomp':((0,.5,2,3.25),(1,2.5,3)),'clock':((0,.75,1.5,2.5),(1,3))}[DR]   # (ep37) clock = syncopated kick + ticking 16th rims (countdown feel)   # (ep34) twostep = UK-garage style: kick 1, the 'a' of 2, the 'a' of 3, swung hats   # (ep33) skip = kick on 1, the 'and' of 2 and 3.5; claps 2, 4 and a pickup   # (ep32) gallop = double kick on 1 and 3
     for q in ks: put(dr,K,t0+q*B,.95*PU); put(dr,np.sin(2*np.pi*f(r-12 if r>40 else r)*T(.22))*np.exp(-T(.22)/.09)*.55*(PU-1)*2,t0+q*B); kt.append(t0+q*B)
     for q in cs: put(dr,C,t0+q*B,.85)
     for q in range(4):
         put(dr,HO,t0+(q+.5)*B,.5,.15)
         for s in range(4): put(dr,H,t0+(q+s/4+(.07 if (s%2 and DR=='twostep') else 0))*B,.32 if s%2 else .45,(-1)**s*.35)
+        if DR=='clock':
+            for s in range(4): put(dr,TK,t0+(q+s/4)*B,.5 if s==0 else .28,.4*(-1)**s)
     for s in range(8):      # driving octave bass, pushed off the kick
         d=B*.46; x=saw(f(r),T(d))*.6+np.sin(2*np.pi*f(r)*T(d))*.9+.35*saw(f(r+12)*1.004,T(d)); x=np.tanh(lp(x,900 if not big else 1300)*1.4)*env(len(x),.004,.2,.6,.02); put(mu,x,t0+s*B/2,.50 if s%2 else .34)
     for s in (0,1.5,3):     # chord stabs
@@ -85,7 +91,7 @@ def drop(b,big):
     for m in c+[c[0]+12]: x=sup(m,BAR,5,.18,2200); put(mu,x*env(len(x),.05,1,.8,.08)[:,None],t0,.07 if not big else .11)
     for s,m in enumerate(h):
         if m:
-            put(le,(glass(m,.6)*1.3 if LEAD=='glass' else square(m,B*.48)*1.25 if LEAD=='square' else piano(m,.7)*1.2 if LEAD=='piano' else marimba(m)*1.25 if LEAD=='marimba' else brass(m,B*.46)*1.3 if LEAD=='brass' else pluck(m,.5,1.0 if LEAD=='bell' else 2.4)),t0+s*B/2,.62,-.1); x=sup(m,B*.48,5,.1,5000 if big else 3200); put(le,x*env(len(x),.004,.12,.5,.03)[:,None],t0+s*B/2,.24 if not big else .32)
+            put(le,(kalimba(m)*1.35 if LEAD=='kalimba' else glass(m,.6)*1.3 if LEAD=='glass' else square(m,B*.48)*1.25 if LEAD=='square' else piano(m,.7)*1.2 if LEAD=='piano' else marimba(m)*1.25 if LEAD=='marimba' else brass(m,B*.46)*1.3 if LEAD=='brass' else pluck(m,.5,1.0 if LEAD=='bell' else 2.4)),t0+s*B/2,.62,-.1); x=sup(m,B*.48,5,.1,5000 if big else 3200); put(le,x*env(len(x),.004,.12,.5,.03)[:,None],t0+s*B/2,.24 if not big else .32)
             if big and h2[s]: put(le,pluck(h2[s],.45,.7),t0+s*B/2,.26,.35)
     if (b-I)%4==3:          # fill at the end of every 4 bars
         for s in range(4): put(dr,C,t0+(3+s/4)*B,.35+.12*s)
@@ -179,6 +185,16 @@ for x in G.get('fx',[]):
     elif x[0]=='clunk':    # (ep33) a heavy test weight set down: dull metal clunk; ["clunk",sec]
         t=T(.5); y=np.sin(2*np.pi*np.cumsum(90+160*np.exp(-t/.015))/SR)*np.exp(-t/.09)+sum(np.sin(2*np.pi*w*t)*np.exp(-t*dd) for w,dd in ((520,18),(870,25)))*.2
         i=int(x[1]*SR); n=min(len(y),L-i); FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.85
+    elif x[0]=='river':    # (ep37) river pouring into a car: low roar + gurgle bubbles, swells, stops dead at the end; ["river",t0,t1]
+        d=x[2]-x[1]; t=T(d); n=rng.standard_normal(len(t)); g=.55+.45*np.minimum(1,t/1.2)
+        y=lp(n,420,2)*1.0+hp(lp(n,2400),600)*.22*(1+.5*np.sin(2*np.pi*1.7*t))
+        for j in range(int(d*9)):
+            o=rng.random()*d; k=int(o*SR); tt=T(.08); fr=300+500*rng.random(); y[k:k+len(tt)]+=np.sin(2*np.pi*np.cumsum(fr*(1+3*tt))/SR)[:len(y)-k]*np.exp(-tt/.02)[:len(y)-k]*.35
+        y=y/np.abs(y).max()*.55*g*np.minimum(1,t/.02); y[-int(.02*SR):]*=np.linspace(1,0,int(.02*SR)); i=int(x[1]*SR); n2=min(len(y),L-i); FALL[i:i+n2]+=np.stack([y[:n2],np.roll(y,200)[:n2]],1)*.85
+    elif x[0]=='crack':    # (ep37) laminated glass crazing: sharp crack + a few creaking ticks, no falling shower; ["crack",sec(,gain)]
+        t=T(.7); y=hp(rng.standard_normal(len(t)),1800)*np.exp(-t/.012)*.9+np.sin(2*np.pi*np.cumsum(240+400*np.exp(-t/.01))/SR)*np.exp(-t/.05)*.5; g=x[2] if len(x)>2 else 1
+        for j in range(7): o=.03+.4*rng.random(); k=int(o*SR); tt=T(.02); y[k:k+len(tt)]+=hp(rng.standard_normal(len(tt)),3500)*np.exp(-tt/.003)*.35
+        i=int(x[1]*SR); n=min(len(y),L-i); FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.85*g
     elif x[0]=='gale':     # (ep34) a winter gale howling through an open door: roar + whistle that swells, stops dead at the end (cut to black); ["gale",t0,t1]
         d=x[2]-x[1]; t=T(d); n=rng.standard_normal(len(t)); g=(.6+.4*np.sin(np.pi*np.minimum(1,t/d*1.3)))
         y=lp(n,500,2)*.8+hp(lp(n,3000),900)*.25*(1+.5*np.sin(2*np.pi*.9*t)); y+=np.sin(2*np.pi*np.cumsum(620+180*np.sin(2*np.pi*.37*t)+90*np.sin(2*np.pi*1.3*t))/SR)*.05

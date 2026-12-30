@@ -1,0 +1,388 @@
+{
+ "frames_per_bar": 80,
+ "key": 0,
+ "seed": 37,
+ "voice": "am_michael",
+ "speed": 1.1,
+ "hold": 3.0,
+ "intro": 3,
+ "drums": "clock",
+ "lead": "kalimba",
+ "punch": 1.5,
+ "chords": [
+  [
+   38,
+   [
+    62,
+    65,
+    69
+   ]
+  ],
+  [
+   34,
+   [
+    62,
+    65,
+    70
+   ]
+  ],
+  [
+   41,
+   [
+    60,
+    65,
+    69
+   ]
+  ],
+  [
+   36,
+   [
+    60,
+    64,
+    67
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   74,
+   0,
+   77,
+   74,
+   0,
+   72,
+   69,
+   0
+  ],
+  [
+   74,
+   0,
+   77,
+   74,
+   0,
+   77,
+   79,
+   0
+  ],
+  [
+   81,
+   0,
+   79,
+   77,
+   0,
+   76,
+   72,
+   0
+  ],
+  [
+   74,
+   0,
+   72,
+   69,
+   0,
+   72,
+   74,
+   0
+  ]
+ ],
+ "hook2": [
+  [
+   86,
+   0,
+   0,
+   0,
+   84,
+   0,
+   81,
+   0
+  ],
+  [
+   86,
+   0,
+   0,
+   0,
+   84,
+   0,
+   89,
+   0
+  ],
+  [
+   88,
+   0,
+   0,
+   0,
+   86,
+   0,
+   84,
+   0
+  ],
+  [
+   81,
+   0,
+   84,
+   0,
+   86,
+   0,
+   0,
+   0
+  ]
+ ],
+ "sections": [
+  [
+   "drop",
+   4
+  ],
+  [
+   "big",
+   6
+  ],
+  [
+   "quiet",
+   2
+  ],
+  [
+   "big",
+   5
+  ]
+ ],
+ "fx": [
+  [
+   "river",
+   0,
+   7.6
+  ],
+  [
+   "slam",
+   0.3,
+   0.9
+  ],
+  [
+   "splash",
+   0.3,
+   1.2
+  ],
+  [
+   "bonk",
+   2.6
+  ],
+  [
+   "bonk",
+   3.0
+  ],
+  [
+   "crack",
+   3.9,
+   1.0
+  ],
+  [
+   "crack",
+   4.3,
+   0.8
+  ],
+  [
+   "latch",
+   13.35
+  ],
+  [
+   "bonk",
+   18.75
+  ],
+  [
+   "bonk",
+   19.25
+  ],
+  [
+   "crack",
+   28.55,
+   1.0
+  ],
+  [
+   "crack",
+   29.0,
+   0.7
+  ],
+  [
+   "river",
+   34.7,
+   39.95
+  ],
+  [
+   "shatter",
+   40.0,
+   1.3
+  ],
+  [
+   "splash",
+   46.05,
+   0.9
+  ],
+  [
+   "clink",
+   51.4
+  ]
+ ],
+ "lines": [
+  {
+   "at": 0.02,
+   "cap": "IMAGINE YOUR CAR|r:GOES INTO A RIVER.",
+   "say": "Imagine your car goes into a river.",
+   "blk": 1
+  },
+  {
+   "at": 0.85,
+   "cap": "THE DOOR|r:WON'T OPEN.",
+   "say": "The door won't open.",
+   "blk": 1
+  },
+  {
+   "at": 1.3,
+   "cap": "THE WINDSCREEN|r:WON'T BREAK.",
+   "say": "The windscreen won't break.",
+   "blk": 1
+  },
+  {
+   "at": 1.85,
+   "cap": "YOU HAVE|r:ABOUT A MINUTE.",
+   "say": "You have about a minute.",
+   "blk": 1
+  },
+  {
+   "at": 2.35,
+   "cap": "WHAT DO YOU DO?",
+   "say": "What do you do?",
+   "blk": 1
+  },
+  {
+   "at": 3.2,
+   "cap": "YOUR MOVE.|CALL FOR HELP,|g:OR BELT OFF?",
+   "say": "Your move. Call for help, or belt off?",
+   "blk": 1
+  },
+  {
+   "at": 4.8,
+   "cap": "r:NO CALLS.|g:BELT OFF. NOW.",
+   "say": "No calls. Belt off, now.",
+   "blk": 1
+  },
+  {
+   "at": 5.5,
+   "cap": "NEXT:|THE DOOR,|g:OR THE WINDOW?",
+   "say": "Next. The door, or the window?",
+   "blk": 1
+  },
+  {
+   "at": 6.9,
+   "cap": "THE DOOR.|r:IT WON'T MOVE.",
+   "say": "The door. It won't move.",
+   "blk": 1
+  },
+  {
+   "at": 7.5,
+   "cap": "THE RIVER IS|r:PRESSING IT SHUT.",
+   "say": "The river is pressing it shut.",
+   "blk": 1
+  },
+  {
+   "at": 8.15,
+   "cap": "g:SO, THE WINDOW.",
+   "say": "So, the window.",
+   "blk": 1
+  },
+  {
+   "at": 8.5,
+   "cap": "THE BUTTON?|r:DEAD.",
+   "say": "The button? Dead.",
+   "blk": 1
+  },
+  {
+   "at": 9.1,
+   "cap": "BREAK THE WINDSCREEN,|g:OR THE SIDE WINDOW?",
+   "say": "Break the windscreen, or the side window?",
+   "blk": 1
+  },
+  {
+   "at": 10.6,
+   "cap": "THE WINDSCREEN?|r:IT CRACKS, BUT HOLDS.",
+   "say": "The windscreen? It cracks, but it holds.",
+   "blk": 1
+  },
+  {
+   "at": 11.45,
+   "cap": "TWO SHEETS OF GLASS,|g:PLASTIC IN BETWEEN.",
+   "say": "Two sheets of glass, with plastic in between.",
+   "blk": 1
+  },
+  {
+   "at": 12.45,
+   "cap": "IN A CRASH,|g:IT KEEPS YOU INSIDE.",
+   "say": "In a crash, it keeps you inside.",
+   "blk": 1
+  },
+  {
+   "at": 13.12,
+   "cap": "r:HERE, IT TRAPS YOU.",
+   "say": "Here, it traps you.",
+   "blk": 1
+  },
+  {
+   "at": 13.6,
+   "cap": "THE WATER|r:REACHES THE GLASS.",
+   "say": "The water reaches the glass.",
+   "blk": 1
+  },
+  {
+   "at": 14.15,
+   "cap": "SIDE WINDOW.|g:HIT THE CORNER.",
+   "say": "Side window. Hit the corner.",
+   "blk": 1
+  },
+  {
+   "at": 15.3,
+   "cap": "IT BURSTS INTO|g:BLUNT LITTLE CUBES.",
+   "say": "It bursts, into blunt little cubes.",
+   "blk": 1
+  },
+  {
+   "at": 16.05,
+   "cap": "SIDE WINDOWS ARE|g:BUILT TO SHATTER,",
+   "say": "Side windows are built to shatter,",
+   "blk": 1
+  },
+  {
+   "at": 16.75,
+   "cap": "g:SO YOU CAN GET OUT.",
+   "say": "so you can get out."
+  },
+  {
+   "at": 17.3,
+   "cap": "OUT. UP.|g:AIR.",
+   "say": "Out. Up. Air.",
+   "blk": 1
+  },
+  {
+   "at": 17.85,
+   "cap": "IT'S BUILT LIKE THAT|g:FOR A REASON.",
+   "say": "It's built like that, for a reason.",
+   "blk": 1
+  },
+  {
+   "at": 18.65,
+   "cap": "BUT SOME NEWER CARS|r:USE WINDSCREEN GLASS|r:IN THE SIDES TOO.",
+   "say": "But some newer cars use windscreen glass in the sides too.",
+   "blk": 1
+  },
+  {
+   "at": 19.8,
+   "cap": "THE LABEL IN THE CORNER|g:TELLS YOU WHICH.",
+   "say": "The label in the corner tells you which.",
+   "blk": 1
+  },
+  {
+   "at": 20.6,
+   "cap": "GO CHECK YOUR CAR.|DOES IT SAY|r:LAMINATED|g:OR TEMPERED?",
+   "say": "Go check your car. Does the side window say laminated, or tempered?",
+   "blk": 1
+  }
+ ],
+ "bars": 24
+}
