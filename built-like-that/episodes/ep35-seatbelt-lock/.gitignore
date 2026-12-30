@@ -1,0 +1,7 @@
+# working files from the render and quality gate (not part of the episode record)
+st/
+gate/
+g2/
+*.log
+*.mp4
+*.wav
