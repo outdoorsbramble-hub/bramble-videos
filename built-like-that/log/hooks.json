@@ -290,6 +290,24 @@
    "results": {
     "note": "IG posts 12:30 Wed; YouTube BIK0f6bN06s Wed 21:00. Not readable yet."
    }
+  },
+  {
+   "ep": 36,
+   "topic": "plane oxygen masks (chemical generator, emergency descent)",
+   "staging": "STORY STYLE in an airliner cabin, 'imagine': frame 0 the cabin has just lost its air, fog streaming, papers flying, masks already falling out of the ceiling, every passenger moving (arms up, shielding faces); at 0.3 s a falling mask smacks in front of her face (burst, shake, flash); face close with masks swinging; high wide down the aisle, rows of dangling masks and reaching arms; her mask on with the altitude tracker reading 35,000 ft 'NO AIR'; black 7.45-8.0 s; DROP 8.0 s on her yanking the mask down",
+   "first_line": "Imagine this, at thirty-five thousand feet.",
+   "twist": "And they only last minutes.",
+   "hit_s": 8.0,
+   "bpm": 120,
+   "key": "C minor (Cm-Ab-Eb-Bb)",
+   "drums": "stomp (NEW: kick 1, and-of-1, 3, a-of-4; claps 2, and-of-3, 4)",
+   "lead": "glass (NEW FM bell)",
+   "shots_before_hit": 4,
+   "people": true,
+   "one_change_vs_reference": "DROP at 8.0 s (4 bars at 120 BPM; ep35 6.6 s) so the hook can play the whole failure, as the owner's reference does (drop ~8 s); first line stays an 'Imagine...' line like ep35; an ensemble hook (a whole cabin) instead of one driver",
+   "results": {
+    "note": "IG posts 17:00 Wed 30 Dec; YouTube Thu 31 Dec 12:30. Not readable yet."
+   }
   }
  ],
  "recent_old_format": {

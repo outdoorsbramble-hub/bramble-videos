@@ -1,0 +1,344 @@
+{
+ "frames_per_bar": 60,
+ "key": 0,
+ "seed": 36,
+ "voice": "am_michael",
+ "speed": 1.1,
+ "hold": 2.6,
+ "intro": 4,
+ "drums": "stomp",
+ "lead": "glass",
+ "punch": 1.5,
+ "chords": [
+  [
+   36,
+   [
+    60,
+    63,
+    67
+   ]
+  ],
+  [
+   32,
+   [
+    60,
+    63,
+    68
+   ]
+  ],
+  [
+   39,
+   [
+    58,
+    63,
+    67
+   ]
+  ],
+  [
+   34,
+   [
+    58,
+    62,
+    65
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   67,
+   67,
+   0,
+   70,
+   0,
+   72,
+   70,
+   0
+  ],
+  [
+   67,
+   67,
+   0,
+   70,
+   0,
+   75,
+   72,
+   0
+  ],
+  [
+   67,
+   67,
+   0,
+   70,
+   0,
+   72,
+   74,
+   0
+  ],
+  [
+   75,
+   0,
+   74,
+   72,
+   0,
+   70,
+   67,
+   0
+  ]
+ ],
+ "hook2": [
+  [
+   79,
+   0,
+   0,
+   82,
+   0,
+   0,
+   79,
+   0
+  ],
+  [
+   79,
+   0,
+   0,
+   82,
+   0,
+   0,
+   84,
+   0
+  ],
+  [
+   79,
+   0,
+   0,
+   82,
+   0,
+   0,
+   86,
+   0
+  ],
+  [
+   84,
+   0,
+   82,
+   0,
+   79,
+   0,
+   0,
+   0
+  ]
+ ],
+ "sections": [
+  [
+   "drop",
+   8
+  ],
+  [
+   "big",
+   8
+  ],
+  [
+   "quiet",
+   3
+  ],
+  [
+   "big",
+   6
+  ]
+ ],
+ "fx": [
+  [
+   "decomp",
+   0,
+   2.9
+  ],
+  [
+   "ding",
+   2.1
+  ],
+  [
+   "decomp",
+   3.1,
+   7.4
+  ]
+ ],
+ "lines": [
+  {
+   "at": 0.02,
+   "cap": "IMAGINE THIS|r:AT 35,000 FEET.",
+   "say": "Imagine this, at thirty-five thousand feet.",
+   "blk": 1
+  },
+  {
+   "at": 1.4,
+   "cap": "THE CABIN|r:LOSES PRESSURE.",
+   "say": "The cabin loses pressure.",
+   "blk": 1
+  },
+  {
+   "at": 2.25,
+   "cap": "THE MASKS DROP.",
+   "say": "The masks drop.",
+   "blk": 1
+  },
+  {
+   "at": 2.95,
+   "cap": "AND THEY ONLY LAST|r:MINUTES.",
+   "say": "And they only last minutes."
+  },
+  {
+   "at": 4.25,
+   "cap": "SHE PULLS HERS DOWN.",
+   "say": "She pulls hers down.",
+   "blk": 1
+  },
+  {
+   "at": 4.95,
+   "cap": "THE PULL|r:LIGHTS A FIRE.",
+   "say": "The pull lights a fire."
+  },
+  {
+   "at": 5.75,
+   "cap": "A CANISTER ABOVE HER|g:BURNS, MAKING OXYGEN.",
+   "say": "A canister above her burns, making oxygen.",
+   "blk": 1
+  },
+  {
+   "at": 7.25,
+   "cap": "r:IT CAN'T BE STOPPED.",
+   "say": "It can't be stopped."
+  },
+  {
+   "at": 7.9,
+   "cap": "SO WHY|r:ONLY MINUTES?",
+   "say": "So why only minutes?",
+   "blk": 1
+  },
+  {
+   "at": 8.6,
+   "cap": "BECAUSE UP FRONT,",
+   "say": "Because up front,",
+   "blk": 1
+  },
+  {
+   "at": 9.05,
+   "cap": "THE PILOTS ARE|g:ALREADY DIVING.",
+   "say": "the pilots are already diving."
+  },
+  {
+   "at": 9.95,
+   "cap": "DOWN TO 10,000 FEET,",
+   "say": "Down to ten thousand feet,",
+   "blk": 1
+  },
+  {
+   "at": 10.6,
+   "cap": "g:WHERE YOU CAN BREATHE.",
+   "say": "where you can breathe."
+  },
+  {
+   "at": 11.35,
+   "cap": "THE MASK ONLY HAS|g:TO OUTLAST THE DIVE.",
+   "say": "The mask only has to outlast the dive.",
+   "blk": 1
+  },
+  {
+   "at": 12.6,
+   "cap": "BUT HER BAG|r:STAYS FLAT.",
+   "say": "But her bag stays flat.",
+   "blk": 1
+  },
+  {
+   "at": 13.35,
+   "cap": "r:IS IT BROKEN?",
+   "say": "Is it broken?"
+  },
+  {
+   "at": 14.05,
+   "cap": "NO.|THE OXYGEN|g:STILL FLOWS.",
+   "say": "No. The oxygen still flows.",
+   "blk": 1
+  },
+  {
+   "at": 15.1,
+   "cap": "THEN A SMELL.|r:LIKE BURNING.",
+   "say": "Then, a smell. Like burning.",
+   "blk": 1
+  },
+  {
+   "at": 16.0,
+   "cap": "g:THAT'S NORMAL TOO.",
+   "say": "That's normal too."
+  },
+  {
+   "at": 16.75,
+   "cap": "THE MAN BESIDE HER|r:CAN'T GET HIS ON.",
+   "say": "The man beside her can't get his on.",
+   "blk": 1
+  },
+  {
+   "at": 17.8,
+   "cap": "UP HERE,|r:YOU DON'T HAVE LONG.",
+   "say": "Up here, you don't have long.",
+   "blk": 1
+  },
+  {
+   "at": 18.6,
+   "cap": "HERS FIRST.|g:THEN HIS.",
+   "say": "Hers first. Then his.",
+   "blk": 1
+  },
+  {
+   "at": 20.2,
+   "cap": "r:20,000 FEET.",
+   "say": "Twenty thousand feet.",
+   "blk": 1
+  },
+  {
+   "at": 21.2,
+   "cap": "r:15,000.",
+   "say": "Fifteen thousand.",
+   "blk": 1
+  },
+  {
+   "at": 22.15,
+   "cap": "ALMOST...",
+   "say": "Almost.",
+   "blk": 1
+  },
+  {
+   "at": 23.05,
+   "cap": "g:10,000 FEET.",
+   "say": "Ten thousand feet.",
+   "blk": 1
+  },
+  {
+   "at": 23.85,
+   "cap": "g:THEY CAN BREATHE.",
+   "say": "They can breathe."
+  },
+  {
+   "at": 24.75,
+   "cap": "IT'S BUILT LIKE THAT|g:FOR A REASON.",
+   "say": "It's built like that, for a reason.",
+   "blk": 1
+  },
+  {
+   "at": 26.0,
+   "cap": "MINUTES LATER,|THE CANISTER|g:BURNS OUT.",
+   "say": "Minutes later, the canister burns out.",
+   "blk": 1
+  },
+  {
+   "at": 27.3,
+   "cap": "g:NOBODY NEEDS IT NOW.",
+   "say": "Nobody needs it now."
+  },
+  {
+   "at": 28.35,
+   "cap": "GUESS: WITHOUT A MASK|UP THERE, HOW MANY SECONDS|g:COULD YOU THINK CLEARLY?",
+   "say": "Guess. Without a mask up there, how many seconds could you think clearly?",
+   "blk": 1
+  }
+ ],
+ "bars": 32
+}

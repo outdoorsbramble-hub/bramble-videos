@@ -68,5 +68,26 @@
   "sameness_test": "on stills (log/sheets/ep35.jpg vs ep33.jpg, ep34.jpg): smooth cine hero with a real face, rainy night road, red/teal grade, words at the top, distance tracker, macro reel; ep33/34 were low-poly Figs in an office/lobby with bottom word captions, cards and plan diagrams. A stranger would not call it the same template. PASS",
   "result": null,
   "verdict": null
+ },
+ {
+  "ep": 36,
+  "date": "2026-12-30",
+  "written": "13:40, after voice + music, before any scene code",
+  "leak": "YouTube ep27 food cans (old format, 76 s, 1,162 views; read this run): holds ~1.06 to 5 s, then falls 1.04 -> 0.73 between 5.3 s and 15.2 s, steepest 11.4-13.7 s, inside s2 'The cause? Food cans are sealed with the air pushed out...' (the explanation right after the hook); a slow slide through the middle; and the sharpest step 0.37 -> 0.19 at 61.6-66.2 s on 'Smooth caves in. Ridges hold. It's built like that for a reason.' (slogan) into the question. Same as ep23/24/25/28: people leave at the lecture after the hook and at the slogan. No music-hook or story-style episode after ep28 has a YouTube curve yet (Windsor data to ~28 Dec).",
+  "borrowed_pattern": "INNOVATION.md idea 'a race between two things' + the owner's STORY_STYLE reference (a live tracker as the reason to keep watching; hope/worse turns; black and quiet before the turn). Benchmarks not refreshed (29 Dec entry, 3-day rule).",
+  "experiment": "SPLIT-SCREEN RACE: from the drop the screen is often two places at once, the cabin (her, top) and the cockpit / the plane diving (bottom), with one ALTITUDE tracker racing down to a green 10,000 ft line. The surprising answer (the masks only last minutes because the pilots are already diving to air you can breathe) lands at 17-24 s, then the hope/worse turns (flat bag, burning smell, the man who can't get his on) play inside the race. The slogan sits on the second drop at 49.5 s, followed by two payoff lines, so it does not signal the end.",
+  "prediction": "YouTube audience_watch_ratio >= 0.80 at 12 s and >= 0.75 at 20 s (ep27 0.73 at 15 s, ep28 0.78 at 11 s); no step > 0.06 around the slogan (49-52 s); average view % >= 58; IG skip <= 27 % and avg watch >= 23 s at ~24 h",
+  "also_different": [
+   "setting + palette: airliner cabin in cold white-blue light, yellow masks, fog; golden-hour sky outside (ep35 wet night road, red/teal)",
+   "camera: split frames (top/bottom), aisle-level wide, a cockpit over the pilots' shoulders, an exterior chase of the plane diving (ep35 one car, macro reel)",
+   "music: C minor 120 BPM, NEW 'stomp' drums, NEW 'glass' FM-bell lead (ep35 F# minor 109 BPM half-time piano)",
+   "cast: an ensemble (her, the man beside her, other passengers, two pilots) instead of one driver",
+   "tracker: altitude falling to a green target line (ep35 distance to a lorry)",
+   "ending: the question sits over the plane levelling out into sunlight, not a loop back to frame 0 (ep35 looped)"
+  ],
+  "wildcard_note": "INNOVATION's every-fourth-episode WILDCARD is counted from ep34 (first full INNOVATION.md episode): ep34, ep35, ep36, so ep37 must be a format this channel has never made.",
+  "sameness_test": null,
+  "result": null,
+  "verdict": null
  }
 ]
