@@ -1082,5 +1082,27 @@
   "music": "original: 109 BPM (66 frames/bar), F# minor F#m-D-A-E, drums 'half', lead 'piano', punch 1.55, seed 35; fx road, skid, splash, bonk; voice 6.4 dB over the music; music alone -19.8 -> -10.0 dB at the drop",
   "hits": "drop 6.6 s (bar 3), quiet dip bars 17-20 (three/two/one metres), second drop 44.0 s (bar 20: she stops)",
   "comment_question": "UNREVEALED year guess, captioned, alone, held 2.6 s: 'Guess: what year was this belt invented?' (answer 1959 in the YouTube description)"
+ },
+ {
+  "ep": 36,
+  "slug": "ep36-oxygen-masks",
+  "title": "Why do plane oxygen masks run out so fast?",
+  "date": "2026-12-30",
+  "slot": "17:00 (Wed) on Instagram; YouTube Thu 31 Dec 12:30 (next free slot after ep35's Wed 21:00)",
+  "length_s": 64.0,
+  "version": 1,
+  "format": "STORY STYLE #2 (cine kit) inside the locked music-hook, SPLIT-SCREEN RACE: 'Imagine this, at 35,000 feet' cabin hook (fog, papers, masks already falling at frame 0, a mask smacks in front of her face at 0.3 s, everyone moving), face close, aisle wide, her mask on with the altitude tracker; black 7.45 s; DROP 8.0 s on her yanking the mask down; cutaway canister lights; split canister/cabin; cockpit (pilots in masks push the nose down) at 17 s; the plane diving + altitude tracker; the answer complete by 24.7 s; turns: flat bag (x-ray flow), burning smell (normal), the man beside her fading, hers first then his; near-black dip counting 20,000 / 15,000 / almost; second drop 46.0 s out of the cloud at 10,000 ft SAFE AIR; masks off; slogan + logo stamp 49.5 s on a sunlit wide; canister burns out; question over the plane cruising into the sunset (no loop)",
+  "voice": "am_michael 1.1",
+  "buffer_asset": "6b350f9c8a0d3d9003de73f2",
+  "posts": {
+   "youtube_windsor": "cL-p38pnm20",
+   "instagram": "6b350fa20ddb17bb3ee32259",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 30 Dec 12:42 lists only YouTube + Instagram)",
+  "person": "cine Hero ensemble: her (invented passenger: skin 0xa86a44, black long hair, coral-red top, navy trousers), the man beside her (fair, green top), 10 other passengers, two pilots in white shirts; nobody hurt (the man only gets drowsy, then breathes)",
+  "music": "original: 120 BPM (60 frames/bar), C minor Cm-Ab-Eb-Bb, NEW drums 'stomp', NEW lead 'glass', punch 1.5, seed 36; fx decomp x2, ding; voice 6.5 dB over the music; music alone -19.5 -> -8.6 dB at the drop",
+  "hits": "drop 8.0 s (bar 4), quiet dip bars 20-23 (20,000 / 15,000 / almost), second drop 46.0 s (bar 23: 10,000 feet)",
+  "comment_question": "UNREVEALED number guess, captioned, alone, held 3.6 s: 'Guess: without a mask up there, how many seconds could you think clearly?' (answer 30-60 s in the YouTube description)"
  }
 ]

@@ -1879,3 +1879,42 @@ washed out by the headlights; hair still looks like tubes; 1.5-2.2 s is a very c
 Kit: ep35 scene.js — `ribbon()` (flat belt/strap through any points, rebuilt per frame), seated-driver `pose()` with lean/fly/brace and a belt that follows her shoulder, car with cutaway door + wipers +
 interior (dash dials, wheel, seats, cup, bag, B-pillar reel + D-ring), wet night road with scrolling dashes/lamps, brake-light reflections and rain that skips the cabin, plain lorry with flaring brake lights,
 macro inertia reel (toothed ratchet, pawl, pendulum, centrifugal arm, sparks, tilt), distance `tracker()`, logo `stamp()` for the cine kit, `splash()` droplets.
+
+## ep36 Why do plane oxygen masks run out so fast? — 2026-12-30 12:41 run (STORY STYLE #2, split-screen race, music-hook #9)
+WHERE VIEWERS LEAVE / account analysis (Windsor IG builtlikethat_ig + YouTube 286774, Buffer):
+1. YouTube: Windsor still only has data to ~28 Dec, so no music-hook Short after ep28 and no story-style Short has a curve. Read one more old-format curve, ep27 food cans (76 s, 1,162 views,
+   52 % avg): holds ~1.06 to 5 s, then 1.04 -> 0.73 between 5.3 and 15.2 s, steepest 11.4-13.7 s, in s2 "The cause? Food cans are sealed with the air pushed out..." (the lecture right after the hook);
+   a slow slide through the middle; the sharpest step 0.37 -> 0.19 at 61.6-66.2 s on "Smooth caves in. Ridges hold. It's built like that for a reason." into the question. Five curves now agree
+   (ep23/24/25/27/28): the lecture after the hook and the slogan-as-ending are where people go.
+2. Instagram (~16-20 h): ep33 chair 971 / skip 28.3 % / 21.5 s; ep34 revolving doors 196 / 33.1 % / 21.2 s (settled, stalled). ep35 seatbelt (story style #1) went out at 12:34: no data yet.
+   Followers 8. Benchmarks not refreshed (3-day rule; next on 1 Jan).
+LESSONS APPLIED: (a) no "the cause?" lecture: the first story shot is her pulling the mask, and every fact is something happening to her or the pilots; the surprising answer is complete by 24.7 s;
+(b) the slogan sits on the second drop at 49.5 s with two more story beats after it, then the question, so "built like that" no longer means "it's over"; (c) a live tracker (altitude) again, but as a RACE
+against the canister, so there is a reason to watch to the end.
+EXPERIMENT (logged before building): SPLIT-SCREEN RACE (cabin / cockpit / diving plane at once, one altitude tracker to a green 10,000 ft line). Also different from ep35: bright cold-blue cabin +
+golden-hour sky (vs wet red/teal night road), an ensemble of 12 passengers + 2 pilots (vs one driver), cockpit + exterior chase cameras, C minor 120 BPM with NEW 'stomp' drums + NEW 'glass' lead,
+ending on the plane cruising into the sunset (no loop). Sameness test on stills: PASS (log/sheets/ep36.jpg). WILDCARD counting starts at ep34: ep37 must be a never-made format.
+Topic test: pass ("the masks only last minutes on purpose: the pilots are already diving to air you can breathe; the flat bag and the burning smell are normal"). Topic 8/10. Hook score before writing 8/10
+(a whole cabin in fog with masks falling onto people, an honest "imagine").
+Quality gate (3 still rounds, full render ~34 min, then 3 ranges re-rendered and spliced; final frames every 0.5 s for 0-8.5 s and 59-64 s, every 3 s between, plus the dive shot — all viewed):
+- Fixed before the render: faces washed out (key light moved back to ~4 m), row-0 passenger and an empty seat filling frame 0, cameras inside seat backs (3 shots), pilots outside the narrow vertical frame
+  (seats moved in, camera back), the drop shot unreadable (now her yanking the mask down, the mask following her hand), canister split framing, the plane too close.
+- Fixed after the full render (re-rendered 2.7-7.6 s, 19.9-22.6 s, 56.6-64 s): "MINUTES." sat over her forehead (reframed lower); a cloud whited out the first frames of the dive shot (clouds now culled near
+  the camera, camera set before the clouds); clouds popping behind the question (slower, lower). ACCURACY fix: "The cabin loses its air" / tracker "NO AIR" overstated a decompression (the air thins,
+  it isn't gone): re-voiced as "The cabin loses pressure." and the tracker reads "THIN AIR".
+- Frame 0: the cabin already in fog, papers flying, masks falling, every passenger with arms up / shielding; a mask hits in front of her face at 0.3 s (burst, shake). Nobody hurt.
+- Drop: hook speech ends 7.36 s, black 7.45-8.0 s (-29.5 dB), cut + drop 8.0 s on her pulling the mask (-14.4 dB), next words 8.46 s. Music alone -19.5 -> -8.6 dB at the drop. Second drop 46.0 s.
+- Words: top, building line by line, auto-fit to 940 px; the question block alone and held 3.6 s after he stops (60.4 -> 64.0 s). Altitude tracker in the bottom strip like ep35.
+- Audio: voice -17.3 dB vs music under him -23.8 dB = 6.5 dB (routine 6-9 ✓); final -14.0 LUFS integrated. Not listened to by ear.
+- Facts: each spoken fact with ≥2 sources in sources.md (SKYbrary, Wikipedia, Gizmodo, Ask the Captain, Yahoo/T+L, Flight Safety Foundation/FAA, UBC). "Only minutes" is the wording all four duration
+  sources support (they give 10-14, 12-20 and 15+ min). The flight and passengers are invented and framed with "Imagine"; the altitude tracker compresses time and never states a duration. Accuracy 10.
+- Monetisation checklist: 64.0 s ✓; clearly distinct from ep33-ep35 ✓; original researched script, sources in the description ✓; synthesised music, a generic white/blue airliner with no name or
+  logo ✓; nobody injured (the man only gets drowsy, then breathes) ✓; YouTube made_for_kids false, category 27; IG AI flag unset; TikTok: no channel.
+Scores: hook 8, clarity 8, visuals 7 (cabin, crowd and cockpit read well; the cockpit-from-behind shot shows mostly the backs of two heads, the canister is abstract, hair still tube-like), pacing 8,
+ending 7, freshness 8, accuracy 10 → PASS.
+Would I stop scrolling? Yes: a whole cabin in fog with masks dropping onto people under "IMAGINE THIS AT 35,000 FEET" reads instantly. Weak spots: the first 2 s are busy (papers, masks, arms) and the
+mask hit is small; the pilots are only seen from behind in their main shot; the drop frame is very bright for a few frames.
+Kit: beat_music.py drums 'stomp', lead 'glass', fx 'decomp'. ep36 scene.js kits: airliner cabin (curved fuselage, bins, windows, 3+3 seats with screens, PSU hatches), dangling oxygen masks with drop +
+swing + `hold` (follows a hand), face masks parented to any Hero's head, seated `seat()` poses (rest/up/flail/shield/face/pull/help/fumble/thumb/laugh), cabin fog, flying papers, cockpit (panel with live
+canvas PFD + altitude, yokes, seats, two pilots), exterior airliner (lathe fuselage, wings, engines, fin, window rows) + instanced clouds with camera cull, cutaway chemical oxygen generator (burn front,
+firing pin, O2 particles along a tube), altitude tracker with a green target line.

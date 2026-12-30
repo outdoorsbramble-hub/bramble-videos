@@ -713,3 +713,14 @@ No copyrighted characters, logos or other channels' content. Every episode clear
   Fix shots by rendering only their frame ranges and splicing with ffmpeg trim (frames = Math.round(sec * 30)).
 - Comment ask: unrevealed YEAR guess ("what year was this belt invented?", answer in the description), a variant of the number guess.
 - Kits listed in reviews.md (ep35: ribbon belt, seated driver pose, car interior + cutaway, wet night road + lorry, macro inertia reel, tracker, logo stamp for cine).
+
+## Updates 2026-12-30 (ep36, STORY STYLE #2, split-screen race)
+- RETENTION, five old-format curves now agree (ep23/24/25/27/28): the lecture right after the hook ("The cause? ...") and the slogan used as the ending are where people leave. Default from now on:
+  open the story with what the person does next, finish the surprising answer by ~25 s, and put the slogan on the second drop with story beats after it (ep34-ep36 test this; judge with their curves).
+- WILDCARD counting (INNOVATION.md "every fourth episode") starts at ep34: ep37 must be a format this channel has never made.
+- Accuracy wording: "loses pressure" / "thin air", never "loses its air" / "no air", for a decompression. Where sources give different durations, say only what all of them support ("only minutes").
+- Cine-kit gotchas: vertical frames at fov 46 are only ~27° wide: two people side by side must sit within ~0.4 m of the axis or move the camera back; check every cabin/aisle camera is not inside a seat
+  back; set the camera BEFORE any per-frame instanced update that culls near it (ext() clouds); a key spot light closer than ~3 m washes skin out (ep36 round 1 turned brown skin beige).
+- Render speed: a full-frame crowd + 260 transparent fog spheres costs ~3.8 s/frame with two processes (hook), vs ~1.4 s elsewhere; budget ~35 min for 64 s, or keep fog to the hook only.
+- Engine: beat_music.py drums 'stomp', lead 'glass', fx 'decomp'. ep36 kits listed in reviews.md (airliner cabin + masks + seated poses, cockpit with live PFD, exterior airliner + clouds, cutaway oxygen
+  generator, altitude tracker).

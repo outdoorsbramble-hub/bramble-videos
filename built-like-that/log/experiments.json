@@ -19,7 +19,8 @@
   "result": {
    "read": "2026-12-30 09:50 UK",
    "ig": "958 views / reach 834 / skip 28.1 % / avg watch 21.6 s / 8 likes at ~16.5 h (prediction skip <=30 % met, avg >=22 s just missed)",
-   "yt": "publishes today 12:30: no data"
+   "yt": "publishes today 12:30: no data",
+   "ig_2026-12-30_12:45": "971 views / reach 852 / skip 28.3 % / avg 21.5 s / 9 likes at ~20 h"
   },
   "verdict": "UNCLEAR (IG near the predictions; YouTube curve not yet)"
  },
@@ -43,9 +44,10 @@
   "result": {
    "read": "2026-12-30 09:50 UK",
    "ig": "192 views / reach 181 / skip 33.7 % / avg watch 20.6 s / 0 likes at ~12.7 h (prediction skip <=25 % missed); public-building topic stalled like escalator (ep29)",
-   "yt": "publishes today 17:00: no data"
+   "yt": "publishes today 17:00: no data",
+   "ig_2026-12-30_12:45": "196 views / reach 183 / skip 33.1 % / avg 21.2 s / 0 likes at ~16 h: settled; prediction missed"
   },
-  "verdict": "UNCLEAR, leaning KILL for public-building topics on IG (2 of 2 stalled); quiz structure itself not judged yet"
+  "verdict": "UNCLEAR on YouTube (publishes 30 Dec 17:00); KILL public-building topics for Instagram (2 of 2 stalled); the quiz structure is judged with ep34's YouTube curve (~1 Jan)"
  },
  {
   "ep": 35,
@@ -66,8 +68,12 @@
    "length 63.8 s (-10 % vs ep34)"
   ],
   "sameness_test": "on stills (log/sheets/ep35.jpg vs ep33.jpg, ep34.jpg): smooth cine hero with a real face, rainy night road, red/teal grade, words at the top, distance tracker, macro reel; ep33/34 were low-poly Figs in an office/lobby with bottom word captions, cards and plan diagrams. A stranger would not call it the same template. PASS",
-  "result": null,
-  "verdict": null
+  "result": {
+   "read": "2026-12-30 12:45 UK",
+   "ig": "0 views in Windsor's cache 10 min after posting",
+   "yt": "publishes 30 Dec 21:00"
+  },
+  "verdict": "TOO EARLY"
  },
  {
   "ep": 36,
@@ -86,7 +92,7 @@
    "ending: the question sits over the plane levelling out into sunlight, not a loop back to frame 0 (ep35 looped)"
   ],
   "wildcard_note": "INNOVATION's every-fourth-episode WILDCARD is counted from ep34 (first full INNOVATION.md episode): ep34, ep35, ep36, so ep37 must be a format this channel has never made.",
-  "sameness_test": null,
+  "sameness_test": "on stills (log/sheets/ep36.jpg vs ep35.jpg, ep34.jpg): a bright cold-blue airliner cabin full of people with yellow masks and fog, a cutaway glowing canister, a cockpit with two masked pilots, the plane diving through golden cloud, split screens; ep35 was one driver in a car on a wet red/teal night road with a macro belt reel, ep34 low-poly Figs in a snowy lobby with quiz cards. The words-at-top + bottom tracker are shared with ep35 on purpose (the owner's STORY_STYLE default). A stranger would not call it the same template. PASS",
   "result": null,
   "verdict": null
  }
