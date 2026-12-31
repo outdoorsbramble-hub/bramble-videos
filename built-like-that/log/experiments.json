@@ -134,6 +134,26 @@
   ],
   "wildcard_note": "not a wildcard (next wildcard ep41)",
   "sameness_test": "PASS: log/sheets/ep38.jpg beside ep36/ep37: different look (sunny 3D park + navy blueprint vs cold cabin / brown river), different structure (no tracker race, no choice buttons)",
+  "result": "too early: went live on Instagram and YouTube at 12:30-12:32 today; no data at 13:20",
+  "verdict": null
+ },
+ {
+  "ep": 39,
+  "date": "2026-12-31",
+  "written": "13:25, after voice + music, before any scene code",
+  "leak": "No new YouTube curve: Windsor's newest Short with data is still ep29 (cache to ~29 Dec; force_refresh is not in the plan). ep29 escalator: steepest fall 1.11 -> 0.82 at 4.6-9.9 s, 0-4 s after the 6.0 s drop, on the explanation diagram; ep27/ep28 the same. Instagram: the story-style trio (ep35-37) 56-210 views, avg watch 9.5-13.4 s, skip 28-42 %; ep32/ep33 (object people own, question-led) 1,015-1,161 views, 21-27 s. ep38 (first hybrid) went live 12:32 today, no data yet. So the leak is still: right after the drop the viewer is handed a lecture with nothing to predict.",
+  "borrowed_pattern": "INNOVATION.md idea 'a wrong answer that gets busted' + the myth-test shape popular in science Shorts (state what most people believe, test it on screen, stamp it). Benchmarks not refreshed (29 Dec entry; 3-day rule, next on 1 Jan).",
+  "experiment": "MYTH-BUSTING after the drop: the drop lands on MYTH 1 ('it's a sensor') and the nozzle is X-ray scanned on the beat (no wires, no chip, no battery) -> BUSTED stamp at 13 s; MYTH 2 ('it knows your tank size': same nozzle, a moped and a van, both fill) -> BUSTED at 19 s; then 'the real answer is a hole' at 20 s. The viewer guesses along instead of being lectured; the real mechanism follows as a race (petrol level climbing to the hole) through the quiet dip into the second drop on the latch snapping.",
+  "prediction": "Instagram skip <= 28 % and avg watch >= 20 s at ~24 h, views >= 800 (object everyone uses + the question they already ask); YouTube audience_watch_ratio >= 0.90 at ~10 s (ep29 0.82) and no fall > 0.06 between 7 and 20 s",
+  "also_different": [
+   "STRUCTURE: two myths busted, then the real answer, then a level-rising race (ep38: answer on the drop, unbroken zoom, test log, 1910 history)",
+   "SETTING + PALETTE: petrol station at night under white canopy lights, wet tarmac, amber petrol (ep38 sunny theme park)",
+   "GRAPHICS: MYTH 1 / MYTH 2 cards, a scan line sweeping the nozzle, red BUSTED stamps, a level gauge counting down millimetres to the hole (ep38 teeth counter + test log)",
+   "MUSIC: E minor (Em-C-G-D) 133 BPM, 'skip' drums, bright pluck lead (ep38 Bb major 126 BPM 'ratchet' + bell)",
+   "SLOGAN: lands in the 3D payoff right after the click, with two lines after it, not at the end (ep38 logo at the crest just before the question)",
+   "PEOPLE: standing adults on a forecourt (a driver on his phone, a woman at the next pump, a man with a coffee) instead of seated riders"
+  ],
+  "sameness_test": null,
   "result": null,
   "verdict": null
  }
