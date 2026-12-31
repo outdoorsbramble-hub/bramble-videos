@@ -17,8 +17,8 @@
    "graphics: slim teal header with a round portrait and timer bar, captions under it",
    "title: plain question, no episode number"
   ],
-  "result": "30 Dec 13:30 UK (~19.5 h): YouTube 183 views, 0 likes (the four S2 episodes before it had 7-15 lifetime; E6-S2E1 under 60). YouTube analytics (avg view %, engaged views, retention curve) not in yet for it. Instagram: 110 views, reach 100, skip rate 70.7 % (prediction was <40 %; last 3 were 44.7-54.7 %), average watch 5.7 s of 26.8 s (21 %; the 80 s episodes held 21-23 s).",
-  "verdict": "UNCLEAR, split: YouTube KEEP signal (12x the recent views: the short plain-titled one-target format gets shown), Instagram KILL signal for the opening (frame 0 was a static wide crowd under a small header: 7 in 10 swiped in 3 s). Keep short + one target + plain title; change the first 2 seconds."
+  "result": "30 Dec 13:30 UK (~19.5 h): YouTube 183 views, 0 likes (the four S2 episodes before it had 7-15 lifetime; E6-S2E1 under 60). YouTube analytics (avg view %, engaged views, retention curve) not in yet for it. Instagram: 110 views, reach 100, skip rate 70.7 % (prediction was <40 %; last 3 were 44.7-54.7 %), average watch 5.7 s of 26.8 s (21 %; the 80 s episodes held 21-23 s). | 31 Dec 13:20 UK (~43 h): YouTube 181 lifetime. Instagram unchanged: 110 views, skip 70.7 %, avg watch 5.7 s. YouTube retention still not in Windsor.",
+  "verdict": "UNCLEAR -> mixed: short + one target + plain title KEEP (confirmed by E14), the static wide frame 0 KILL (E14's action frame 0 fixed the skip rate)."
  },
  {
   "ep": "E14",
@@ -36,6 +36,26 @@
    "music: a quiet sneaky intro then a driving beat that drops when the search starts (E13: ticking tension pulse)",
    "reveal: trail-of-crumbs path instead of a fake-out ring",
    "ending: comment your time + zoom back to frame 0 (E13: unanswered parrot question)"
+  ],
+  "result": "31 Dec 13:20 UK (~19 h): YouTube 1,067 views, 2 likes (E13 181 at 43 h; S2 episodes 8-56). Instagram: 151 views, skip rate 45.5 % (E13 70.7 %), average watch 10.0 s of 21.5 s (46 %; E13 5.7 s of 26.8 s = 21 %). YouTube retention curve / engaged views not in Windsor yet (analytics lag ~3 days).",
+  "verdict": "KEEP: beat all three predictions (skip <55 %: 45.5; avg watch >8 s: 10.0; YouTube 130-240: 1,067). Crime-cam action frame 0 with big top words + one target + plain title is the new default opening. Not yet proven over 3 episodes."
+ },
+ {
+  "ep": "E15",
+  "date": "2026-12-31",
+  "slug": "star-thief-rink",
+  "leak": "No YouTube curve yet for E13/E14 (Windsor analytics lag). Instagram E14: average watch 10.0 s of 21.5 s, so the typical viewer leaves around 10 s, i.e. 8 s into the 12 s search (1.9-13.9 s). The self-review said a sharp viewer finds him in 4-6 s and then has nothing to do, and a viewer who has not found him by ~8 s gets nothing new: the middle of the search is a flat wait for both. Likely reason: nothing changes on screen between the drop and TIME'S UP except the bar.",
+  "borrowed_pattern": "Rival puzzle Shorts climb a difficulty ladder (Easy/Medium/Hard levels) so something new arrives every few seconds; STORY_STYLE's live tracker and 'hope / worse' turns every few seconds.",
+  "experiment": "Clues that drop DURING the search. Frame 0: he is seen from behind beside the rink's Christmas tree holding its gold star (only his red bobble hat is clear). Search 15 s with a 'wanted' silhouette in the band that fills in: CLUE 1 red bobble hat (lots of people have one), at ~7 s CLUE 2 green scarf, at ~12 s CLUE 3 he's on skates. Each clue narrows the crowd, so the search gets a new beat every ~5 s. Reveal: he pulls the star out on the ice. Ending: 'WHICH CLUE DID YOU NEED? COMMENT 1, 2 OR 3' then back to the tree for the loop.",
+  "prediction": "Instagram average watch above 12 s (E14 10.0 s) and skip rate under 50 % (E14 45.5 %); YouTube 400+ views in the first day (E14 1,067; below 400 means the topic/title did less).",
+  "also_different": [
+   "length 21.5 s -> ~26 s (+20 %)",
+   "setting and palette: icy blue-white New Year's Eve rink instead of the warm stone market",
+   "opening staging: thief seen from behind at a tree (identity hidden) instead of front-on at a counter",
+   "graphics: a wanted silhouette that gains items + 'CLUE n OF 3' instead of a full portrait and FIND HIM",
+   "music: bright celesta/bell arpeggio that steps up a key at each clue (E14: minor 108 bpm groove)",
+   "reveal: spotlight + he holds up the star (E14: crumb trail)",
+   "ending: comment WHICH CLUE you needed (E14: comment your time)"
   ],
   "result": null,
   "verdict": null
