@@ -402,5 +402,35 @@
    "https://www.advnture.com/features/snow-cornice"
   ],
   "experiment": "see log/experiments.json ep15-cornice: first story-style episode (cutaway hook, dramatic irony, facts as story turns, no gag-then-lecture block)"
+ },
+ {
+  "number": 16,
+  "slug": "ep16-through-ice",
+  "title": "He Fell Through the Ice… His Arms Have Minutes Left 🧊 #shorts",
+  "topic": "Falling through lake ice: Bramble self-rescues under a draining arm-strength meter; turns back toward Biscuit on the shore, the way he came",
+  "format": "LIVE RACE, no set-up: frame 0 already in the water (split screen above/below the ice), ARM STRENGTH meter + water clock the whole way, one setback (edge snaps) -> black -> out; story look, words at top",
+  "video_id": "80AkENfnW4c",
+  "url": "https://youtu.be/80AkENfnW4c",
+  "date": "2026-12-31",
+  "publish_at": "2026-12-31T21:00:00Z",
+  "slot": "Thu 21:00 UK (4 pm ET, 22:00 CET), New Year's Eve",
+  "length_s": 29.4,
+  "facts": [
+   "Cold shock: gasping and fast breathing in the first minutes (NWS 2-3 min or more); get breathing under control first (CBC); breathing control can take longer than a minute (coldwatersafety.org)",
+   "Arm/hand ability declines the longer you are in; self-rescue early (NWS, army.mil 'less than 10 minutes for self-rescue', coldwatersafety.org: no fixed cut-off)",
+   "Turn toward the direction you came: strongest ice (MN DNR, CBC)",
+   "Hands and arms on the unbroken ice, kick to get horizontal, work back onto the ice (MN DNR, CBC)",
+   "Lie flat, roll away from the hole, then rewarm immediately (MN DNR, CBC)",
+   "Ice picks give traction (MN DNR, CBC)"
+  ],
+  "sources": [
+   "https://dnr.state.mn.us/safety/ice/survival.html",
+   "https://amp.cbc.ca/lite/story/1.4557897",
+   "https://weather.gov/safety/coldwater",
+   "https://www.army.mil/article/212474/tips_to_survive_a_fall_into_cold_water",
+   "https://www.coldwatersafety.org/1-10-1-myth"
+  ],
+  "experiment": "see log/experiments.json ep16-through-ice: no set-up + live race meter, 29.4 s",
+  "notes": "1-10-1 rule NOT used: sources disagree on its timings, so only the wording all sources support. Thumbnail not attempted (refused on every upload: channel not verified)."
  }
 ]

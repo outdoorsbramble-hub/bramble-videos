@@ -3,6 +3,7 @@ After every upload: an honest critique of the episode, analytics vs prediction o
 improvements to make. At least one engine improvement per run when practical.
 
 ## Engine improvement backlog (top = next)
+-10. **ep16 findings (ice hole, cine)**: a hole in a sheet needs both the inner and the outer point at each end of a separately-moving wedge, or triangular gaps show (fixed in the scene). Top-down shots need `cam.up=(0,0,-1)` and the subject centred at z≈1.7 or the tracker covers his head. A camera behind him looking at a far target puts him at the bottom under the tracker: aim at a point ~1.5 m past him. Biscuit side-on near the lens reads as a long white bench: film him 3/4 front from 3 m+ at fov 34. Flat-on-belly from the front shows only hat + backpack: film slides side-on and high. Still to do: water has no reflection (reads as a black blob from above), splash drops are spheres, hands are simple gloves, the hair under the hat shows as an orange patch from behind.
 -9. **ep15 findings (first cine/story episode)**: cameras must be blocked around which way Bramble FACES at that moment (first pass had 6 shots on his back or on empty snow);
    aim at the head height so faces sit mid-frame under the words (words fill y 200-800). Terrain height matters: on the windward slope add `topY(z)` to camera and target.
    Cutaways read only from a telephoto side view (40 m out, fov 16-21) with dark violet fog in the void; a wide lens shows the extrusion receding and turns to mush.
@@ -458,3 +459,16 @@ Honest review from the final file (log/sheets/ep15-cornice.jpg, contact sheets d
 - **Camera**: much better after the re-block; b22 (footprints) has no character, b17 shows Biscuit too small.
 - **Sound**: driving 150 BPM beat with the hit on the crack, wind bed, snow cracks, a yip and the collapse whumpf; voice sits ~6 dB above the music (owner's 4-6 dB rule from Built Like That); -14.3 LUFS.
 - **Next improvements**: soft-sprite powder; a character in every wide; Biscuit's run filmed closer; mitt hands; a small step pattern when Bramble turns.
+
+## ep16 — Through the ice (80AkENfnW4c, 29.4 s, publishes Thu 31 Dec 21:00 UK)
+Honest review from 12 frames of the final file, three still passes and log/sheets/ep16-through-ice.jpg:
+- **Hook**: frame 0 is a split: him in the black hole, arms up, his footprints and Biscuit behind him on the shore (the answer is in the picture before anyone says it), and his legs hanging in dark water below. Both lines are complete on frame 0 and said the same way. Weak: the underwater half is dim teal and his legs are small; the red line's glow is busy at phone size.
+- **Pacing**: no set-up and no dead seconds; a new angle each 1.4 s bar (split, face close-up, top-down, waterline, underwater, over-the-shoulder POV, Biscuit close-up, side, black, top-down roll, wide, two-shot). The drop lands on the top-down at 4.2 s instead of on a set-up. The black beat (18.2-19.6) with only the red bar and heartbeat works as the low point.
+- **Facts/safety**: sources disagree on the 1-10-1 timings (NWS: gasping 2-3 min or more; coldwatersafety.org calls 1-10-1 a myth), so the script uses only what all of them support: get breathing under control first, arms weaken with time so get out early, turn back the way you came, arms on, kick flat, slide, don't stand, roll away, get warm. No rescue-by-others advice on screen.
+- **Animation**: gasp/flail, the turn in the water and the kick-to-flat read; the roll reads in the top-down. Weak: arms on the ice pass through the ice edge slightly; walking up the bank is a plain walk cycle; Biscuit's bark jaw is small at that distance.
+- **Lighting/look**: warm sunset key against the cold blue water works; snow still blows out in some low angles (b16-b19 very white).
+- **Camera**: first pass had 3 bad blocks (hands close-up inside his arm, face-down slide from the front, a far-target back shot leaving him under the tracker); all re-blocked before the render.
+- **Sound**: 171 BPM skip beat with a marimba hook, a heartbeat that speeds up from 78 to 118 BPM, water slosh, a crack + splash on the snap, Biscuit yips; voice ~6.4 dB over the music; -14.2 LUFS.
+- **Analytics on older episodes**: ep12 grew to 396 views but only 15 % engaged; its steepest fall is 4.8-7.5 s, as the hook question hands over to the set-up shot. ep13 has 33 views (weak). ep14/ep15 have no data yet.
+- **Engine improvements made this run**: Biscuit has a hinged lower jaw for barking (`pose({bark})`, cast.js); Bramble's beard is darker with less rim light (it read as a red mask under a warm key); `heart` and `slosh` story sounds in beat_music.py.
+- **Next**: water reflections/fresnel so open water reads from above; soft spray sprites; give the underwater half more light on the subject.

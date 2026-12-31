@@ -39,6 +39,9 @@
    "Biscuit's role: the landmark on the shore that shows the way he came"
   ],
   "result": null,
-  "verdict": null
+  "verdict": null,
+  "video_id": "80AkENfnW4c",
+  "length_s": 29.4,
+  "sameness_test": "log/sheets/compare16.jpg: ep15 (violet whiteout ridge, telephoto cutaways, ridge cross-section strip) vs ep16 (orange sunset lake, above/below-ice split, top-down hole, ARM STRENGTH bar, underwater legs): same characters and locked story look, different structure, setting and graphics; not 'same template, new topic'. Weak overlap: face close-ups are framed alike."
  }
 ]

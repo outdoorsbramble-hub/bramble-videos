@@ -22,7 +22,8 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - Myth vs fact: 'drink alcohol to warm up' — it makes you lose heat faster (needs a solid medical source)
 - ✅ ep11 Snow blindness — Bramble pushes his fogging shades up on a glacier — snow reflects up to 90 % UV, wraparound 99 % UV shades, improvised slit goggles
 
-- Would-you-survive quiz ideas: thin ice fell-through (no rescue instructions, just 'call for help, spread weight' only with a solid source), whiteout on a ridge, storm while canoeing, campfire left overnight
+- ✅ ep16 Fell through lake ice: self-rescue under a draining strength meter (breath first, turn back the way you came, arms on, kick flat, slide, roll; MN DNR, CBC, NWS, army.mil, coldwatersafety.org)
+- Would-you-survive quiz ideas: whiteout on a ridge, storm while canoeing, campfire left overnight
 - Night navigation: Bramble's phone dies — why a headlamp + spare batteries and a paper map matter
 - Myth vs fact: 'follow a stream downhill to find people' — when it helps and when it leads into gorges (needs a SAR source)
 - ✅ ep08 Myth vs fact: 'the North Star is the brightest star' — how to actually find Polaris from the Big Dipper
@@ -48,3 +49,5 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 
 - Quinzhee follow-ups (if ep14 does well): why the door faces downwind (AMC), keep a shovel inside the shelter, candle-lit snow hut glow + why not to let it get above freezing inside (Wikipedia: warm interior weakens it), quinzhee vs tent warmth (needs a temperature source)
 - Story ideas in the new style (viewer knows first): river ice that's thin under fresh snow; tree well beside a big spruce in deep powder; tent pitched in a dry gully as rain starts upstream; a 'shortcut' across an avalanche runout under a loaded slope.
+
+- (ep16 run) Next in the race-against-a-meter shape if it works: daylight left vs a descent; battery left on a phone in the cold; a whiteout closing in on a lake crossing (compass bearing).

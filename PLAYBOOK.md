@@ -203,6 +203,8 @@ description. Avoid medical treatment instructions, weapons, and anything that co
 - **River-valley + quinzhee kit (ep14)**: `rvBase('rvDusk'|'rvBlue'|'rvNight', focus)`, `rvH(x,z)`, `g14()`, `place14/dog14`, frozen river `rivZ(x)`, icefall at `FW` (headwall z ~ -31);
   quinzhee at the origin (door +z, `DOORZ`): `qzShape(build, sag)`, `qzRubble(k)`, `qzDig(k)`, `qzSurf(az, el, out)`, `qzStickN(n)` (`QST` = stealable stick), `qzVent`/`QVENT`,
   `qzGlow(k)`; `prone(p, k, ry)` face-down pose, `chunkArc()`, `stickHand/stickDog`; overlays `crystalPanel()`, `qzSection(u, 'stick'|'bed')`. Prone poses trip the "faces away" check (ignore).
+- **Frozen-lake hole kit (ep16, cine)**: `episodes/ep16-through-ice/scene.js`: ice sheet with a jagged hole (Shape with a hole path; a separate tipping `wedge`), water plane y -.005 (transparent, DoubleSide) + a BackSide glowing `win` disc so the hole is a bright window from below, underwater mode `env(true)` (teal fog, point light), bubbles, ripple rings, splash drops; Bramble inside a chest-pivot group `G` (order 'ZXY') so he can tip forward, lie flat and roll; top-down camera `CT` (up = -z); words built from `voice/vo.json` (each spoken line stays until the next); `tracker()` ARM STRENGTH bar + clock. Biscuit `pose({bark})` jaw (cast.js). Music fx `heart`, `slosh`.
+- Facts where sources disagree (ep16: the 1-10-1 rule): use only the wording every source supports and say no fixed timings.
 - Each frame: `hideAll()` then `S[scene](u, t)` (u = seconds into scene, t = global), then `OV[scene](u)`,
   captions from `VO` automatically (`HIL` words in yellow), white flash at scene starts.
 - Overlay helpers: `txt(text,x,y,size,fill,opts)`, `chip(text,x,y,size,bg,fg,{scale,rot})`, `pop(dt)`, `proj(vec3)`.
