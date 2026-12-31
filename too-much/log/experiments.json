@@ -20,5 +20,26 @@
   ],
   "result": null,
   "verdict": null
+ },
+ {
+  "ep": 9,
+  "date": "2026-12-31",
+  "topic": "chewing gum",
+  "wildcard": false,
+  "leak": "Windsor's quota was used up at 05:50, so this rests on the 30 Dec reading: ep04 fell most at 4.5-9.5 s (1.27 to 0.86) and ep03 at 6-10 s, both in the calm 'small amount, you're fine' step straight after the hook. ep07 and ep08 not measured yet.",
+  "borrowed_pattern": "One villain that keeps growing, and a myth everybody has heard (gum stays in you for seven years) held back and busted near the end.",
+  "experiment": "No calm first step. ONE piece of gum gets the biggest, loudest scene of the first half (dinner bell, a flood of spit with the gum riding it, a stomach waiting at a table), so the small amount is already a disaster inside 2 seconds. The jump between amounts is a gum bubble that fills the whole screen and pops onto the next step.",
+  "prediction": "the fall between 4.5 and 9.5 s is smaller than 0.25 (ep04: 0.41); average view percentage above 65 % (ep03 59 %, ep04 68 %). Same yardstick as ep08, so the two can be compared.",
+  "also_different": [
+   "opening: a see-through tummy with a grinning gum monster in it, then a bubble that swallows the camera (ep08: legs giving way in a dark bedroom)",
+   "structure: five separate steps with a growing villain, not one continuous stay in bed",
+   "palette: candy pink, mint and yellow, daylight (ep08: night blue)",
+   "jump in amount: gumball machine drops countable balls, bubble wipe instead of whip blur",
+   "tracker: a bubble that swells with the number of pieces, instead of the day and battery strip",
+   "music: 144 bpm, major, four on the floor (ep08: 131, music box, break)",
+   "ending: he swallows his gum when asked the question, which leads back to frame 0"
+  ],
+  "result": null,
+  "verdict": null
  }
 ]
