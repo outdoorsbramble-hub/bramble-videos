@@ -1985,3 +1985,32 @@ Would I stop scrolling? Yes: a coaster rolling backwards with screaming faces fr
 Kit: beat_music.py drums 'ratchet' (metal clack on every eighth), fx 'clack', 'snap', 'rollback'. ep38 kits: lowpoly/scene.js `Rider` (detailed seated/standing person with ride()/stand() layered-noise
 motion, blink, expressions), coaster track on an integrated pitch table (`tp()`, `place()`), `buildCar()`, instanced chain with a snap, theme park + station + Ferris wheel; render.py composites 3D frames
 (f3d/) under cairo captions, blueprint cut-ins (zoom with counter, test log, 1910 sheet, upstop-wheel section).
+
+## ep39 How does the petrol pump know your tank is full? — 2026-12-31 12:41 run (HYBRID #2: myths busted after the drop)
+WHERE VIEWERS LEAVE / account analysis (Windsor IG builtlikethat_ig + YouTube 286774, Buffer):
+1. YouTube: no new curve. Windsor's newest Short with data is still ep29 (cache to ~29 Dec; force_refresh is not in the plan). ep27/ep28/ep29 all fall hardest 0-4 s after the drop, on an explanation.
+   Not estimated further.
+2. Instagram: story-style trio settled at 56-210 views (avg watch 9.5-13.4 s); ep32/ep33 (owned object, question-led) 1,015-1,161. ep38 (hybrid #1) posted at 12:32, no data yet.
+3. Benchmarks: not refreshed (29 Dec; next on 1 Jan).
+LESSONS APPLIED: (a) the moment after the drop must give the viewer something to DO: two popular wrong answers are put up and busted on screen (guess along), the real answer lands at 19.8 s;
+(b) a question people already ask about a thing nearly everyone uses (the pump clicking off), as ep32/ep33's winners did; (c) owner 31 Dec: hybrid look, detailed always-moving people, no reason in the hook.
+Topic test: pass ("it's not a sensor, it's a tiny hole at the tip that stops breathing when the petrol covers it"). Topic 8/10. Hook score before writing 8/10 (petrol gushing over people's shoes, everyone moving).
+Quality gate (3D stills x3 rounds, 2D stills x2 rounds, full render, final frames every 0.5 s for 0-8 s and 58-63 s, every 3 s between, plus key frames, all viewed):
+- Fixed before the render: two cameras on the wrong side of the car / inside an island (empty beige frames), the nozzle 60 % too big, the question camera inside the driver's head, droplets reading as pebbles,
+  dark stroke making highlighted caption words muddy, the tank in the dip sitting under the captions, an empty 1.3 s in MYTH 02.
+- Fixed after the full render: "over his shoes" was spoken over the woman's shot -> "over everyone's shoes"; hook shortened ("across the forecourt") so it ends 0.42 s before the drop;
+  the pump display ticking behind the question showed through the words -> background blurred to a glow so the question is alone.
+- Frame 0: petrol already gushing past the nozzle, driver on his phone with a puddle forming at his feet; the splash hits his trainers at 0.3 s and he jumps back. Nobody hurt.
+- Drop: hook speech ends 6.78 s, black 6.85-7.2 s, cut + drop 7.2 s on the MYTH 01 blueprint, next word 7.61 s. Second drop 34.2 s on the handle cutaway; no speech over either.
+- Captions: highlighter style, auto-fit 900 px, y 1420, inside the safe area; the question block alone, held 4.7 s after he stops (58.3 -> 63.0 s).
+- Audio: voice -17.4 dB vs music under him -23.4 dB = 6.0 dB (task 6-9 ✓, owner's 4-6 ✓ at the edge); final -14.4 LUFS. Not listened to by ear.
+- Facts: every spoken/on-screen fact has 2+ sources in sources.md (HowStuffWorks, Mental Floss, Hagerty, Science ABC, US patent 5,067,533). Not used: the 1939 Richard Corson story (only one source).
+  The overflowing pump is imagined and framed "Imagine". Prices on the pump display are invented, no claim is made about them.
+- Monetisation checklist: 63.0 s ✓; distinct from ep36-ep38 in structure and palette ✓; original researched script, sources in the description ✓; synthesised music, invented forecourt with no brand ✓;
+  nobody injured ✓; YouTube made_for_kids false, category 27; IG AI flag unset; TikTok: no channel.
+Scores: hook 8, clarity 8, visuals 7 (people and forecourt good; blueprint parts plainer than ep38's), pacing 8, ending 7, freshness 7, accuracy 10 → PASS.
+Would I stop scrolling? Yes: petrol pouring over someone's trainers in the first second, and "most people think it's a sensor... busted" gives a reason to stay.
+Honest doubt: the handle cutaway (latch/trigger) is a simplified schematic; it reads with the labels, not on its own.
+Kit: ep39 lowpoly/scene.js `act()` (standing/walking/phone/react pose for the ep38 Rider), detailed hatchback `buildCar()` with fuel flap, `nozzleMesh()`, `buildPump()` with a live canvas display
+(`drawScreen()`), petrol pour/splash instanced drops, growing puddle chains, night forecourt + canopy + shop set; render.py `busted()` stamp, `card()` myth card, 2D nozzle drawing with zoom/scan/pipe/air,
+tank gauges, handle cutaway, highlighter `caption()`, blurred 3D background behind the question.

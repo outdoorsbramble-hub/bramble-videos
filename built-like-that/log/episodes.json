@@ -1145,5 +1145,34 @@
    "tiktok": null
   },
   "tiktok_note": "no TikTok channel in the Buffer org (list_channels 31 Dec 10:32)"
+ },
+ {
+  "ep": 39,
+  "slug": "ep39-pump-click",
+  "title": "How does the petrol pump know your tank is full?",
+  "date": "2026-12-31",
+  "slot": "17:00 (Thu) on Instagram; YouTube Thu 31 Dec 17:00",
+  "length_s": 63.0,
+  "version": 1,
+  "format": "HYBRID #2: 3D night forecourt (hook 0-6.85 s, click payoff 41.9-49.3 s, question bg) + blueprint cut-ins. Hook: 'Imagine the pump never clicked off' (petrol gushing out of the filler neck from frame 0, splash on the driver's trainers at 0.3 s while he is on his phone, he jumps back; the river reaches the woman at the next pump at 3.05 s, she hops back; a man with a coffee backs off; high wide of the forecourt flooding; pump display racing), black 6.85 s; DROP 7.2 s on MYTH 01 'It's a sensor' card + nozzle x-ray scan (WIRES/CHIP/BATTERY: NONE) -> BUSTED 12.9 s; MYTH 02 'It knows your tank' (moped + van, small + big tank both stop at FULL) -> BUSTED 18.9 s; 'The real answer is a hole' 19.8 s: zoom to the sensing hole, the thin pipe back to the handle, petrol flow pulling air in; quiet dip: inside the filler neck, the level rising to the hole, GAP closing, HOLE COVERED 33.1 s; second drop 34.2 s on the handle cutaway: suction meter jumps, diaphragm yanked, latch trips, valve snaps shut; 3D click (hold-open clip drops) 43.0 s, dry shoes; slogan + logo 47.6 s over the calm forecourt; 'tiny hole telling you: FULL'; question over a blurred pump display, held 4.7 s. Captions NEW: highlighter style (no pill, key words on colour blocks).",
+  "voice": "am_michael 1.08",
+  "people": "driver (skin 0xa86f4c, blue jacket, short dark hair), woman (fair, ponytail, amber top), man with coffee (dark skin, curly hair, green top); ep38 Rider + new act() standing pose; nobody hurt (petrol splash on shoes only)",
+  "buffer_asset": "6b3654299f76bf9ccc559f16",
+  "posts": {
+   "youtube_windsor": "_SxidF_wf4E",
+   "instagram": "6b36542d5871fb99d5dda056",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 31 Dec 12:50 lists only YouTube + Instagram)",
+  "music": "E minor Em-C-G-D, 133 BPM, drums 'skip', lead 'pluck', fx river/splash/latch",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 8,
+   "ending": 7,
+   "freshness": 7,
+   "accuracy": 10
+  }
  }
 ]

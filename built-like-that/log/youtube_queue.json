@@ -69,6 +69,13 @@
    "publish_at": "2026-12-31T12:30:00+00:00",
    "status": "scheduled",
    "note": "uploaded 31 Dec 10:32 via Windsor (private + publish_at); account_name checked = Built Like That (get_data right before upload); takes Thu 12:30, freed when ep36 was pulled"
+  },
+  {
+   "ep": 39,
+   "video_id": "_SxidF_wf4E",
+   "publish_at": "2026-12-31T17:00:00+00:00",
+   "status": "scheduled",
+   "note": "uploaded 31 Dec 13:10 via Windsor (private + publish_at); account_name checked = Built Like That (get_data right before upload)"
   }
  ]
 }

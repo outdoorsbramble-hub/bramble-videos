@@ -779,3 +779,13 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - GOTCHAS: InstancedMesh needs `frustumCulled = false` (it culls on the base geometry at the origin); when normalising a lookup table, copy the offset first (`const ox = TP[i][0]`) or the subtraction
   stops half-way; vertical frames are only ~25° wide at fov 44: aim wide shots along the diagonal of the subject.
 - Experiment to judge (ep38-ep40): the answer lands ON the drop shot, then one unbroken zoom with a counter on the beat. Aimed at the leak every curve shows (2-4 s after the drop).
+
+## Updates 2026-12-31 (ep39, HYBRID #2: myths busted after the drop)
+- Experiment to judge (ep39-ep41): right after the drop, put up what most people believe ("MYTH 01 / 02" card) and bust it on screen (red BUSTED stamp) before the real answer (~20 s). Aimed at the
+  leak every curve shows (2-4 s after the drop). Judge against ep38's answer-on-the-drop; keep whichever holds viewers past 10 s better.
+- Standing people: ep39 `act(rider, {t, walk, react, hop, phone, hold, look, pitch, fear, smile})` drives the ep38 Rider standing, walking, holding a phone/cup and jumping back; with ep38's seated `ride()`
+  that is two episodes, so fold Rider + ride() + act() into engine/beat as a kit at the next chance (no time this run).
+- 3D vertical-frame gotcha (cost a still round): a camera beside a parked car between it and the island has only ~1 m of lane; place cameras in the lane or behind the car, never on the far side.
+- Anything readable in the 3D background behind the question (a pump display) breaks "the question alone": blur the background to a glow (render.py `bg3d()` downsample + blur) as well as dimming it.
+- Captions this episode: highlighter style (no pill; key words on a colour block, no dark stroke on highlighted words). Compare with ep38's pill only together with the other changes.
+
