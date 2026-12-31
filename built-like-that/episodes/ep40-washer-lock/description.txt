@@ -1,0 +1,12 @@
+Imagine your washing machine door burst open mid-spin. That's why it stays locked, and the lock itself is the surprise: on most machines it's a tiny heater warming a strip of two metals bonded together. One metal grows more than the other when it's warm, so the strip bends and locks the door's hook in place, and bending also closes the switch that powers the machine: no lock, no power. When the wash ends, the strip has to cool down and straighten before the door lets go, which is why you wait one to two minutes (up to a few on some machines). Water still inside? It stays locked until it drains. (The burst door is imagined: nobody was hurt.)
+
+How long does your machine make you wait? Tell me in seconds.
+
+Sources:
+- Whitegoods Help, How does a washing machine door interlock work? (heated bi-metal strip bends to lock the door and complete the circuit; takes 1-2 minutes to cool): https://www.whitegoodshelp.co.uk/washing-machine-door-lock/
+- AEG UK support, Too short time since the end of the program (bi-metal in the door lock cools; up to 5 minutes): https://support.aeg.co.uk/support-articles/article/too-short-time-since-the-end-of-the-program
+- LG UK help library (door locked while hot, while water remains, or while the drum spins): https://www.lg.com/uk/support/product-support/troubleshoot/help-library/cs-CT00008362-20155379392203/
+- Beko UK, What does washing machine spin speed mean? (rpm; up to 1600): https://www.beko.co.uk/support/faqs/washing-machines/what-does-washing-machine-spin-speed-mean
+- Coolblue, washing machine rpm (1200/1400/1600): https://www.coolblue.de/en/advice/washing-machine-rpm.html
+
+#engineering #howthingswork #washingmachine #laundry #shorts

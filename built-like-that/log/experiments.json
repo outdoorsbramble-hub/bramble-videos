@@ -134,8 +134,8 @@
   ],
   "wildcard_note": "not a wildcard (next wildcard ep41)",
   "sameness_test": "PASS: log/sheets/ep38.jpg beside ep36/ep37: different look (sunny 3D park + navy blueprint vs cold cabin / brown river), different structure (no tracker race, no choice buttons)",
-  "result": "too early: went live on Instagram and YouTube at 12:30-12:32 today; no data at 13:20",
-  "verdict": null
+  "result": "IG at ~3 h (read 31 Dec 15:45 via Windsor): 146 views, reach 128, skip 33.1 %, avg watch 12.7 s, 0 likes (ep32 had 1,116 at 3 h in the same slot). YouTube: no data yet (Windsor's newest Short with data is ep29).",
+  "verdict": "UNCLEAR, leaning weak: IG first wave stalled like the story-style trio; judge with the YouTube curve (~2 Jan) and ep39/ep40 before calling the answer-on-the-drop direction"
  },
  {
   "ep": 39,
@@ -154,6 +154,25 @@
    "PEOPLE: standing adults on a forecourt (a driver on his phone, a woman at the next pump, a man with a coffee) instead of seated riders"
   ],
   "sameness_test": "6 stills vs ep38 (hybrid coaster, day, chain zoom + counter, pill captions) and ep37 (cine first-person game, Anton top captions): same hybrid look as ep38 by owner's choice, but night palette, MYTH cards + red BUSTED stamps, tank/handle cutaways and highlighter captions; a stranger would see the same channel, not the same template. Sheet: log/sheets/ep39.jpg",
+  "result": "too early: publishes 31 Dec 17:00 on Instagram and YouTube; no data at 15:45",
+  "verdict": null
+ },
+ {
+  "ep": 40,
+  "date": "2026-12-31",
+  "written": "16:20, after research, before voice, music or scene code",
+  "leak": "No new YouTube curve (Windsor cache to ~29 Dec; newest Short with data still ep29 escalator: steepest fall 1.11 -> 0.82 at 4.6-9.9 s, 0-4 s after the 6.0 s drop, on the explanation diagram; ep27/ep28 the same). Instagram: ep38 (first hybrid, 'Imagine the chain snapping...') 146 views / skip 33 % / avg 12.7 s at ~3 h. Across eps 28-38 on Instagram, reels whose first spoken line was the curiosity question ('Why does your bonnet have two catches?', 'Why does your office chair have five legs?') reached 1,015-1,161 views; 'Imagine ...'/statement openers stalled at 61-268 in 7 of 8 (ep28 the exception). So two leaks: the first line (Instagram), and the cut from the exciting hook to a lecture right after the drop (YouTube).",
+  "borrowed_pattern": "Sports-replay 'telestrator' breakdowns (rewind, slow motion, ink drawn over the action) as used in sport and fail-analysis Shorts; plus our own Instagram winners' question-first opening line. Benchmarks not refreshed (29 Dec entry; 3-day rule, next on 1 Jan).",
+  "experiment": "TELESTRATOR REPLAY: the drop lands on a REWIND of the hook (VHS-style rewind with scanlines), then the same 3D moment replays in slow motion with blueprint ink drawn over the live 3D picture (spinning arrows, 1,600 RPM, water line, hot glass, a circle on the lock). The explanation starts INSIDE the exciting moment instead of cutting away to a diagram. Then a blueprint cutaway of the heated bimetal lock, a real-time 3D 'wait' in the quiet dip with a small blueprint inset of the strip straightening, and the second drop on the click as the door finally opens.",
+  "prediction": "YouTube audience_watch_ratio >= 0.92 at 2-4 s after the drop (~9-11 s; ep29 0.82, ep28 0.78) and no step > 0.06 between 7 and 20 s; Instagram skip <= 27 % and views >= 800 at ~24 h (question-first line + an owned object); avg watch >= 20 s",
+  "also_different": [
+   "FIRST LINE: the curiosity question about the viewer's own object ('Why won't your washing machine door open?') instead of 'Imagine ...' (ep35-ep39 all opened on 'Imagine')",
+   "SETTING + PALETTE: bright daytime launderette, white machines, teal and coral, checker floor, sunny street in the window (ep39 night forecourt, ep38 sunny theme park)",
+   "CAPTIONS: karaoke style, the whole line visible dim and each word lighting up as he says it (ep39 highlighter blocks, ep38 pill)",
+   "STRUCTURE: rewind + annotated slow-motion replay -> lock cutaway -> real-time wait with a picture-in-picture -> click (ep39 two myths busted -> hole -> level race -> latch)",
+   "MUSIC: G major (G-D-Em-C) 128.6 BPM, 'twostep' drums, 'marimba' lead, new fx 'spin' (drum whine) and 'slap' (wet towel) (ep39 E minor 133 'skip' + pluck)",
+   "ENDING: question over the open machine and a basket of dry laundry, held 3.5 s+ (ep39 blurred pump display)"
+  ],
   "result": null,
   "verdict": null
  }

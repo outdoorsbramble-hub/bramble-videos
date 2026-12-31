@@ -789,3 +789,15 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - Anything readable in the 3D background behind the question (a pump display) breaks "the question alone": blur the background to a glow (render.py `bg3d()` downsample + blur) as well as dimming it.
 - Captions this episode: highlighter style (no pill; key words on a colour block, no dark stroke on highlighted words). Compare with ep38's pill only together with the other changes.
 
+
+## Updates 2026-12-31 (ep40, HYBRID #3: telestrator replay)
+- Instagram evidence (eps 28-38): the curiosity question about the viewer's own object as the FIRST spoken line (ep32, ep33) reached ~1,000+; 'Imagine ...' openers stalled at 61-268 in 7 of 8. Default from ep40:
+  open on the question ("Why won't your washing machine door open?"), then "Imagine it ..." as line two. Judge with ep40-ep42 before calling it proven. Public-building topics stalled 2 of 2: prefer owned objects.
+- Experiment to judge (ep40-ep42): TELESTRATOR REPLAY. The drop lands on a REWIND of the hook, then the same moment replays in slow motion with blueprint ink drawn over the 3D (circles, arrows,
+  numbers), before any diagram. Aimed at the leak every curve shows (2-4 s after the drop). Build: pose the whole hook as a function of hook-time (`hookAt(Th)` in ep40 scene.js) and map video time to
+  hook-time (fast reverse, then ~0.1x); draw the ink in the 3D overlay with `proj()` so it tracks; use a fixed camera for the replay so the ink stays put.
+- People kit: `engine/beat/rider.js` (Rider + act() + helpers). Import it instead of copying ep38/ep39 code. Faces only read when people are side-on or facing the camera: stage chats side-on and
+  waits facing the lens (ep40 round 1 showed only backs).
+- Captions this episode: condensed uppercase (Anton) word-by-word build, no pill. Keep rotating: ep38 dim-preview pill, ep39 highlighter, ep40 uppercase build.
+- Engine: beat_music.py fx 'spin', 'slap', 'rewind'. Fonts: Anton is at /usr/share/fonts/truetype/google-fonts/ofl/anton/ (copy to ~/.fonts; page.html also needs JetBrainsMono-ExtraBold.ttf: copy Bold if missing).
+- Render speed this run: ~0.5-0.67 s/frame per process with two processes (1,344 3D frames in ~7 min); render.py 63 s in ~1.5 min on two halves.

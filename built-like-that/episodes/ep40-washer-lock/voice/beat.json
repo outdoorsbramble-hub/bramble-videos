@@ -1,0 +1,301 @@
+{
+ "frames_per_bar": 56,
+ "key": 0,
+ "seed": 404,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "hold": 3.6,
+ "intro": 4,
+ "drums": "twostep",
+ "lead": "marimba",
+ "punch": 1.5,
+ "chords": [
+  [
+   43,
+   [
+    62,
+    67,
+    71
+   ]
+  ],
+  [
+   38,
+   [
+    62,
+    66,
+    69
+   ]
+  ],
+  [
+   40,
+   [
+    64,
+    67,
+    71
+   ]
+  ],
+  [
+   36,
+   [
+    60,
+    64,
+    67
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   67,
+   71,
+   74,
+   0,
+   74,
+   72,
+   71,
+   0
+  ],
+  [
+   66,
+   69,
+   74,
+   0,
+   74,
+   72,
+   69,
+   0
+  ],
+  [
+   67,
+   71,
+   74,
+   0,
+   76,
+   74,
+   71,
+   0
+  ],
+  [
+   72,
+   0,
+   71,
+   69,
+   0,
+   67,
+   64,
+   0
+  ]
+ ],
+ "hook2": [
+  [
+   0,
+   0,
+   0,
+   86,
+   0,
+   0,
+   83,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   86,
+   0,
+   0,
+   81,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   88,
+   0,
+   0,
+   83,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   84,
+   0,
+   0,
+   79,
+   0
+  ]
+ ],
+ "sections": [
+  [
+   "drop",
+   6
+  ],
+  [
+   "big",
+   10
+  ],
+  [
+   "quiet",
+   3
+  ],
+  [
+   "big",
+   6
+  ]
+ ],
+ "fx": [
+  [
+   "spin",
+   0.0,
+   6.6
+  ],
+  [
+   "slap",
+   0.3
+  ],
+  [
+   "splash",
+   0.22,
+   1.0
+  ],
+  [
+   "splash",
+   2.6,
+   0.8
+  ],
+  [
+   "rewind",
+   7.47,
+   8.1
+  ],
+  [
+   "latch",
+   42.95
+  ]
+ ],
+ "lines": [
+  {
+   "at": 0.02,
+   "cap": "Why won't your|o:washing o:machine door open?",
+   "say": "Why won't your washing machine door open?"
+  },
+  {
+   "at": 1.3,
+   "cap": "Imagine it burst open,|o:mid-spin.",
+   "say": "Imagine it burst open, mid-spin."
+  },
+  {
+   "at": 2.3,
+   "cap": "Wet laundry o:flying,|water o:everywhere.",
+   "say": "Wet laundry flying, water everywhere."
+  },
+  {
+   "at": 4.3,
+   "cap": "c:Rewind.",
+   "say": "Rewind."
+  },
+  {
+   "at": 4.9,
+   "cap": "That drum spins up to|o:1,600 times a minute,",
+   "say": "That drum spins up to sixteen hundred times a minute,"
+  },
+  {
+   "at": 6.6,
+   "cap": "with o:hot o:water right|behind the glass.",
+   "say": "with hot water right behind the glass."
+  },
+  {
+   "at": 7.8,
+   "cap": "So the door has to|c:stay c:shut.",
+   "say": "So the door has to stay shut."
+  },
+  {
+   "at": 8.8,
+   "cap": "But the lock holding it?|It's o:hot.",
+   "say": "But the lock holding it? It's hot."
+  },
+  {
+   "at": 10.2,
+   "cap": "Shut the door, and a tiny|o:heater warms a strip|of c:two c:metals.",
+   "say": "Shut the door, and a tiny heater warms a strip of two metals."
+  },
+  {
+   "at": 12.1,
+   "cap": "One metal o:grows more|than the other,",
+   "say": "One metal grows more than the other,"
+  },
+  {
+   "at": 13.2,
+   "cap": "so the strip o:bends,",
+   "say": "so the strip bends,"
+  },
+  {
+   "at": 13.9,
+   "cap": "and locks the|door's c:hook in place.",
+   "say": "and locks the door's hook in place."
+  },
+  {
+   "at": 15.2,
+   "cap": "c:Locked.",
+   "say": "Locked."
+  },
+  {
+   "at": 15.7,
+   "cap": "Bending also closes a c:switch:|no lock, o:no o:power.",
+   "say": "Bending also closes a switch: no lock, no power."
+  },
+  {
+   "at": 17.5,
+   "cap": "Water still inside?|It stays locked|until it c:drains.",
+   "say": "Water still inside? It stays locked until it drains."
+  },
+  {
+   "at": 20.2,
+   "cap": "Wash done. Power off.",
+   "say": "Wash done. Power off."
+  },
+  {
+   "at": 21.0,
+   "cap": "But the strip is|o:still o:warm.",
+   "say": "But the strip is still warm."
+  },
+  {
+   "at": 21.9,
+   "cap": "So you wait,|while it c:cools.",
+   "say": "So you wait, while it cools."
+  },
+  {
+   "at": 23.3,
+   "cap": "c:Click.",
+   "say": "Click."
+  },
+  {
+   "at": 23.8,
+   "cap": "It's not stuck.|It's c:cooling c:down.",
+   "say": "It's not stuck. It's cooling down."
+  },
+  {
+   "at": 25.4,
+   "cap": "Up to a few minutes,|on some machines.",
+   "say": "Up to a few minutes, on some machines."
+  },
+  {
+   "at": 26.7,
+   "cap": "So next time it's locked,|give it a c:minute.",
+   "say": "So next time it's locked, give it a minute."
+  },
+  {
+   "at": 28.0,
+   "cap": "It's built like that|for a reason.",
+   "say": "It's built like that, for a reason."
+  },
+  {
+   "at": 29.7,
+   "cap": "How long does|your machine|make you o:wait?|Tell me in seconds.",
+   "say": "How long does your machine make you wait? Tell me in seconds."
+  }
+ ],
+ "bars": 34
+}

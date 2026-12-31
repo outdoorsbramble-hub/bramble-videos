@@ -76,6 +76,13 @@
    "publish_at": "2026-12-31T17:00:00+00:00",
    "status": "scheduled",
    "note": "uploaded 31 Dec 13:10 via Windsor (private + publish_at); account_name checked = Built Like That (get_data right before upload)"
+  },
+  {
+   "ep": 40,
+   "video_id": "1SymLjrDn8U",
+   "publish_at": "2026-12-31T21:00:00+00:00",
+   "status": "scheduled",
+   "note": "uploaded 31 Dec 16:25 via Windsor (private + publish_at); account_name checked = Built Like That (get_data right before upload)"
   }
  ]
 }

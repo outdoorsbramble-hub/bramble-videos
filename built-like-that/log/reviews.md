@@ -2014,3 +2014,34 @@ Honest doubt: the handle cutaway (latch/trigger) is a simplified schematic; it r
 Kit: ep39 lowpoly/scene.js `act()` (standing/walking/phone/react pose for the ep38 Rider), detailed hatchback `buildCar()` with fuel flap, `nozzleMesh()`, `buildPump()` with a live canvas display
 (`drawScreen()`), petrol pour/splash instanced drops, growing puddle chains, night forecourt + canopy + shop set; render.py `busted()` stamp, `card()` myth card, 2D nozzle drawing with zoom/scan/pipe/air,
 tank gauges, handle cutaway, highlighter `caption()`, blurred 3D background behind the question.
+
+## ep40 Why won't your washing machine door open? — 2026-12-31 15:41 run (HYBRID #3: TELESTRATOR REPLAY)
+WHERE VIEWERS LEAVE / account analysis (Windsor IG builtlikethat_ig + YouTube 286774, Buffer):
+1. YouTube: no new curve (cache ~6 h, data to ~29 Dec; newest Short with data still ep29). ep27/ep28/ep29 all fall hardest 0-4 s after the drop, on an explanation. Not estimated further.
+2. Instagram: ep38 (hybrid #1) 146 views / skip 33 % / 12.7 s at ~3 h, the same stall as the story-style trio. Across eps 28-38, the reels that opened on the curiosity question about the viewer's own
+   object (ep32 bonnet, ep33 chair) reached 1,015-1,161; 'Imagine ...' / statement openers reached 61-268 in 7 of 8 (ep28 microwave the exception). Topic type matters too (public buildings 2 of 2 stalled).
+3. Benchmarks: not refreshed (29 Dec; next on 1 Jan).
+LESSONS (applied): (a) open on the question people already ask about a thing they own ('Why won't your washing machine door open?'), then 'Imagine ...' as the second line; (b) do not leave the exciting
+moment at the drop: replay it and explain on top of it (telestrator ink over the 3D) before cutting to a diagram; (c) owned/everyday object, not a public building.
+Topic test: pass ("the door is held by a metal strip that's been heated; you're waiting for it to cool"). Topic 8/10. Hook score before writing 8/10 (door bursting mid-spin, towel in a face, flood, everyone moving).
+Topic choice: no NEXT teaser was owed. Fire-exit push bars were researched first (strong drama) and dropped: a public-building topic (stalled twice on IG) and a hook that edges towards a crowd crush.
+Quality gate (3D stills x3 rounds, 2D stills x2 rounds, full render, final frames every 0.5 s for 0-8 s and 58.5-63 s, every 3 s between, plus a re-check after fixes, all viewed):
+- Fixed before the render: the hook camera showed backs only (now the woman and man chat side-on, faces visible), the wait shot looked at her back and her raised arm (now beside the machine, facing us),
+  the door close-up was blocked by her legs, an empty drum when the door opens (laundry added), the payoff camera too close, labels overlapping ('STRIP OF 2 METALS' / 'GROWS MORE'; 'SWITCH' / 'LOCK HOUSING'),
+  the LOCKED stamp too close to the captions, captions too similar to ep38's dim-preview pill (now condensed uppercase word-by-word build).
+- Fixed after the full render: the woman left the frame at 1-2 s in the first hook shot (camera pulled back, b00/b01/b04 re-rendered); the picture-in-picture covered her face in the wait (moved left).
+- Frame 0: the door already bursting open with laundry and water flying, woman and man beside it; towel hits his face at 0.3 s, splash on her legs at 0.12 s. Nobody hurt.
+- Drop: hook speech ends 6.7 s, black 6.9-7.47 s, cut + drop 7.47 s on the REWIND (new shot), next word 8.0 s. Second drop 42.93 s on the click/door close-up; no speech over either. Music alone -22.3 -> -11.8 dB at the drop.
+- Captions: Anton uppercase, auto-fit 900 px, y 1450, inside the safe area; the question block alone over a blurred background, held 4.8 s after he stops (58.7 -> 63.5 s).
+- Audio: voice -17.4 dB vs music under him -23.5 dB = 6.1 dB (task 6-9 ✓, owner's 4-6 just above); final -14.4 LUFS. Not listened to by ear.
+- Facts: every spoken/on-screen fact has 2+ sources in sources.md (Whitegoods Help, AEG UK, LG UK, Beko UK, Coolblue). The burst door is imagined and framed "Imagine". 'Most machines' (not all) in the description.
+- Monetisation checklist: 63.5 s ✓; distinct from ep37-ep39 in structure, setting and captions ✓; original researched script, sources in the description ✓; synthesised music, invented launderette and signs ✓;
+  nobody injured ✓; YouTube made_for_kids false, category 27; IG AI flag unset; TikTok: no channel.
+Sameness test: ep40 6-still sheet (log/sheets/ep40.jpg) beside ep38/ep39: bright launderette, ink drawn over live 3D (never done before), uppercase captions; the blueprint cutaway section still
+looks like ep39's cutaways (channel style the owner asked for). A stranger would see the same channel, not the same template. 
+Scores: hook 8, clarity 8, visuals 8, pacing 8, ending 7, freshness 8, accuracy 10 → PASS.
+Would I stop scrolling? Yes: a washing machine door blowing open in a busy launderette with a towel hitting someone in the face, under a question everyone has asked.
+Honest doubts: the hook's first shot is wide, so faces are small; the bench man's raised-legs pose is a bit stiff; the replay's 'IF IT OPENS...' slow motion is short (1.8 s).
+Kit: engine/beat/rider.js (Rider + act() + helpers folded into the kit, now used by ep38-ep40); beat_music.py fx 'spin' (drum whine), 'slap' (wet towel), 'rewind' (tape scrub);
+ep40 lowpoly/scene.js: hookAt(Th) pattern (hook posed at any hook-time, so the same moment can be rewound and replayed in slow motion), telestrator ink helpers (inkCircle, inkArrow, inkLabel, spinArrows,
+heat, badge, scan) drawn in the 3D overlay with proj(), buildWasher() (door with hinge, drum texture, display canvas, lock slot), flapping cloth(), launderette set; render.py lock() section, strip() bimetal, pip().

@@ -223,6 +223,18 @@ for x in G.get('fx',[]):
         d=x[2]-x[1]; t=T(d); g=(t/d)**1.3; rb=lp(rng.standard_normal((len(t),2)),110,3); rb/=np.abs(rb).max(); fall=rb*(.35+.9*g)[:,None]
         gr=np.sin(2*np.pi*np.cumsum(70+45*np.sin(2*np.pi*.6*t)+60*g+14*np.sin(2*np.pi*7*t))/SR); gr=lp(np.sign(gr)*np.abs(gr)**.4,900)*(.10+.16*g)*(.6+.4*np.sin(2*np.pi*1.1*t)); fall+=gr[:,None]
         fall[-int(.02*SR):]*=np.linspace(1,0,int(.02*SR))[:,None]; i=int(x[1]*SR); FALL[i:i+len(fall)]+=fall*.5
+    elif x[0]=='spin':     # (ep40) washing machine drum at full spin: motor whine + drum rumble + a thumping wobble, stops dead at the end (cut to black); ["spin",t0,t1]
+        d=x[2]-x[1]; t=T(d); nn=rng.standard_normal(len(t)); wob=.6+.4*np.sin(2*np.pi*(26.6/2)*t)
+        y=np.sin(2*np.pi*np.cumsum(820+60*np.sin(2*np.pi*.4*t))/SR)*.10+np.sin(2*np.pi*np.cumsum(1640+90*np.sin(2*np.pi*.4*t))/SR)*.04+lp(nn,220,2)*.9*wob+hp(lp(nn,3000),900)*.18
+        y=y/np.abs(y).max()*.6*np.minimum(1,t/.05); y[-int(.02*SR):]*=np.linspace(1,0,int(.02*SR)); i=int(x[1]*SR); n2=min(len(y),L-i); FALL[i:i+n2]+=np.stack([y[:n2],np.roll(y,150)[:n2]],1)*.8
+    elif x[0]=='slap':     # (ep40) a wet towel slapping into someone: wet smack (noise burst + low thud) and drips; ["slap",sec(,gain)]
+        g=x[2] if len(x)>2 else 1.; t=T(.6); y=lp(hp(rng.standard_normal(len(t)),700),6000)*np.exp(-t/.025)*1.1+np.sin(2*np.pi*95*t)*np.exp(-t/.06)*.8
+        for j in range(8): k=int((.06+.06*j+.03*rng.random())*SR); tt=T(.03); y[k:k+len(tt)]+=np.sin(2*np.pi*(900+900*rng.random())*tt)*np.exp(-tt/.006)*.25
+        put(fx,y*g,x[1],.9,.15)
+    elif x[0]=='rewind':   # (ep40) tape rewind: fast falling chirps + hiss, like a VHS scrubbing back; ["rewind",t0,t1]
+        d=x[2]-x[1]; t=T(d); y=hp(rng.standard_normal(len(t)),2500)*.12; k=0.
+        while k<d-.03: j=int(k*SR); tt=T(.05); y[j:j+len(tt)]+=np.sin(2*np.pi*np.cumsum(2600*np.exp(-tt/.02)+500)/SR)[:len(y)-j]*np.exp(-tt/.02)[:len(y)-j]*.5; k+=.045
+        put(fx,y*np.minimum(1,t/.03)*np.minimum(1,(d-t)/.03),x[1],.8)
 # sidechain, reverb, glue
 sc=np.ones(L); tt=np.arange(int(.3*SR))/SR; duck=1-.72*np.exp(-tt/.09)
 for t in kt: i=int(t*SR); n=min(len(duck),L-i); sc[i:i+n]=np.minimum(sc[i:i+n],duck[:n])

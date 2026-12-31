@@ -342,7 +342,10 @@
    "shots_before_hit": 3,
    "people": true,
    "one_change_vs_ref": "the hook's cliffhanger is resolved ON the drop shot (answer at 8.1 s); 3D people far more detailed (owner)",
-   "results": null
+   "results": {
+    "ig_2026-12-31_15:45": "146 views / reach 128 / skip 33.1 % / avg 12.7 s / 0 likes at ~3.2 h",
+    "yt": "mVpX5kKywjI published 31 Dec 12:30; no Windsor data yet"
+   }
   },
   {
    "ep": 39,
@@ -358,6 +361,24 @@
    "shots_before_hit": 3,
    "people": true,
    "one_change_vs_ref": "myths busted right after the drop (the viewer guesses along) instead of an answer on the drop; night palette",
+   "results": {
+    "note": "publishes 31 Dec 17:00 (IG + YouTube _SxidF_wf4E); not readable at 15:45"
+   }
+  },
+  {
+   "ep": 40,
+   "topic": "washing machine door lock = heated bimetal strip that must cool before the door releases",
+   "staging": "bright daytime launderette: frame 0 the door of a machine at full spin has just burst open, laundry and water exploding out while a woman and a man chat beside it; a red towel slaps into his face at 0.3 s, water hits her legs at 0.12 s and she jumps back; low shot: the flood races to a man on the bench who lifts his feet; a woman walking in with a basket backs off; high wide: laundry everywhere; black 6.9 s. No hint of the reason.",
+   "first_line": "Why won't your washing machine door open?",
+   "twist": "none spoken in the hook; the drop lands on a REWIND of the hook, then an annotated slow-motion replay (telestrator)",
+   "hit_s": 7.47,
+   "bpm": 128.6,
+   "key": "G major (G-D-Em-C)",
+   "drums": "twostep",
+   "lead": "marimba",
+   "shots_before_hit": 3,
+   "people": true,
+   "one_change_vs_ref": "FIRST LINE back to the curiosity question about the viewer's own object (IG: question-first openers 2 of 3 reached ~1,000+, 'Imagine' openers 1 of 8); drop on a rewind + annotated replay of the hook",
    "results": null
   }
  ],

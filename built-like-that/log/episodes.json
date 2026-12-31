@@ -1174,5 +1174,34 @@
    "freshness": 7,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 40,
+  "slug": "ep40-washer-lock",
+  "title": "Why won't your washing machine door open?",
+  "date": "2026-12-31",
+  "slot": "21:00 (Thu) on Instagram; YouTube Thu 31 Dec 21:00",
+  "length_s": 63.5,
+  "version": 1,
+  "format": "HYBRID #3, TELESTRATOR REPLAY: 3D launderette hook 0-6.9 s ('Why won't your washing machine door open? Imagine it burst open, mid-spin. Wet laundry flying, water everywhere.': door bursting open at frame 0, red towel into a man's face at 0.3 s, water on a woman's legs at 0.12 s, flood to the bench (man lifts his feet), a woman with a basket backs off), black 6.9 s; DROP 7.47 s on a VHS-style REWIND of the hook, then the same moment replayed in slow motion from a fixed camera with blueprint ink drawn over the 3D (1,600 RPM circle + spin arrows, water line, HOT WATER glow, 'IF IT OPENS...' burst in x0.1, PAUSED push-in on the DOOR LOCK with HOT?!); blueprint section 18.67-32.7 s: hook slides in, heater coil glows, strip of two metals (GROWS MORE / GROWS LESS), strip bends, locking pin through the hook, LOCKED stamp, switch closes -> DRUM MOTOR; 'Water still inside?' front view draining 32.7-37.3 s; quiet dip 37.3-42.9 s: 3D wait (she shrugs beside the machine showing END + lock) with a picture-in-picture of the strip cooling; second drop 42.93 s on the click (UNLOCKED, door opens), she lifts out the laundry and turns with the basket; logo 52.4 s; question over the blurred open machine, held 4.8 s. Captions NEW: condensed uppercase (Anton) word-by-word build, no pill.",
+  "voice": "am_michael 1.08",
+  "people": "woman (dark skin, black hair in a bun, coral top), man (light skin, auburn hair, green top), reader on the bench (dark skin, grey curls, purple top), woman with a basket (fair, ponytail, yellow top); ep38 Rider + ep39 act(); nobody hurt (a wet towel knock, splashes)",
+  "buffer_asset": "6b3681e6ea387a25d39d2a9e",
+  "posts": {
+   "youtube_windsor": "1SymLjrDn8U",
+   "instagram": "6b3681ed5ba8f613238c8f0a",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 31 Dec 15:45 lists only YouTube + Instagram)",
+  "music": "G major G-D-Em-C, 128.6 BPM, drums 'twostep', lead 'marimba', fx spin/slap/splash/rewind/latch",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 8,
+   "pacing": 8,
+   "ending": 7,
+   "freshness": 8,
+   "accuracy": 10
+  }
  }
 ]
