@@ -15,6 +15,16 @@ Not proven yet: judge it on ep08's numbers and the owner's words. Worked example
 - **Look at every body character as a stranger would:** an upright pale bone with round ends looked rude. Tilt it.
 - Lights and suns show through gaps between floorboards from low cameras: hide what is behind.
 
+## BUBBLE BUILD (ep09, 31 Dec): candy look, bubble wipes
+Not proven yet either. Worked example: `episodes/ep09-chewing-gum/`.
+- `comp4.py`: words as in comp3, plus `"bub":[t]` (a bubble swells over the screen and pops onto the next step), `"pop":[t]` (burst only), `"count":[[t,n,radius,heat]]` tracker bubble. Switch the tracker off (`track_off`) in amount shots and wherever something stands in the lower left. Red words sink into pink or red sets: use yellow.
+- `from sets9 import *`: `candy(wall,stripe,floor)` studio, `Machine()` + `Tray()` (countable balls, 5 x 3), `week()` 7 x 7 board, `Gum()` (legs, shades, suitcase), `Lump()` monster of gumballs, `Porthole(b)` window in his tummy, `Bubble(b.head)`, `JawJoint()`, `Sweet()` crystals, `lift()`, `exitway()`, `interro()` one lamp in the dark, `coat(guy(...))` doctors, `heads()` 30 faces, `hammer()`.
+- plan.py now works out the beats and writes the shot times into shots.py itself: change a line, run it again.
+- 144 bpm (`frames_per_bar` 50) gives exactly 5 of our frames a beat.
+- Camera look z about 3.7 for a standing Benny leaves room for two rows of words.
+- Before keeping a new character ask "does this look like somebody else's cartoon?" No red crosses on hospitals (protected sign). Check where his hands are in every still.
+- Don't stand Benny in the floor to make him shorter: put a counter in front of him.
+
 ## NEW LAYOUT + MUSIC HOOK (owner, 28 Dec 2026), every new episode from 29 Dec
 He sent a 61 s reference (a see-through skeleton at one table drinking 2, 4, 8, 12, 16 bottles) and said: "this is how I sort of want these videos to be set out... concise and informative", plus "the music thing that we did with Built Like That". Worked sample: `episodes/sample-new-layout/` (loud music again). **Check FEEDBACK.md for his verdict on it first; his words win.** Keep: Benny, clay, this narrator, real sources, danger in proportion. Never copy the reference's character, or its "lethal dose" ending.
 

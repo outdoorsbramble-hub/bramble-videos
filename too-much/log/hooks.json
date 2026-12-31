@@ -58,7 +58,7 @@
    "shots": 25,
    "words": 149,
    "owner": "much better video, on the right track (29 Dec)",
-   "results": "13 h: 119 public views, 0 likes; watch data not in yet",
+   "results": "37 h: 210 public views, 1 like; watch data not in yet",
    "video_id": "Jnoo63ShWbA",
    "published": "2026-12-29 19:00 UK (scheduled)"
   },
@@ -86,9 +86,37 @@
    "words": 175,
    "length_s": 69.2,
    "owner": null,
-   "results": null,
+   "results": "13 h: 60 public views, 1 like; watch data not in yet",
    "video_id": "Wo655ZWDoaY",
    "published": "2026-12-30 19:00 UK (scheduled)"
+  },
+  {
+   "ep": 9,
+   "posted": true,
+   "topic": "chewing gum",
+   "opening": "Benny screaming with a round window in his tummy full of a grinning gum monster; then a bubble that grows until it swallows the camera and pops on the drop",
+   "first_line": "What happens if you chew too much gum?",
+   "twist": "the seven-year myth, busted at 54 s",
+   "drop_s": 2.5,
+   "second_drop_s": 47.5,
+   "bpm": 144,
+   "key": "transposed up 2, IV-V-iii-vi",
+   "drums": "four",
+   "lead": "piano",
+   "steps": [
+    "1 piece",
+    "5 pieces",
+    "10 pieces",
+    "15 pieces a day",
+    "49 pieces, swallowed"
+   ],
+   "shots": 27,
+   "words": 171,
+   "length_s": 66.25,
+   "owner": null,
+   "results": null,
+   "video_id": "LonlfbsAk1E",
+   "published": "2026-12-31 19:00 UK (scheduled)"
   }
  ]
 }

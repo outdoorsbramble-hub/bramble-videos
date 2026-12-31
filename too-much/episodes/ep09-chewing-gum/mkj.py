@@ -1,0 +1,20 @@
+import json
+P=json.load(open('plan.json')); D=json.load(open('audio/dur0.json')); V=dict(P['VO']); B=5/12; S={n:b*B for n,b in P['S']}; g0={k:v*B for k,v in P['g0'].items()}
+# split long lines in two captions at a measured pause: key -> (seconds into the line, first half, second half)
+h=0
+SP={"a1":(1.0,"One piece.","Your brain thinks it's dinner time."),"a3":(1.60,"And your stomach makes acid,","for food that never comes."),"b1":(1.02,"Five pieces.","Hours of chewing."),"b2":(2.02,"Your jaw joint never gets a rest,","so your head starts to pound."),"b3":(3.10,"Thirty young people with headaches quit gum for a month.","For nineteen, the pain vanished."),"c3":(.95,"So germs eat it,","and fill you with gas."),"d1":(1.48,"Fifteen pieces.","One woman chewed that much every day."),"d4":(2.20,"For eight months, nobody knew why.","It was the gum."),"e3":(2.05,"Normally, gum slides out in days,","not seven years."),"e4":(1.35,"But his gum stuck together,","into one giant lump.")}
+for k in('b2','b3','e4','a3'): print(k,D[k]['dur'],D[k]['sil'])
+for k,(c,x,y) in SP.items():
+    for i,tx in enumerate((x,y)): d=D[k]; o=c if i else 0; V[f'{k}_{i}']=V[k]+o; D[f'{k}_{i}']=dict(dur=(d['dur']-c if i else c-.05),sil=[],text=tx,heard='',ok=True)
+L=[["a1_0",0,[["ONE PIECE","g",190]]],["a1_1",0,[["YOUR BRAIN THINKS","w",115],["IT'S DINNER TIME","g",150]]],["a2",0,[["YOUR MOUTH POURS OUT","w",108],["10 TIMES MORE SPIT","g",140]]],["a3_0",0,[["YOUR STOMACH","w",115],["MAKES ACID","g",165]]],["a3_1",0,[["FOR FOOD THAT","w",115],["NEVER COMES","r",160]]],
+["b1_0",0,[["FIVE PIECES","g",190]]],["b1_1",0,[["HOURS OF","w",130],["CHEWING","w",165]]],["b2_0",0,[["YOUR JAW JOINT","w",125],["NEVER GETS A REST","g",128]]],["b2_1",0,[["SO YOUR HEAD","w",125],["STARTS TO POUND","g",145]]],["b3_0",0,[["30 PEOPLE WITH HEADACHES","w",92],["QUIT GUM FOR A MONTH","g",112]]],["b3_1",0,[["FOR 19 OF THEM","w",120],["THE PAIN VANISHED","g",135]]],
+["c1",0,[["TEN PIECES","g",190],["SUGAR FREE","w",130]]],["c2",0,[["YOUR GUT CAN'T SOAK UP","w",98],["ALL THAT SWEETENER","g",130]]],["c3_0",0,[["SO GERMS","w",140],["EAT IT","g",170]]],["c3_1",0,[["AND FILL YOU","w",130],["WITH GAS","g",185]]],
+["d1_0",0,[["15 PIECES","g",200]]],["d1_1",0,[["ONE WOMAN CHEWED","w",112],["THAT EVERY DAY","g",145]]],["d2",0,[["THE SWEETENER DRAGGED","w",96],["WATER INTO HER GUT","g",130]]],["d3",0,[["SHE RAN TO THE TOILET","w",100],["UP TO 12 TIMES A DAY","g",122]]],["d4_0",0,[["FOR 8 MONTHS","w",130],["NOBODY KNEW WHY","w",130]]],["d4_1",0,[["IT WAS","w",130],["THE GUM","r",210]]],
+["e1",0,[["49 PIECES","g",190],["SWALLOWED","w",165]]],["e2",0,[["ONE LITTLE BOY COULD","w",105],["DO THAT IN A WEEK","g",135]]],["e3_0",0,[["NORMALLY GUM SLIDES","w",108],["OUT IN DAYS","g",165]]],["e3_1",0,[["NOT","w",130],["SEVEN YEARS","g",175]]],["e4_0",0,[["BUT HIS GUM","w",130],["STUCK TOGETHER","g",145]]],["e4_1",0,[["INTO ONE","w",120],["GIANT LUMP","g",190]]],["e5",0,[["DOCTORS HAD TO","w",120],["PULL IT OUT","g",175]]]]
+cut=dict(a1_1=S['a3'],a2=S['a4'],a3_1=S['b1'],b1_1=S['b3'],b2_1=S['b5'],b3_1=S['c1'],c1=S['c2'],c2=S['c3'],c3_1=S['c4']+1.4,d1_1=S['d3'],d2=S['d4'],d3=S['i1'],d4_1=S['e1'],e1=S['e2'],e2=S['e3'],e3_1=S['e4'],e4_1=S['e5'],e5=S['zq'])
+for i,r in enumerate(L): nx=V[L[i+1][0]]-.09 if i+1<len(L) else 99; r[1]=round(min(nx,cut.get(r[0],99)-.02),3)
+D={k:v for k,v in D.items()}; json.dump(D,open('audio/dur.json','w'),indent=1)
+h=S['e1']
+J=dict(slug="ep09-chewing-gum",kbps=7000,END=P['END'],VO=V,lines=L,title=[["WHAT HAPPENS IF YOU","w",92],["CHEW TOO","g",152],["MUCH GUM?","r",152]],title_until=2.5,pop=[S['a1']],bub=[S['b1'],S['c1'],S['d1'],S['e1'],S['zq']],
+count=[[S['a2'],1,84,0],[S['b2'],5,104,.15],[S['c2'],10,124,.4],[S['d2'],15,142,.65],[S['e2'],49,166,1.]],unit="PIECES",track_on=[S['a2'],S['e5']],track_off=[[S['b1'],S['b2']],[S['b5'],S['c2']],[S['d1'],S['d2']],[S['i1'],S['e2']],[S['e3'],S['e4']]],track_xy=[186,1500],black=[[S['i1'],S['i2'],.45],[S['i2'],S['e1'],.70]],question=[V['q'],[["HAVE YOU EVER","w",112],["SWALLOWED","g",148],["YOUR GUM?","g",148]],"q"])
+json.dump(J,open('episode.json','w'),indent=1,ensure_ascii=False); print('ok',J['END'])

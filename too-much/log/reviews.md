@@ -1,11 +1,16 @@
 # Self-reviews
 
 ## Fix next (take at least one per episode)
+- [ ] **Script length: ep09 is 165+ words against the 140-155 rule**, and ep08 was 175. Next one: four facts, not five, in the first half
+- [ ] The gumball tray shot comes back four times (same machine, new colours and angles). It counts well, but the next episode must show its amounts another way
+- [ ] One shot nearly 6 s long (30 faces, 18-23.7 s). Cut long lines over two pictures
+- [ ] The benchmarks are thin: use a browser to get real view counts for 6-10 Shorts (due 2 Jan)
+- [ ] Too many people share Benny's spiky hair (lady, doctors, lift): build two other hairstyles
 - [x] **When a true story is attached to a step, the step must be what that person really had** (ep08: 70 days is what NASA's volunteer did, three weeks is what the five students did). ep07 says "a plate of ghost peppers", but the man in the 23-day story ate a burger with ghost pepper purée in a contest. Put corrections in the script, not only in the description
-- [ ] The day and battery strip covers whatever sits at 74-80 % of the height: keep feet, signs and jars above it (ep08 loses some feet and half the seesaw)
-- [ ] Third captions row touches his hair or eyes on close shots (ep08: THEY SHRINK, TO NORMAL): two rows at most when Benny is close
-- [ ] Give the calm first step a threat or a joke inside its first 2 seconds (ep08's sleeping shot holds still for 2.7 s)
-- [ ] Render time: 20-25 s a frame, 830 frames took 5 h 20 min. Cheaper sets (fewer lights, no 5-person shots) or start straight after the small preview
+- [x] (ep09: no strip; a small bubble in the lower left, switched off in shots where it would cover something) The day and battery strip covers whatever sits at 74-80 % of the height
+- [x] (ep09: two rows everywhere except the title and the question; camera aimed 0.4 higher in every shot) Third captions row touches his hair or eyes on close shots
+- [x] (ep09's whole experiment: bell, flood, stomach at a table, all in step one) Give the calm first step a threat or a joke inside its first 2 seconds
+- [ ] Render time: ep09 795 frames at 17-37 s took 4 h 25 min; ep08 830 frames took 5 h 20 min. Cheaper sets (fewer lights, no 5-person shots) or start straight after the small preview
 - [x] Meter down the side covering props: replaced by a strip at the bottom (ep08)
 - [ ] Arteries should look like tubes with blood in them, not a red frame (ep07)
 - [ ] **Keep the 26 Dec rules every time:** natural question, half the video on literally way too much, each step causing the next, only facts worth telling a friend, no unexplained jokes. ep05 is the first one built on them: wait for the owner's verdict before calling it solved
@@ -40,6 +45,19 @@
 - [x] Reactions should build: ep02 goes puffed, side-eye, happy, wide-eyed, woozy, scream, smug, desperate
 - [x] Stronger last line: ep02 ends on a joke with a surprise (the duck has the toilet)
 - [x] Clay numbers stay clear of other objects: now on their own sign board (ep02)
+
+## ep09 CHEWING GUM (31 Dec 2026), scored on the finished file, 91 frames, before upload
+66 s, 27 shots, five steps, 165+ words. Experiment: the smallest amount gets the loudest scene.
+| hook | sound off | affected | funny | variety | pace | climb | clean image | facts | stop scrolling | interesting | detail |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 9 | 9 | 8 | 9 | 9 | 7 | 9 | 8 | 10 | 8 | 9 | 8 |
+
+- **Best shot:** the full lift (30 to 32 s). It makes sense with the sound off and it is the funniest thing in the series so far. Close second: the gum riding a rubber ring on a flood of spit.
+- **Worst shot:** the wall of 30 faces (18 to 23.7 s). True and countable, but it is nearly six seconds of one picture, Benny is not in it, and it sits early. If viewers leave at about 20 s, that is why.
+- **Fixed during the run:** a square sponge character that looked like a famous cartoon (thrown out, now a tangled gut); a red cross on the hospital wall (protected sign, now a white cross on green); Benny's hands in the last shot, which looked rude; Benny cut in half by the floor; the tracker hiding the one piece it was counting; the tug of war re-rendered because it stood almost still for 2 s.
+- **Facts:** every line is sourced. Weaker than they sound: the acid rise is small, the "thinks it's dinner" idea is the usual explanation and not proven, the headache study has 30 patients and no comparison group. All said in the description.
+- **Compared with ep08:** brighter, funnier, faster, easier to follow. ep08 had the better reason to stay (one story, one cliffhanger) and more surprising facts at the end.
+- **Sameness test:** ep08's and ep09's six stills laid side by side: different palette, sets, tracker, wipes, structure and ending. Still the same: words at the top in the same letters, on purpose (owner's style). ep07 left no stills.
 
 ## ep08 STAYING IN BED (30 Dec 2026), scored on the finished file, 138 frames
 First story-style episode and the first wildcard: one bed, one stay, damage that adds up. 69 s, 26 shots, 175 words, five steps.
@@ -78,6 +96,9 @@ Hook 9, clear with the sound off 8, Benny affected 9, funny 8, variety 9 (11 dif
 - **Risk:** 16 lines of facts is a lot. If the owner finds it too full, drop the thousand step to one line.
 
 ## Numbers
+- **2026-12-31, 08:10 UK:** public views: ep01 BANANA 1,313 (8 likes). ep02 WATER 20 (1). ep03 SCREEN TIME 1,347 (7). ep04 WALKING 653 (6). ep05 SUGAR 127 (2). ep06 LOUD MUSIC 4 (0). ep07 SPICY FOOD 210 after 37 hours (1). **ep08 STAYING IN BED 60 after 13 hours (1).** 0 comments on all. 5 subscribers gained (3 from ep01, 2 from ep03).
+- Watch data: ep01 456 engaged, 83 %. ep03 829, 59 %, 38 s. ep04 280, 68 %, 41 s. ep05 51, 62 %, 42 s (too few). Nothing yet for ep07 and ep08.
+- What this shows: ep07 is still being shown (119 to 210 in a day). ep08 had half of ep07's views at the same age. What it does not show: whether anyone liked either. No conclusion on the story style, the topic or 7pm.
 - **2026-12-30, 08:15 UK:** public views: ep01 BANANA 1,312 (8 likes). ep02 WATER 20 (1). ep03 SCREEN TIME 1,347 (7). ep04 WALKING 653 (6). ep05 SUGAR 126 (2). ep06 LOUD MUSIC 3 after 37 hours (0). **ep07 SPICY FOOD 119 after 13 hours (0).** 0 comments on all.
 - Watch data (engaged of views, average % watched, seconds): ep01 453 of 1,309, 83 %, 30 s. ep03 827 of 1,337, 59 %, 38 s. ep04 277 of 658, 68 %, 41 s. ep05 27 of 60, 61 %, 42 s (too few). ep06 and ep07 not in yet.
 - **Where they leave, ep04:** 1.27 at 4.5 s, 0.86 at 9.5 s, then a slow slide to 0.46 near the end. The fall is the calm "one mile" step after the hook. ep03 fell in the same place (6-10 s). Two videos pointing the same way, both in the old layout.
