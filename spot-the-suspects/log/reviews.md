@@ -161,3 +161,23 @@ Lifetime views per episode: E1 1176, E2 6, E3 474, E4 1259, E5 1113, E6 55 (E6 i
 - *Sound:* pizzicato tiptoe, riser, drop, groove, beeps, buzzer, crumb pops, reveal chimes, market murmur, till bells, pigeons. Peak -1.5 dB, mean -17.7 dB, no voice overlaps. Not checked by ear.
 - *Weak spots:* the jump-cut loop at the end (the thief is in the queue on the last frame, at the bakery on frame 0); the wide scene is the S2E4 market minus the pirates, so a regular viewer may recognise it.
 - *Next:* if the skip rate falls, keep the action-first frame 0 and try a different shape: a "spot what changed" between two moments, or a race between two targets. If YouTube views drop well below E13, the title/one-target pattern was not the reason and the plain "One X is hiding" title should come back.
+
+## 2026-12-31 daily run (E15 the star thief)
+**Analytics (Windsor, account 252044 "spotthesuspect", pulled 13:20 UK):**
+- Lifetime views: **E14 (pie thief, 21.5 s) 1,067 in ~19 h**, 2 likes. E13 181 (~43 h). S2 episodes 8-56; E1/E4/E5 1,176/1,260/1,114.
+- YouTube retention / engaged views for E13 and E14 still not in Windsor (lag ~3 days), so no curve again.
+- Instagram (read only): **E14 151 views, skip 45.5 %, average watch 10.0 s of 21.5 s**. E13 110 / 70.7 % / 5.7 s.
+- E14 verdict: KEEP (beat all three predictions). Action frame 0 + big top words + one target + plain title is the default opening now.
+- Benchmarks are from 29 Dec (2 days), not refreshed.
+
+**Leak:** on Instagram the typical viewer of E14 left at ~10 s, 8 s into a 12 s search in which nothing changes but the bar.
+
+**What changed:** clues drop during the search. Frame 0: the thief from behind beside the rink's Christmas tree, holding its gold star ("HE STOLE THE STAR / OFF THE TREE!"). Flash zoom-out at 1.45-2.0 s, then a 15 s search in three parts: CLUE 1 red bobble hat, CLUE 2 (+5.5 s) green scarf, CLUE 3 (+10.5 s) he's on skates. A "wanted" silhouette in the band fills in (red hat, then the scarf, then a skate badge), the bar has notches where clues land, and the music steps up a key and speeds up (120/126/132 bpm) at each clue. Reveal: spotlight ring, he holds the star up; ending "WHICH CLUE DID YOU NEED? / COMMENT 1, 2 OR 3", camera back to the tree. New scene: rink2.py (the S2E2 rink without the pirates, New Year's Eve).
+
+**Self-review of E15** (24.3 s, 264 people, 19.2 MB):
+- *Difficulty:* hard on clue 1 (lots of red hats, nine planned look-alikes), medium on clue 2, easy on clue 3 (only one red bobble + green scarf on the ice). He is in the busy outer skating lane, 52-100 % visible (mean ~93 %); a red-hat glasses decoy wobbles just below him in the face-off circle. Fair: every clue matches him and only him by clue 3.
+- *Hook:* readable with the sound off; the star glows. His green scarf is just visible from behind in frame 0, so sharp viewers can get clue 2 early (a rewatch reward, not a cheat).
+- *Sameness:* sheet log/sheets/E15.jpg. Clearly different from E13. Next to E14 it keeps the winning shape (close-up hook, wide search, glowing ring reveal), but the band, palette and the middle of the search change.
+- *Sound:* celesta hook, drop, key steps at clues, skate swishes, far-off fireworks. Peak -1.4 dB, mean -16.1 dB, no voice overlaps. Not checked by ear.
+- *Weak spots:* the loop is a jump cut again (he is on the ice on the last frame, at the tree on frame 0); in the reveal close-up passing skaters cover him for a moment; the wide shot is the S2E2 rink, which old viewers may recognise.
+- *Next:* if average watch rises, keep clue drops as a tool and vary the shape (spot-the-change between two moments, a race between two culprits, or a wildcard: E16 is the 4th new-format episode, so it should be a format the channel has never made).
