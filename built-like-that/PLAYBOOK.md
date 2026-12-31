@@ -1,5 +1,15 @@
 # Built Like That — producer playbook
 
+> **OWNER DIRECTION 2026-12-31 ~10:00 UK (newest; overrides the blueprint-only style trial below):** "the chair video that I just saw wasn't too bad... it had a good combination of
+> the animation that we're trying to go for, plus the blueprints. So ideally we can keep it like that, but... I just need way more detail actually on the actual animation figures...
+> It's just the fact that you're literally animating like still people... I want to make it more fluid... the actual characters need to be more detailed, like more real life looking.
+> ...with the hook, you literally explain the whole thing in the hook already... it was good that you made the guy fall over on his chair, but you literally explained why he fell over straight away."
+> - STYLE = the ep33 (office chair) mix: 3D animated scenes with people (low-poly kit + `Fig`) for the story, and blueprint diagram cut-ins for the explaining. This is the HYBRID; the style trial
+>   below is replaced by it (blueprint-only and low-poly-only pairs are no longer needed).
+> - PEOPLE: far more detail and more lifelike (clothes with collars/cuffs/seams, hands with thumbs, hair, faces that react) and FLUID motion: nobody frozen, continuous secondary motion
+>   (sway, breathing, head bob, follow-through on arms). Check people in close stills before every render.
+> - HOOK: show the failure and the drama, but NEVER the reason. No "because", no answer words, no hint of the design in the hook; the why arrives only after the drop.
+
 > **OWNER DIRECTION 2026-12-30, 22:35 UK (newest; overrides STORY_STYLE.md, the cine kit, the low-poly look and INNOVATION.md's story-style default FOR THIS CHANNEL):**
 > "I think we need to go back to the blueprint sort of style videos we had originally, and just simply add the music and the little hook at the start... I want to see the sort of
 > blueprint-esque and animation style like that. I've watched our recent videos and they're not performing well... they're really bad."

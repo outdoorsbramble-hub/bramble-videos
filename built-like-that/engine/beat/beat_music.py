@@ -4,13 +4,13 @@ Quiet melody under the hook -> riser -> 0.1 s gap -> THE HIT -> driving section 
 beat.json music fields (change them EVERY episode, never reuse a tune):
   frames_per_bar 48-60 at 30 fps (54 = 133 BPM; one shot per bar)   key: semitones to transpose (-5..6)
   chords: 4 x [bass midi, [3 chord midis]]   hook: 4 bars x 8 eighth notes (midi, 0 = rest)   hook2: optional higher counter-melody
-  drums: four | half | break | gallop | skip | twostep | stomp | clock    lead: bell | piano | pluck | brass | marimba | square | glass | kalimba
+  drums: four | half | break | gallop | skip | twostep | stomp | clock | ratchet    lead: bell | piano | pluck | brass | marimba | square | glass | kalimba
   intro: bars before the hit    sections: [["drop",8],["big",8],["quiet",4],["big",10]]; what is left of "bars" is the outro
   fx: [["ping",sec],["boom",sec],["rumble",0,4.4],["hum",0,5.3],["ding",sec]]  story sounds (rumble = growing roar + bending steel, stops dead;
       hum = mains hum + fan that grows and stops dead; ding = appliance bell; ["clatter",0,2.95(,period)] = escalator motor + step clacks, stops dead;
       (ep32) ["road",t0,t1] cabin roar that stops dead, ["slam",sec,gain] bonnet into windscreen, ["skid",t0,t1] braking squeal, ["latch",sec] catch clicks;
       ["steam",t0,t1] = relief-valve pop + hiss that fades by t1; ["cork",sec,gain] champagne pop; ["shatter",sec,gain] glass; ["clink",sec] metal tap; ["bonk",sec] knock;
-      (ep37) ["river",t0,t1] = water roaring/gurgling into a car, stops dead; ["crack",sec,gain] = laminated glass crazing (crack, no shower);
+      (ep38) ["clack",sec,gain] anti-rollback clack, ["snap",sec,gain] chain snapping, ["rollback",t0,t1] train rolling back, stops dead; (ep37) ["river",t0,t1] = water roaring/gurgling into a car, stops dead; ["crack",sec,gain] = laminated glass crazing (crack, no shower);
       (ep34) ["gale",t0,t1] winter gale through a door, stops dead; (ep36) ["decomp",t0,t1] cabin decompression bang + air rush; (ep33) ["creak",t0,t1] chair tipping creak, ["splash",sec,gain] mug of coffee, ["clunk",sec] heavy weight set down)
 Writes track.wav."""
 import sys,json,numpy as np
@@ -73,15 +73,20 @@ def crash(d=2.4): t=T(d); return hp(rng.standard_normal((len(t),2))*np.exp(-t/.6
 def tick(): t=T(.05); return np.sin(2*np.pi*2300*t)*np.exp(-t/.006)*.5
 dr,mu,le,fx=bus(),bus(),bus(),bus(); kt=[]
 K,C,H,HO,TK=kick(),clap(),hat(),hat(.11),tick()
+def rclack(g=1.):   # (ep38) ratchet clack: a steel dog dropping onto a tooth: bright knock (1.7 + 4.1 kHz) + tiny noise tick
+    t=T(.09); return (np.sin(2*np.pi*1700*t)*np.exp(-t/.012)+.5*np.sin(2*np.pi*4100*t)*np.exp(-t/.006)+hp(rng.standard_normal(len(t))*np.exp(-t/.004),3000)*.6)*.55*g
+RCK=rclack()
 def chord(b): return CH[(b-I)%4]
 def drop(b,big):
     t0=b*BAR; r,c=chord(b); h=HOOK[(b-I)%4]; h2=HOOK2[(b-I)%4]
-    ks,cs={'four':((0,1,2,3),(1,3)),'half':((0,1.5,2.75),(2,)),'break':((0,.75,2.5),(1,3)),'gallop':((0,.5,2,2.5),(1,3)),'skip':((0,1.75,2.5),(1,3,3.5)),'twostep':((0,1.25,2.75),(1,3)),'stomp':((0,.5,2,3.25),(1,2.5,3)),'clock':((0,.75,1.5,2.5),(1,3))}[DR]   # (ep37) clock = syncopated kick + ticking 16th rims (countdown feel)   # (ep34) twostep = UK-garage style: kick 1, the 'a' of 2, the 'a' of 3, swung hats   # (ep33) skip = kick on 1, the 'and' of 2 and 3.5; claps 2, 4 and a pickup   # (ep32) gallop = double kick on 1 and 3
+    ks,cs={'four':((0,1,2,3),(1,3)),'half':((0,1.5,2.75),(2,)),'break':((0,.75,2.5),(1,3)),'gallop':((0,.5,2,2.5),(1,3)),'skip':((0,1.75,2.5),(1,3,3.5)),'twostep':((0,1.25,2.75),(1,3)),'stomp':((0,.5,2,3.25),(1,2.5,3)),'clock':((0,.75,1.5,2.5),(1,3)),'ratchet':((0,1.5,2.5),(1,3))}[DR]   # (ep38) ratchet = kick 1, and-of-2, and-of-3 + a metal clack on every 8th (coaster lift hill)   # (ep37) clock = syncopated kick + ticking 16th rims (countdown feel)   # (ep34) twostep = UK-garage style: kick 1, the 'a' of 2, the 'a' of 3, swung hats   # (ep33) skip = kick on 1, the 'and' of 2 and 3.5; claps 2, 4 and a pickup   # (ep32) gallop = double kick on 1 and 3
     for q in ks: put(dr,K,t0+q*B,.95*PU); put(dr,np.sin(2*np.pi*f(r-12 if r>40 else r)*T(.22))*np.exp(-T(.22)/.09)*.55*(PU-1)*2,t0+q*B); kt.append(t0+q*B)
     for q in cs: put(dr,C,t0+q*B,.85)
     for q in range(4):
         put(dr,HO,t0+(q+.5)*B,.5,.15)
         for s in range(4): put(dr,H,t0+(q+s/4+(.07 if (s%2 and DR=='twostep') else 0))*B,.32 if s%2 else .45,(-1)**s*.35)
+        if DR=='ratchet':
+            for s in range(2): put(dr,RCK,t0+(q+s/2)*B,.55 if s==0 else .38,.25*(-1)**s)
         if DR=='clock':
             for s in range(4): put(dr,TK,t0+(q+s/4)*B,.5 if s==0 else .28,.4*(-1)**s)
     for s in range(8):      # driving octave bass, pushed off the kick
@@ -203,6 +208,17 @@ for x in G.get('fx',[]):
         d=x[2]-x[1]; t=T(d); n=rng.standard_normal(len(t)); g=np.exp(-t/(d*.8))*.7+.3
         y=lp(n,700,2)*1.0+hp(lp(n,5000),1200)*.35; y=y/np.abs(y).max()*.6*g*np.minimum(1,t/.004); y+=np.tanh(np.sin(2*np.pi*(40*t+25*.1*(1-np.exp(-t/.1))))*np.exp(-t/.35)*2)*.9
         y[-int(.02*SR):]*=np.linspace(1,0,int(.02*SR)); i=int(x[1]*SR); n2=min(len(y),L-i); FALL[i:i+n2]+=np.stack([y[:n2],np.roll(y,250)[:n2]],1)*.8
+    elif x[0]=='clack':    # (ep38) the anti-rollback dog slamming into a tooth: big metal clack + low thud + ring; ["clack",sec(,gain)]
+        g=x[2] if len(x)>2 else 1.; t=T(1.2); y=np.zeros(len(t)); c=rclack(2.0); y[:len(c)]+=c; y+=np.sin(2*np.pi*70*t)*np.exp(-t/.09)*.9+np.sin(2*np.pi*930*t)*np.exp(-t/.35)*.18; put(fx,y*g,x[1],.9)
+    elif x[0]=='snap':     # (ep38) a lift chain snapping: sharp crack + a rattle of links whipping away; ["snap",sec(,gain)]
+        g=x[2] if len(x)>2 else 1.; t=T(1.0); y=hp(rng.standard_normal(len(t))*np.exp(-t/.02),1500)*1.2+np.sin(2*np.pi*2600*t)*np.exp(-t/.05)*.5
+        for i in range(14): c=rclack(.5*(1-i/14)); j=int((.05+i*.045+.01*rng.random())*SR); y[j:j+len(c)]+=c[:max(0,len(y)-j)]
+        put(fx,y*g,x[1],.9)
+    elif x[0]=='rollback': # (ep38) a coaster train rolling backwards: wheel rumble + rail hum that speeds up, stops dead at the end; ["rollback",t0,t1]
+        d=x[2]-x[1]; t=T(d); sp=(t/d)**1.5; ph=np.cumsum(30+90*sp)/SR; nn=rng.standard_normal(len(t)); y=lp(nn,300)*(.3+.6*sp)+lp(nn,1400)*.5*sp+np.sin(2*np.pi*ph*3)*.25*sp
+        clk=np.zeros(len(t)); tt=0.
+        while tt<d-.05: j=int(tt*SR); c=rclack(.35); clk[j:j+len(c)]+=c[:max(0,len(clk)-j)]; tt+=.32/(1+5*(tt/d)**1.5)
+        put(fx,(y*.5+clk)*np.minimum(1,t/.05),x[1],.8)
     elif x[0]=='rumble':
         d=x[2]-x[1]; t=T(d); g=(t/d)**1.3; rb=lp(rng.standard_normal((len(t),2)),110,3); rb/=np.abs(rb).max(); fall=rb*(.35+.9*g)[:,None]
         gr=np.sin(2*np.pi*np.cumsum(70+45*np.sin(2*np.pi*.6*t)+60*g+14*np.sin(2*np.pi*7*t))/SR); gr=lp(np.sign(gr)*np.abs(gr)**.4,900)*(.10+.16*g)*(.6+.4*np.sin(2*np.pi*1.1*t)); fall+=gr[:,None]

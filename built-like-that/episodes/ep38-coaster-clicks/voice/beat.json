@@ -1,0 +1,336 @@
+{
+ "frames_per_bar": 57,
+ "key": 0,
+ "seed": 381,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "hold": 2.5,
+ "intro": 4,
+ "drums": "ratchet",
+ "lead": "bell",
+ "punch": 1.5,
+ "chords": [
+  [
+   46,
+   [
+    62,
+    65,
+    70
+   ]
+  ],
+  [
+   41,
+   [
+    60,
+    65,
+    69
+   ]
+  ],
+  [
+   43,
+   [
+    62,
+    67,
+    70
+   ]
+  ],
+  [
+   39,
+   [
+    63,
+    67,
+    70
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   70,
+   0,
+   72,
+   74,
+   0,
+   72,
+   70,
+   0
+  ],
+  [
+   70,
+   0,
+   72,
+   74,
+   0,
+   77,
+   74,
+   0
+  ],
+  [
+   70,
+   0,
+   72,
+   74,
+   0,
+   72,
+   70,
+   0
+  ],
+  [
+   74,
+   0,
+   72,
+   70,
+   0,
+   67,
+   70,
+   0
+  ]
+ ],
+ "hook2": [
+  [
+   0,
+   0,
+   82,
+   0,
+   0,
+   0,
+   81,
+   0
+  ],
+  [
+   0,
+   0,
+   82,
+   0,
+   0,
+   0,
+   86,
+   0
+  ],
+  [
+   0,
+   0,
+   82,
+   0,
+   0,
+   0,
+   81,
+   0
+  ],
+  [
+   0,
+   0,
+   79,
+   0,
+   0,
+   0,
+   77,
+   0
+  ]
+ ],
+ "sections": [
+  [
+   "drop",
+   8
+  ],
+  [
+   "big",
+   7
+  ],
+  [
+   "quiet",
+   2
+  ],
+  [
+   "big",
+   9
+  ]
+ ],
+ "fx": [
+  [
+   "snap",
+   0.02,
+   1.0
+  ],
+  [
+   "rollback",
+   0.1,
+   6.98
+  ],
+  [
+   "bonk",
+   0.36
+  ],
+  [
+   "bonk",
+   3.17
+  ],
+  [
+   "clack",
+   7.62,
+   1.2
+  ],
+  [
+   "clack",
+   24.7,
+   1.0
+  ],
+  [
+   "clack",
+   28.8,
+   1.1
+  ],
+  [
+   "snap",
+   31.61,
+   0.9
+  ],
+  [
+   "clack",
+   32.14,
+   1.0
+  ],
+  [
+   "clack",
+   34.92,
+   1.0
+  ],
+  [
+   "clack",
+   55.775,
+   0.8
+  ]
+ ],
+ "lines": [
+  {
+   "at": 0.02,
+   "cap": "Imagine the chain o:snapping|halfway up the hill.",
+   "say": "Imagine the chain snapping, halfway up the hill."
+  },
+  {
+   "at": 1.45,
+   "cap": "The whole train|rolls o:backwards,",
+   "say": "The whole train rolls backwards,"
+  },
+  {
+   "at": 2.35,
+   "cap": "o:faster and o:faster,|right at the station.",
+   "say": "faster and faster, right at the station."
+  },
+  {
+   "at": 4.3,
+   "cap": "c:Caught.",
+   "say": "Caught."
+  },
+  {
+   "at": 4.9,
+   "cap": "That clicking|on the lift hill?",
+   "say": "That clicking on the lift hill?"
+  },
+  {
+   "at": 5.9,
+   "cap": "It's o:not the chain.",
+   "say": "It's not the chain."
+  },
+  {
+   "at": 6.6,
+   "cap": "The chain's just a loop,|dragging you up like a y:conveyor.",
+   "say": "The chain's just a loop, dragging you up like a conveyor."
+  },
+  {
+   "at": 8.15,
+   "cap": "The click is this:|a c:safety c:catch.",
+   "say": "The click is this: a safety catch."
+  },
+  {
+   "at": 9.3,
+   "cap": "Along the track,|a strip of c:metal c:teeth.",
+   "say": "Along the track, a strip of metal teeth."
+  },
+  {
+   "at": 10.45,
+   "cap": "Under the train,|a heavy metal c:latch.",
+   "say": "Under the train, a heavy metal latch."
+  },
+  {
+   "at": 11.6,
+   "cap": "Going up, it slides|over each tooth,",
+   "say": "Going up, it slides over each tooth,"
+  },
+  {
+   "at": 12.55,
+   "cap": "then c:drops.",
+   "say": "then drops."
+  },
+  {
+   "at": 13.1,
+   "cap": "Every click,|the train is c:locked c:in.",
+   "say": "Every click, the train is locked in."
+  },
+  {
+   "at": 14.2,
+   "cap": "Start to roll back,|and it o:jams|into the nearest tooth.",
+   "say": "Start to roll back, and it jams into the nearest tooth."
+  },
+  {
+   "at": 15.75,
+   "cap": "Test one:|the o:chain o:snaps.",
+   "say": "Test one: the chain snaps."
+  },
+  {
+   "at": 16.85,
+   "cap": "c:Caught.",
+   "say": "Caught."
+  },
+  {
+   "at": 17.35,
+   "cap": "Test two:|the o:power o:fails.",
+   "say": "Test two: the power fails."
+  },
+  {
+   "at": 18.4,
+   "cap": "c:Caught.",
+   "say": "Caught."
+  },
+  {
+   "at": 19.2,
+   "cap": "So who|thought of this?",
+   "say": "So who thought of this?"
+  },
+  {
+   "at": 21.3,
+   "cap": "A ride builder,|John Miller, in y:1910.",
+   "say": "A ride builder, John Miller, in nineteen ten."
+  },
+  {
+   "at": 22.75,
+   "cap": "His idea: a catch|in case the chain o:broke.",
+   "say": "His idea: a catch, in case the chain broke."
+  },
+  {
+   "at": 24.2,
+   "cap": "He went on to patent|over y:100 coaster parts,",
+   "say": "He went on to patent over a hundred coaster parts,"
+  },
+  {
+   "at": 25.8,
+   "cap": "like wheels c:under the rail,|so cars can't lift off.",
+   "say": "like wheels under the rail, so cars can't lift off."
+  },
+  {
+   "at": 27.5,
+   "cap": "So next time you hear it,|that's the sound of being c:held.",
+   "say": "So next time you hear it, that's the sound of being held."
+  },
+  {
+   "at": 29.2,
+   "cap": "It's built like that|for a reason.",
+   "say": "It's built like that, for a reason."
+  },
+  {
+   "at": 30.4,
+   "cap": "Be honest:|did you think|it was the o:chain?",
+   "say": "Be honest: did you think it was the chain?"
+  }
+ ],
+ "bars": 33
+}
