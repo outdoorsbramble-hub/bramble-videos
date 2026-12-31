@@ -769,3 +769,13 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - A water spray that only fires once leaves the rest of the hook static: loop it (u = (T*k + phase) % 1) on two or three instanced sprays.
 - Render speed: ~1.2 s/frame per process with two processes (64 s ≈ 20 min).
 - Engine: beat_music.py drums 'clock', lead 'kalimba', fx 'river', 'crack'. ep37 kits listed in reviews.md (buildCar(), shatter(), crackTex(), Spray(), Arm(), cards(), water tracker).
+
+## Updates 2026-12-31 (ep38, FIRST HYBRID: 3D story + blueprint cut-ins)
+- HOW THE HYBRID IS BUILT (cheap): 3D shots only where there are people (hook, a calm beat, the ending): `lowpoly/scene.js` renders whole bars with `engine/lowpoly/render.js` (no captions; ~0.3-1.0 s/frame,
+  two processes, 12 bars in ~4 min at scale 1.0); extract them to `f3d/%05d.jpg` at their global frame numbers; `render.py` (cairo) draws the blueprint cut-ins and paints captions, logo and question over
+  the 3D frames (`R3D` time ranges). Blueprint cut-ins show the machine as a cutaway (no 2D stick people).
+- PEOPLE: use ep38's `Rider` class (jaw, eyelids that blink, irises, lips, ears, collar, placket, cuffs, belt, hands with thumb + fingers, shoes with soles, 5 hair styles with sway; `ride()` / `stand()`
+  drive every joint with layered smooth noise + springs, so nobody is ever frozen). Fold it into engine/beat when a second episode uses it.
+- GOTCHAS: InstancedMesh needs `frustumCulled = false` (it culls on the base geometry at the origin); when normalising a lookup table, copy the offset first (`const ox = TP[i][0]`) or the subtraction
+  stops half-way; vertical frames are only ~25° wide at fov 44: aim wide shots along the diagonal of the subject.
+- Experiment to judge (ep38-ep40): the answer lands ON the drop shot, then one unbroken zoom with a counter on the beat. Aimed at the leak every curve shows (2-4 s after the drop).

@@ -1126,5 +1126,24 @@
   "music": "original: 90 BPM (80 frames/bar), D minor Dm-Bb-F-C, NEW drums 'clock', NEW lead 'kalimba', punch 1.5, seed 37; fx river x2, slam, splash x2, bonk x4, crack x4, latch, shatter, clink; voice 6.2 dB over the music; music alone -24.8 -> -13.4 dB at the drop",
   "hits": "drop 8.0 s (bar 3), quiet dip bars 13-14 (34.7-40.0 s), second drop 40.0 s (bar 15: the side window bursts)",
   "comment_question": "ACTION + one-word answer, captioned, alone, held 4.7 s: 'Go check your car. Does it say LAMINATED or TEMPERED?'"
+ },
+ {
+  "ep": 38,
+  "slug": "ep38-coaster-clicks",
+  "title": "Why do roller coasters click?",
+  "date": "2026-12-31",
+  "slot": "12:30 (Thu) on Instagram; YouTube Thu 31 Dec 12:30",
+  "length_s": 62.7,
+  "version": 1,
+  "format": "FIRST HYBRID (owner 31 Dec ~10:00): 3D story shots with detailed riders (hook 0-7.0 s, calm climb 9.2-11.1 s, ending 52.2-62.7 s) + blueprint diagram cut-ins (render.py, cairo) for the explaining. Hook: 'Imagine the chain snapping halfway up the hill' (chain links flying, cap hits a rider, phone knocks a shoulder, train rolls back at the station queue), black 7.0 s; DROP 7.6 s on the blueprint catch (latch slams into a tooth, 'Caught.'); 'That clicking on the lift hill? It's not the chain' (chain crossed out, chain loop = a conveyor); ONE unbroken zoom from the train to one tooth with labels (teeth, latch), slow motion over one tooth, TEETH CLICKED counter on the beat, roll back -> JAMMED; TEST 01 chain snaps / TEST 02 power fails -> CAUGHT; quiet dip '1910?'; second drop 39.9 s on the 1910 idea sheet (J. A. Miller), the chain breaks and the catch holds inside it; patents counter to 100+; upstop wheel section (1919); calm happy riders 'the sound of being held'; logo on a click at the crest; question over the dimmed crest held 2.7 s",
+  "voice": "am_michael 1.08",
+  "people": "6 riders (Rider class: varied skin, hair styles 0-4, tops) + 5 in the queue; nobody hurt (a cap and a phone knock, no injury)",
+  "buffer_asset": "6b362f4d35c3e8495656614f",
+  "posts": {
+   "youtube_windsor": "mVpX5kKywjI",
+   "instagram": "6b362f592d966fc1e32052a8",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 31 Dec 10:32)"
  }
 ]

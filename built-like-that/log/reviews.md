@@ -1956,3 +1956,32 @@ Kit: beat_music.py drums 'clock' (ticking 16th rims + syncopated kick), lead 'ka
 function: mirrors, grille, plate, arches, door switch panel + LED, buckle, phone, escape-tool pocket, side panes per side, `crackTex()` crack web on any pane, cabin water surface), `Spray()` streak droplets,
 `shatter()` tempered pane bursting into ~420 rounded cubes, POV `Arm()` (sleeve + hand placed by two points) and `POV` camera parented to the car, `riverSet()` scrolling river with sky-reflection water,
 pressure arrows, exploded laminated layers, crash hall + dummy, street at dusk with an etched glass label, choice `cards()` with a 3-2-1 ring, WATER LEVEL `tracker()`.
+
+## ep38 Why do roller coasters click? — 2026-12-31 09:41 run (FIRST HYBRID: 3D detailed riders + blueprint cut-ins)
+WHERE VIEWERS LEAVE / account analysis (Windsor IG builtlikethat_ig + YouTube 286774, Buffer):
+1. YouTube ep29 escalator brushes (first YouTube curve of a music-hook episode after ep28): holds 1.11-1.17 to 4.6 s, then the steepest fall 1.11 -> 0.82 between 4.6 and 9.9 s, 0-4 s after the 6.0 s drop,
+   on the explanation diagram ("Every step moves. The side wall doesn't."). Smaller steps on a statistic (17-19 s), a mechanism line (32-35 s) and the ending (57-60 s). Same leak as ep27/ep28: lecture after the drop.
+2. Instagram: the three story-style episodes are the weakest of the run (207 / 134 / 45 views, avg watch 9.6-13.6 s, skip up to 45 %) against ep32/ep33 (1,161 / 1,015, 21-27 s). Verdicts: KILL for ep35-ep37.
+3. Benchmarks: not refreshed (29 Dec entry; next on 1 Jan).
+LESSONS APPLIED: (a) no lecture after the drop: the drop shot IS the answer (the latch catching the train); (b) the explanation is one continuous zoom with a counter that ticks with the beat instead of a list of
+facts; (c) owner live: people far more detailed and always moving, and nothing in the hook that explains why.
+OWNER DIRECTION mid-run (~10:00): told him in the chat what would change (hybrid like the chair video, detailed fluid riders, hook without the answer) and rebuilt: a blueprint-only version was already drawn,
+so its diagrams became the cut-ins (with the cars shown empty as a cutaway) and the people moved to new 3D shots.
+Topic test: pass ("the clicking isn't the chain, it's a ratchet waiting to catch you if the chain snaps"). Topic 8/10. Hook score before writing 8/10 (a train rolling backwards with screaming riders, framed "Imagine").
+Quality gate (3D stills x6 rounds, 2D stills x4 rounds, full render, final frames every 0.5 s for 0-8 s and 57.7-62.2 s, every 3 s between, all viewed):
+- Fixed before the render: track was invisible from side angles (instanced meshes culled + a track-table bug that put the hill 40 m away), station posts/roof blocked the wide shot (hidden for that shot),
+  arms like "bunny ears" in 2D (now 3D riders), wheel-section labels off-screen, a stray line from text paths, the question's first line losing "honest:" (colour-prefix parser).
+- Fixed after the full render (accuracy): "every lift hill" -> "the lift hill" (some lifts are cables or launches), "steel teeth/latch" -> "metal" (what the sources say), patents counter capped at 100+;
+  visual drop/jam/snap moments re-timed to the re-voiced words; logo clipped to a circle.
+- Frame 0: six riders screaming with arms up, chain just snapped (links flying by 0.4 s), the front rider's cap flies into the face of the rider behind at 0.36 s. Nobody hurt.
+- Drop: hook speech ends 6.96 s, black 7.0-7.6 s, cut + drop 7.6 s on the bright blueprint catch, next word 8.13 s. Music alone -19.3 -> -9.1 dB at the drop. Second drop 39.9 s on the 1910 sheet.
+- Captions: bottom pill, auto-fit 900 px, inside the safe area; the question block alone, held 2.7 s after he stops (60.0 -> 62.7 s).
+- Audio: voice -17.3 dB vs music under him -23.6 dB = 6.3 dB (routine 6-9 ✓, owner's 4-6 just above); final -14.0 LUFS. Not listened to by ear.
+- Facts: every spoken fact has 2 sources in sources.md (Wikipedia Lift hill, HowStuffWorks, EMSD Hong Kong, Lemelson-MIT, Wikipedia John A. Miller). The snapping chain is imagined and framed "Imagine".
+- Monetisation checklist: 62.7 s ✓; distinct from ep35-ep37 in look and structure ✓; original researched script, sources in the description ✓; synthesised music, invented park and cars ✓; nobody injured ✓;
+  YouTube made_for_kids false, category 27; IG AI flag unset; TikTok: no channel.
+Scores: hook 8, clarity 8, visuals 8 (detailed riders and a real park; the quiet dip is sparse), pacing 7, ending 7, freshness 9, accuracy 10 → PASS.
+Would I stop scrolling? Yes: a coaster rolling backwards with screaming faces from the first frame, and the drop pays it off at once.
+Kit: beat_music.py drums 'ratchet' (metal clack on every eighth), fx 'clack', 'snap', 'rollback'. ep38 kits: lowpoly/scene.js `Rider` (detailed seated/standing person with ride()/stand() layered-noise
+motion, blink, expressions), coaster track on an integrated pitch table (`tp()`, `place()`), `buildCar()`, instanced chain with a snap, theme park + station + Ferris wheel; render.py composites 3D frames
+(f3d/) under cairo captions, blueprint cut-ins (zoom with counter, test log, 1910 sheet, upstop-wheel section).

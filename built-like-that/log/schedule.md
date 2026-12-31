@@ -1102,3 +1102,30 @@ Instagram followers: **8**. YouTube: **22 subscribers**. No new YouTube curve: W
 - He chose: a short blueprint sample first (episodes/sample-blueprint, lift doors, 24 s, not posted). The next episode waits for his OK; Thursday 12:30 may be skipped.
 - 22:50 OWNER APPROVED the blueprint sample and set a STYLE TRIAL: ep38 + ep39 blueprint; if views are below the low-poly baseline, two low-poly episodes; then a blueprint/low-poly hybrid;
   keep trialling in pairs and report which wins (PLAYBOOK top). Runs resume tomorrow 09:41 (ep38 for Thu 12:30 Instagram; YouTube takes the earliest free slot, Thu 31 Dec 12:30, since ep36/ep37 were pulled).
+
+## 2026-12-31 09:41 run — ep38 roller coaster clicks → Instagram Thu 31 Dec 12:30; YouTube Thu 31 Dec 12:30 (FIRST HYBRID)
+- Slot check (Buffer list_posts 09:45, Instagram scheduled/sending/error: none). Earliest open Instagram slot ≥2 h away and <30 h = today 12:30 (2 h 49 min away). YouTube: ep36/ep37 were pulled, so the
+  earliest free slot is today 12:30 (Windsor mVpX5kKywjI, private + publish_at; account_name re-checked = "Built Like That" right before the upload). ep31 v2 mp4 in videos/ is the owner-awaited swap, left alone.
+- OWNER LIVE at ~10:00 (PLAYBOOK top): the chair-video mix (3D animation + blueprints) is the style; much more detailed, fluid, lifelike people; the hook must not give the answer away. This replaces the
+  blueprint/low-poly pair trial set on 30 Dec night. ep38 was rebuilt mid-run as the first hybrid (3D riders + blueprint cut-ins).
+- Next: today 17:00 Instagram (12:41 run → ep39, hybrid #2; YouTube 17:00), then 21:00 (15:41 run).
+- TIMING: no nudge. The weak Wed/Thu numbers follow the story-style episodes, not the slots (12:30 ep35 207 views; 17:00 ep36 134; 21:00 ep37 45 at ~13 h). Benchmarks: not refreshed (next on 1 Jan).
+- CHANNELS: Buffer lists only YouTube + Instagram. No TikTok post.
+
+### Analytics snapshot 2026-12-31 09:45 UK (IG: Windsor builtlikethat_ig, cache; YouTube: Windsor 286774, data to ~29 Dec)
+| ep | slot | YT views | YT engaged | YT avg view % | YT likes | IG views | IG reach | IG skip | IG avg watch | IG likes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 29 escalator brushes | Mon 12:30 | 639 | 369 | 53.7 % | 11 | 240 | 216 | 47.0 % | 13.0 s | 0 |
+| 32 bonnet catches | Tue 12:30 | n/a yet | | | | 1,161 | 1,067 | 22.6 % | 26.8 s | 17 |
+| 33 office chair | Tue 17:00 | n/a yet | | | | 1,015 | 900 | 28.3 % | 21.3 s | 9 |
+| 34 revolving doors | Tue 21:00 | n/a yet | | | | 268 | 244 | 33.6 % | 22.7 s | 2 |
+| 35 seatbelt (story #1) | Wed 12:30 | n/a yet | | | | 207 | 178 | 28.2 % | 11.5 s | 2 |
+| 36 oxygen masks (story #2) | Wed 17:00 | pulled | | | | 134 | 127 | 42.1 % | 13.6 s | 1 |
+| 37 car windows (wildcard) | Wed 21:00 | pulled | | | | 45 | 43 | 45.5 % | 9.6 s | 1 |
+YouTube: 22 subscribers. ep29 curve read this run (reviews.md, ep38).
+
+### Monetisation progress (2026-12-31 09:45)
+- YouTube YPP: 22 / 1,000 subs; engaged (qualified-type) Shorts views ≈ 19.9k / 10M in 90 days (ep29's 369 engaged added). Early tier: 22/500 subs, ~19.9k / 3M, public uploads ✓.
+  From 1 Feb 2027 new applicants need 20M / 90 d.
+- TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
+- Instagram: ~23k views across 37 reels, 8 followers (followers_count not re-read). No UK Reels payout; audience building only.

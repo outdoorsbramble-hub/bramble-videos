@@ -70,12 +70,8 @@
    "length 63.8 s (-10 % vs ep34)"
   ],
   "sameness_test": "on stills (log/sheets/ep35.jpg vs ep33.jpg, ep34.jpg): smooth cine hero with a real face, rainy night road, red/teal grade, words at the top, distance tracker, macro reel; ep33/34 were low-poly Figs in an office/lobby with bottom word captions, cards and plan diagrams. A stranger would not call it the same template. PASS",
-  "result": {
-   "read": "2026-12-30 15:45 UK",
-   "ig": "181 views / reach 156 / skip 28.7 % / avg watch 11.9 s / 2 likes at ~3.2 h (ep32 had 1,116 at ~3 h). Skip is ordinary, but avg watch 11.9 s on a 63.8 s reel means most viewers leave within ~5 s of the 6.6 s drop",
-   "yt": "publishes 30 Dec 21:00"
-  },
-  "verdict": "TOO EARLY to judge (one 3-hour read), but a WARNING: early Instagram watch time is the lowest since ep30; if ep36 (17:00) also shows avg watch < 15 s, the story-style middle is losing Instagram viewers right after the drop"
+  "result": "IG at ~22 h: 207 views, reach 178, skip 28.2 %, avg watch 11.5 s, 2 likes (ep32/ep33 baseline ~1,000-1,160 views, 21-27 s). No YouTube copy yet with data.",
+  "verdict": "KILL (story style: watch time halved; owner called the recent videos 'really bad' and took the cine/story style OUT on 30 Dec)"
  },
  {
   "ep": 36,
@@ -95,8 +91,8 @@
   ],
   "wildcard_note": "INNOVATION's every-fourth-episode WILDCARD is counted from ep34 (first full INNOVATION.md episode): ep34, ep35, ep36, so ep37 must be a format this channel has never made.",
   "sameness_test": "on stills (log/sheets/ep36.jpg vs ep35.jpg, ep34.jpg): a bright cold-blue airliner cabin full of people with yellow masks and fog, a cutaway glowing canister, a cockpit with two masked pilots, the plane diving through golden cloud, split screens; ep35 was one driver in a car on a wet red/teal night road with a macro belt reel, ep34 low-poly Figs in a snowy lobby with quiz cards. The words-at-top + bottom tracker are shared with ep35 on purpose (the owner's STORY_STYLE default). A stranger would not call it the same template. PASS",
-  "result": null,
-  "verdict": null
+  "result": "IG at ~17 h: 134 views, reach 127, skip 42.1 %, avg watch 13.6 s, 1 like. YouTube copy pulled at the owner's request.",
+  "verdict": "KILL (split-screen race inside the story style; same fall as ep35)"
  },
  {
   "ep": 37,
@@ -116,6 +112,28 @@
   ],
   "wildcard_note": "every-fourth-episode WILDCARD counted from ep34; ep37 is it. Next wildcard ep41.",
   "sameness_test": "on stills (log/sheets/ep37.jpg vs ep36.jpg, ep35.jpg): a red car nose-down in a brown river in daylight, A/B choice buttons with a 3-2-1 ring, cubes of glass bursting, two heads in the water, a parked car's window label; ep36 was a cold-blue airliner cabin with masks and a diving plane, ep35 a wet red/teal night road with a macro belt reel. Words-at-top and a bottom tracker are shared on purpose (STORY_STYLE default). The game buttons + countdown are a device no earlier episode had. PASS",
+  "result": "IG at ~13 h: 45 views, reach 43, skip 45.5 %, avg watch 9.6 s, 1 like. YouTube copy pulled at the owner's request.",
+  "verdict": "KILL (first-person game: lowest reach and watch time of the run; three story-style episodes in a row under half the median = the format was the problem)"
+ },
+ {
+  "ep": 38,
+  "date": "2026-12-31",
+  "written": "10:35, logged after the build: the owner sent new live direction at ~10:00 (hybrid, detailed fluid people, no answer in the hook) after a blueprint-only build had started, so the plan was rebuilt mid-run; the experiment below was chosen at 09:50 before any scene code and kept",
+  "leak": "YouTube ep29 escalator brushes (66 s, 639 views, 53.7 % viewed; newest curve, read this run): holds 1.11-1.17 to 7 % (4.6 s), then the steepest fall of the video 1.11 -> 0.82 between 7 % and 15 % = 4.6-9.9 s, i.e. 0-4 s after the 6.0 s drop, on 'Every step moves. The side wall doesn't.' (the explanation diagram right after the drop); smaller steps at 26-29 % (17-19 s, the US-officials stat), 49-53 % (32-35 s, 'At the top, the steps slide into a comb') and 87-91 % (57-60 s, the ending before the question). Same leak as ep27/ep28: a lecture right after the drop.",
+  "borrowed_pattern": "Owner's live reference (31 Dec): the ep33 chair mix of 3D story + blueprint diagrams. INNOVATION.md ideas 'starting at the climax' (the answer lands on the drop) and 'one unbroken shot' (the explanation is one continuous zoom). Benchmarks not refreshed (29 Dec entry; 3-day rule, next on 1 Jan).",
+  "experiment": "ANSWER ON THE DROP: the hook's cliffhanger (chain snaps, train rolls back at the station queue, black) is resolved by the very shot the drop lands on: the latch slamming into a tooth and the train stopping dead ('Caught.'), so there is no lecture after the drop. Then the explanation is ONE UNBROKEN camera move from the train down to a single tooth with a live TEETH CLICKED counter ticking on the beat (the drums are the clicks), then a 2-step TEST LOG (chain snaps / power fails -> CAUGHT), a quiet dip into 1910 and a second drop on the 1910 idea sheet.",
+  "prediction": "YouTube audience_watch_ratio at 15 % (~9.4 s, 2 s after the drop) >= 0.92 (ep29 0.82, ep28 0.78); Instagram skip <= 28 % and avg watch >= 20 s at 24 h; views back near the ep32/ep33 level (~1,000).",
+  "also_different": [
+   "LOOK: first HYBRID: detailed 3D people (new Rider: jaw, eyelids, irises, lips, collar, placket, cuffs, belt, hands with thumbs, 5 hair styles with sway, layered-noise motion) for the story + blueprint line diagrams for the explaining (ep37: cine 3D only)",
+   "SETTING: theme park in daylight + navy blueprint sheets (ep37: brown river)",
+   "STRUCTURE: answer on the drop + unbroken zoom + test log (ep37: A/B choice game)",
+   "MUSIC: NEW 'ratchet' drums (a metal clack on every eighth = the lift-hill click), bell lead, Bb major, 126 BPM; new fx snap / rollback / clack",
+   "CAPTIONS: bottom pill in Space Grotesk with coloured key words (ep37: words at the top)",
+   "LENGTH 62.7 s (ep37 64.0 s)",
+   "ENDING: logo stamp lands on a click at the crest; the question over the dimmed crest"
+  ],
+  "wildcard_note": "not a wildcard (next wildcard ep41)",
+  "sameness_test": "PASS: log/sheets/ep38.jpg beside ep36/ep37: different look (sunny 3D park + navy blueprint vs cold cabin / brown river), different structure (no tracker race, no choice buttons)",
   "result": null,
   "verdict": null
  }
