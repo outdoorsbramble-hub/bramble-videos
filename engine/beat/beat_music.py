@@ -10,6 +10,7 @@ beat.json music fields (change them EVERY episode, never reuse a tune):
       hum = mains hum + fan that grows and stops dead; ding = appliance bell; ["clatter",0,2.95(,period)] = escalator motor + step clacks, stops dead;
       (ep32) ["road",t0,t1] cabin roar that stops dead, ["slam",sec,gain] bonnet into windscreen, ["skid",t0,t1] braking squeal, ["latch",sec] catch clicks;
       ["steam",t0,t1] = relief-valve pop + hiss that fades by t1; ["cork",sec,gain] champagne pop; ["shatter",sec,gain] glass; ["clink",sec] metal tap; ["bonk",sec] knock;
+      (Bramble ep16) ["heart",t0,t1,bpm0,bpm1(,gain)] speeding heartbeat, ["slosh",t0,t1(,gain)] icy water lapping; (ep15) wind, snowcrack, whumpf, yip;
       (ep34) ["gale",t0,t1] winter gale through a door, stops dead; (ep33) ["creak",t0,t1] chair tipping creak, ["splash",sec,gain] mug of coffee, ["clunk",sec] heavy weight set down)
 Writes track.wav."""
 import sys,json,numpy as np
@@ -195,6 +196,20 @@ for x in G.get('fx',[]):
     elif x[0]=='yip':      # (Bramble ep15) a happy husky-pup yip; ["yip",sec]
         t=T(.22); fr=700+500*np.sin(np.pi*t/.22); y=np.sin(2*np.pi*np.cumsum(fr)/SR); y=lp(np.tanh(y*2)*.4+.2*np.sin(2*np.pi*np.cumsum(fr*2)/SR),3000)*np.sin(np.pi*t/.22)**.6
         i=int(x[1]*SR); n=min(len(y),L-i); FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.7
+    elif x[0]=='heart':    # (Bramble ep16) heartbeat lub-dub that speeds up; ["heart",t0,t1,bpm0,bpm1(,gain)]
+        t=x[1]; g=x[5] if len(x)>5 else 1
+        while t<x[2]:
+            u=(t-x[1])/(x[2]-x[1]); bpm=x[3]+(x[4]-x[3])*u
+            for o,a in ((0,1),(.17,.6)):
+                tt=T(.22); y=np.sin(2*np.pi*np.cumsum(48+40*np.exp(-tt/.02))/SR)*np.exp(-tt/.07)*a; i=int((t+o)*SR); n=min(len(y),L-i)
+                if n>0: FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.9*g
+            t+=60/bpm
+    elif x[0]=='slosh':    # (Bramble ep16) icy water lapping/sloshing around someone in a hole; ["slosh",t0,t1(,gain)]
+        d=x[2]-x[1]; t=T(d); n=rng.standard_normal(len(t)); g=x[3] if len(x)>3 else 1
+        y=lp(hp(n,250),1400,2)*(.5+.5*np.sin(2*np.pi*.9*t+np.sin(2*np.pi*.37*t))**2); y=y/np.abs(y).max()*.35*g*np.minimum(1,t/.3)*np.minimum(1,(d-t)/.4)
+        for j in range(int(d*3)):
+            o=rng.random()*d; k=int(o*SR); tt=T(.04); z=np.sin(2*np.pi*(700+700*rng.random())*tt)*np.exp(-tt/.008)*.12; m=min(len(z),len(y)-k); y[k:k+m]+=z[:m]
+        i=int(x[1]*SR); n2=min(len(y),L-i); FALL[i:i+n2]+=np.stack([y[:n2],np.roll(y,500)[:n2]],1)*.8
     elif x[0]=='rumble':
         d=x[2]-x[1]; t=T(d); g=(t/d)**1.3; rb=lp(rng.standard_normal((len(t),2)),110,3); rb/=np.abs(rb).max(); fall=rb*(.35+.9*g)[:,None]
         gr=np.sin(2*np.pi*np.cumsum(70+45*np.sin(2*np.pi*.6*t)+60*g+14*np.sin(2*np.pi*7*t))/SR); gr=lp(np.sign(gr)*np.abs(gr)**.4,900)*(.10+.16*g)*(.6+.4*np.sin(2*np.pi*1.1*t)); fall+=gr[:,None]

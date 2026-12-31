@@ -1,0 +1,226 @@
+{
+ "frames_per_bar": 42,
+ "key": -2,
+ "seed": 161,
+ "voice": "am_michael",
+ "speed": 1.1,
+ "hold": 2.3,
+ "intro": 3,
+ "drums": "skip",
+ "lead": "marimba",
+ "punch": 1.35,
+ "chords": [
+  [
+   40,
+   [
+    64,
+    67,
+    71
+   ]
+  ],
+  [
+   36,
+   [
+    60,
+    64,
+    67
+   ]
+  ],
+  [
+   43,
+   [
+    62,
+    67,
+    71
+   ]
+  ],
+  [
+   38,
+   [
+    62,
+    66,
+    69
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   76,
+   0,
+   74,
+   71,
+   0,
+   71,
+   74,
+   0
+  ],
+  [
+   72,
+   0,
+   71,
+   67,
+   0,
+   0,
+   67,
+   69
+  ],
+  [
+   71,
+   0,
+   0,
+   67,
+   74,
+   0,
+   71,
+   67
+  ],
+  [
+   69,
+   0,
+   66,
+   69,
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ "sections": [
+  [
+   "drop",
+   6
+  ],
+  [
+   "big",
+   4
+  ],
+  [
+   "quiet",
+   1
+  ],
+  [
+   "big",
+   4
+  ]
+ ],
+ "fx": [
+  [
+   "splash",
+   0.0,
+   0.8
+  ],
+  [
+   "slosh",
+   0,
+   17.4,
+   1.0
+  ],
+  [
+   "heart",
+   4.4,
+   17.5,
+   78,
+   118,
+   0.7
+  ],
+  [
+   "yip",
+   13.9
+  ],
+  [
+   "yip",
+   14.4
+  ],
+  [
+   "snowcrack",
+   17.55,
+   1.2
+  ],
+  [
+   "splash",
+   17.75,
+   1.0
+  ],
+  [
+   "heart",
+   18.25,
+   19.55,
+   60,
+   60,
+   0.9
+  ],
+  [
+   "slosh",
+   19.6,
+   22.6,
+   0.8
+  ],
+  [
+   "splash",
+   19.65,
+   0.5
+  ],
+  [
+   "yip",
+   23.25
+  ]
+ ],
+ "lines": [
+  {
+   "at": 0.0,
+   "cap": "he fell through the ice|his arms have r:minutes left",
+   "say": "Bramble just fell through the ice. His arms have minutes left."
+  },
+  {
+   "at": 3.25,
+   "cap": "the cold steals|r:his r:breath",
+   "say": "The cold steals his breath."
+  },
+  {
+   "at": 4.45,
+   "cap": "head up|let it slow",
+   "say": "Head up. Let it slow."
+  },
+  {
+   "at": 5.5,
+   "cap": "every minute|his arms get r:weaker",
+   "say": "Every minute in the water, his arms get weaker."
+  },
+  {
+   "at": 7.4,
+   "cap": "which way out?|g:back g:the g:way g:he g:came",
+   "say": "Which way out? Back the way he came."
+  },
+  {
+   "at": 9.2,
+   "cap": "that ice held him|and biscuit is there",
+   "say": "That ice held him. And Biscuit is there."
+  },
+  {
+   "at": 11.0,
+   "cap": "arms on the ice|kick till he's flat",
+   "say": "Arms on the ice. Kick till he's flat."
+  },
+  {
+   "at": 12.6,
+   "cap": "r:the r:edge r:snaps",
+   "say": "The edge snaps."
+  },
+  {
+   "at": 14.05,
+   "cap": "he kicks again|slides|don't stand|g:roll g:away",
+   "say": "He kicks again. Slides. Don't stand. Roll away."
+  },
+  {
+   "at": 16.6,
+   "cap": "out|now get warm fast",
+   "say": "Out. Now get warm, fast."
+  },
+  {
+   "at": 18.0,
+   "cap": "which way would|you have turned?",
+   "say": "Which way would you have turned?"
+  }
+ ],
+ "bars": 21
+}
