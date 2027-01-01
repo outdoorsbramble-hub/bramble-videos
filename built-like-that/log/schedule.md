@@ -1213,3 +1213,19 @@ YouTube: 23 subscribers (+1). Instagram followers 8. Curves read this run: ep32 
   From 1 Feb 2027 new applicants need 20M / 90 d.
 - TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
 - Instagram: ~23.6k views across 40 reels, 8 followers. No UK Reels payout; audience building only.
+
+## 2027-01-01 12:41 run — ep42 safety matches → Instagram Fri 1 Jan 17:00; YouTube Fri 1 Jan 17:00
+- Slot check (Buffer list_posts 12:45, Instagram scheduled/sending/error: none; ep41 went out at 12:30). Earliest open Instagram slot ≥2 h away and <30 h = today 17:00 (4 h 15 min away; 12:30 → 17:00 = 4.5 h ✓; before 23:00 ✓).
+  YouTube: last booked in log/youtube_queue.json = ep41 Fri 12:30 → next free slot Fri 17:00 (Windsor EYWM4xoUesE, private + publish_at; account_name re-checked = "Built Like That" right before the upload). Instagram post 6b37a6875871fb99d56aeaeb.
+  ep31 v2 mp4 in videos/ is the owner-awaited swap, not a failed upload: left alone. Next: today 21:00 (15:41 run → ep43, YouTube 21:00).
+- TIMING: no nudge (no new data since 09:50: Windsor YouTube cache still ends ~30 Dec; Instagram numbers for ep38-40 barely moved, ep41 1 view at 12:45). Honest note on 3 a day unchanged from 09:41.
+- Benchmarks: not refreshed (1 Jan entry is fresh; next 4 Jan).
+- CHANNELS: Buffer lists only YouTube + Instagram. No TikTok post.
+
+### Analytics snapshot 2027-01-01 12:45 UK (same windows as 09:50; only changes)
+IG: ep38 170 views (skip 35.8 %, avg 12.7 s), ep39 152 (35.8 %, 11.6 s), ep40 112 (50.0 %, 7.2 s), ep41 1 (just published). YouTube: no new rows (newest with data ep32). 23 subscribers, IG followers 8.
+
+### Monetisation progress (2027-01-01 12:45)
+- YouTube YPP: 23 / 1,000 subs; engaged Shorts views ≈ 21.0k / 10M in 90 days (no new data). Early tier 23/500, ~21.0k / 3M. From 1 Feb 2027 new applicants need 20M / 90 d.
+- TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
+- Instagram: ~23.6k views across 41 reels, 8 followers. No UK Reels payout.

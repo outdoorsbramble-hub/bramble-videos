@@ -90,6 +90,13 @@
    "publish_at": "2027-01-01T12:30:00+00:00",
    "status": "scheduled",
    "note": "uploaded 1 Jan 10:36 via Windsor (private + publish_at); account_name checked = Built Like That (get_data right before the upload); earliest free slot after ep40 (Thu 21:00)"
+  },
+  {
+   "ep": 42,
+   "video_id": "EYWM4xoUesE",
+   "publish_at": "2027-01-01T17:00:00+00:00",
+   "status": "scheduled",
+   "note": "uploaded 1 Jan 13:12 via Windsor (private + publish_at); account_name checked = Built Like That (get_data right before the upload); earliest free slot after ep41 (Fri 12:30)"
   }
  ]
 }

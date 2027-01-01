@@ -814,3 +814,12 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - WILDCARD counting: ep41 was the wildcard; the next one is ep45.
 - Engine: beat_music.py drums 'bap', lead 'rhodes', fx 'arc', 'fuse'. Fresh machine also needs `npm install` in engine/lowpoly (three.js) or page.html 404s and render.js times out.
 
+
+## Updates 2027-01-01 (ep42, HYBRID: try-fail relay on the drop)
+- Experiment to judge (ep42-ep44): the drop lands on a RELAY of attempts (rock / jeans / log / box, one per half bar) with a fail/pass scoreboard, so the seconds after the drop are events with a guess; the explanation starts inside the
+  exciting picture (macro of the flame blooming into the blueprint). Aimed at the leak both new curves show (5-10 s). Judge against ep41's countdown and ep40's telestrator on their YouTube curves.
+- GOTCHA (cost a still round): `o.updateMatrixWorld(true)` on a child does NOT update its parents, so world positions of hands/heads read after posing are stale. Use `o.updateWorldMatrix(true, false)` before reading world positions.
+- Flames on things that tilt (a match in a hand, matches lying on a table) must be re-oriented to world-up every frame (ep42 `upright()`), or they burn sideways.
+- Props placed for one shot (boulder, log pile) must be hidden in the others, or they block later cameras.
+- Captions this episode: cream sticker tiles. Rotation so far: ep38 pill, ep39 highlighter, ep40 Anton build, ep41 slide-up, ep42 sticker.
+- Engine: beat_music.py drums 'campfire', lead 'banjo', fx 'strike', 'flare', 'crackle'. ep42 kits listed in reviews.md (Flame, Match, matchbox, campsite at dusk, sepia replay, relay scoreboard).

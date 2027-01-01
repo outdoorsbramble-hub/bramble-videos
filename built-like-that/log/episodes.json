@@ -1232,5 +1232,34 @@
    "freshness": 8,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 42,
+  "slug": "ep42-safety-matches",
+  "title": "Why do matches only light on the box?",
+  "date": "2027-01-01",
+  "slot": "17:00 (Fri) on Instagram; YouTube Fri 1 Jan 17:00",
+  "length_s": 64.8,
+  "version": 1,
+  "format": "HYBRID, TRY-FAIL RELAY ON THE DROP: 3D campsite at dusk hook 0-5.2 s ('Why do matches only light on the box? Imagine matches that lit on anything.': frame 0 a box in a man's chest pocket flares with sparks, he jolts back arms up, the man on the log and the woman react; a woman's dropped box flares at her feet, she jumps back; loose matches on the camping table flare one after another as a man's sleeve sweeps them), black 5.2 s, calm box on the log seat ('Once, they did.'); DROP 7.2 s on the relay: rock / jeans / log pile / box, one attempt per half bar with a ROCK-JEANS-LOG-BOX scoreboard (x x x tick); macro on the flame blooms into the blueprint: HALF 1 the head (chlorate gives off oxygen, sulfur fuel), HALF 2 the strip (red phosphorus + ground glass), the strike slowed down (friction heat, a speck of white phosphorus, bursts alight, head fires), NO STRIP = NOTHING, with a HEAD + STRIP = FIRE bar; quiet dip: older matches (white phosphorus all in the head), sepia replay of the hook 'ON ALMOST ANYTHING', TOXIC; second drop 43.2 s: 1844 Pasch splits it (phosphorus drops onto a separate strip), red vs white; 3D campfire whoosh + logo stamp over the flames; cowboy-strike gag; question over the blurred fire with an 18__ guess box, held 4.2 s. Sticker captions (NEW).",
+  "voice": "am_michael 1.08",
+  "people": "man A (brown skin, dark hair, blue fleece, jeans), woman B (fair, auburn bun, teal top), man C (dark skin, black curls, red top); rider.js; nobody hurt (startles, a comic failed strike)",
+  "buffer_asset": "6b37a682a48f01aa3e254c74",
+  "posts": {
+   "youtube_windsor": "EYWM4xoUesE",
+   "instagram": "6b37a6875871fb99d56aeaeb",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 1 Jan 12:45 lists only YouTube + Instagram)",
+  "music": "D major D-A-Bm-G, 100 BPM, NEW drums 'campfire', NEW lead 'banjo', fx flare/strike/crackle",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 8,
+   "ending": 7,
+   "freshness": 8,
+   "accuracy": 10
+  }
  }
 ]
