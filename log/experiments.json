@@ -16,7 +16,7 @@
    "music: driving beat track with a hit on the crack, not the old bed",
    "Biscuit's role: Bramble rescues him (not 'Biscuit knew better')"
   ],
-  "result": "2026-12-31: no Windsor rows yet (rows end ~12-28; published 12-30 21:00).",
+  "result": "2027-01-01: no Windsor rows yet (rows end 2026-12-29; ep15 published 12-30 21:00Z, ep16 12-31 21:00Z).",
   "verdict": "TOO EARLY",
   "video_id": "58TvzYDID2w",
   "length_s": 46.4,
@@ -38,10 +38,29 @@
    "story structure: no set-up, one continuous escape with one setback (edge snaps) instead of 4 turns around a crack",
    "Biscuit's role: the landmark on the shore that shows the way he came"
   ],
-  "result": null,
-  "verdict": null,
+  "result": "2027-01-01: no Windsor rows yet (rows end 2026-12-29; ep15 published 12-30 21:00Z, ep16 12-31 21:00Z).",
+  "verdict": "TOO EARLY",
   "video_id": "80AkENfnW4c",
   "length_s": 29.4,
   "sameness_test": "log/sheets/compare16.jpg: ep15 (violet whiteout ridge, telephoto cutaways, ridge cross-section strip) vs ep16 (orange sunset lake, above/below-ice split, top-down hole, ARM STRENGTH bar, underwater legs): same characters and locked story look, different structure, setting and graphics; not 'same template, new topic'. Weak overlap: face close-ups are framed alike."
+ },
+ {
+  "ep": "ep17-two-camps",
+  "date": "2027-01-01",
+  "leak": "ep13 (39.4 s, 149 views, 29 engaged = 19 %): held ~1.0 to 4.7 s, then the steepest fall of the video, 0.97 -> 0.59 between 12 % and 15 % = 4.7-5.9 s: the last words of the hook ('He can't even get his foot in') with the 'why' lecture scene coming at 6.4 s ('Feet have about 250,000 sweat glands...'). Same place as ep12 (4.8-7.5 s) and ep07 (5-12 s): they leave the moment the problem is stated and an explanation starts. 81 % swipe before engaging. ep14 (50 views) is noise; ep15/ep16 have no rows yet.",
+  "borrowed_pattern": "Benchmarks 12-30: 'can you survive' scenarios that invite the viewer to choose (NYKentertain), one impossible sentence on frame 0 (Zaylento), the viewer knows the danger before the hero (owner's reference split screen). Taken: a side-by-side 'which one?' choice on frame 0, with the answer shown happening instead of explained.",
+  "experiment": "PARALLEL UNIVERSES, SPLIT SCREEN FOR THE WHOLE VIDEO: 'Same Bramble. Same night. One of these camps freezes.' Top half = Bramble camped in the pretty hollow by the creek, bottom half = the same Bramble a little way up the slope in the trees. The viewer picks on frame 0; the answer is never explained in a lecture, it happens: blue cold air visibly slides down the slopes and fills the hollow, frost grows on the top tent, twin thermometers race apart, and Biscuit walks out of the cold universe up into the warm one. No set-up scene at all.",
+  "prediction": "engaged/views >= 30 % (ep13 19 %), audience_watch_ratio >= 0.8 at 15 % of the video (ep13 0.59) and average view % >= 60 (ep13 43 %)",
+  "also_different": [
+   "length 29.4 s -> ~38 s (+30 %)",
+   "structure: two outcomes side by side from frame 0 to the end (no escape with a setback, no single hero arc)",
+   "camera: slow locked twin cameras + night time-lapse (stars wheel, cold air flows) and one big valley wide showing both camps, instead of fast waterline cuts",
+   "setting and palette: moonlit valley, navy and cyan with two warm tent glows, gold sunrise at the end (ep16: orange sunset lake)",
+   "tracker: two thermometers side by side in °F with a night clock, racing apart (ep16: one ARM STRENGTH bar)",
+   "music: 112 BPM half-time, bell lead, minor chords (ep16: 171 BPM skip drums, marimba)",
+   "ending: Biscuit crosses from one half into the other, then loop to frame 0"
+  ],
+  "result": null,
+  "verdict": null
  }
 ]
