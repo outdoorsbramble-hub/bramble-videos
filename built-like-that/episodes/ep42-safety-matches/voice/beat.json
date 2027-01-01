@@ -1,0 +1,379 @@
+{
+ "frames_per_bar": 72,
+ "key": 0,
+ "seed": 4242,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "hold": 3.4,
+ "intro": 3,
+ "drums": "campfire",
+ "lead": "banjo",
+ "punch": 1.5,
+ "chords": [
+  [
+   38,
+   [
+    62,
+    66,
+    69
+   ]
+  ],
+  [
+   45,
+   [
+    61,
+    64,
+    69
+   ]
+  ],
+  [
+   47,
+   [
+    62,
+    66,
+    71
+   ]
+  ],
+  [
+   43,
+   [
+    62,
+    67,
+    71
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   74,
+   0,
+   78,
+   81,
+   78,
+   0,
+   76,
+   74
+  ],
+  [
+   73,
+   0,
+   76,
+   81,
+   76,
+   0,
+   73,
+   0
+  ],
+  [
+   74,
+   0,
+   78,
+   83,
+   78,
+   0,
+   76,
+   74
+  ],
+  [
+   79,
+   0,
+   78,
+   76,
+   74,
+   0,
+   71,
+   74
+  ]
+ ],
+ "hook2": [
+  [
+   0,
+   0,
+   0,
+   86,
+   0,
+   0,
+   85,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   85,
+   0,
+   0,
+   88,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   86,
+   0,
+   0,
+   90,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   83,
+   0,
+   0,
+   86,
+   0
+  ]
+ ],
+ "sections": [
+  [
+   "drop",
+   6
+  ],
+  [
+   "big",
+   6
+  ],
+  [
+   "quiet",
+   3
+  ],
+  [
+   "big",
+   5
+  ]
+ ],
+ "fx": [
+  [
+   "flare",
+   0.0,
+   0.9
+  ],
+  [
+   "strike",
+   -0.1,
+   0.6,
+   1
+  ],
+  [
+   "flare",
+   2.53,
+   1.0
+  ],
+  [
+   "flare",
+   4.02,
+   0.7
+  ],
+  [
+   "strike",
+   4.2,
+   0.4,
+   1
+  ],
+  [
+   "strike",
+   4.4,
+   0.4,
+   1
+  ],
+  [
+   "strike",
+   8.05,
+   0.8,
+   0
+  ],
+  [
+   "strike",
+   9.25,
+   0.8,
+   0
+  ],
+  [
+   "strike",
+   10.55,
+   0.8,
+   0
+  ],
+  [
+   "strike",
+   11.95,
+   1.0,
+   1
+  ],
+  [
+   "strike",
+   25.9,
+   0.6,
+   0
+  ],
+  [
+   "flare",
+   29.9,
+   0.5
+  ],
+  [
+   "flare",
+   31.35,
+   0.7
+  ],
+  [
+   "strike",
+   32.95,
+   0.6,
+   0
+  ],
+  [
+   "flare",
+   39.1,
+   0.35
+  ],
+  [
+   "flare",
+   51.45,
+   1.2
+  ],
+  [
+   "crackle",
+   51.5,
+   64.8,
+   0.5
+  ],
+  [
+   "strike",
+   56.0,
+   0.6,
+   0
+  ]
+ ],
+ "lines": [
+  {
+   "at": 0.01,
+   "cap": "Why do matches|only light on the o:box?",
+   "say": "Why do matches only light on the box?"
+  },
+  {
+   "at": 1.02,
+   "cap": "Imagine matches that|lit on r:anything.",
+   "say": "Imagine matches that lit on anything."
+  },
+  {
+   "at": 2.28,
+   "cap": "Once, they c:did.",
+   "say": "Once, they did."
+  },
+  {
+   "at": 3.18,
+   "cap": "Rock? r:Nothing.",
+   "say": "Rock? Nothing."
+  },
+  {
+   "at": 3.7,
+   "cap": "Jeans? r:Nothing.",
+   "say": "Jeans? Nothing."
+  },
+  {
+   "at": 4.22,
+   "cap": "Log? r:Nothing.",
+   "say": "Log? Nothing."
+  },
+  {
+   "at": 4.74,
+   "cap": "The o:box?",
+   "say": "The box?"
+  },
+  {
+   "at": 5.62,
+   "cap": "Because the match is|only o:half the fire.",
+   "say": "Because the match is only half the fire."
+  },
+  {
+   "at": 6.6,
+   "cap": "The head holds|c:potassium_chlorate,",
+   "say": "The head holds potassium chlorate,"
+  },
+  {
+   "at": 7.4,
+   "cap": "which gives off o:oxygen,|and o:sulfur to burn.",
+   "say": "which gives off oxygen, and sulfur to burn."
+  },
+  {
+   "at": 8.65,
+   "cap": "The other half|is on the o:box:",
+   "say": "The other half is on the box."
+  },
+  {
+   "at": 9.4,
+   "cap": "r:red_phosphorus,|mixed with ground c:glass.",
+   "say": "red phosphorus, mixed with ground glass."
+  },
+  {
+   "at": 10.55,
+   "cap": "Strike them together,|and the heat turns a speck|into r:white_phosphorus.",
+   "say": "Strike them together, and the heat turns a speck of it into white phosphorus."
+  },
+  {
+   "at": 12.45,
+   "cap": "That bursts alight in air|and fires up the o:head.",
+   "say": "That bursts alight in air, and fires up the head."
+  },
+  {
+   "at": 13.7,
+   "cap": "No strip? No phosphorus.|No c:flame.",
+   "say": "No strip? No phosphorus. No flame."
+  },
+  {
+   "at": 15.05,
+   "cap": "Older matches packed|white phosphorus|into the r:head.",
+   "say": "Older matches packed white phosphorus into the head."
+  },
+  {
+   "at": 16.35,
+   "cap": "So they lit on|almost r:anything.",
+   "say": "So they lit on almost anything."
+  },
+  {
+   "at": 17.1,
+   "cap": "And it was r:toxic.",
+   "say": "And it was toxic."
+  },
+  {
+   "at": 18.3,
+   "cap": "In o:1844, Gustaf Pasch|c:split it in two.",
+   "say": "In eighteen forty-four, Gustaf Pash split it in two."
+  },
+  {
+   "at": 19.65,
+   "cap": "Phosphorus on a|separate c:strip.",
+   "say": "Phosphorus on a separate strip."
+  },
+  {
+   "at": 20.5,
+   "cap": "And red phosphorus|isn't c:poisonous.",
+   "say": "And red phosphorus isn't poisonous."
+  },
+  {
+   "at": 21.35,
+   "cap": "The o:safety o:match.",
+   "say": "The safety match."
+  },
+  {
+   "at": 21.95,
+   "cap": "It's built like that|for a reason.",
+   "say": "It's built like that, for a reason."
+  },
+  {
+   "at": 22.9,
+   "cap": "So, no c:cowboy c:tricks.",
+   "say": "So, no cowboy tricks."
+  },
+  {
+   "at": 23.8,
+   "cap": "What year was the|first friction match o:sold?|Comment your o:guess!",
+   "say": "What year was the first friction match sold? Comment your guess!"
+  }
+ ],
+ "bars": 27
+}

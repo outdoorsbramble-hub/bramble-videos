@@ -398,6 +398,22 @@
    "people": true,
    "one_change_vs_ref": "the hook names NO answer at all (ep31/ep32 curves fell hardest right after hook lines that named the answer); the twist line promises a numbered countdown instead",
    "results": null
+  },
+  {
+   "ep": 42,
+   "topic": "why safety matches only light on the box = the fire is split: chlorate + sulfur in the head, red phosphorus on the strip (Pasch 1844)",
+   "staging": "campsite at dusk: frame 0 a box of matches in a man's chest pocket is already flaring, sparks at his chin, he jolts back arms up while the man on the log and the woman turn; a woman drops her box, it flares at her feet, she jumps back (low wide); loose matches on the camping table flare one after another as a man's sleeve sweeps them, he recoils with arms up; black 5.2 s; calm: a closed matchbox on the log seat. No hint of the reason.",
+   "first_line": "Why do matches only light on the box?",
+   "twist": "'Imagine matches that lit on anything.' ... 'Once, they did.' (a promise, no answer)",
+   "hit_s": 7.2,
+   "bpm": 100,
+   "key": "D major (D-A-Bm-G)",
+   "drums": "campfire (NEW stomp-clap + shaker)",
+   "lead": "banjo (NEW plucked string)",
+   "shots_before_hit": 4,
+   "people": true,
+   "one_change_vs_ref": "the drop lands on a try-fail relay (four attempts, one per half bar) instead of a first story beat; the hook is three separate flares hitting three people in the first 5 s",
+   "results": null
   }
  ],
  "recent_old_format": {

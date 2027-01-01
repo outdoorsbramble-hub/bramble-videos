@@ -194,5 +194,25 @@
   ],
   "result": null,
   "verdict": null
+ },
+ {
+  "ep": 42,
+  "date": "2027-01-01",
+  "written": "13:55, after voice + first stills, before the full render (the 12:41 run; no new curves since 09:50)",
+  "leak": "No new data since the 09:50 read (Windsor YouTube cache still to ~30 Dec; newest curves ep31/ep32). Both fall hardest 5-10 s, from the last hook line through the drop into the first textbook line (ep32 0.96 -> 0.60 at 5.3-9.9 s; ep31 1.28 -> 0.94 at 4.5-9.6 s). Instagram: the hybrids ep38-40 112-170 views, skip 36-50 %, avg watch 7-13 s; ep41 just went live (1 view). So the leak is still the 3 s right after the drop.",
+  "borrowed_pattern": "Trial-and-error 'does it work on X? / on Y? / on Z?' relay used by hands-on experiment Shorts (a fast row of attempts with a fail mark each, the last one works) + the benchmarks' plain failure premise in few words. No channel's script, title or artwork copied.",
+  "experiment": "TRY-FAIL RELAY ON THE DROP: the drop lands on a person trying a safety match on a rock, his jeans, a log pile and finally the box, one attempt every half bar (~1.2 s) on the beat, with a ROCK / JEANS / LOG / BOX scoreboard stamping three red crosses and one cyan tick, so the 6 s after the drop are four physical events with a guess, not a lecture. The explanation then arrives from inside the lit flame (3D macro push-in that blooms into the blueprint).",
+  "prediction": "YouTube audience_watch_ratio >= 0.85 at ~10 s (ep32 0.60, ep31 0.94 from 1.28) and no fall > 0.08 between 7 and 14 s; Instagram skip <= 33 % and avg watch >= 15 s at ~24 h; views >= 300 (a question people really ask about a thing everyone owns).",
+  "also_different": [
+   "STRUCTURE: relay of attempts -> 'half the fire' equation HEAD + STRIP = FIRE -> slowed-down strike -> old matches + sepia replay of the hook -> 1844 split (ep41 numbered countdown with a 0/4 tracker; ep40 telestrator replay; ep39 myths busted)",
+   "SETTING + PALETTE: outdoor campsite at dusk, pines, orange-purple sky, firelight (ep41 night living room; ep40 daytime launderette)",
+   "MUSIC: NEW 'campfire' stomp-clap drums with a shaker, NEW 'banjo' plucked-string lead (Karplus-Strong), D major D-A-Bm-G at 100 BPM (ep41 Eb major boom-bap rhodes 94.7)",
+   "CAPTIONS: NEW cream 'sticker' tiles, slightly tilted, navy text, key words on orange/cyan blocks (ep41 slide-up with cyan ticker; ep40 Anton build; ep39 highlighter)",
+   "CAMERA: handheld documentary sway on every 3D shot (ep41 locked-off)",
+   "ENDING: campfire whoosh with the logo stamped over the flames, a cowboy-strike gag, then the question with an '18__' guess box over the blurred fire (ep41 step-on-a-plug gag + 1-2-3-4 vote)",
+   "LENGTH 64.8 s (ep41 68.4 s)"
+  ],
+  "result": null,
+  "verdict": null
  }
 ]

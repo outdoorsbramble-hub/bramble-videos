@@ -4,7 +4,7 @@ Quiet melody under the hook -> riser -> 0.1 s gap -> THE HIT -> driving section 
 beat.json music fields (change them EVERY episode, never reuse a tune):
   frames_per_bar 48-60 at 30 fps (54 = 133 BPM; one shot per bar)   key: semitones to transpose (-5..6)
   chords: 4 x [bass midi, [3 chord midis]]   hook: 4 bars x 8 eighth notes (midi, 0 = rest)   hook2: optional higher counter-melody
-  drums: four | half | break | gallop | skip | twostep | stomp | clock | ratchet | bap    lead: bell | piano | pluck | brass | marimba | square | glass | kalimba | rhodes
+  drums: four | half | break | gallop | skip | twostep | stomp | clock | ratchet | bap | campfire    lead: bell | piano | pluck | brass | marimba | square | glass | kalimba | rhodes | banjo
   intro: bars before the hit    sections: [["drop",8],["big",8],["quiet",4],["big",10]]; what is left of "bars" is the outro
   fx: [["ping",sec],["boom",sec],["rumble",0,4.4],["hum",0,5.3],["ding",sec]]  story sounds (rumble = growing roar + bending steel, stops dead;
       hum = mains hum + fan that grows and stops dead; ding = appliance bell; ["clatter",0,2.95(,period)] = escalator motor + step clacks, stops dead;
@@ -12,6 +12,7 @@ beat.json music fields (change them EVERY episode, never reuse a tune):
       ["steam",t0,t1] = relief-valve pop + hiss that fades by t1; ["cork",sec,gain] champagne pop; ["shatter",sec,gain] glass; ["clink",sec] metal tap; ["bonk",sec] knock;
       (ep38) ["clack",sec,gain] anti-rollback clack, ["snap",sec,gain] chain snapping, ["rollback",t0,t1] train rolling back, stops dead; (ep37) ["river",t0,t1] = water roaring/gurgling into a car, stops dead; ["crack",sec,gain] = laminated glass crazing (crack, no shower);
       (ep34) ["gale",t0,t1] winter gale through a door, stops dead; (ep36) ["decomp",t0,t1] cabin decompression bang + air rush; (ep33) ["creak",t0,t1] chair tipping creak, ["splash",sec,gain] mug of coffee, ["clunk",sec] heavy weight set down)
+      (ep42) ["strike",sec,gain(,flare)] match scrape + flare, ["flare",sec,gain] flame whoosh, ["crackle",t0,t1(,gain)] campfire crackle bed
 Writes track.wav."""
 import sys,json,numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -79,10 +80,20 @@ RCK=rclack()
 def rhodes(m,d=.9):   # (ep41) electric piano: soft tine (FM 1:1 with a fast-decaying index) + bark on the attack + gentle tremolo
     t=T(d); w=f(m); x=np.sin(2*np.pi*w*t+1.3*np.exp(-t/.05)*np.sin(2*np.pi*w*t))*np.exp(-t/.6)+.18*np.sin(2*np.pi*w*7.1*t)*np.exp(-t/.02)
     x*=1+.12*np.sin(2*np.pi*4.2*t); return x*np.minimum(1,t/.002)*np.minimum(1,(d-t)/.04)*.5
+def banjo(m,d=.8):   # (ep42) plucked steel string (Karplus-Strong): bright twang that darkens as it rings, a tiny fret click on the attack
+    n=int(d*SR); p=max(2,int(round(SR/f(m)))); buf=rng.uniform(-1,1,p); out=np.zeros(n)
+    for i in range(n): out[i]=buf[i%p]; buf[i%p]=.5*(buf[i%p]+buf[(i+1)%p])*.996
+    t=T(d)[:n]; out+=.3*hp(rng.standard_normal(n)*np.exp(-t/.003),2500); return out*np.minimum(1,(d-t)/.05)*.6
+BJ={}
+def bj(m):
+    if m not in BJ: BJ[m]=banjo(m)
+    return BJ[m]
+def shaker(): t=T(.06); return hp(rng.standard_normal(len(t))*np.exp(-t/.018)*np.minimum(1,t/.006),5000)*.5
+SHK=shaker()
 def chord(b): return CH[(b-I)%4]
 def drop(b,big):
     t0=b*BAR; r,c=chord(b); h=HOOK[(b-I)%4]; h2=HOOK2[(b-I)%4]
-    ks,cs={'four':((0,1,2,3),(1,3)),'half':((0,1.5,2.75),(2,)),'break':((0,.75,2.5),(1,3)),'gallop':((0,.5,2,2.5),(1,3)),'skip':((0,1.75,2.5),(1,3,3.5)),'twostep':((0,1.25,2.75),(1,3)),'stomp':((0,.5,2,3.25),(1,2.5,3)),'clock':((0,.75,1.5,2.5),(1,3)),'ratchet':((0,1.5,2.5),(1,3)),'bap':((0,.75,1.75,2.5),(1,3))}[DR]   # (ep41) bap = boom-bap: kick 1, a-of-1, a-of-2, and-of-3, snare 2 + 4, heavily swung hats   # (ep38) ratchet = kick 1, and-of-2, and-of-3 + a metal clack on every 8th (coaster lift hill)   # (ep37) clock = syncopated kick + ticking 16th rims (countdown feel)   # (ep34) twostep = UK-garage style: kick 1, the 'a' of 2, the 'a' of 3, swung hats   # (ep33) skip = kick on 1, the 'and' of 2 and 3.5; claps 2, 4 and a pickup   # (ep32) gallop = double kick on 1 and 3
+    ks,cs={'four':((0,1,2,3),(1,3)),'half':((0,1.5,2.75),(2,)),'break':((0,.75,2.5),(1,3)),'gallop':((0,.5,2,2.5),(1,3)),'skip':((0,1.75,2.5),(1,3,3.5)),'twostep':((0,1.25,2.75),(1,3)),'stomp':((0,.5,2,3.25),(1,2.5,3)),'clock':((0,.75,1.5,2.5),(1,3)),'ratchet':((0,1.5,2.5),(1,3)),'bap':((0,.75,1.75,2.5),(1,3)),'campfire':((0,2,2.75),(1,3))}[DR]   # (ep42) campfire = folk stomp-clap: stomp 1, 3 and the a-of-3, claps 2 + 4 doubled, a swung shaker on every 16th   # (ep41) bap = boom-bap: kick 1, a-of-1, a-of-2, and-of-3, snare 2 + 4, heavily swung hats   # (ep38) ratchet = kick 1, and-of-2, and-of-3 + a metal clack on every 8th (coaster lift hill)   # (ep37) clock = syncopated kick + ticking 16th rims (countdown feel)   # (ep34) twostep = UK-garage style: kick 1, the 'a' of 2, the 'a' of 3, swung hats   # (ep33) skip = kick on 1, the 'and' of 2 and 3.5; claps 2, 4 and a pickup   # (ep32) gallop = double kick on 1 and 3
     for q in ks: put(dr,K,t0+q*B,.95*PU); put(dr,np.sin(2*np.pi*f(r-12 if r>40 else r)*T(.22))*np.exp(-T(.22)/.09)*.55*(PU-1)*2,t0+q*B); kt.append(t0+q*B)
     for q in cs: put(dr,C,t0+q*B,.85)
     for q in range(4):
@@ -90,6 +101,9 @@ def drop(b,big):
         for s in range(4): put(dr,H,t0+(q+s/4+(.07 if (s%2 and DR=='twostep') else .11 if (s%2 and DR=='bap') else 0))*B,.32 if s%2 else .45,(-1)**s*.35)
         if DR=='ratchet':
             for s in range(2): put(dr,RCK,t0+(q+s/2)*B,.55 if s==0 else .38,.25*(-1)**s)
+        if DR=='campfire':
+            for s in range(4): put(dr,SHK,t0+(q+s/4+(.09 if s%2 else 0))*B,.55 if s%2==0 else .3,.3*(-1)**s)
+            if q in (1,3): put(dr,C,t0+(q+.03)*B,.45,.25)
         if DR=='clock':
             for s in range(4): put(dr,TK,t0+(q+s/4)*B,.5 if s==0 else .28,.4*(-1)**s)
     for s in range(8):      # driving octave bass, pushed off the kick
@@ -99,7 +113,7 @@ def drop(b,big):
     for m in c+[c[0]+12]: x=sup(m,BAR,5,.18,2200); put(mu,x*env(len(x),.05,1,.8,.08)[:,None],t0,.07 if not big else .11)
     for s,m in enumerate(h):
         if m:
-            put(le,(rhodes(m)*1.3 if LEAD=='rhodes' else kalimba(m)*1.35 if LEAD=='kalimba' else glass(m,.6)*1.3 if LEAD=='glass' else square(m,B*.48)*1.25 if LEAD=='square' else piano(m,.7)*1.2 if LEAD=='piano' else marimba(m)*1.25 if LEAD=='marimba' else brass(m,B*.46)*1.3 if LEAD=='brass' else pluck(m,.5,1.0 if LEAD=='bell' else 2.4)),t0+s*B/2,.62,-.1); x=sup(m,B*.48,5,.1,5000 if big else 3200); put(le,x*env(len(x),.004,.12,.5,.03)[:,None],t0+s*B/2,.24 if not big else .32)
+            put(le,(bj(m)*1.4 if LEAD=='banjo' else rhodes(m)*1.3 if LEAD=='rhodes' else kalimba(m)*1.35 if LEAD=='kalimba' else glass(m,.6)*1.3 if LEAD=='glass' else square(m,B*.48)*1.25 if LEAD=='square' else piano(m,.7)*1.2 if LEAD=='piano' else marimba(m)*1.25 if LEAD=='marimba' else brass(m,B*.46)*1.3 if LEAD=='brass' else pluck(m,.5,1.0 if LEAD=='bell' else 2.4)),t0+s*B/2,.62,-.1); x=sup(m,B*.48,5,.1,5000 if big else 3200); put(le,x*env(len(x),.004,.12,.5,.03)[:,None],t0+s*B/2,.24 if not big else .32)
             if big and h2[s]: put(le,pluck(h2[s],.45,.7),t0+s*B/2,.26,.35)
     if (b-I)%4==3:          # fill at the end of every 4 bars
         for s in range(4): put(dr,C,t0+(3+s/4)*B,.35+.12*s)
@@ -234,6 +248,16 @@ for x in G.get('fx',[]):
         g=x[2] if len(x)>2 else 1.; t=T(.6); y=lp(hp(rng.standard_normal(len(t)),700),6000)*np.exp(-t/.025)*1.1+np.sin(2*np.pi*95*t)*np.exp(-t/.06)*.8
         for j in range(8): k=int((.06+.06*j+.03*rng.random())*SR); tt=T(.03); y[k:k+len(tt)]+=np.sin(2*np.pi*(900+900*rng.random())*tt)*np.exp(-tt/.006)*.25
         put(fx,y*g,x[1],.9,.15)
+    elif x[0]=='strike':   # (ep42) a match struck: a short gritty scrape, then the head flaring (hiss + soft whump); ["strike",sec(,gain(,flare 0/1))]
+        g=x[2] if len(x)>2 else 1.; t=T(.16); scr=hp(rng.standard_normal(len(t)),1800)*np.sin(np.pi*t/.16)*(.6+.4*np.sin(2*np.pi*90*t))*.7; put(fx,np.stack([scr,scr],1)*g,x[1],1.)
+        if len(x)<4 or x[3]: t=T(1.1); fl=hp(rng.standard_normal(len(t)),700)*np.exp(-t/.25)*np.minimum(1,t/.02)*.55+np.sin(2*np.pi*(70*t-20*t*t))*np.exp(-t/.12)*.5; fl=lp(fl,5000); put(fx,np.stack([fl,fl*.9],1)*g,x[1]+.12,1.)
+    elif x[0]=='flare':    # (ep42) a flame whooshing up (pocket / campfire): airy roar that swells and settles; ["flare",sec(,gain)]
+        g=x[2] if len(x)>2 else 1.; t=T(1.6); w=lp(hp(rng.standard_normal(len(t)),300),2500)*(np.minimum(1,t/.06)*np.exp(-t/.5))*.8+np.sin(2*np.pi*55*t)*np.exp(-t/.2)*.4; put(fx,np.stack([w,w*.92],1)*g,x[1],1.)
+    elif x[0]=='crackle':  # (ep42) campfire crackle bed: random wood pops over a soft roar, stops dead at the end; ["crackle",t0,t1(,gain)]
+        g=x[3] if len(x)>3 else 1.; d=x[2]-x[1]; t=T(d); bed=lp(rng.standard_normal(len(t)),900)*.12; 
+        for k in range(int(d*9)):
+            i=int(rng.uniform(0,len(t)-2000)); u=np.arange(1500)/SR; bed[i:i+1500]+=hp(rng.standard_normal(1500),1500)*np.exp(-u/.004)*rng.uniform(.2,.9)
+        put(fx,np.stack([bed,bed[::-1]*.0+bed],1)*g,x[1],1.)
     elif x[0]=='arc':      # (ep41) electrical arc: a snapping crackle burst (random clicks + buzz) that dies away; ["arc",sec(,dur(,gain))]
         d=x[2] if len(x)>2 else .6; g=x[3] if len(x)>3 else 1.; t=T(d); y=np.sign(np.sin(2*np.pi*100*t))*.08*np.exp(-t/(d*.5)); k=0.
         while k<d*.85: j=int(k*SR); tt=T(.012); y[j:j+len(tt)]+=hp(rng.standard_normal(len(tt)),2000)[:len(y)-j]*np.exp(-tt/.002)[:len(y)-j]*(.9*np.exp(-k/d*2)); k+=.004+.03*rng.random()
