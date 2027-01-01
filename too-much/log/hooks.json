@@ -117,6 +117,34 @@
    "results": "13 h: 1,034 public views, 9 likes; watch data not in yet",
    "video_id": "LonlfbsAk1E",
    "published": "2026-12-31 19:00 UK (scheduled)"
+  },
+  {
+   "ep": 10,
+   "posted": true,
+   "topic": "laughing",
+   "opening": "Benny crying with laughter over a plate of spaghetti, faints face first into it at 1.6 s, then the floor gives way",
+   "first_line": "What happens if you laugh too much?",
+   "twist": "there was no joke: a school closed by laughing, and it was stress (58 s)",
+   "drop_s": 3.0,
+   "second_drop_s": 51.0,
+   "bpm": 120,
+   "key": "transposed down 1, I-bVII-IV-V",
+   "drums": "break",
+   "lead": "pluck",
+   "steps": [
+    "1 laugh",
+    "1 minute",
+    "15 minutes",
+    "30 minutes",
+    "16 days"
+   ],
+   "shots": 27,
+   "words": 158,
+   "length_s": 67.5,
+   "owner": null,
+   "results": null,
+   "video_id": "EVdC2AgvdYo",
+   "published": "2027-01-01 19:00 UK (scheduled)"
   }
  ]
 }

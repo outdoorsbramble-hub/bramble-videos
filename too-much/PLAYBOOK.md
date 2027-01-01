@@ -25,6 +25,15 @@ Not proven yet either. Worked example: `episodes/ep09-chewing-gum/`.
 - Before keeping a new character ask "does this look like somebody else's cartoon?" No red crosses on hospitals (protected sign). Check where his hands are in every still.
 - Don't stand Benny in the floor to make him shorter: put a counter in front of him.
 
+## FALL BUILD (ep10, 1 Jan): one body falling through the floors
+Not proven yet. Worked example: `episodes/ep10-laughing/` (README has the build order and facts).
+- `comp5.py`: words as in comp4, plus a live line: `"wave":[[t,amplitude,heat,lines,(y)]]`, `"cuts":[t]` white flash when a floor breaks. Move its height with the fifth number when a sign or face is in the way.
+- `from sets10 import *`: `Fall('15 MINUTES',upper colour,lower colour,text size)` + `F.update(T,cam)`, `F.z(T)`, `F.flail(b,t,k,T)`, lands at `F.LAND` (.72 s): start the line .5 to .7 s into the shot. The slab stays in view at the top, so no caption is needed for the amount. `gag(b)` adds a wide laughing mouth and ^ ^ eyes, `lol(b,t,k,a)` the belly laugh, `Tears(b.head)`. `person(skin,hair colour,style,top,short)` makes anybody (crop, puffs, braids, bun, curls, bald), `specs(b)`, `skirt(b)`. `Pupils(95,7,...)` countable crowd with a wave. `Lungs() NerveDesk() Bladder() Endo() Vein() PotBrain()`, `diner() Spag() Telly() loo() seats() tiles() schoolyard() calendar()`.
+- 120 bpm (`frames_per_bar` 60) gives 6 of our frames a beat, and 3 frames an eighth note: a laugh every 3 frames lands on the music.
+- At the front of a room the picture is only 4.5 wide: signs must stay inside x = +-1.5.
+- Run prev.py with the Blender python (`tm-venv/bin/python`), not python3. Don't wait for a render with a `ps | grep` loop that contains the same words: it finds itself and never ends. The container can restart in the middle: start render.py again, it carries on.
+- Look at every shot over 3.5 s in the preview and ask what changes in its second half.
+
 ## NEW LAYOUT + MUSIC HOOK (owner, 28 Dec 2026), every new episode from 29 Dec
 He sent a 61 s reference (a see-through skeleton at one table drinking 2, 4, 8, 12, 16 bottles) and said: "this is how I sort of want these videos to be set out... concise and informative", plus "the music thing that we did with Built Like That". Worked sample: `episodes/sample-new-layout/` (loud music again). **Check FEEDBACK.md for his verdict on it first; his words win.** Keep: Benny, clay, this narrator, real sources, danger in proportion. Never copy the reference's character, or its "lethal dose" ending.
 

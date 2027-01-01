@@ -1,18 +1,22 @@
 # Self-reviews
 
 ## Fix next (take at least one per episode)
-- [ ] **Script length: ep09 is 165+ words against the 140-155 rule**, and ep08 was 175. Next one: four facts, not five, in the first half
-- [ ] The gumball tray shot comes back four times (same machine, new colours and angles). It counts well, but the next episode must show its amounts another way
-- [ ] One shot nearly 6 s long (30 faces, 18-23.7 s). Cut long lines over two pictures
+- [ ] **Script length is still over: ep10 has 158 words and runs 67.5 s** (rule 140-155). ep08 175, ep09 165+. Next one: 145 at most, and try for 60 s
+- [ ] **Nobody has heard ep10's laughs.** They are computer-voice syllables cut onto the beat and only checked by measurement. Ask whether they sound funny or creepy before using them again
+- [ ] The laugh line crosses hands, feet and props in about ten shots. Next tracker: keep it off the body or make it part of the set
+- [ ] The heart shot holds 4 s on one picture. Two pictures for any line over 3.5 s
+- [ ] Two fall rooms (yellow, green) have nothing happening except him landing: give each room its own joke
+- [x] (ep10: 27 shots, longest 4 s; the long ice-test line became two pictures) One shot nearly 6 s long (ep09's 30 faces)
+- [x] (ep10: carved into the floor he falls through) Show the amounts another way than the gumball tray
 - [ ] The benchmarks are thin: use a browser to get real view counts for 6-10 Shorts (due 2 Jan)
-- [ ] Too many people share Benny's spiky hair (lady, doctors, lift): build two other hairstyles
+- [x] (ep10: crop, puffs, braids, bun, curls, bald with glasses: `person()` in sets10) Too many people share Benny's spiky hair
 - [x] **When a true story is attached to a step, the step must be what that person really had** (ep08: 70 days is what NASA's volunteer did, three weeks is what the five students did). ep07 says "a plate of ghost peppers", but the man in the 23-day story ate a burger with ghost pepper purée in a contest. Put corrections in the script, not only in the description
 - [x] (ep09: no strip; a small bubble in the lower left, switched off in shots where it would cover something) The day and battery strip covers whatever sits at 74-80 % of the height
 - [x] (ep09: two rows everywhere except the title and the question; camera aimed 0.4 higher in every shot) Third captions row touches his hair or eyes on close shots
 - [x] (ep09's whole experiment: bell, flood, stomach at a table, all in step one) Give the calm first step a threat or a joke inside its first 2 seconds
-- [ ] Render time: ep09 795 frames at 17-37 s took 4 h 25 min; ep08 830 frames took 5 h 20 min. Cheaper sets (fewer lights, no 5-person shots) or start straight after the small preview
+- [ ] Render time: ep10 810 frames at 17-28 s, about 5 h with fixes; ep09 795 frames at 17-37 s took 4 h 25 min; ep08 830 frames took 5 h 20 min. Cheaper sets (fewer lights, no 5-person shots) or start straight after the small preview
 - [x] Meter down the side covering props: replaced by a strip at the bottom (ep08)
-- [ ] Arteries should look like tubes with blood in them, not a red frame (ep07)
+- [x] (ep10: `Vein()`, a glass tube with cells that pile up when it is pinched) Arteries should look like tubes with blood in them
 - [ ] **Keep the 26 Dec rules every time:** natural question, half the video on literally way too much, each step causing the next, only facts worth telling a friend, no unexplained jokes. ep05 is the first one built on them: wait for the owner's verdict before calling it solved
 - [ ] Inside-the-body shots: ep05 had 5 of 17, ep06 3 of 21 (two in the same ear). Aim for two
 - [ ] **Slow down (owner, 28 Dec): no length target.** One idea per shot, 3.5-7 s, a pause after each. ep03's viewers watched 37 s on average, so the best facts still belong early
@@ -45,6 +49,21 @@
 - [x] Reactions should build: ep02 goes puffed, side-eye, happy, wide-eyed, woozy, scream, smug, desperate
 - [x] Stronger last line: ep02 ends on a joke with a surprise (the duck has the toilet)
 - [x] Clay numbers stay clear of other objects: now on their own sign board (ep02)
+
+## ep10 LAUGHING (1 Jan 2027), scored on the finished file, 92 frames, before upload
+67.5 s, 27 shots, five steps, 158 words. Experiment: no clean endings, he falls through a floor at every jump in amount.
+| hook | sound off | affected | funny | variety | pace | climb | clean image | facts | stop scrolling | interesting | detail |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 9 | 9 | 9 | 9 | 9 | 8 | 8 | 8 | 10 | 9 | 9 | 8 |
+
+- **Best shot:** 95 pupils, and the laughing rolling back through the rows (51 to 53.5 s). Exactly 95, and it tells the whole fact without words. Close second: the first fall, straight out of the spaghetti and through "1 LAUGH".
+- **Worst shot:** the heart under the pinched vein (33.5 to 37.5 s). Clear, but four seconds of nearly one picture in the middle of the video. Next worst: the lungs, where the spikes look a bit like a cactus when squashed.
+- **Climb is 8, not 9:** the amounts are spans of time, so nothing can be counted except the 3 faints and the 95 pupils; and "one minute" is our own step.
+- **Fixed during the run:** the ice test was one 4.5 s shot where nothing moved (now two shots, with bars that show the 10 %); the heart now gets dizzy; the closed school stood still for a second and a half; Benny's face went dark brown in the dim last fall (lit again); hands in the puddle shot moved to his cheeks.
+- **Care taken:** the school story is real and was distressing. The pupils are drawn like Benny, the joke stops dead at "there was no joke", and the doubtful numbers (1,000 people, 14 schools, 18 months) are left out.
+- **Not checked:** nobody has listened to it. Speech recognition hears every word; whether the laughs sound funny is unknown.
+- **Compared with ep09:** better reason to keep watching, stronger true story, more places (20 against 18). ep09 has the clearer villain and counts better.
+- **Sameness test:** six stills beside ep08's and ep09's: different rooms, tracker, jump between steps, people and ending. The same: words at the top, on purpose.
 
 ## ep09 CHEWING GUM (31 Dec 2026), scored on the finished file, 91 frames, before upload
 66 s, 27 shots, five steps, 165+ words. Experiment: the smallest amount gets the loudest scene.
@@ -96,6 +115,10 @@ Hook 9, clear with the sound off 8, Benny affected 9, funny 8, variety 9 (11 dif
 - **Risk:** 16 lines of facts is a lot. If the owner finds it too full, drop the thousand step to one line.
 
 ## Numbers
+- **2027-01-01, 08:12 UK:** public views: ep01 BANANA 1,313 (8 likes). ep02 WATER 20 (1). ep03 SCREEN TIME 1,347 (7). ep04 WALKING 654 (6). ep05 SUGAR 130 (2). ep06 LOUD MUSIC 4 (0). ep07 SPICY FOOD 263 (1). ep08 STAYING IN BED 93 after 37 hours (1). **ep09 CHEWING GUM 1,034 after 13 hours (9 likes), the most likes of any episode.** 0 comments on all. 5 subscribers gained.
+- Watch data: ep01 454 engaged, 83 %. ep03 833, 59 %, 38 s. ep04 280, 68 %, 41 s. ep05 58, 63 %, 43 s. ep07 43, 53 %, 36 s (too few). Nothing yet for ep08 and ep09.
+- ep07's curve (43 people, noise): 1.00 at 4.6 s, 0.72 at 11 s, 0.40 at 47 s, then flat until the question.
+- What this shows: YouTube showed ep09 to far more people on its first night than ep07 (119) or ep08 (60). What it does not show: why. Topic, bright look, New Year's Eve and luck all fit, and its retention is not in yet.
 - **2026-12-31, 08:10 UK:** public views: ep01 BANANA 1,313 (8 likes). ep02 WATER 20 (1). ep03 SCREEN TIME 1,347 (7). ep04 WALKING 653 (6). ep05 SUGAR 127 (2). ep06 LOUD MUSIC 4 (0). ep07 SPICY FOOD 210 after 37 hours (1). **ep08 STAYING IN BED 60 after 13 hours (1).** 0 comments on all. 5 subscribers gained (3 from ep01, 2 from ep03).
 - Watch data: ep01 456 engaged, 83 %. ep03 829, 59 %, 38 s. ep04 280, 68 %, 41 s. ep05 51, 62 %, 42 s (too few). Nothing yet for ep07 and ep08.
 - What this shows: ep07 is still being shown (119 to 210 in a day). ep08 had half of ep07's views at the same age. What it does not show: whether anyone liked either. No conclusion on the story style, the topic or 7pm.
