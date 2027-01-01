@@ -1,0 +1,221 @@
+{
+ "frames_per_bar": 48,
+ "key": 0,
+ "seed": 171,
+ "voice": "am_michael",
+ "speed": 1.1,
+ "hold": 2.3,
+ "intro": 3,
+ "drums": "half",
+ "lead": "bell",
+ "punch": 1.3,
+ "chords": [
+  [
+   45,
+   [
+    64,
+    69,
+    72
+   ]
+  ],
+  [
+   41,
+   [
+    65,
+    69,
+    72
+   ]
+  ],
+  [
+   43,
+   [
+    62,
+    67,
+    71
+   ]
+  ],
+  [
+   40,
+   [
+    64,
+    67,
+    71
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   76,
+   0,
+   72,
+   0,
+   74,
+   72,
+   69,
+   0
+  ],
+  [
+   72,
+   0,
+   69,
+   0,
+   72,
+   74,
+   76,
+   0
+  ],
+  [
+   79,
+   0,
+   76,
+   74,
+   0,
+   71,
+   74,
+   0
+  ],
+  [
+   76,
+   0,
+   0,
+   71,
+   72,
+   0,
+   0,
+   0
+  ]
+ ],
+ "sections": [
+  [
+   "drop",
+   6
+  ],
+  [
+   "big",
+   6
+  ],
+  [
+   "quiet",
+   1
+  ],
+  [
+   "big",
+   4
+  ]
+ ],
+ "fx": [
+  [
+   "wind",
+   0,
+   24.5,
+   0.5
+  ],
+  [
+   "ping",
+   13.2
+  ],
+  [
+   "ping",
+   14.0
+  ],
+  [
+   "ping",
+   14.9
+  ],
+  [
+   "ping",
+   16.4
+  ],
+  [
+   "yip",
+   23.6
+  ],
+  [
+   "wind",
+   25.6,
+   28.6,
+   0.35
+  ],
+  [
+   "yip",
+   32.5
+  ],
+  [
+   "yip",
+   32.9
+  ]
+ ],
+ "lines": [
+  {
+   "at": 0.0,
+   "cap": "same bramble|same night|one of these camps|r:freezes",
+   "say": "Same Bramble. Same night. One of these camps freezes."
+  },
+  {
+   "at": 2.35,
+   "cap": "g:pick g:one",
+   "say": "Pick one."
+  },
+  {
+   "at": 3.25,
+   "cap": "clear sky|the ground loses its heat",
+   "say": "Clear sky. The ground loses its heat."
+  },
+  {
+   "at": 4.7,
+   "cap": "cold air is c:heavy|it slides downhill|like water",
+   "say": "Cold air is heavy. It slides downhill, like water."
+  },
+  {
+   "at": 6.6,
+   "cap": "and it pools|in the r:hollow",
+   "say": "And it pools in the hollow."
+  },
+  {
+   "at": 7.8,
+   "cap": "down by the creek|r:frost grows inside",
+   "say": "Down by the creek, frost grows inside the tent."
+  },
+  {
+   "at": 9.6,
+   "cap": "up here|g:trees g:block g:the g:wind|nothing above him|can slide",
+   "say": "Up here, trees block the wind, and nothing above him can slide."
+  },
+  {
+   "at": 12.0,
+   "cap": "biscuit has|had enough",
+   "say": "Biscuit has had enough."
+  },
+  {
+   "at": 13.4,
+   "cap": "he moves g:uphill",
+   "say": "He moves uphill."
+  },
+  {
+   "at": 15.05,
+   "cap": "4 a.m.",
+   "say": "Four a.m."
+  },
+  {
+   "at": 16.0,
+   "cap": "the hollow|up to r:10\u00b0 r:colder",
+   "say": "The hollow? Up to ten degrees colder."
+  },
+  {
+   "at": 17.8,
+   "cap": "sunrise|the cold pool|hangs on for hours",
+   "say": "Sunrise. The cold pool hangs on for hours."
+  },
+  {
+   "at": 19.7,
+   "cap": "same bramble|g:better g:spot",
+   "say": "Same Bramble. Better spot."
+  },
+  {
+   "at": 20.9,
+   "cap": "where would you|pitch your tent?",
+   "say": "Where would you pitch your tent?"
+  }
+ ],
+ "bars": 24
+}

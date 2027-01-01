@@ -19,6 +19,11 @@ export class Cine{
     if(shake){cam.position.x+=Math.sin(t*71)*shake;cam.position.y+=Math.sin(t*93+1)*shake}this.R.render(scene,cam);const x=this.x;x.drawImage(this.c3,0,y,W,h);
     const gw=270,gh=Math.round(h/4),g=this.gx;g.globalCompositeOperation='source-over';g.filter='brightness(.92) contrast(2.3) blur(5px)';g.drawImage(this.c3,0,0,gw,gh);g.filter='none';
     x.save();x.globalCompositeOperation='screen';x.globalAlpha=bloom;x.beginPath();x.rect(0,y,W,h);x.clip();x.filter='blur(14px)';x.drawImage(this.g1,0,0,gw,gh,0,y,W,h);x.restore()}
+  // (Bramble ep17) left/right split: draw a 3D scene into the COLUMN x0..x0+w (full height), with bloom. Two calls = two universes side by side.
+  shotX(scene,cam,x0=0,w=W/2,bloom=.75){const s=this.sc;this.R.setSize(w*s,H*s,false);cam.aspect=w/H;cam.updateProjectionMatrix();this.R.render(scene,cam);const x=this.x;x.drawImage(this.c3,x0,0,w,H);
+    const gw=Math.round(270*w/W),g=this.gx;g.filter='brightness(.92) contrast(2.3) blur(5px)';g.drawImage(this.c3,0,0,gw,480);g.filter='none';x.save();x.globalCompositeOperation='screen';x.globalAlpha=bloom;x.beginPath();x.rect(x0,0,w,H);x.clip();x.filter='blur(14px)';x.drawImage(this.g1,0,0,gw,480,x0,0,w,H);x.restore()}
+  // (Bramble ep17) floating label over a 3D point in a full-frame shot: K.label(cam, vec3, 'TEXT', '#hex')
+  label(cam,p,s,c='#fff',sz=46){cam.updateMatrixWorld();const v=p.clone().project(cam);if(v.z>1)return;const sx=(v.x+1)/2*W,sy=(1-v.y)/2*H,x=this.x;x.save();x.font=`${sz}px Anton`;x.textAlign='center';x.textBaseline='bottom';x.shadowColor='rgba(0,0,0,.9)';x.shadowBlur=12;x.fillStyle=c;x.fillText(s,sx,sy-26);x.beginPath();x.moveTo(sx-14,sy-20);x.lineTo(sx+14,sy-20);x.lineTo(sx,sy);x.closePath();x.fill();x.restore()}
   // grade: vignette, dark band behind the words, light grain
   grade(t,top=.55){const x=this.x;let g=x.createLinearGradient(0,0,0,720);g.addColorStop(0,`rgba(8,6,18,${top})`);g.addColorStop(1,'rgba(8,6,18,0)');x.fillStyle=g;x.fillRect(0,0,W,720);
     g=x.createRadialGradient(540,1000,650,540,960,1250);g.addColorStop(0,'rgba(5,3,14,0)');g.addColorStop(1,'rgba(5,3,14,.72)');x.fillStyle=g;x.fillRect(0,0,W,H);
