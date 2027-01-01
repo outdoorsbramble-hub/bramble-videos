@@ -41,5 +41,27 @@
   ],
   "result": null,
   "verdict": null
+ },
+ {
+  "ep": 10,
+  "date": "2027-01-01",
+  "topic": "laughing",
+  "wildcard": false,
+  "leak": "Written at 06:30, before Windsor's quota resets at 08:00, so it rests on the 31 Dec reading: ep04 falls 1.27 to 0.86 at 4.5-9.5 s (calm small step), then slides steadily from 0.86 to 0.46 to the end; ep03 and ep05 show the same slow slide. Reason for the slide: every step is its own little film with a clean ending, so each step end is a good moment to swipe away.",
+  "borrowed_pattern": "One body falling through the whole story (ragdoll and 'every floor is worse' Shorts), plus the owner's reference: a live line along the bottom that goes green, gold, red and flat.",
+  "experiment": "No clean endings. Benny falls through the floor at every jump in amount, in one unbroken downward camera move, and the amount is carved into the floor he smashes through. The next amount is already arriving while the last joke is still going.",
+  "prediction": "from the first step (10 s) to the last (50 s) the curve loses less than 0.30 (ep04: about 0.40); average view percentage above 65 %",
+  "also_different": [
+   "opening: a man-sized laughing fit that ends face down in a plate of spaghetti, then the floor gives way",
+   "jump in amount: the floor slab itself, no gumball tray, no bubble wipe, no caption for the amount",
+   "palette: every floor its own colour (yellow, teal bathroom, purple cinema, green living room, dark)",
+   "tracker: a live laugh line that goes flat when he faints, instead of a bubble or a battery",
+   "camera: vertical tracking, and a shot from inside the plate looking up",
+   "people: new hairstyles (bald with glasses, puffs, braids, crop) instead of Benny's spikes",
+   "ending: the only episode whose last step is not funny, then he tries to hold a giggle in and bursts into frame 0",
+   "script: 158 words, four facts before the long last step (ep09 165+)"
+  ],
+  "result": null,
+  "verdict": null
  }
 ]
