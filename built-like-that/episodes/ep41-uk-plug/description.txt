@@ -1,0 +1,11 @@
+Imagine a plug with none of its tricks. The British plug is big because it hides four safety secrets. 4: the live and neutral pins wear black sleeves, so on a half-pulled plug your fingers can only touch plastic (required since 1984). 3: the top pin, the earth, is longer, so it goes in first. 2: on most sockets it pushes open the shutters that keep the live holes covered, so it's much harder for a child to push something in. 1: most British sockets are wired in a loop, a ring, that can push more current than a thin appliance cable can take, so every plug carries its own fuse, which blows first and saves the cable. The plug dates from 1947, just after the war. (The hook is imagined: nobody was hurt.)
+
+Which secret didn't you know? Comment 1, 2, 3 or 4.
+
+Sources:
+- Wikipedia, BS 1363 (1947; fuse protects the flexible cord; longer earth pin goes in first and opens the shutters in many designs; sleeved pins required in 1984): https://en.wikipedia.org/wiki/BS_1363
+- Museum of Plugs and Sockets, BS 1363 (sleeved line and neutral pins, 1984; fused plugs because circuits can deliver more current than cords can handle; earth pin opens the shutter): https://plugsocketmuseum.nl/British1.html
+- IET, The origin of the BS 1363 plug and socket-outlet system (ring circuit and BS 1363 introduced in 1947; shutters with children in mind; each flexible cord on a separately fused plug): https://electrical.theiet.org/media/1688/the-origin-of-the-bs-1363-plug-and-socket-outlet-system.pdf
+- Drax, The ideas and tricks inside Great Britain's plugs (longer earth prong enters first and pushes back the shutters; fuses moved into the plugs with the ring circuit): https://drax.com/?p=11219
+
+#engineering #howthingswork #ukplug #electrical #shorts

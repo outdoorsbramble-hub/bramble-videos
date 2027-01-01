@@ -801,3 +801,16 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - Captions this episode: condensed uppercase (Anton) word-by-word build, no pill. Keep rotating: ep38 dim-preview pill, ep39 highlighter, ep40 uppercase build.
 - Engine: beat_music.py fx 'spin', 'slap', 'rewind'. Fonts: Anton is at /usr/share/fonts/truetype/google-fonts/ofl/anton/ (copy to ~/.fonts; page.html also needs JetBrainsMono-ExtraBold.ttf: copy Bold if missing).
 - Render speed this run: ~0.5-0.67 s/frame per process with two processes (1,344 3D frames in ~7 min); render.py 63 s in ~1.5 min on two halves.
+
+## Updates 2027-01-01 (ep41, WILDCARD: countdown of secrets)
+- RETENTION, two NEW curves (ep31, ep32): both fall hardest right after a HOOK line that names the answer ('The second one saves you', 'What stops them? Twisted wire.'), through the drop. This is the owner's 31 Dec
+  rule in the data: the hook shows the failure and the drama, never the reason, not even a hint. ep41's twist line only promises ('Real ones hide four secrets').
+- Experiment to judge (ep41-ep43): a numbered COUNTDOWN (SECRET 4 -> 1) with a persistent SECRETS FOUND 0/4 tracker and title slams, one payoff every ~8-10 s; the hook's failures are paid off in order.
+  Build: render.py tracker() + slam() (ep41). Works for any object with several hidden features.
+- Hybrid gotcha: the low-poly engine draws its own captions from vo.json: put `L.caption = () => {};` at the top of setup() or they ghost under render.py's captions (ep41 cost a full 3D re-render).
+- Macro gotcha: side-on macros of a plug at the wall read as grey slabs (bevelled extrusions fill the frame). A small object reads best lying on a worktop with the camera just above it, or as a blueprint section.
+- Smoke: 2D radial wisps in the overlay (ep41 smoke2D) look far better than instanced transparent spheres (bubbles).
+- Captions this episode: slide-up lines with a cyan ticker bar. Rotation so far: ep38 pill, ep39 highlighter, ep40 Anton build, ep41 slide-up.
+- WILDCARD counting: ep41 was the wildcard; the next one is ep45.
+- Engine: beat_music.py drums 'bap', lead 'rhodes', fx 'arc', 'fuse'. Fresh machine also needs `npm install` in engine/lowpoly (three.js) or page.html 404s and render.js times out.
+

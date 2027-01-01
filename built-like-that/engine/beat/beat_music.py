@@ -4,7 +4,7 @@ Quiet melody under the hook -> riser -> 0.1 s gap -> THE HIT -> driving section 
 beat.json music fields (change them EVERY episode, never reuse a tune):
   frames_per_bar 48-60 at 30 fps (54 = 133 BPM; one shot per bar)   key: semitones to transpose (-5..6)
   chords: 4 x [bass midi, [3 chord midis]]   hook: 4 bars x 8 eighth notes (midi, 0 = rest)   hook2: optional higher counter-melody
-  drums: four | half | break | gallop | skip | twostep | stomp | clock | ratchet    lead: bell | piano | pluck | brass | marimba | square | glass | kalimba
+  drums: four | half | break | gallop | skip | twostep | stomp | clock | ratchet | bap    lead: bell | piano | pluck | brass | marimba | square | glass | kalimba | rhodes
   intro: bars before the hit    sections: [["drop",8],["big",8],["quiet",4],["big",10]]; what is left of "bars" is the outro
   fx: [["ping",sec],["boom",sec],["rumble",0,4.4],["hum",0,5.3],["ding",sec]]  story sounds (rumble = growing roar + bending steel, stops dead;
       hum = mains hum + fan that grows and stops dead; ding = appliance bell; ["clatter",0,2.95(,period)] = escalator motor + step clacks, stops dead;
@@ -76,15 +76,18 @@ K,C,H,HO,TK=kick(),clap(),hat(),hat(.11),tick()
 def rclack(g=1.):   # (ep38) ratchet clack: a steel dog dropping onto a tooth: bright knock (1.7 + 4.1 kHz) + tiny noise tick
     t=T(.09); return (np.sin(2*np.pi*1700*t)*np.exp(-t/.012)+.5*np.sin(2*np.pi*4100*t)*np.exp(-t/.006)+hp(rng.standard_normal(len(t))*np.exp(-t/.004),3000)*.6)*.55*g
 RCK=rclack()
+def rhodes(m,d=.9):   # (ep41) electric piano: soft tine (FM 1:1 with a fast-decaying index) + bark on the attack + gentle tremolo
+    t=T(d); w=f(m); x=np.sin(2*np.pi*w*t+1.3*np.exp(-t/.05)*np.sin(2*np.pi*w*t))*np.exp(-t/.6)+.18*np.sin(2*np.pi*w*7.1*t)*np.exp(-t/.02)
+    x*=1+.12*np.sin(2*np.pi*4.2*t); return x*np.minimum(1,t/.002)*np.minimum(1,(d-t)/.04)*.5
 def chord(b): return CH[(b-I)%4]
 def drop(b,big):
     t0=b*BAR; r,c=chord(b); h=HOOK[(b-I)%4]; h2=HOOK2[(b-I)%4]
-    ks,cs={'four':((0,1,2,3),(1,3)),'half':((0,1.5,2.75),(2,)),'break':((0,.75,2.5),(1,3)),'gallop':((0,.5,2,2.5),(1,3)),'skip':((0,1.75,2.5),(1,3,3.5)),'twostep':((0,1.25,2.75),(1,3)),'stomp':((0,.5,2,3.25),(1,2.5,3)),'clock':((0,.75,1.5,2.5),(1,3)),'ratchet':((0,1.5,2.5),(1,3))}[DR]   # (ep38) ratchet = kick 1, and-of-2, and-of-3 + a metal clack on every 8th (coaster lift hill)   # (ep37) clock = syncopated kick + ticking 16th rims (countdown feel)   # (ep34) twostep = UK-garage style: kick 1, the 'a' of 2, the 'a' of 3, swung hats   # (ep33) skip = kick on 1, the 'and' of 2 and 3.5; claps 2, 4 and a pickup   # (ep32) gallop = double kick on 1 and 3
+    ks,cs={'four':((0,1,2,3),(1,3)),'half':((0,1.5,2.75),(2,)),'break':((0,.75,2.5),(1,3)),'gallop':((0,.5,2,2.5),(1,3)),'skip':((0,1.75,2.5),(1,3,3.5)),'twostep':((0,1.25,2.75),(1,3)),'stomp':((0,.5,2,3.25),(1,2.5,3)),'clock':((0,.75,1.5,2.5),(1,3)),'ratchet':((0,1.5,2.5),(1,3)),'bap':((0,.75,1.75,2.5),(1,3))}[DR]   # (ep41) bap = boom-bap: kick 1, a-of-1, a-of-2, and-of-3, snare 2 + 4, heavily swung hats   # (ep38) ratchet = kick 1, and-of-2, and-of-3 + a metal clack on every 8th (coaster lift hill)   # (ep37) clock = syncopated kick + ticking 16th rims (countdown feel)   # (ep34) twostep = UK-garage style: kick 1, the 'a' of 2, the 'a' of 3, swung hats   # (ep33) skip = kick on 1, the 'and' of 2 and 3.5; claps 2, 4 and a pickup   # (ep32) gallop = double kick on 1 and 3
     for q in ks: put(dr,K,t0+q*B,.95*PU); put(dr,np.sin(2*np.pi*f(r-12 if r>40 else r)*T(.22))*np.exp(-T(.22)/.09)*.55*(PU-1)*2,t0+q*B); kt.append(t0+q*B)
     for q in cs: put(dr,C,t0+q*B,.85)
     for q in range(4):
         put(dr,HO,t0+(q+.5)*B,.5,.15)
-        for s in range(4): put(dr,H,t0+(q+s/4+(.07 if (s%2 and DR=='twostep') else 0))*B,.32 if s%2 else .45,(-1)**s*.35)
+        for s in range(4): put(dr,H,t0+(q+s/4+(.07 if (s%2 and DR=='twostep') else .11 if (s%2 and DR=='bap') else 0))*B,.32 if s%2 else .45,(-1)**s*.35)
         if DR=='ratchet':
             for s in range(2): put(dr,RCK,t0+(q+s/2)*B,.55 if s==0 else .38,.25*(-1)**s)
         if DR=='clock':
@@ -96,7 +99,7 @@ def drop(b,big):
     for m in c+[c[0]+12]: x=sup(m,BAR,5,.18,2200); put(mu,x*env(len(x),.05,1,.8,.08)[:,None],t0,.07 if not big else .11)
     for s,m in enumerate(h):
         if m:
-            put(le,(kalimba(m)*1.35 if LEAD=='kalimba' else glass(m,.6)*1.3 if LEAD=='glass' else square(m,B*.48)*1.25 if LEAD=='square' else piano(m,.7)*1.2 if LEAD=='piano' else marimba(m)*1.25 if LEAD=='marimba' else brass(m,B*.46)*1.3 if LEAD=='brass' else pluck(m,.5,1.0 if LEAD=='bell' else 2.4)),t0+s*B/2,.62,-.1); x=sup(m,B*.48,5,.1,5000 if big else 3200); put(le,x*env(len(x),.004,.12,.5,.03)[:,None],t0+s*B/2,.24 if not big else .32)
+            put(le,(rhodes(m)*1.3 if LEAD=='rhodes' else kalimba(m)*1.35 if LEAD=='kalimba' else glass(m,.6)*1.3 if LEAD=='glass' else square(m,B*.48)*1.25 if LEAD=='square' else piano(m,.7)*1.2 if LEAD=='piano' else marimba(m)*1.25 if LEAD=='marimba' else brass(m,B*.46)*1.3 if LEAD=='brass' else pluck(m,.5,1.0 if LEAD=='bell' else 2.4)),t0+s*B/2,.62,-.1); x=sup(m,B*.48,5,.1,5000 if big else 3200); put(le,x*env(len(x),.004,.12,.5,.03)[:,None],t0+s*B/2,.24 if not big else .32)
             if big and h2[s]: put(le,pluck(h2[s],.45,.7),t0+s*B/2,.26,.35)
     if (b-I)%4==3:          # fill at the end of every 4 bars
         for s in range(4): put(dr,C,t0+(3+s/4)*B,.35+.12*s)
@@ -231,6 +234,13 @@ for x in G.get('fx',[]):
         g=x[2] if len(x)>2 else 1.; t=T(.6); y=lp(hp(rng.standard_normal(len(t)),700),6000)*np.exp(-t/.025)*1.1+np.sin(2*np.pi*95*t)*np.exp(-t/.06)*.8
         for j in range(8): k=int((.06+.06*j+.03*rng.random())*SR); tt=T(.03); y[k:k+len(tt)]+=np.sin(2*np.pi*(900+900*rng.random())*tt)*np.exp(-tt/.006)*.25
         put(fx,y*g,x[1],.9,.15)
+    elif x[0]=='arc':      # (ep41) electrical arc: a snapping crackle burst (random clicks + buzz) that dies away; ["arc",sec(,dur(,gain))]
+        d=x[2] if len(x)>2 else .6; g=x[3] if len(x)>3 else 1.; t=T(d); y=np.sign(np.sin(2*np.pi*100*t))*.08*np.exp(-t/(d*.5)); k=0.
+        while k<d*.85: j=int(k*SR); tt=T(.012); y[j:j+len(tt)]+=hp(rng.standard_normal(len(tt)),2000)[:len(y)-j]*np.exp(-tt/.002)[:len(y)-j]*(.9*np.exp(-k/d*2)); k+=.004+.03*rng.random()
+        y+=hp(rng.standard_normal(len(t)),4000)*np.exp(-t/.03)*.6; put(fx,y*g,x[1],.85,.2)
+    elif x[0]=='fuse':     # (ep41) a cartridge fuse blowing: small sharp pop + a tick of glassy tinkle; ["fuse",sec(,gain)]
+        g=x[2] if len(x)>2 else 1.; t=T(.5); y=hp(rng.standard_normal(len(t)),1500)*np.exp(-t/.006)*1.1+np.sin(2*np.pi*np.cumsum(1400*np.exp(-t/.01)+300)/SR)*np.exp(-t/.03)*.5
+        y+=np.sin(2*np.pi*4200*t)*np.exp(-t/.04)*.12; put(fx,y*g,x[1],.9)
     elif x[0]=='rewind':   # (ep40) tape rewind: fast falling chirps + hiss, like a VHS scrubbing back; ["rewind",t0,t1]
         d=x[2]-x[1]; t=T(d); y=hp(rng.standard_normal(len(t)),2500)*.12; k=0.
         while k<d-.03: j=int(k*SR); tt=T(.05); y[j:j+len(tt)]+=np.sin(2*np.pi*np.cumsum(2600*np.exp(-tt/.02)+500)/SR)[:len(y)-j]*np.exp(-tt/.02)[:len(y)-j]*.5; k+=.045

@@ -1203,5 +1203,34 @@
    "freshness": 8,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 41,
+  "slug": "ep41-uk-plug",
+  "title": "Why is the British plug so big?",
+  "date": "2027-01-01",
+  "slot": "12:30 (Fri) on Instagram; YouTube Fri 1 Jan 12:30",
+  "length_s": 68.4,
+  "version": 1,
+  "format": "WILDCARD, COUNTDOWN OF SECRETS: 3D night kitchen-living room hook 0-5.35 s ('Why is the British plug so big? Imagine one with none of its tricks. Fingers on live metal.': sparks burst at a man's fingers on a trickless plug at frame 0, he snaps his hand back, the old man in the armchair startles; a thin lamp cable smokes under a woman on the sofa, she lifts her feet; slow-motion close-up of the spark), black 5.35 s, calm real plug in the socket ('Real ones hide four secrets.'); DROP 7.6 s on SECRET 4 (the man pulls the plug half out) -> blueprint side section (still-live tips, black sleeves, a finger touches only plastic, SINCE 1984); SECRET 3 3D macro of a plug lying pins-up on the worktop (LONGER, EARTH IN FIRST); SECRET 2 blueprint socket section (earth pin opens the shutter, COVERED, something pushed at the live hole BLOCKED); SECRET 1 ('Remember that cable?') 3D calm room -> blueprint ring -> quiet dip with the lamp cable warming and the room going dark; second drop 43.07 s on the fuse blowing (CABLE SAVED, BS 1363 1947); exploded plug turntable with a 4-item checklist and the logo stamp; payoff: he steps on a plug lying pins-up and hops; question as a 1-2-3-4 vote over the blurred room, held 4.7 s. Persistent SECRETS FOUND 0/4 tracker and SECRET N title slams (NEW). Captions NEW: slide-up lines with a cyan ticker bar.",
+  "voice": "am_michael 1.08",
+  "people": "man at the worktop (tan skin, dark hair, green top, grey socks), woman on the sofa (dark skin, black hair in a tail, yellow top), old man in the armchair (fair, white curls, purple top); rider.js; nobody hurt (spark startle, a comic foot knock)",
+  "buffer_asset": "6b3781ad8396a525d2acbe73",
+  "posts": {
+   "youtube_windsor": "AnNG2JZNHhM",
+   "instagram": "6b3781b685d68a419c23fd3d",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 1 Jan 10:36 lists only YouTube + Instagram)",
+  "music": "Eb major Ebmaj7-Cm7-Abmaj7-Bb, 94.7 BPM, NEW drums 'bap', NEW lead 'rhodes', fx hum/arc/bonk/fuse",
+  "gate": {
+   "hook": 7,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 8,
+   "ending": 7,
+   "freshness": 8,
+   "accuracy": 10
+  }
  }
 ]

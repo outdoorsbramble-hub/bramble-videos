@@ -134,8 +134,8 @@
   ],
   "wildcard_note": "not a wildcard (next wildcard ep41)",
   "sameness_test": "PASS: log/sheets/ep38.jpg beside ep36/ep37: different look (sunny 3D park + navy blueprint vs cold cabin / brown river), different structure (no tracker race, no choice buttons)",
-  "result": "IG at ~3 h (read 31 Dec 15:45 via Windsor): 146 views, reach 128, skip 33.1 %, avg watch 12.7 s, 0 likes (ep32 had 1,116 at 3 h in the same slot). YouTube: no data yet (Windsor's newest Short with data is ep29).",
-  "verdict": "UNCLEAR, leaning weak: IG first wave stalled like the story-style trio; judge with the YouTube curve (~2 Jan) and ep39/ep40 before calling the answer-on-the-drop direction"
+  "result": "IG at ~21 h (Windsor, 1 Jan 09:50): 164 views, reach 145, skip 36.1 %, avg watch 12.4 s, 0 likes. YouTube: no data yet (Windsor's newest Short with data is ep32).",
+  "verdict": "UNCLEAR, leaning weak on Instagram (the three hybrids ep38-40 all 112-164 views); judge the answer-on-the-drop with the YouTube curve (~3 Jan)"
  },
  {
   "ep": 39,
@@ -154,8 +154,8 @@
    "PEOPLE: standing adults on a forecourt (a driver on his phone, a woman at the next pump, a man with a coffee) instead of seated riders"
   ],
   "sameness_test": "6 stills vs ep38 (hybrid coaster, day, chain zoom + counter, pill captions) and ep37 (cine first-person game, Anton top captions): same hybrid look as ep38 by owner's choice, but night palette, MYTH cards + red BUSTED stamps, tank/handle cutaways and highlighter captions; a stranger would see the same channel, not the same template. Sheet: log/sheets/ep39.jpg",
-  "result": "too early: publishes 31 Dec 17:00 on Instagram and YouTube; no data at 15:45",
-  "verdict": null
+  "result": "IG at ~17 h: 135 views, reach 129, skip 37.4 %, avg watch 11.8 s, 1 like. YouTube: no data yet.",
+  "verdict": "UNCLEAR, leaning weak on Instagram; myth-busting judged with its YouTube curve (~3 Jan)"
  },
  {
   "ep": 40,
@@ -172,6 +172,25 @@
    "STRUCTURE: rewind + annotated slow-motion replay -> lock cutaway -> real-time wait with a picture-in-picture -> click (ep39 two myths busted -> hole -> level race -> latch)",
    "MUSIC: G major (G-D-Em-C) 128.6 BPM, 'twostep' drums, 'marimba' lead, new fx 'spin' (drum whine) and 'slap' (wet towel) (ep39 E minor 133 'skip' + pluck)",
    "ENDING: question over the open machine and a basket of dry laundry, held 3.5 s+ (ep39 blurred pump display)"
+  ],
+  "result": "IG at ~13 h (New Year's Eve 21:00): 112 views, reach 105, skip 50.0 %, avg watch 7.2 s, 0 likes: the question-first line did not help the first 3 s here. YouTube: no data yet.",
+  "verdict": "too early (NYE slot); first read weak. Question-first opener: 2 of 3 winners before, 0 of 1 since (ep40) -> keep testing, not proven"
+ },
+ {
+  "ep": 41,
+  "date": "2027-01-01",
+  "written": "10:30, after voice + music, before any scene code",
+  "leak": "NEW YouTube curves this run (Windsor, data now to ~30 Dec). ep32 bonnet (66.1 s, 1,024 views, 33.9 % viewed): flat 1.02-1.04 to 7 % (4.6 s), then the steepest fall of any curve so far, 0.96 -> 0.60 between 8 % and 15 % = 5.3-9.9 s, i.e. from the pre-drop line 'The second one saves you' (which GIVES THE ANSWER in the hook) through the drop at 6.4 s into the first story lines 'Bonnets like this open at the front...'; half the viewers gone by 20 % (13 s). ep31 champagne (64 s, 405 views, 73 %): 1.28 at 7 % -> 0.94 at 15 % = 4.5-9.6 s, again from the hook line that names the answer ('What stops them? Twisted wire.') through the first textbook line after the 6 s drop; then a gentle slide and a last step 0.59 -> 0.44 at 88-92 % (56-59 s) on the ending before the question. Instagram: ep38-ep40 (the three hybrids) 112-164 views, skip 36-50 %, avg watch 7.2-12.4 s; ep40's question-first opener did not rescue the first seconds (50 % skip at ~12 h, New Year's Eve 21:00). So: (1) the hook must never name the answer (owner said the same on 31 Dec), (2) the first 3 s after the drop must be a new event, not a textbook line, (3) viewers need a reason to stay to the end.",
+  "borrowed_pattern": "Numbered 'N hidden features / secrets' list Shorts (a persistent counter and a fresh mini-payoff every ~8-10 s) seen across how-it's-made and design-fact Shorts; benchmarks refreshed this run could not see per-Short view counts (see benchmarks.md), so this is the general list pattern, not a copy of any channel.",
+  "experiment": "WILDCARD (never made here): a COUNTDOWN OF SECRETS. The story after the drop is a numbered countdown 'SECRET 4 -> 3 -> 2 -> 1' hidden in one everyday object (the British plug), with a persistent SECRETS FOUND 0/4 tracker that fills on the beat, a blueprint exploded plug that gains one highlighted part per secret, and each secret landing as a mini-payoff every ~8-10 s. The hook's two failures (fingers on live metal, a thin cable cooking) are paid off in order: the first secret fixes the fingers, the last (the fuse) fixes the cable on the second drop. The hook names no answer at all ('Real ones hide four secrets').",
+  "prediction": "YouTube audience_watch_ratio >= 0.85 at ~10 s (ep32 0.60, ep31 0.94 from a 1.28 start) and no fall > 0.08 between 7 and 20 s; average view % >= 60; Instagram skip <= 33 % and avg watch >= 15 s at ~24 h (ep38-40: 36-50 %, 7-12 s), views >= 300.",
+  "also_different": [
+   "STRUCTURE: countdown of 4 secrets with a 0/4 tracker (ep40 rewind + telestrator replay; ep39 myths busted; ep38 answer on the drop)",
+   "MUSIC: NEW 'bap' boom-bap drums with heavy swing, NEW 'rhodes' electric-piano lead, Eb major (Ebmaj7-Cm7-Abmaj7-Bb), 94.7 BPM, the slowest since ep37 (ep40 G major 128.6 BPM twostep + marimba); NEW fx 'arc' and 'fuse'",
+   "SETTING + PALETTE: a living room at night, warm amber lamps against deep blue windows (ep40 bright daytime launderette)",
+   "CAPTIONS: NEW 'slide-up' lines in Space Grotesk with a cyan ticker bar (ep40 Anton word-by-word build, ep39 highlighter, ep38 pill)",
+   "LENGTH 68.4 s (ep40 63.5 s)",
+   "ENDING: a human comedy beat after the slogan (he steps on a plug lying pins-up and hops), then the question as a 1-2-3-4 vote over the blurred room (ep40: question over the open machine)"
   ],
   "result": null,
   "verdict": null

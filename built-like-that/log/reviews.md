@@ -2045,3 +2045,39 @@ Honest doubts: the hook's first shot is wide, so faces are small; the bench man'
 Kit: engine/beat/rider.js (Rider + act() + helpers folded into the kit, now used by ep38-ep40); beat_music.py fx 'spin' (drum whine), 'slap' (wet towel), 'rewind' (tape scrub);
 ep40 lowpoly/scene.js: hookAt(Th) pattern (hook posed at any hook-time, so the same moment can be rewound and replayed in slow motion), telestrator ink helpers (inkCircle, inkArrow, inkLabel, spinArrows,
 heat, badge, scan) drawn in the 3D overlay with proj(), buildWasher() (door with hinge, drum texture, display canvas, lock slot), flapping cloth(), launderette set; render.py lock() section, strip() bimetal, pip().
+
+## ep41 Why is the British plug so big? — 2027-01-01 09:41 run (WILDCARD: countdown of secrets) → IG Fri 12:30, YouTube Fri 12:30
+ACCOUNT ANALYSIS (Windsor builtlikethat_ig + YouTube 286774, Buffer):
+1. YouTube curves, NEW this run. ep32 bonnet (66.1 s, 1,024 views, 33.9 %): flat ~1.03 to 4.6 s, then the steepest fall of any curve so far, 0.96 -> 0.60 between 5.3 s and 9.9 s, from the pre-drop line
+   'The second one saves you' (the hook gave the answer away) through the 6.4 s drop into 'Bonnets like this open at the front...'; half gone by 13 s. ep31 champagne (64 s, 405 views, 73 %): 1.28 -> 0.94
+   between 4.5 s and 9.6 s, again from the hook line that names the answer ('What stops them? Twisted wire.') through the first textbook line after the drop; a last step 0.59 -> 0.44 at 56-59 s before the question.
+2. Instagram: the three hybrids (ep38-40) 112-164 views, skip 36-50 %, avg watch 7-12 s. ep40's question-first opener did not save its first seconds (50 % skip, NYE 21:00).
+3. Benchmarks refreshed: ranked/numbered list titles are 2 of the 5 biggest seen; premise-in-a-few-words titles; older hits are 10-30 s (we can't: 62 s floor).
+LESSONS (applied): (a) the hook names NO answer, not even a hint (both new curves fall hardest right after hook lines that named it, exactly what the owner said on 31 Dec); (b) the first shot after the
+drop is an event with a person (he pulls the plug half out), not a textbook line; (c) give a reason to stay to the end: a numbered countdown with a 0/4 tracker and a payoff every ~8-10 s.
+Topic test: pass ("it's big because it hides four safety tricks: sleeved pins, a longer earth pin that opens shutters, and a fuse in every plug because of the ring"). Topic 8/10 (a question people really ask,
+UK-wide and well known abroad). Hook score before writing 8/10 (sparks at a man's fingers, a cable smoking under a woman's feet, everyone moving). No NEXT teaser was owed; ep41 was the planned WILDCARD.
+Quality gate (3D stills x5 rounds, 2D stills x2 rounds, two full renders, final frames every 0.5 s for 0-8 s and 63.4-68 s, every 3 s between, plus full-size caption crops, all viewed):
+- Fixed before the render: both arms flying up in the recoil (now the stung hand snaps to his chest), the hook camera missing the socket and then the man, a camera inside the coffee table and one inside the
+  sofa, side-on plug macros that read as grey slabs (replaced by a blueprint section for secret 4 and a pins-up plug lying on the worktop for secret 3), giant macro-hand fingers, bubble-sphere smoke (now 2D wisps),
+  the tracker running off the right edge and hard to read on bright 3D (moved left, dark backing), '?' boxes instead of ticks (font lacked the glyph: ticks drawn), the logo staying on into the payoff,
+  frame-0 caption faded in (now fully on at frame 0), a weak frame-0 spark (bigger burst + glow).
+- Fixed after the first full render: the engine's own captions ghosted faintly under ours in every 3D shot (L.caption disabled in setup; all 3D bars re-rendered).
+- Frame 0: sparks burst at his fingers on the plug, caption 'Why is the British plug' fully on; he snaps back at 0.1 s; the armchair man startles. Nobody hurt.
+- Drop: hook speech ends 7.43 s, 0.1 s gap, cut + drop 7.6 s onto the new medium shot (he pulls the plug), next word 8.06 s. Second drop 43.07 s on the fuse blowing; no speech over either.
+  Music alone -19.8 -> -8.6 dB at the drop, -19.9 -> -8.7 dB at the second.
+- Captions: slide-up Space Grotesk with a cyan ticker bar, auto-fit 880 px, y 1470, inside the safe area; checked at full size on six frames. Question block alone over the blurred room, held 4.7 s after he stops (63.7 -> 68.4 s).
+- Audio: voice -17.3 dB vs music under him -23.5 dB = 6.2 dB (task 6-9 ✓, owner's 4-6 just above); final -14.3 LUFS. Not listened to by ear.
+- Facts: every spoken/on-screen fact has 2+ sources in sources.md (Wikipedia BS 1363, Museum of Plugs and Sockets, IET, Drax; Maplin). Hedged where sources hedge: 'on most sockets' (shutters), 'most British sockets' (ring).
+  'The plug dates from 1947' (not 'all this': the sleeves came in 1984). The trickless plug and the cooking cable are framed 'Imagine'; the step-on-a-plug beat is a joke, not a claim.
+- Monetisation checklist: 68.4 s ✓; distinct from ep38-ep40 in structure (countdown), setting (night home), music, captions ✓; original researched script, sources in the description ✓; synthesised music,
+  invented room, unbranded plug ✓; nobody injured ✓; YouTube made_for_kids false, category 27; IG AI flag unset; TikTok: no channel.
+Sameness test: ep41 6-still sheet (log/sheets/ep41.jpg) beside ep39/ep40: night home, SECRET N slams + 0/4 tracker, pins-up macro, exploded turntable, vote tiles. The blueprint sections are the channel look the owner
+chose, so they rhyme with ep39/40 on purpose; a stranger would see the same channel, not the same template.
+Scores: hook 7, clarity 8, visuals 7, pacing 8, ending 7, freshness 8, accuracy 10 → PASS.
+Would I stop scrolling? Probably: sparks at a socket under 'Why is the British plug so big?', a question people already ask.
+Honest doubts: the low shot of the smoking cable (2-4 s) reads weakly (her lifted feet, faint glow); people are still a bit stiff; the man's green top repeats ep40's man (different person, same colour);
+a 3 s wordless stretch before the second drop is deliberate (the cable warming in the dark) but could lose a few.
+Kit: beat_music.py NEW drums 'bap' (boom-bap, swung), lead 'rhodes', fx 'arc' (electrical crackle) and 'fuse' (cartridge pop). ep41 scene.js: buildPlug() (BS 1363 proportions, sleeved pins, fuse, coloured wires,
+cover that lifts off for an exploded view), buildSocket() (double socket), buildBadPlug(), buildHand() (macro hand), kitchen-living room at night set, sparks(), smoke2D(); render.py: tracker() + slam()
+(countdown overlay), slide-up caption(), vote-tile question(), sleeves()/shutters()/ring()/fuse() sections. IMPORTANT for every hybrid: set `L.caption = () => {}` in setup or the engine's captions ghost under render.py's.

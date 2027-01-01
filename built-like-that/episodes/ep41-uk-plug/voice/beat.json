@@ -1,0 +1,326 @@
+{
+ "frames_per_bar": 76,
+ "key": 0,
+ "seed": 4141,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "hold": 3.6,
+ "intro": 3,
+ "drums": "bap",
+ "lead": "rhodes",
+ "punch": 1.5,
+ "chords": [
+  [
+   39,
+   [
+    62,
+    67,
+    70
+   ]
+  ],
+  [
+   36,
+   [
+    63,
+    67,
+    70
+   ]
+  ],
+  [
+   44,
+   [
+    60,
+    63,
+    67
+   ]
+  ],
+  [
+   46,
+   [
+    62,
+    65,
+    70
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   70,
+   0,
+   67,
+   70,
+   72,
+   0,
+   70,
+   67
+  ],
+  [
+   70,
+   0,
+   67,
+   70,
+   72,
+   0,
+   75,
+   0
+  ],
+  [
+   72,
+   0,
+   68,
+   72,
+   75,
+   0,
+   72,
+   68
+  ],
+  [
+   74,
+   0,
+   72,
+   70,
+   65,
+   0,
+   67,
+   70
+  ]
+ ],
+ "hook2": [
+  [
+   0,
+   0,
+   0,
+   82,
+   0,
+   0,
+   79,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   82,
+   0,
+   0,
+   84,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   84,
+   0,
+   0,
+   80,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   86,
+   0,
+   0,
+   82,
+   0
+  ]
+ ],
+ "sections": [
+  [
+   "drop",
+   5
+  ],
+  [
+   "big",
+   6
+  ],
+  [
+   "quiet",
+   3
+  ],
+  [
+   "big",
+   6
+  ]
+ ],
+ "fx": [
+  [
+   "hum",
+   0.0,
+   5.35
+  ],
+  [
+   "arc",
+   0.05,
+   0.7,
+   1.0
+  ],
+  [
+   "arc",
+   1.25,
+   0.45,
+   0.6
+  ],
+  [
+   "arc",
+   4.2,
+   0.8,
+   1.1
+  ],
+  [
+   "bonk",
+   4.35
+  ],
+  [
+   "fuse",
+   43.2,
+   1.0
+  ],
+  [
+   "arc",
+   43.12,
+   0.3,
+   0.5
+  ],
+  [
+   "bonk",
+   59.2,
+   0.8
+  ]
+ ],
+ "lines": [
+  {
+   "at": 0.02,
+   "cap": "Why is the British plug|so o:big?",
+   "say": "Why is the British plug so big?"
+  },
+  {
+   "at": 0.789,
+   "cap": "Imagine one with|r:none of its tricks.",
+   "say": "Imagine one with none of its tricks."
+  },
+  {
+   "at": 1.599,
+   "cap": "Fingers on r:live metal.",
+   "say": "Fingers on live metal."
+  },
+  {
+   "at": 2.218,
+   "cap": "Real ones hide|c:four c:secrets.",
+   "say": "Real ones hide four secrets."
+  },
+  {
+   "at": 3.197,
+   "cap": "Secret four:|pull it o:half o:out.",
+   "say": "Secret four. Pull it half out."
+  },
+  {
+   "at": 3.987,
+   "cap": "The pins are|r:still r:live.",
+   "say": "The pins are still live."
+  },
+  {
+   "at": 4.607,
+   "cap": "But see the c:black c:sleeves?",
+   "say": "But see the black sleeves?"
+  },
+  {
+   "at": 5.218,
+   "cap": "Your fingers can only|touch c:plastic.",
+   "say": "Your fingers can only touch plastic."
+  },
+  {
+   "at": 6.103,
+   "cap": "Required since o:1984.",
+   "say": "Required since nineteen eighty-four."
+  },
+  {
+   "at": 7.086,
+   "cap": "Secret three:|the top pin is o:longer.",
+   "say": "Secret three. The top pin is longer."
+  },
+  {
+   "at": 8.151,
+   "cap": "It's the c:earth,|and it goes in o:first.",
+   "say": "It's the earth, and it goes in first."
+  },
+  {
+   "at": 9.087,
+   "cap": "Secret two: on most sockets,|it pushes the c:shutters open.",
+   "say": "Secret two. On most sockets, it pushes the shutters open."
+  },
+  {
+   "at": 10.599,
+   "cap": "No plug? The live holes|stay c:covered.",
+   "say": "No plug? The live holes stay covered."
+  },
+  {
+   "at": 11.558,
+   "cap": "Much harder for a child|to push something in.",
+   "say": "Much harder for a child to push something in."
+  },
+  {
+   "at": 12.663,
+   "cap": "Secret one.|Remember that r:cable?",
+   "say": "Secret one. Remember that cable?"
+  },
+  {
+   "at": 13.595,
+   "cap": "Most British sockets are|wired in a loop: a o:ring.",
+   "say": "Most British sockets are wired in a loop. A ring."
+  },
+  {
+   "at": 14.838,
+   "cap": "It can push more current|than a r:thin r:cable can take.",
+   "say": "It can push more current than a thin cable can take."
+  },
+  {
+   "at": 17.197,
+   "cap": "So every plug carries|its own c:fuse.",
+   "say": "So every plug carries its own fuse."
+  },
+  {
+   "at": 18.141,
+   "cap": "Too much current?|It o:blows o:first,",
+   "say": "Too much current? It blows first,"
+  },
+  {
+   "at": 18.958,
+   "cap": "and c:saves c:the c:cable.",
+   "say": "and saves the cable."
+  },
+  {
+   "at": 19.582,
+   "cap": "The plug dates|from o:1947,",
+   "say": "The plug dates from nineteen forty-seven,"
+  },
+  {
+   "at": 20.58,
+   "cap": "just after the war.",
+   "say": "just after the war."
+  },
+  {
+   "at": 21.22,
+   "cap": "Four secrets.|One o:big plug.",
+   "say": "Four secrets. One big plug."
+  },
+  {
+   "at": 22.104,
+   "cap": "It's built like that|for a reason.",
+   "say": "It's built like that, for a reason."
+  },
+  {
+   "at": 22.964,
+   "cap": "Just don't c:step c:on c:one.",
+   "say": "Just don't step on one."
+  },
+  {
+   "at": 23.959,
+   "cap": "Which secret|did you o:not know?|o:1, o:2, o:3 or o:4?",
+   "say": "Which secret didn't you know? One, two, three, or four?"
+  }
+ ],
+ "bars": 27
+}

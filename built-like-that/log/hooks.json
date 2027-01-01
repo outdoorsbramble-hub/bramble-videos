@@ -379,6 +379,24 @@
    "shots_before_hit": 3,
    "people": true,
    "one_change_vs_ref": "FIRST LINE back to the curiosity question about the viewer's own object (IG: question-first openers 2 of 3 reached ~1,000+, 'Imagine' openers 1 of 8); drop on a rewind + annotated replay of the hook",
+   "results": {
+    "ig_2027-01-01_09:50": "112 views, reach 105, skip 50.0 %, avg watch 7.2 s, 0 likes (~13 h, New Year's Eve 21:00)"
+   }
+  },
+  {
+   "ep": 41,
+   "topic": "why the British plug is so big = four hidden safety secrets (sleeved pins, longer earth pin, shutters, a fuse in every plug)",
+   "staging": "open-plan kitchen-living room at night: frame 0 a man at the worktop is pulling an imaginary trickless plug half out, a shower of sparks bursts at his fingers and he snaps his hand back to his chest; the old man in the armchair startles; low-high shot: a thin lamp cable smoking and glowing on the floor under a woman on the sofa, she lifts her feet and recoils; close slow-motion: fingers on bare pins, a big spark, the hand jerks back; black 5.35 s; calm: a real British plug in the socket. No hint of any reason.",
+   "first_line": "Why is the British plug so big?",
+   "twist": "'Real ones hide four secrets.' (promise of a countdown, no answer)",
+   "hit_s": 7.6,
+   "bpm": 94.7,
+   "key": "Eb major (Ebmaj7-Cm7-Abmaj7-Bb)",
+   "drums": "bap (NEW boom-bap, swung)",
+   "lead": "rhodes (NEW electric piano)",
+   "shots_before_hit": 4,
+   "people": true,
+   "one_change_vs_ref": "the hook names NO answer at all (ep31/ep32 curves fell hardest right after hook lines that named the answer); the twist line promises a numbered countdown instead",
    "results": null
   }
  ],
