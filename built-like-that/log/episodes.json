@@ -1261,5 +1261,34 @@
    "freshness": 8,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 43,
+  "slug": "ep43-smoke-alarm",
+  "title": "Why does your smoke alarm chirp at 3am?",
+  "date": "2027-01-01",
+  "slot": "21:00 (Fri) on Instagram; YouTube Fri 1 Jan 21:00",
+  "length_s": 68.0,
+  "version": 1,
+  "format": "HYBRID, ONE NIGHT ONE SHOT: 3D 3 a.m. hook 0-5.4 s ('Why does your smoke alarm chirp at 3 a.m.? Always when you're asleep.': frame 0 the alarm chirping red with rings, dad on a kitchen chair mid-swat with a rolled newspaper, the popped-off cover bonks his forehead at 0.27 s; mum yanks the pillow over her head; grandad walks into the chair), black, calm alarm close-up ('It's not bad luck.'); DROP 6.8 s on ONE UNBROKEN 32 s time-lapse of the cutaway house from 23:00 to 03:00 (lights off room by room, heating off, frost creeping, people turning over, camera creeping from the whole house to the landing ceiling) with a NIGHT TRACKER (clock + HOUSE warm->cold + BATTERY bar racing to a dashed WARNING LINE) and a blueprint inset inside the battery (COLD = SLOWER, RESISTANCE up, VOLTAGE down); quiet dip 31.7-38.5 near-black 02:59; second drop 38.53 on the chirp (macro, red) + his eyes opening; blueprint: chirp vs real alarm (MIGHT NOT BE ENOUGH), the whole-night graph (coldest 2-6, WARMS UP: IT CAN STOP, NOT AN ALL-CLEAR), dead or missing batteries (A MAIN REASON ALARMS DON'T SOUND); morning: dad on a stepladder swaps the battery, logo beside the alarm, test; question over the blurred morning with a spinning clock face, held 4.3 s. Captions NEW: karaoke sweep.",
+  "voice": "am_michael 1.08",
+  "people": "dad (fair, brown hair, blue T-shirt, grey joggers), mum (dark skin, black hair in a bun, yellow pyjama top, purple bottoms), grandad (tan, grey curls, purple dressing gown); rider.js; nobody hurt (a plastic cover bonks a forehead)",
+  "buffer_asset": "6b37d1b7a48f01aa3e259d07",
+  "posts": {
+   "youtube_windsor": "nDKbwnB_TRI",
+   "instagram": "6b37d1c04ded4d9c91075394",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 1 Jan 15:45 lists only YouTube + Instagram)",
+  "music": "F# minor F#m-D-A-E, 105.9 BPM, NEW drums 'halftime', NEW lead 'musicbox' (lullaby pre-drop), fx chirp/bonk/creak/latch/beep",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 8,
+   "pacing": 7,
+   "ending": 7,
+   "freshness": 8,
+   "accuracy": 10
+  }
  }
 ]

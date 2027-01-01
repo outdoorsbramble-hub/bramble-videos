@@ -823,3 +823,13 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - Props placed for one shot (boulder, log pile) must be hidden in the others, or they block later cameras.
 - Captions this episode: cream sticker tiles. Rotation so far: ep38 pill, ep39 highlighter, ep40 Anton build, ep41 slide-up, ep42 sticker.
 - Engine: beat_music.py drums 'campfire', lead 'banjo', fx 'strike', 'flare', 'crackle'. ep42 kits listed in reviews.md (Flame, Match, matchbox, campsite at dusk, sepia replay, relay scoreboard).
+
+
+## Updates 2027-01-01 (ep43, HYBRID: one night, one shot)
+- Instagram evidence: ep41's persistent tracker (SECRETS FOUND 0/4) read 16.4 s avg / 28.9 % skip at ~3 h vs 7-13 s for ep38-40. Not proven (one read), but it is the first post-hook device with a lift: keep SOME running tracker the viewer can watch build, in a new shape each time.
+- Experiment to judge (ep43-ep45): ONE UNBROKEN TIME-LAPSE after the drop (32 s, a cutaway 'dollhouse' house, 23:00 -> 03:00) with a clock + two bars racing to a dashed warning line; the explanation rides in a round blueprint inset so the shot never cuts away; the second drop is the bar crossing the line.
+- Cutaway set tip: a narrow, tall house (4.6 m wide, 3 floors) fills a vertical frame at ~15 m and fov 40; the caption band (y 1330-1540) covers the ground floor in that wide shot, so put nothing important there.
+- People: lying in bed = act() then root quaternion from the basis (x->-z, y->-x, z->y) (ep43 lie()), duvet top ~0.15 m above the body axis; sitting up in bed = ride() rotated PI/2 (sitBed()).
+- cairo gotcha: show_text leaves a current point, so call new_path() before an arc or the arc starts with a stray line (ep43 question clock).
+- Captions this episode: karaoke sweep. Rotation so far: ep38 pill, ep39 highlighter, ep40 Anton build, ep41 slide-up, ep42 sticker, ep43 karaoke.
+- Engine: beat_music.py drums 'halftime', lead 'musicbox', fx 'chirp', 'beep'. ep43 kits listed in reviews.md.
