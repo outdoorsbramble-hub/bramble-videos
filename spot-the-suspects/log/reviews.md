@@ -181,3 +181,21 @@ Lifetime views per episode: E1 1176, E2 6, E3 474, E4 1259, E5 1113, E6 55 (E6 i
 - *Sound:* celesta hook, drop, key steps at clues, skate swishes, far-off fireworks. Peak -1.4 dB, mean -16.1 dB, no voice overlaps. Not checked by ear.
 - *Weak spots:* the loop is a jump cut again (he is on the ice on the last frame, at the tree on frame 0); in the reveal close-up passing skaters cover him for a moment; the wide shot is the S2E2 rink, which old viewers may recognise.
 - *Next:* if average watch rises, keep clue drops as a tool and vary the shape (spot-the-change between two moments, a race between two culprits, or a wildcard: E16 is the 4th new-format episode, so it should be a format the channel has never made).
+
+## 2027-01-01 daily run (E16 the wave, WILDCARD)
+**Analytics (Windsor, account 252044 "spotthesuspect", pulled 13:20 UK):**
+- Lifetime views: **E15 (star thief, 24.3 s) 813 in ~19 h**, 4 likes. E14 1,080, E13 185. S2 episodes 11-61.
+- First YouTube retention curve for the new format (E13, only 37 engaged viewers, so noisy): flat 0.86-0.92 through the whole search, then the steepest fall right after the answer appears (0.86 -> 0.51 between 18.8 and 21.7 s), 0.32 at the end. E13 engaged/views 37/182 = 0.20 (its static opening). E14/E15 curves not in yet.
+- Instagram (read only): **E15 1,340 views, reach 1,083, skip 35.1 % (best ever), average watch 15.0 s of 24.3 s**. E14 155 / 44.4 % / 10.1 s; E13 113 / 69.6 % / 6.0 s.
+- E15 verdict: KEEP (beat all three predictions). A new beat every ~5 s during the search works.
+
+**What changed (wildcard, 4th new-format episode):** a motion puzzle. A floodlit home-end stand, ~400 fans nearly all in the same teal kit. Frame 0: close-up of a fan hugging the match ball under his shirt while everyone around him cheers, "HE'S HIDING THE / MATCH BALL!". Flash cut to the whole stand; four Mexican waves sweep it (left, right, faster left, faster right) with a soft light sweep riding each wave, wave pips in the band and a roar that pans with each wave. He alone never stands. Reveal: he finally stands and the ball drops out and bounces down the steps; "HOW MANY WAVES DID YOU NEED? / COMMENT 1, 2, 3 OR 4", then back to the close-up. New scene `stands.py`, new rig act `hug`.
+
+**Self-review of E16** (22.5 s, 407 people, 19.5 MB):
+- *Difficulty:* looks don't help (same kit everywhere), so it is all about catching a wave at his column: he is in the left block, row 9, 61-86 % visible (lowest at the moment the wave passes, when neighbours' arms rise). Wave 1 and 2 each have a false seated fan (hot dog, phone) elsewhere, so a one-wave guess can be wrong; by wave 3 only he is left. I'd call it medium: attentive viewers get him on wave 2-3.
+- *Hook:* readable with the sound off; the ball under his arms is small at phone size, the words carry it.
+- *Risk:* the wide stand is a dense teal wall; the wave reads at full size and the light sweep helps, but on a small phone some viewers may not realise a wave is happening on wave 1. Voice says it ("So he can't stand up for the wave").
+- *Sameness:* sheet log/sheets/E16.jpg. Front-on rows of seats instead of a top-down floor, teal palette, a different clue mechanic; the overall hook -> search -> ring -> comment shape is kept because it has won twice.
+- *Sound:* heartbeat drums, whistle, 112/120 bpm stadium groove with brass stabs, crowd roar sweeping with each wave, ball bounces, goal-style cheer. Peak -1.4 dB, no voice overlaps. Not checked by ear.
+- *Weak spots:* the loop is a jump cut again (he stands at the end, sits on frame 0); people at the far left/right seats are cut by the frame edge (no target there).
+- *Next:* if watch time holds or rises, motion clues are a new tool (someone walking the wrong way, the one not clapping, the one who doesn't turn when a goal goes in). If it drops below 11 s, go back to appearance clues with drops (E15 shape) in a new place.
