@@ -45,7 +45,7 @@ def wave(x,t,a,ph):
     u=(x/W*1.15+t*.62+ph)*3.45; f=u%1; e=np.exp(-((f-.30)/.055)**2)*1.-np.exp(-((f-.42)/.06)**2)*.62+np.exp(-((f-.62)/.09)**2)*.22; return a*e*(.72+.28*np.sin(np.floor(u)*2.4+ph*7))
 def tracker(x,t):
     "draws on the float image x"
-    Wv=J['wave']; i=max(k for k,w in enumerate(Wv) if w[0]<=t+1e-6); w=Wv[i]; p=Wv[max(0,i-1)]; q=min(1,(t-w[0])/.12); a=p[1]+(w[1]-p[1])*q; h=w[2]; n=int(w[3]); y0=w[4] if len(w)>4 else J.get('wave_y',1540); top=y0-230; ly=np.zeros((400,W),np.float32); dk=np.zeros((400,W),np.float32)
+    Wv=J['wave']; i=max(k for k,w in enumerate(Wv) if w[0]<=t+1e-6); w=Wv[i]; p=Wv[max(0,i-1)]; q=min(1,(t-w[0])/.12); a=p[1]+(w[1]-p[1])*q; h=w[2]; n=int(w[3]); y0=w[4] if len(w)>4 else J.get('wave_y',1540); top=min(y0-230,H-400); ly=np.zeros((400,W),np.float32); dk=np.zeros((400,W),np.float32)
     for m in range(n):
         al=1. if m==0 else .55; off=0 if n==1 else ((m+1)//2)*(-1)**m*(13 if n>5 else 20); y=y0-top+off-wave(PX,t,a*(118 if m==0 else 92),m*.37); pts=np.stack([PX,y],1).round().astype(np.int32)[None]; 
         if m==0: cv2.polylines(dk,pts,False,1.,24,cv2.LINE_AA)

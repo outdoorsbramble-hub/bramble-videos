@@ -62,7 +62,8 @@ laugh(c['b3'],c['b3']+1.0,G2,.40); F(c['b3']+.98,pop(),1.6); F(c['b3']+1.02,spra
 F(c['b4'],spray(.9),.25); [F(c['b4']+.1+i*.16,plop(),.5) for i in range(7)]; F(c['b4']+.9,quack(430,.14),.4); F(c['b4']+1.15,squeak(520,.14),.25)
 laugh(c['c1']+.9,c['c2'],BEN,.55); laugh(c['c1']+.85,c['c2'],WO,.34,off=.06,seed=4); laugh(c['c1']+.85,c['c2'],M2,.30,off=.12,seed=5); [F(c['c1']+LAND+.03+i*.03,pop(),.45) for i in range(16)]
 [F(c['c2']+.3+i*.11,xyl(84+[0,2,4,7,9,12,14,16][i%8]+(i//8)*2,.3),.22) for i in range(26)]; [F(c['c2']+.3+i*.20,pop(),1.) for i in range(7)]; F(c['c2']+1.9,slide(300,700,.18),.3)
-F(c['c3'],tinn(1.5),.6); [F(c['c3']+.1+i*.083,tick(),.5) for i in range(24)]; laugh(c['c3'],c['c3']+2.1,BEN,.26); F(c['c3']+2.15,slide(420,1300,.25),.35); F(c['c3']+2.15,groan(.5,260),.22); F(c['c3']+2.85,thud(90,.15),1.2); F(c['c3']+2.86,tinn(.5),.9); F(c['c3']+2.48,ding(88,.8),.45); laugh(c['c3']+3.2,c['d1'],BEN,.5)
+F(c['c3']+.05,slide(1200,500,.3),.25); F(c['c3']+.38,plop(),1.4); F(c['c3']+.38,tinn(1.5),.8); [F(c['c3']+.42+i*.05,click(),1.2) for i in range(4)]; laugh(c['c3']+.5,c['c4'],BEN,.45)
+[F(c['c4']+i*.083,tick(),.8) for i in range(8)]; F(c['c4']+.02,slide(260,620,.58),.16); F(c['c4']+.62,slide(420,1300,.25),.38); F(c['c4']+.62,groan(.6,260),.22); F(c['c4']+1.5,thud(90,.15),1.2); F(c['c4']+1.52,tinn(.5),.9); F(c['c4']+.68,slide(620,900,.45),.22); F(c['c4']+1.05,ding(88,.9),.55); F(c['c4']+1.05,ding(93,.9),.35); laugh(c['c4'],c['d1'],BEN,.36)
 laugh(c['d1']+.9,c['d2'],BEN,.55); [F(c['d1']+LAND+.02+i*.1,thud(190,.06),.7) for i in range(2)]
 F(c['d2']+.02,slide(300,800,.45),.25); F(c['d2']+.50,plop(),2.2); F(c['d2']+.50,thud(120,.12),1.5); F(c['d2']+.58,quack(300,.25),.45); crowd_(c['d2']+.60,c['d3']+.35,.20,14)
 [F(c['d3']+i*BT_,heart(),.7*(1 if i<3 else .5)) for i in range(8)]; [F(c['d3']+.1+i*.13,plop(),.25) for i in range(10)]; F(c['d3']+1.4,squeak(240,.45),.35); F(c['d3']+1.5,groan(1.4,90),.14)
@@ -74,7 +75,7 @@ F(c['e2'],squeak(1900,.07),.05); [F(c['e2']+.3+i*.37,squeak(2100+300*(i%3),.06),
 laugh(c['e3']+1.0,c['e4'],G1,.50); F(c['e3']+.62,squeak(700,.12),.16); F(c['e3']+.8,squeak(820,.1),.16); laugh(c['e3']+2.05,c['e4'],G2,.42,off=.07,seed=6); laugh(c['e3']+2.45,c['e4'],G3,.42,off=.13,seed=7)
 for i,(a_,g_) in enumerate(((0,.16),(.5,.20),(1.,.24),(1.5,.26))): crowd_(c['e4']+a_,c['e5']+.1,g_*.7,9,20+i)
 laugh(c['e5'],c['e6'],G2,.36); crowd_(c['e5'],c['e6'],.07,8,31); [F(c['e5']+.1+i*.131,click(),1.5) or F(c['e5']+.1+i*.131,whoosh(.10),.20) for i in range(16)]
-crowd_(c['e6'],c['e6']+.5,.16,10,41); F(c['e6']+.33,crash(.8),1.1); F(c['e6']+.34,thud(50,.3),2.2); F(c['e6']+.76,thud(110,.1),1.4); F(c['e6']+.9,tinn(.5),.5)
+crowd_(c['e6'],c['e6']+.5,.16,10,41); F(c['e6']+.33,crash(.8),1.1); F(c['e6']+.34,thud(50,.3),2.2); F(c['e6']+.76,thud(110,.1),1.4); [F(c['e6']+.95+i*.48,squeak(980-60*i,.20),.12) for i in range(3)]; F(c['e6']+1.05,whoosh(1.2),.35)
 F(c['e8']+.1,steam(2.3),.30); [F(c['e8']+.3+i*.16,tinn(.06) if i%2 else click(),1.2) for i in range(12)]; F(c['e8']+.2,rumble(2.2),.45)
 T0=c['zq']; [F(T0+1.55+i*.42,squeak(330+60*i,.13),.20) for i in range(5)]; F(T0+1.5,groan(1.6,210),.05); F(END-.38,bp(rng.standard_normal(int(.10*SR)).astype(np.float32),300,3000)*1.6,.9); laugh(END-.33,END,BEN,.9)
 v=S.v; v=sosfilt(butter(2,85/(SR/2),'high',output='sos'),v).astype(np.float32); pr=sosfilt(butter(1,[2500/(SR/2),6000/(SR/2)],'band',output='sos'),v); v=v+.3*pr

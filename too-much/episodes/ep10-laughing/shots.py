@@ -1,6 +1,6 @@
 from sets10 import *
 BT=.5
-SH={n:(a*.5,b*.5) for n,a,b in (('h1',0,3),('h2',3,6),('a1',6,9),('a2',9,14),('a3',14,20),('b1',20,27),('b2',27,32),('b3',32,36),('b4',36,41),('c1',41,45),('c2',45,52),('c3',52,61),('d1',61,64),('d2',64,67),('d3',67,75),('d4',75,81),('d5',81,86),('e1',86,90),('e2',90,94),('e3',94,102),('e4',102,107),('e5',107,112),('e6',112,117),('e7',117,121),('e8',121,126),('zq',126,135))}
+SH={n:(a*.5,b*.5) for n,a,b in (('h1',0,3),('h2',3,6),('a1',6,9),('a2',9,14),('a3',14,20),('b1',20,27),('b2',27,32),('b3',32,36),('b4',36,41),('c1',41,45),('c2',45,52),('c3',52,56),('c4',56,61),('d1',61,64),('d2',64,67),('d3',67,75),('d4',75,81),('d5',81,86),('e1',86,90),('e2',90,94),('e3',94,102),('e4',102,107),('e5',107,112),('e6',112,117),('e7',117,121),('e8',121,126),('zq',126,135))}
 def A(n): return SH[n][0]
 def L(n): return SH[n][1]-SH[n][0]
 def push(cam,q,a=1.0,x=0.,look=(0,0,3.3),d=12.6,foc=(0,-.4,3.3),up=.35): q=q if q<=1 else 1+(q-1)*.3; z=ease(q)*.4+q*.6; camset(cam,(x*(1-z),-d+a*z,look[2]+up),look,foc)
@@ -93,23 +93,41 @@ def c2():
         for o,u,x,v in sm: q=(T*.9+u)%1; o.location=(x*(.4+3.0*q),-.3-1.2*q,3.5+5.2*v*q-5.2*q*q); o.hide_render=T*.9+u<1.05 or go<1
         push(cam,T/L('c2'),1.3,.5,(0,0,3.75),14.4,(0,-1.3,3.2))
     return f
+def sleeve(n=9):
+    "frozen sleeve for a forearm, along z: pale ice with snow cuffs and icicles"
+    I_=gloss('ice10','#9fdcff',.06,.18); S_=clay('snow','#ffffff'); g=empty('slv'); Tube('sv',.40,I_,g,n=3,radii=[1.05,1.12,1.0]).update([(0,0,-.62),(0,0,0),(0,0,.55)])
+    for z in(-.62,.52): [ball('sn',.17,S_,g,(.40*math.cos(a),.40*math.sin(a),z+.05*math.sin(a*3)),seg=12,lmp=.1) for a in [i*2*math.pi/n for i in range(n)]]
+    [Tube('ic',.085,I_,g,n=2,radii=[1.3,.1]).update([(x,-.18,-.60),(x*1.05,-.18,-1.15-.25*(i%2))]) for i,x in enumerate((-.30,-.05,.22))]; return g
+class Snow:
+    def __init__(s,n=46): r=random.Random(5); s.o=[(ball('sf',r.uniform(.04,.10),clay('snow','#ffffff'),None,seg=8,lmp=0),r.uniform(-3.4,3.4),r.uniform(-3.5,1.5),r.random(),r.uniform(.25,.55)) for _ in range(n)]
+    def update(s,t):
+        for o,x,y,u,v in s.o: q=(t*v+u)%1; o.location=(x+.35*math.sin(t*2+u*9),y,8.2-8.2*q)
 def c3():
-    "two people with a frozen sleeve: he has been laughing, the other has not"
-    M=clay; rbox('fl',(18,12,.3),M('c3f','#8fa8d8',scale=.6),None,(0,0,-.15)); rbox('w1',(9,.4,16),M('c3a','#3f6fd0',scale=.6),None,(-4.5,3.8,7)); rbox('w2',(9,.4,16),M('c3b','#ff8f3a',scale=.6),None,(4.5,3.8,7)); rbox('dv',(.3,7.6,10),M('white','#f7f3ea'),None,(0,0.3,4.9),bev=.08); b=gag(Benny()); o_=person('#c98050','#3a2418','bun','#8a5ad0','#3a4a7a'); specs(o_); world('#dfe8ff',.5); area((-3.5,-9,8),(0,0,2.8),3,820,(1,.94,.84)); area((4,-8,5),(0,0,2.8),3.5,380,(.85,.9,1)); rim(p=300); cam=camera(46,8); I_=gloss('ice10','#bfeaff',.08,.15); pi=I_.node_tree.nodes['Principled BSDF']; SL=[]
-    for _ in(0,1):
-        g=empty('slv'); Tube('sv',.44,I_,g,n=2).update([(0,0,-.55),(0,0,.55)]); [ball('sn',.19,M('snow','#ffffff'),g,(.40*math.cos(a),.40*math.sin(a),z),seg=12,lmp=.1) for a,z in((0,.55),(1.3,.6),(2.6,.5),(3.9,.58),(5.1,.52),(.6,-.5),(2.,-.55),(3.3,-.5),(4.6,-.56))]; [Tube('ic',.07,I_,g,n=2,radii=[1.3,.1]).update([(x,-.1,-.35),(x,-.1,-.95-.2*(i%2))]) for i,x in enumerate((-.25,0,.25))]; SL.append(g)
-    sg=empty('sgn'); rbox('sb',(2.3,.24,1.15),M('sun','#ffd23c'),sg,bev=.14); n=num('+10%','#d8352e',.80,sg); n.location=(0,-.18,0); D_=Drops(16,3,(.06,.12),M('snow','#ffffff'))
+    "close on Benny: the frozen sleeve goes on his arm and he only laughs harder"
+    M=clay; rbox('bk',(26,.5,26),M('c3bk','#2f6fd8',scale=.6,bump=.7),None,(0,4.5,5)); [Tube('bic',.42,gloss('ice10','#9fdcff',.06,.18),None,n=2,radii=[1.3,.1]).update([(-4.6+1.15*i,2.6,10.5),(-4.6+1.15*i,2.6,7.4-.9*(i%3)*.8)]) for i in range(9)]; b=gag(Benny()); g=sleeve(); T_=Tears(b.head); sn=Snow(); world('#a8ccff',.5); area((-3.5,-9,7),(0,0,3),3,760,(1,.93,.84)); area((4,-7,4),(0,0,3),3,300,(.75,.88,1)); rim((.5,.85,1),(.6,.7,1),620,6,2.5); cam=camera(46,7); pf=[(ball('br',r_,M('air','#dff4ff'),None,seg=14,lmp=.08),i/8) for i,r_ in enumerate((.16,.22,.13,.19)*2)]
     def f(t,k):
-        T=t-A('c3'); off=T-2.15; sh=.05*math.sin(k*2.9)*(1 if off<0 else .5)
-        o_.root.location=(-1.62,.2,0); b.root.location=(1.62,.2,0)
-        if off<0: p=ease(T/1.8); o_.happy(False); o_.pose(hip=(sh,.05,1.0),sq=1-.04*p,lh=(-.9,-.6,1.6+sh),rh=(.55,-1.15,1.95+sh),head=(.03,sh,0),mouth='grit',cheek=1.05,eye=1.1+.15*p,pup=.8-.3*p,brow=(-1,-1),browh=.12,hair=.3,look=(.3,-.4),k=k)
-        else: o_.happy(False); a=math.sin(off*20)*.3; o_.pose(hip=(0,.05,1.0+.25*abs(math.sin(off*7))),lh=(-1.2,-.5,2.6+a),rh=(1.1,-.5,2.6-a),head=(-.1,.12*math.sin(off*14),0),mouth='scream',cheek=1.,eye=1.25,pup=.5,brow=(-1,-1),browh=.2,k=k)
-        lol(b,t,k,1.0 if T<2.6 else .7,lh=(-.55,-1.15,1.95+.05*ha(k)),rh=(.95,-.6,1.5+.12*ha(k+1)),eyes=not 2.3<T<3.1,look=(-.8,.0))
-        for i,g in enumerate(SL):
-            if i==0 and off>=0: g.location=(-1.3+1.0*off,-1.6-1.5*off,2.1+4.2*off-9*off*off); g.rotation_euler=(off*9,1.2+off*5,0)
-            else: x=(-1.62,1.62)[i]; sx=(1,-1)[i]; h=Vector((x+sx*.55,-.95,1.95+(sh if i==0 else .05*ha(k)))); g.location=h+Vector((sx*.20,.12,-.34)); g.rotation_euler=(.35,-sx*.55,0)
-        q=back((T-2.45)/.25) if T>2.45 else 0; show(sg,q>0); sg.scale=(max(.001,.80*q),)*3; sg.location=(1.48,-1.55,.72); sg.rotation_euler=(0,.05*math.sin(T*8),0); D_.burst(off,(-1.2,-1.4,2.2),2.5,3.5)
-        camset(cam,(0,-14.4+.42*T,4.3),(0,0,3.72),(0,-.9,2.8))
+        T=t-A('c3'); on=ease((T-.12)/.28); h=ha(k); sh=.045*math.sin(k*2.9)*on; H=Vector((-.88+sh,-1.30,2.72+.05*h)); sn.update(t)
+        if T<.55: b.happy(False); b.pose(hip=(0,.05,1.05),lh=tuple(H),rh=(1.0,-.6,1.5),mouth='grit' if T>.3 else 'grin',cheek=1.05,eye=1.15+.2*on,pup=1-.45*on,brow=(-1,-1),browh=.1+.14*on,hair=.7*on,look=(-.55,-.35),head=(0,.05+sh,0),k=k); T_.update(t,0)
+        else: lol(b,t,k,1.15,lh=tuple(H),rh=(1.15,-.7,1.7+.25*h),head=(-.14+.13*h,.06*math.sin(t*5)+sh,0),hair=.35); T_.update(t,.75)
+        g.location=H+Vector((-.10,.05,-.80+3.1*(1-on))); g.rotation_euler=(.10,-.22,0)
+        for o,u in pf: v=(t*1.3+u)%1; o.location=(.1+1.3*v+.2*math.sin(u*40),-1.5-.7*v,2.75+.9*v); o.scale=(max(.001,(.4+1.1*v)*(1-v)**.4),)*3; o.hide_render=T<.55
+        camset(cam,(-.5+.3*T,-10.3+.45*T,3.75),(-.15,0,3.62),(0,-1,3))
+    return f
+def c4():
+    "two people in frozen sleeves, a bar behind each showing how long they last: the one who laughed gets 10 % further"
+    M=clay; rbox('fl',(18,12,.3),M('c3f','#8fa8d8',scale=.6),None,(0,0,-.15)); rbox('w1',(9,.4,18),M('c3a','#3450b8',scale=.6),None,(-4.5,3.8,8)); rbox('w2',(9,.4,18),M('c3b','#ff8f3a',scale=.6),None,(4.5,3.8,8)); rbox('dv',(.26,7.0,12),M('white','#f7f3ea'),None,(0,0.6,5.9),bev=.08); b=gag(Benny()); o_=person('#c98050','#3a2418','bun','#8a5ad0','#3a4a7a'); specs(o_); world('#dfe8ff',.5); area((-3.5,-9,8),(0,0,2.8),3,820,(1,.94,.84)); area((4,-8,5),(0,0,2.8),3.5,380,(.85,.9,1)); cam=camera(46,8); SL=[sleeve(),sleeve()]; D_=Drops(22,3,(.06,.13),M('snow','#ffffff'))
+    fr=[rbox('bf',(2.5,.3,6.5),M('dk','#23243a'),None,(x,2.9,3.2),bev=.22,seg=5) for x in(-1.62,1.62)]; B1=rbox('b1',(2.1,.3,1),gloss('barr','#ff4a38',.35,.45),None,(0,2.66,0),bev=.10,lmp=0); B2=rbox('b2',(2.1,.3,1),gloss('barg','#5ddb6a',.35,.45),None,(0,2.66,0),bev=.10,lmp=0); ex=rbox('b3',(2.1,.36,1),gloss('bary','#ffd23c',.35,.7),None,(0,2.62,0),bev=.10,lmp=0); sg=empty('sgn'); rbox('sb',(2.3,.24,1.0),M('red','#d8352e'),sg,bev=.14); n=num('+10%','#fff6e4',.80,sg); n.location=(0,-.18,0)
+    def bar(o,x,z0,z1): h=max(.02,z1-z0); o.scale=(1,1,h); o.location=(x,o.location.y,z0+h/2)
+    def f(t,k):
+        T=t-A('c4'); off=T-.62; sh=.06*math.sin(k*2.9); H1=5.3; o_.root.location=(-1.62,.2,0); b.root.location=(1.62,.2,0); g=ease(min(1,(T+.5)/1.12)); bar(B1,-1.62,.12,.12+(H1-.12)*min(1,(T+.5)/1.12)); bar(B2,1.62,.12,.12+(H1-.12)*min(1,(T+.5)/1.12)); q=ease((T-.68)/.45); ex.hide_render=q<.02; bar(ex,1.62,H1,H1+.53*q)
+        if off<0: o_.happy(False); o_.pose(hip=(sh,.05,.98),sq=.97,lh=(-.9,-.6,1.6+sh),rh=(.55,-1.15,1.95+sh),head=(.05,sh*1.4,0),mouth='grit',cheek=1.05,eye=1.25,pup=.5,brow=(-1,-1),browh=.14,look=(.3,-.4),k=k)
+        else: a=math.sin(off*22)*.35; o_.happy(False); o_.pose(hip=(0,.05,1.0+.75*abs(math.sin(off*5.5))*math.exp(-off*.9)),lf=(-.45,-.1,.2+.75*abs(math.sin(off*5.5))*math.exp(-off*.9)),rf=(.45,-.1,.2+.75*abs(math.sin(off*5.5))*math.exp(-off*.9)),lh=(-1.15,-.5,2.7+a),rh=(1.05,-.5,2.7-a),head=(-.1,.14*math.sin(off*14),0),mouth='scream',cheek=1.,eye=1.3,pup=.45,brow=(-1,-1),browh=.22,k=k)
+        lol(b,t,k,1.1,lh=(-.55,-1.15,1.95+.06*ha(k)),rh=(1.0,-.6,1.6+.2*ha(k+1)),eyes=not .85<T<1.35,look=(-.85,.05))
+        for i,s_ in enumerate(SL):
+            if i==0 and off>=0: s_.location=(-1.3+.5*off,-1.6-2.*off,2.1+5.2*off-9*off*off); s_.rotation_euler=(off*9,1.2+off*5,0)
+            else: x=(-1.62,1.62)[i]; sx=(1,-1)[i]; h=Vector((x+sx*.55,-.95,1.95+(sh if i==0 else .06*ha(k)))); s_.location=h+Vector((sx*.34,.12,-.60)); s_.rotation_euler=(.35,-sx*.55,0)
+        p=back((T-1.05)/.25) if T>1.05 else 0; show(sg,p>0); sg.scale=(max(.001,.84*p),)*3; sg.location=(1.60,1.9,H1+.53+.28); sg.rotation_euler=(0,.06*math.sin(T*9),0); D_.burst(off,(-1.2,-1.4,2.2),2.8,4.)
+        camset(cam,(0,-14.5+.35*T,4.5),(0,0,3.95),(0,-.6,2.8))
     return f
 # ------------ thirty minutes
 def d1():
@@ -129,7 +147,7 @@ def d3():
     cavern('#7a1f33',(1,.88,.78),((1,.45,.3),(.4,.5,1))); V=Vein(5.55,10.8,4.15); H=Heart(); cup=inst(cup10(),(0,0,0),(0,0,0),1.25); dr=[ball('dp',(.13,.13,.18),gloss('bloodj','#f01828',.2,.55),None,seg=14) for _ in range(3)]; cam=camera(46,6)
     def f(t,k):
         T=t-A('d3'); sq=ease((T-1.35)/.35); p=sq*(.90+.10*ha(k)); V.update(t,p); b_=math.exp(-((t/BT)%1)*6)*(1-.6*sq); sad=sq
-        H.pose((0,-.1,1.75),0,0.,b_*.6,(0,.05*math.sin(t*4),0),look=(0,.75-.3*sad*math.sin(t*3)),eye=1.1+.2*sad,pup=1-.25*sad,brow=.3-1.3*sad,browh=.12,mouth='open' if sad<.3 else 'sad',mo=(1.2,.9))
+        wz=ease((T-1.9)/.7); H.pose((.10*wz*math.sin(t*5),-.1,1.75-.12*wz),T*1.2,.35*wz,b_*.6,(0,.05*math.sin(t*4)*(1-wz)+.20*wz*math.sin(t*5),.10*wz*math.sin(t*5+1)),lid=.50*wz,look=(.5*wz*math.sin(t*6),.75-.3*sad*math.sin(t*3)-.55*wz),eye=1.1+.2*sad,pup=1-.25*sad,brow=.3-1.3*sad,browh=.12,mouth='open' if sad<.3 else 'sad',mo=(1.2,.9))
         for i,o in enumerate(dr): u=((t*(2.2 if sq<.5 else .9)+i/3)%1); o.location=(.02*i,-.35,4.1-1.1*u); o.hide_render=u>.95 or (sq>.5 and i>0) or 1
         cup.hide_render=True; push(cam,T/L('d3'),1.5,-.5,(0,0,4.25),15.2,(0,-.8,4))
     return f
@@ -158,7 +176,7 @@ def d5():
         if lau: lol(m,t,k,1.2,lh=(-1.3,-.8,2.0+.4*h),rh=(1.3,-.8,2.4-.4*h)); T_.update(t,.9)
         else: m.happy(True); T_.update(t,0); m.pose(hip=(0,0,1.1),lean=.10,lh=(-1.7,.3,1.9+.3*e),rh=(1.7,.3,1.9+.3*e),head=(.10,.14*math.sin(T*3),0),mouth='wavy' if T<1.25 else 'o',cheek=1.,browh=.05,k=k)
         for tb,a,rr,ph in N_: tb.update([(.72*rr*math.cos(a+.16*(j-2.5))*(1+.035*math.sin(j*1.3+ph)),-9.7+.08*math.sin(j*1.1+ph),3.5+1.36*rr*math.sin(a+.16*(j-2.5))*(1+.03*math.cos(j*1.1+ph))) for j in range(6)])
-        s=max(0,T-1.66); show(sp,s>0); sp.location=(0,-10.2,3.5); z=.45+9*s; sp.scale=(min(3.2,z),.10,min(3.6,z*1.2)); D_.burst(s if s>0 else -1,(0,-10.6,3.5),5.,4.,6.,.9)
+        s=max(0,T-1.66); show(sp,s>0); sp.location=(0,-10.2,3.5); z=1.9+12*s; sp.scale=(min(3.2,z),.10,min(3.6,z*1.2)); D_.burst(s if s>0 else -1,(0,-10.6,3.5),5.,4.,6.,.9)
         camset(cam,(0,-13.0,3.5),(0,0,3.5),(0,max(-9.,y-1),3.5)); cam.rotation_euler.rotate_axis('Z',.10*math.sin(T*2.2))
     return f
 # ------------ sixteen days
@@ -207,9 +225,9 @@ def e5():
         camset(cam,(-.5+.3*T,-12.8+.4*T,4.35),(0,0,3.95),(-.6,-.6,3))
     return f
 def e6():
-    d,bd=schoolyard('#e8a06a',(1,.78,.55),.85); cl=empty('cls',None,(0,6.95,5.35)); rbox('cb',(4.2,.26,1.2),clay('red','#d8352e'),cl,bev=.1); n=num('CLOSED','#fff6e4',.76,cl); n.location=(0,-.19,0); pf=puff(16,'#f2c89a',.5); cam=camera(46,11); o=[inst(pupil_mesh(PSK[i%4],('puffs','braids','crop','bun','puffs')[i],1),(0,0,0),(0,0,0),1.05) for i in range(5)]
+    d,bd=schoolyard('#e8a06a',(1,.78,.55),.85); cl=empty('cls',None,(0,6.95,5.35)); rbox('cb',(4.2,.26,1.2),clay('red','#d8352e'),cl,bev=.1); n=num('CLOSED','#fff6e4',.76,cl); n.location=(0,-.19,0); pp=rbox('ppr',(.75,.04,.95),clay('white','#f7f3ea'),None,bev=.015,sub=2); pf=puff(16,'#f2c89a',.5); cam=camera(46,11); o=[inst(pupil_mesh(PSK[i%4],('puffs','braids','crop','bun','puffs')[i],1),(0,0,0),(0,0,0),1.05) for i in range(5)]
     def f(t,k):
-        T=t-A('e6'); q=ease((T-.05)/.30)**2; d.rotation_euler=(0,0,-1.9*(1-q)); s=T-.35; j=.16*math.exp(-max(0,s)*7)*math.sin(s*50)*(s>0); cl.rotation_euler=(3.14*(1-ease((T-.55)/.22)),0,0); show(cl,T>.50); show(bd,T<=.60); pf.update(s,(0,8.9,.6),2.2,.7)
+        T=t-A('e6'); q=ease((T-.05)/.30)**2; d.rotation_euler=(0,0,-1.9*(1-q)); s=T-.35; j=.16*math.exp(-max(0,s)*7)*math.sin(s*50)*(s>0); w_=max(0,T-.77); cl.rotation_euler=(3.14*(1-ease((T-.55)/.22)),.13*math.sin(w_*6.5)*math.exp(-w_*.7)*(w_>0),0); show(cl,T>.50); show(bd,T<=.60); pf.update(s,(0,8.9,.6),2.2,.7); q_=(T-1.0)/1.4; pp.hide_render=q_<0; pp.location=(-3.6+6.8*q_,5.2,.9+1.5*abs(math.sin(q_*7.5))); pp.rotation_euler=(q_*9,q_*7,q_*3)
         for i,p in enumerate(o): x=(-3.0,-1.6,1.5,2.9,4.1)[i]; w=T*1.3; p.location=(x*(1+.45*w),6.2-2.2*w-(i%2)*.8,.18*ha(k+i)); p.rotation_euler=(-.12+.14*ha(k+i),.10*math.sin(t*6+i),.0)
         camset(cam,(0,-5.2+1.0*T,5.0+j),(0,9,4.55+j),(0,7,3))
     return f
