@@ -10,3 +10,6 @@ __pycache__/
 engine/lowpoly/node_modules/
 episodes/*/hooktest.wav
 episodes/*/st/
+episodes/*/f3d/
+episodes/*/gate2/
+episodes/*/parts.txt
