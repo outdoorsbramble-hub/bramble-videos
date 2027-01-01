@@ -432,5 +432,32 @@
   ],
   "experiment": "see log/experiments.json ep16-through-ice: no set-up + live race meter, 29.4 s",
   "notes": "1-10-1 rule NOT used: sources disagree on its timings, so only the wording all sources support. Thumbnail not attempted (refused on every upload: channel not verified)."
+ },
+ {
+  "number": 17,
+  "slug": "ep17-two-camps",
+  "title": "Same Bramble. Same Night. One of These Tents Freezes 🥶 #shorts",
+  "topic": "campsite choice: cold-air pooling in hollows vs a sheltered spot a little way up the slope",
+  "format": "PARALLEL UNIVERSES: left/right split screen the whole way (HOLLOW vs SLOPE), viewer picks on frame 0, night time-lapse, twin °F thermometers + clock, Biscuit walks from the cold camp to the warm one, black 4 A.M., sunrise payoff, loop",
+  "video_id": "nMj1DVtiNJg",
+  "url": "https://youtu.be/nMj1DVtiNJg",
+  "date": "2027-01-01",
+  "publish_at": "2027-01-01T22:00:00+00:00",
+  "slot": "Fri 22:00 UK (5 pm ET, Friday 4-7 pm ET window; 23:00 CET)",
+  "length_s": 38.4,
+  "facts": [
+   "clear calm night: ground loses heat to the sky",
+   "cold air is denser, slides downhill like water, pools in valley bottoms",
+   "valley-bottom / waterside camps up to ~10°F colder and more condensation/frost",
+   "a little way up, trees block wind; never on/below a slope that could slide or under damaged limbs",
+   "cold pool lasts hours after sunrise; morning sun warms faster"
+  ],
+  "sources": [
+   "https://www.eoas.ubc.ca/courses/atsc113/snow/met_concepts/06-met_concepts/06a-cold-air-pooling/",
+   "https://andrewskurka.com/campsite-selection-part-2-zone-features/",
+   "https://www.rei.com/learn/expert-advice/winter-camping.html"
+  ],
+  "experiment": "parallel-universe split screen (log/experiments.json)",
+  "notes": "cine kit; custom thumbnail not tried (channel unverified, refused every time); frame 0 = both camps + question"
  }
 ]

@@ -3,6 +3,7 @@ After every upload: an honest critique of the episode, analytics vs prediction o
 improvements to make. At least one engine improvement per run when practical.
 
 ## Engine improvement backlog (top = next)
+-11. **ep17 findings (two camps, cine)**: tall left/right strips (540 px) need fov ~56 and the camera 5-6 m off; a top/bottom split left no room under the words. Stacked translucent 'fog' layers add up: 14 layers at .09 turned the whole hollow white, and negative FogExp2 density (from a subtraction) makes a pink wash; clamp density and keep total layer opacity ~.4-.5. Wide shots only read with floating labels over the camps (now `K.label`). Sleeping bag is two capsules and reads as a blue sausage; the seated-in-bag pose hides the arms. Still to do: no terrain shadows (the hollow isn't darker at sunrise), the sun disc never lands in frame, the cold-air sprites are dots rather than ribbons, Bramble has no smile for the happy universe (face() only does fear).
 -10. **ep16 findings (ice hole, cine)**: a hole in a sheet needs both the inner and the outer point at each end of a separately-moving wedge, or triangular gaps show (fixed in the scene). Top-down shots need `cam.up=(0,0,-1)` and the subject centred at z≈1.7 or the tracker covers his head. A camera behind him looking at a far target puts him at the bottom under the tracker: aim at a point ~1.5 m past him. Biscuit side-on near the lens reads as a long white bench: film him 3/4 front from 3 m+ at fov 34. Flat-on-belly from the front shows only hat + backpack: film slides side-on and high. Still to do: water has no reflection (reads as a black blob from above), splash drops are spheres, hands are simple gloves, the hair under the hat shows as an orange patch from behind.
 -9. **ep15 findings (first cine/story episode)**: cameras must be blocked around which way Bramble FACES at that moment (first pass had 6 shots on his back or on empty snow);
    aim at the head height so faces sit mid-frame under the words (words fill y 200-800). Terrain height matters: on the windward slope add `topY(z)` to camera and target.
@@ -472,3 +473,16 @@ Honest review from 12 frames of the final file, three still passes and log/sheet
 - **Analytics on older episodes**: ep12 grew to 396 views but only 15 % engaged; its steepest fall is 4.8-7.5 s, as the hook question hands over to the set-up shot. ep13 has 33 views (weak). ep14/ep15 have no data yet.
 - **Engine improvements made this run**: Biscuit has a hinged lower jaw for barking (`pose({bark})`, cast.js); Bramble's beard is darker with less rim light (it read as a red mask under a warm key); `heart` and `slosh` story sounds in beat_music.py.
 - **Next**: water reflections/fresnel so open water reads from above; soft spray sprites; give the underwater half more light on the subject.
+
+## ep17 two camps (2027-01-01) — nMj1DVtiNJg, 38.4 s, publishes Fri 22:00 UK
+Honest review from the final file (frames at 0.5, 6, 9, 12.5, 20.5, 26, 30, 33 s) and three still passes.
+- **Hook:** frame 0 reads: two Brambles side by side, orange tent vs green tent, "SAME BRAMBLE / SAME NIGHT / ONE OF THESE CAMPS / FREEZES", tracker showing HOLLOW 28°F vs SLOPE 28°F. Weakness: the two strips look alike at a glance (both have trees behind); the hollow should look more obviously low and open (creek in frame).
+- **Pacing:** one shot per 1.6 s bar, the split returns at 0, 11, 26, 32 s so the 'which one?' question never goes away; black 4 A.M. bar lands on the music's quiet bar. No dead seconds; the 34-38 s question hold sits on a split that matches frame 0 for the loop.
+- **Facts:** all five from UBC ATSC 113, Skurka and REI this run; '10°' is stated as 'up to', temperatures called illustrative in the description; the safe-spot line includes 'nothing above him can slide' (avalanche) and the description adds dead branches.
+- **Animation:** Biscuit's walk uphill and arrival at the green tent read well; the frost shake is small. Sleeping-bag Bramble is a stiff blue sausage; payoff arms-up is good.
+- **Lighting:** night is finally navy with warm tent glows (first pass was blown out: rim directionals light the whole snow plane). Sunrise is hazy pink rather than gold; slope vs hollow contrast at dawn is weak.
+- **Camera:** wides with HOLLOW/SLOPE labels explain the geography; the b5 low shot of cold air sliding past is the weakest (sprites read as snow dots).
+- **Sound:** voice ~5 dB over the music (target 4-6), wind bed, frost pings, three yips.
+- **Older episodes:** ep13 149 views / 19 % engaged / 43 % avg view; fall at 4.7-5.9 s (hook → lecture), as predicted by the ep12 pattern. ep15/ep16: no rows yet.
+- **Engine improvement this run:** `K.shotX()` (left/right column split with bloom) and `K.label()` (floating label over a 3D point) added to engine/cine/cine.js.
+

@@ -352,3 +352,11 @@ Channel median views ≈ 157 (12 videos); ep09-ep12 sit at 76-142: weak but not 
 Channel median views ≈ 173 (13 videos). ep13 (33) is under half the median; ep11 and ep12 are not, so not three weak in a row: no forced wildcard.
 **Where they leave (ep12 retention, 39.6 s, 59 engaged viewers):** holds 1.24 → 1.17 to 10 % (4 s), then the **steepest fall 1.12 → 0.76 between 12 % and 19 % (4.8-7.5 s)**: the hook question "What's he doing wrong?" ends and the "why" set-up shot starts at 6.4 s. Then a steady slide to 0.37 at 50 %, flat from 65 % (those past 26 s finish). The bigger leak is still before the curve: 85 % of viewers never become engaged views.
 **Change for ep16 (log/experiments.json):** no set-up at all: frame 0 is Bramble already in the water; a draining ARM STRENGTH meter + water clock runs the whole video and every line is a move under that clock. 29.4 s (−37 % vs ep15). Prediction: engaged/views ≥ 30 %, watch ratio ≥ 0.65 at 50 %, avg view ≥ 70 %.
+
+## 2027-01-01 — ep17 run (10:23 UK)
+`account_name` for 251835 = "Bramble Outdoors". Rows end 2026-12-29. Totals (12-20 → now): ep06 1,221 / 620 engaged; ep05 887 / 381; ep07 552 / 273; ep12 488 / 70 (14 %); ep13 149 / 29 (19 %) / 43 % avg view; ep11 111 / 48; ep09 101 / 36; ep10 76 / 31; ep14 50 / 8 (1 day); ep15/ep16 no rows yet.
+Channel median ≈ 130 views (ep05–ep14); ep14's 50 is one day only, so not three weak in a row: no forced wildcard (ep18 is the scheduled wildcard: 4th episode since INNOVATION.md).
+**Where they leave (ep13 retention, 39.4 s, 29 engaged):** flat ~1.0-1.1 to 11 % (4.3 s), then the steepest fall **0.97 → 0.59 between 12 % and 15 % (4.7-5.9 s)**, on "He can't even get his foot in" just before the 'why' lecture at 6.4 s. Third video in a row with the fall at the hand-over from hook to explanation (ep07, ep12, ep13). 81 % of views never engage.
+**Benchmarks:** log/benchmarks.md is 2 days old: not refreshed (owner watches usage).
+**Change for ep17 (log/experiments.json):** parallel-universe split screen: the viewer chooses between two camps on frame 0 and watches both nights at once; the fact (cold air pools in hollows) is shown as visible blue air, never explained in a scene. Prediction: engaged/views ≥ 30 %, watch ratio ≥ 0.8 at 15 %, average view ≥ 60 %.
+

@@ -85,7 +85,7 @@ and the late US afternoon (4 pm ET), so the evening reaches all three countries.
 | Tue 2026-12-29 | 21:00 | 21:00Z | same | ✅ ep14 https://youtu.be/ebs_uHuxOUs |
 | Wed 2026-12-30 | 21:00 | 21:00Z | same | ✅ ep15 https://youtu.be/58TvzYDID2w |
 | Thu 2026-12-31 | 21:00 | 21:00Z | same (New Year's Eve, unusual day) | ✅ ep16 https://youtu.be/80AkENfnW4c |
-| Fri 2027-01-01 | 22:00 | 22:00Z | Friday 4–7 pm ET window (New Year's Day, unusual day) | |
+| Fri 2027-01-01 | 22:00 | 22:00Z | Friday 4–7 pm ET window (New Year's Day, unusual day) | ✅ ep17 https://youtu.be/nMj1DVtiNJg |
 | Sat 2027-01-02 | 20:00 | 20:00Z | weekend 12–6 pm ET window (3 pm ET), 21:00 CET; ep05 Sun 20:00 = 870 | |
 | Sun 2027-01-03 | 20:00 | 20:00Z | same | |
 
@@ -109,3 +109,4 @@ and the late US afternoon (4 pm ET), so the evening reaches all three countries.
 
 - 2026-12-30 10:23 run: `account_name` for 251835 = Bramble Outdoors (checked right before upload). Filled Wed 21:00 UK (4 pm ET / 22:00 CET) per the 12-28 → 01-03 plan; ep15 uploaded ~11:00 UK as private with publish_at 21:00Z (58TvzYDID2w). Thumbnail call skipped (refused on every upload so far: channel not verified; the cutaway frame 0 is the cover). No new slot data (Windsor rows still end ~12-27; ep12 Sun 20:00 = 142 views): plan unchanged.
 - 2026-12-31 10:23 run: `account_name` for 251835 = Bramble Outdoors (checked right before upload). Filled Thu 21:00 UK (4 pm ET / 22:00 CET) per the 12-28 → 01-03 plan; ep16 uploaded ~11:25 UK as private with publish_at 21:00Z (80AkENfnW4c). New Year's Eve: many viewers are out in the evening, but 21:00 UK is still mid-afternoon in the US (60 % of views), so the slot stands. No new slot data (ep13 Mon 21:00 = 33 views, ep12 Sun 20:00 grew to 396 by day 3): plan unchanged.
+- 2027-01-01 10:23 run: `account_name` for 251835 = Bramble Outdoors (checked at the start and again right before upload). Filled Fri 22:00 UK (5 pm ET, inside the Friday 4–7 pm ET window the studies name as strongest; 23:00 CET for the German viewers) per the 12-28 → 01-03 plan; ep17 uploaded ~11:05 UK as private with publish_at 22:00Z (nMj1DVtiNJg). New Year's Day is an unusual viewing day; note it when comparing. Windsor rows still end 12-29: ep13 (Mon 21:00) has 149 views after 2 days, ep14 (Tue 21:00) 50 after 1 day; no new evidence against the plan. Thumbnail not tried (refused on every upload: channel unverified).
