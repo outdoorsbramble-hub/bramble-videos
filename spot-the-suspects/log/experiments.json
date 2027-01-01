@@ -57,6 +57,25 @@
    "reveal: spotlight + he holds up the star (E14: crumb trail)",
    "ending: comment WHICH CLUE you needed (E14: comment your time)"
   ],
+  "result": "1 Jan 13:25 UK (~19.5 h): YouTube 813 views, 4 likes (E14 1,080 lifetime, E13 185). Instagram: 1,340 views, reach 1,083, skip rate 35.1 % (best ever; E14 44.4 %), average watch 15.0 s of 24.3 s (62 %; E14 10.1 s of 21.5 s = 47 %). YouTube retention for E14/E15 not in Windsor yet; E13's curve arrived (37 engaged viewers): flat at 0.86-0.92 from 4 s to 18.8 s, then a steep fall 0.86 -> 0.51 between 18.8 s and 21.7 s (right after the answer is shown) and 0.32 at the end.",
+  "verdict": "KEEP: beat all three predictions (IG watch >12 s: 15.0; skip <50 %: 35.1; YouTube 400+: 813). Something new every ~5 s during the search works. Action hook + one target + plain title now 2 of 2 wins (E14, E15)."
+ },
+ {
+  "ep": "E16",
+  "date": "2027-01-01",
+  "slug": "the-wave-stadium",
+  "leak": "E13 YouTube curve (the only one in): viewers held through the search (0.86 at 18.8 s) and left fastest in the 3 s after the answer appeared (18.8-21.7 s: 0.86 -> 0.51). E15 Instagram average watch 15.0 s of 24.3 s: the typical viewer leaves around clue 3 / just before the reveal (clue 3 at 12.4 s makes him easy, then nothing is left to do). Reason: once a viewer has found him (or been told), the video has no second payoff.",
+  "borrowed_pattern": "Puzzle Shorts and puzzle articles keep one hidden thing, a stated seconds limit and a 'sharp eyes' challenge; our own E15 proved that a new beat every few seconds during the search holds people.",
+  "experiment": "WILDCARD (4th new-format episode): a motion puzzle instead of an appearance puzzle. A home-end football stand where nearly everyone wears the same teal kit, so looks don't help. The ball flew into the crowd and one fan is hiding it up his shirt, so he can't stand up for the Mexican wave. Four waves sweep the stand (left, right, left faster, right faster), each one a new chance and a new beat; every other fan stands (some late, one kid on his seat, one sleepy fan) and he alone stays seated. Reveal payoff: he finally stands and the ball drops out and bounces down the steps. Ending: 'HOW MANY WAVES DID YOU NEED? COMMENT 1-4'.",
+  "prediction": "Instagram average watch above 15 s of ~22.6 s (E15 15.0 of 24.3) and skip rate under 40 %; YouTube 500+ views in the first day. If the motion idea confuses, watch time falls below 11 s.",
+  "also_different": [
+   "structure: find the one who does NOT move, with four repeating waves, instead of appearance clues",
+   "opening staging: a chest-high close-up of the ball going up his shirt (no face) with a hard flash cut, instead of a from-behind shot with a zoom-out",
+   "setting and palette: a floodlit teal football stand, rows of seats, instead of an icy rink",
+   "music: stadium drums and a crowd roar that swells with each wave, instead of a celesta arpeggio",
+   "graphics: four wave icons that tick off in the band, instead of a wanted silhouette",
+   "ending: comment how many waves you needed, after a physical gag (the ball bouncing down the steps)"
+  ],
   "result": null,
   "verdict": null
  }

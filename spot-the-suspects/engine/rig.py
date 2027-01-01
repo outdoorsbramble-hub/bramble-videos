@@ -213,6 +213,10 @@ def solve(f, t, pose, view, walk, sid, act, stride, facing, ph, bw):
     elif a == 'scarfup':
         sw = 3 * math.sin(th * 4)
         L, R = (-bw - 3 + sw, -76), (bw + 3 + sw, -76); P.props['SC'] = (L, R)
+    elif a == 'hug':
+        # E16: arms wrapped round the belly (hiding something under the shirt), eyes darting left and right
+        L, R = (9, -29 + 0.6 * math.sin(th * 2)), (-9, -31 + 0.6 * math.sin(th * 2 + 1))
+        P.face_dx = 1.6 * (1 if math.sin(th * 1.9) > 0 else -1)
     elif a == 'chat':
         k = math.sin(th * 3.1)
         R = (fx * (bw + 6 + 4 * k), -36 - 6 * max(0, k))
