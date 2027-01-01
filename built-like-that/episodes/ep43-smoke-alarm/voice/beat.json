@@ -1,0 +1,343 @@
+{
+ "frames_per_bar": 68,
+ "key": 0,
+ "seed": 4343,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "hold": 3.4,
+ "intro": 3,
+ "drums": "halftime",
+ "lead": "musicbox",
+ "punch": 1.5,
+ "chords": [
+  [
+   42,
+   [
+    66,
+    69,
+    73
+   ]
+  ],
+  [
+   38,
+   [
+    62,
+    66,
+    69
+   ]
+  ],
+  [
+   45,
+   [
+    64,
+    69,
+    73
+   ]
+  ],
+  [
+   40,
+   [
+    64,
+    68,
+    71
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   78,
+   0,
+   76,
+   73,
+   0,
+   73,
+   76,
+   0
+  ],
+  [
+   78,
+   0,
+   76,
+   74,
+   0,
+   74,
+   73,
+   0
+  ],
+  [
+   76,
+   0,
+   73,
+   69,
+   0,
+   69,
+   73,
+   0
+  ],
+  [
+   80,
+   0,
+   78,
+   76,
+   0,
+   71,
+   73,
+   0
+  ]
+ ],
+ "hook2": [
+  [
+   0,
+   0,
+   0,
+   85,
+   0,
+   0,
+   83,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   86,
+   0,
+   0,
+   85,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   81,
+   0,
+   0,
+   85,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   83,
+   0,
+   0,
+   80,
+   0
+  ]
+ ],
+ "sections": [
+  [
+   "drop",
+   5
+  ],
+  [
+   "big",
+   6
+  ],
+  [
+   "quiet",
+   3
+  ],
+  [
+   "big",
+   6
+  ]
+ ],
+ "fx": [
+  [
+   "chirp",
+   0.0,
+   1.0
+  ],
+  [
+   "bonk",
+   0.27
+  ],
+  [
+   "creak",
+   0.3,
+   1.5
+  ],
+  [
+   "chirp",
+   2.55,
+   0.8
+  ],
+  [
+   "creak",
+   4.1,
+   5.2
+  ],
+  [
+   "chirp",
+   4.35,
+   0.9
+  ],
+  [
+   "latch",
+   10.5
+  ],
+  [
+   "latch",
+   11.9
+  ],
+  [
+   "latch",
+   12.9
+  ],
+  [
+   "chirp",
+   38.53,
+   1.2
+  ],
+  [
+   "chirp",
+   40.55,
+   0.6
+  ],
+  [
+   "clink",
+   59.4
+  ],
+  [
+   "beep",
+   60.62,
+   0.45
+  ]
+ ],
+ "lines": [
+  {
+   "at": 0.01,
+   "cap": "Why does your smoke alarm|chirp at r:3_a.m.?",
+   "say": "Why does your smoke alarm chirp at three a.m.?"
+  },
+  {
+   "at": 1.3,
+   "cap": "Always when you're r:asleep.",
+   "say": "Always when you're asleep."
+  },
+  {
+   "at": 2.2,
+   "cap": "It's not bad c:luck.",
+   "say": "It's not bad luck."
+  },
+  {
+   "at": 3.25,
+   "cap": "Same night. o:11_p.m.",
+   "say": "Same night. Eleven p.m."
+  },
+  {
+   "at": 4.0,
+   "cap": "The house is c:warm.",
+   "say": "The house is warm."
+  },
+  {
+   "at": 4.5,
+   "cap": "The battery's nearly worn out,|but in the warm, it c:copes.",
+   "say": "The battery's nearly worn out, but in the warm, it copes."
+  },
+  {
+   "at": 5.9,
+   "cap": "o:Midnight. The heating|goes c:off.",
+   "say": "Midnight. The heating goes off."
+  },
+  {
+   "at": 6.75,
+   "cap": "The house starts to r:cool.",
+   "say": "The house starts to cool."
+  },
+  {
+   "at": 7.4,
+   "cap": "Cold slows the|chemistry r:down.",
+   "say": "Cold slows the chemistry down."
+  },
+  {
+   "at": 8.15,
+   "cap": "Resistance inside goes r:up,|so its voltage r:sags.",
+   "say": "Resistance inside goes up, so its voltage sags."
+  },
+  {
+   "at": 9.65,
+   "cap": "The alarm has a|o:warning_line.",
+   "say": "The alarm has a warning line."
+  },
+  {
+   "at": 10.45,
+   "cap": "Fall below it,|and it r:chirps.",
+   "say": "Fall below it, and it chirps."
+  },
+  {
+   "at": 11.2,
+   "cap": "In most homes, the coldest|hours are o:2 to o:6_a.m.",
+   "say": "In most homes, the coldest hours are two to six a.m."
+  },
+  {
+   "at": 12.9,
+   "cap": "o:2_a.m. Getting r:close.",
+   "say": "Two a.m. Getting close."
+  },
+  {
+   "at": 14.3,
+   "cap": "r:Colder.",
+   "say": "Colder."
+  },
+  {
+   "at": 15.2,
+   "cap": "r:Weaker.",
+   "say": "Weaker."
+  },
+  {
+   "at": 17.3,
+   "cap": "o:3_a.m. r:Chirp.",
+   "say": "Three a.m. Chirp."
+  },
+  {
+   "at": 18.0,
+   "cap": "It's not random.|It's a c:warning:",
+   "say": "It's not random. It's a warning:"
+  },
+  {
+   "at": 18.9,
+   "cap": "this battery might not have|enough for a real r:fire.",
+   "say": "this battery might not have enough for a real fire."
+  },
+  {
+   "at": 20.2,
+   "cap": "By morning, the house warms up,|and it can c:stop.",
+   "say": "By morning, the house warms up, and it can stop."
+  },
+  {
+   "at": 21.45,
+   "cap": "But that's not an r:all-clear.",
+   "say": "But that's not an all clear."
+  },
+  {
+   "at": 22.15,
+   "cap": "Dead or missing batteries|are a main reason alarms|r:fail in real fires.",
+   "say": "Dead or missing batteries are a main reason alarms fail in real fires."
+  },
+  {
+   "at": 24.3,
+   "cap": "So it nags you.|At the r:worst time.",
+   "say": "So it nags you. At the worst time."
+  },
+  {
+   "at": 25.2,
+   "cap": "It's built like that|for a reason.",
+   "say": "It's built like that, for a reason."
+  },
+  {
+   "at": 26.0,
+   "cap": "Swap the battery, then c:test_it.",
+   "say": "Swap the battery, then test it."
+  },
+  {
+   "at": 26.85,
+   "cap": "What time did yours|last o:chirp?|Comment the o:time!",
+   "say": "What time did yours last chirp? Comment the time!"
+  }
+ ],
+ "bars": 30
+}

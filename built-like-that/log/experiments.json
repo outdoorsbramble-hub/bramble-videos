@@ -214,5 +214,24 @@
   ],
   "result": null,
   "verdict": null
+ },
+ {
+  "ep": 43,
+  "date": "2027-01-01",
+  "written": "16:00, after voice + music and the first 3D stills, before the full render (15:41 run)",
+  "leak": "No new YouTube curves: Windsor's YouTube data still ends ~30 Dec (newest curves ep31/ep32, both falling hardest 5-10 s, from the last hook line through the drop into the first textbook line). Instagram at 15:45: ep41 (countdown of secrets with a persistent SECRETS FOUND 0/4 tracker) 221 views, skip 28.9 %, avg watch 16.4 s at ~3 h, the best avg watch since ep34 and far above the three hybrids ep38-40 (112-171 views, skip 36-50 %, avg 7.2-12.6 s). So a running tracker that gives the viewer something to watch build seems to hold people better than a lecture after the drop.",
+  "borrowed_pattern": "Time-lapse 'one night in N seconds' shorts and a live on-screen tracker (STORY_STYLE.md point 7), plus INNOVATION.md's 'one unbroken shot'. No channel's script, title or artwork copied. Benchmarks fresh (1 Jan), not refreshed.",
+  "experiment": "ONE NIGHT, ONE SHOT: after the drop the story is a single UNBROKEN 32 s camera move through a cutaway house, time-lapsed from 23:00 to 03:00 (lights go off room by room, the heating goes off, frost creeps over the windows, people turn over), with a live clock plus HOUSE (warm -> cold) and BATTERY bars racing down to a dashed WARNING LINE. The explanation sits in a picture-in-picture blueprint inset so the night never cuts away. The quiet dip is the last minutes before 3:00 in near-black; the second drop is the battery bar crossing the line = the chirp.",
+  "prediction": "YouTube audience_watch_ratio >= 0.85 at ~10 s (3 s after the 6.8 s drop; ep32 0.60, ep31 0.94 from 1.28) and no fall > 0.08 between 7 and 20 s; Instagram skip <= 30 % and avg watch >= 16 s at ~24 h; views >= 300 (a question nearly everyone has asked at 3 a.m.).",
+  "also_different": [
+   "STRUCTURE: one continuous time-lapse race to a line (ep42 relay of attempts, ep41 numbered countdown, ep40 telestrator replay)",
+   "CAMERA: one slow crane with no cuts for 32 s (ep42 handheld cuts on every half bar)",
+   "SETTING + PALETTE: night cutaway dollhouse, deep blue with warm windows and frost, then a bright morning (ep42 campsite at dusk)",
+   "MUSIC: F# minor, 105.9 BPM, NEW half-time drums, NEW music-box lead, lullaby pre-drop (ep42 D major banjo campfire)",
+   "CAPTIONS: NEW karaoke sweep (whole line dim, words light up as he says them, cyan underline) (ep42 cream stickers)",
+   "ENDING: question over the blurred morning with a clock face; logo stamped beside the new alarm"
+  ],
+  "result": null,
+  "verdict": null
  }
 ]

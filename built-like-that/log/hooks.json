@@ -414,6 +414,22 @@
    "people": true,
    "one_change_vs_ref": "the drop lands on a try-fail relay (four attempts, one per half bar) instead of a first story beat; the hook is three separate flares hitting three people in the first 5 s",
    "results": null
+  },
+  {
+   "ep": 43,
+   "topic": "why smoke alarms chirp at 3 a.m. = a worn battery's voltage sags in the cold (homes coolest 2-6 a.m.) and drops below the low-battery warning line",
+   "staging": "3 a.m. landing: frame 0 the alarm already chirping (red flash + rings) and a dad on a kitchen chair mid-swat with a rolled-up newspaper, the popped-off cover already falling; it bonks his forehead at 0.27 s, head snaps back, chair wobbles; bedroom: mum sits up and yanks the pillow over her head as the red pulse floods in; landing wide: grandad in a dressing gown walks into the chair, dad flails, the newspaper drops; black 5.4 s; calm close-up of the alarm blinking. No hint of the reason.",
+   "first_line": "Why does your smoke alarm chirp at 3 a.m.?",
+   "twist": "'It's not bad luck.' (promise, no answer)",
+   "hit_s": 6.8,
+   "bpm": 105.9,
+   "key": "F# minor (F#m-D-A-E)",
+   "drums": "halftime (NEW)",
+   "lead": "musicbox (NEW, lullaby pre-drop)",
+   "shots_before_hit": 4,
+   "people": true,
+   "one_change_vs_ref": "a comic domestic hook (a knock, not a disaster) for a question nearly everyone has lived; the drop lands on a one-shot time-lapse of the same night with a live tracker instead of a cut to a diagram",
+   "results": null
   }
  ],
  "recent_old_format": {

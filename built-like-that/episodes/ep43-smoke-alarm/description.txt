@@ -1,0 +1,15 @@
+Why does your smoke alarm always chirp at 3 a.m.? It's not bad luck: a worn-out battery struggles in the cold, and most homes are coldest between 2 and 6 a.m. When its voltage sags below the alarm's warning line, it chirps, because that battery might not have enough for a real fire.
+
+What time did yours last chirp? Comment the time!
+
+Sources:
+- Kidde, Why do smoke alarms chirp in the middle of the night: kidde.com/support/smoke-alarms/nighttime-alarm-chirps
+- First Alert, Why does your smoke alarm chirp in the middle of the night: firstalert.com/blogs/safety-corner
+- Farmers' Almanac, Why smoke alarms chirp at night: farmersalmanac.com/why-smoke-alarms-chirp-at-night
+- Kidde press release (6 Mar 2015), chirps aren't pre-programmed to interrupt sleep: prnewswire.com
+- NFPA report via OHS Online (2014): chief reasons installed alarms fail are missing, disconnected or dead batteries
+- NC Office of State Fire Marshal, Smoke alarms: ncosfm.gov
+- Kidde, What causes consistent chirping: kidde.com/support/smoke-alarms/consistent-chirping-causes
+Animated story; the family and house are invented. Swap the battery, then test your alarm.
+
+#engineering #howthingswork #smokealarm #homesafety #shorts
