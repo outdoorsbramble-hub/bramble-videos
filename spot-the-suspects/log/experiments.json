@@ -76,6 +76,26 @@
    "graphics: four wave icons that tick off in the band, instead of a wanted silhouette",
    "ending: comment how many waves you needed, after a physical gag (the ball bouncing down the steps)"
   ],
+  "result": "2 Jan 13:20 UK (~19 h): YouTube 1,037 views, 4 likes (E15 1,179 lifetime, E14 1,102). Instagram: 2,005 views, reach 1,569, skip rate 33.9 % (best ever; E15 35.1 %), average watch 17.3 s of 22.5 s (77 %; E15 14.9 s of 24.3 s = 61 %). YouTube curve for E15/E16 not in Windsor yet; E14's arrived (see E17 leak).",
+  "verdict": "KEEP: beat all three predictions (IG watch >15 s: 17.3; skip <40 %: 33.9; YouTube 500+: 1,037). A puzzle where the clue is behaviour, not looks, works as well as appearance clues. The action hook + one target + plain title shape is now 3 of 3 wins (E14, E15, E16)."
+ },
+ {
+  "ep": "E17",
+  "date": "2027-01-02",
+  "slug": "tour-group-piazza",
+  "leak": "E14 YouTube curve (253 base, 21.5 s): 1.28 at the start (loop rewatches), flat to 4.1 s, then the steepest fall of the video 1.23 -> 0.78 between 4.1 s and 9 s, i.e. 2-7 s into a 12 s search where nothing changes on screen; a second fall 0.60 -> 0.42 at 16-18.5 s, right after the answer (the same after-answer exit as E13). Instagram: E16 skip 33.9 %, average watch 17.3 s of 22.5 s, so the typical viewer now leaves around the reveal. Reason: a static search lets people give up early, and once the answer is shown there is nothing left.",
+  "borrowed_pattern": "The 'keep your eyes on the ball' shell-game / cup-shuffle format (a widely known viral Short shape; not from our benchmark list, nothing watched this run): the viewer's eyes are busy every second, and the end asks 'which one?' so everybody has an answer to comment. Plus our own proven rule: a new beat every few seconds.",
+  "experiment": "A TRACKING puzzle instead of a search: frame 0 is a close-up of a pickpocket in the tour's yellow cap and shirt tucking a purple wallet away, the victim behind him ('MY WALLET!'). The camera pulls out with him ringed ('KEEP YOUR EYES ON HIM'), then 8 identical tour members shuffle for 13 s in 8 moves (planned so he never overlaps anyone: fair, but with 2-5 near passes per move), a red tour group runs through the middle, then FASTER. They freeze for a group photo, numbers 1-8 pop over their heads, 'WHICH ONE IS HE? 3-2-1', then his whole route replays as a glowing trail and he waves the wallet. Ending 3.9 s: 'WHICH NUMBER DID YOU PICK? COMMENT IT'.",
+  "prediction": "Instagram average watch above 16 s of 22.9 s and skip rate under 38 %; YouTube 700+ views in the first day. If tracking is too easy or too hard the comment numbers will show it; if watch time falls below 12 s, tracking does not hold people the way searching does.",
+  "also_different": [
+   "structure: follow one person through a shuffle (tracking) instead of finding a still-hidden one",
+   "opening staging: the thief front-on in close-up with the victim reacting behind him, continuous zoom-out with a lock-on ring (E16: hard flash cut)",
+   "camera: closer fixed wide (zoom 1.45, people about 30 % bigger) on a smaller stage",
+   "setting and palette: a sunny terracotta piazza with a pale compass-rose stage (E16 floodlit teal stand)",
+   "music: sneaky swing with walking pizzicato bass, snaps and a muted trumpet, stopping dead for the photo (E16 stadium drums)",
+   "graphics: plum band, a 13-dot countdown, numbers over heads and a route trail (E16 navy band, wave pips)",
+   "ending: comment the NUMBER you picked (everyone has an answer, right or wrong)"
+  ],
   "result": null,
   "verdict": null
  }

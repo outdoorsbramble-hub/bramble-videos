@@ -199,3 +199,20 @@ Lifetime views per episode: E1 1176, E2 6, E3 474, E4 1259, E5 1113, E6 55 (E6 i
 - *Sound:* heartbeat drums, whistle, 112/120 bpm stadium groove with brass stabs, crowd roar sweeping with each wave, ball bounces, goal-style cheer. Peak -1.4 dB, no voice overlaps. Not checked by ear.
 - *Weak spots:* the loop is a jump cut again (he stands at the end, sits on frame 0); people at the far left/right seats are cut by the frame edge (no target there).
 - *Next:* if watch time holds or rises, motion clues are a new tool (someone walking the wrong way, the one not clapping, the one who doesn't turn when a goal goes in). If it drops below 11 s, go back to appearance clues with drops (E15 shape) in a new place.
+
+## 2027-01-02 daily run (E17 the tour group, tracking puzzle)
+**Analytics (Windsor, account 252044 "spotthesuspect", pulled 13:20 UK):**
+- Lifetime views: **E16 (the wave, 22.5 s) 1,037 in ~19 h**, 4 likes. E15 1,179, E14 1,102, E13 185. S2 episodes 12-62.
+- First YouTube curve for a crime-cam episode (E14, 21.5 s): starts at 1.28 (loop rewatches), flat to 4.1 s, then the steepest fall 1.23 -> 0.78 from 4.1 s to 9 s (the first 2-7 s of a static 12 s search), flat ~0.70 at 10-11 s, then 0.60 -> 0.42 at 16-18.5 s right after the answer, 0.28 at the end. E15/E16 curves not in yet.
+- Instagram (read only): **E16 2,005 views, reach 1,569, skip 33.9 % (best ever), average watch 17.3 s of 22.5 s (77 %)**. E15 1,346 / 35.1 % / 14.9 s; E14 159 / 44.9 % / 10.2 s.
+- E16 verdict: KEEP (beat all three predictions). Benchmarks from 1 Jan (1 day old), not refreshed.
+
+**What changed:** a tracking puzzle (the shell game with people). Frame 0: close-up of a pickpocket in the tour's yellow cap and shirt tucking a purple wallet away, the victim behind him shouting "MY WALLET!"; words "HE STOLE HER WALLET / AND JOINED THE TOUR". Continuous zoom-out with a lock-on ring and arrow ("KEEP YOUR EYES ON HIM"), then 8 identical members shuffle for 13 s (8 moves; a red tour group runs through the middle; FASTER for the last four), a 13-dot countdown. Photo freeze, numbers 1-8 pop over heads, "WHICH ONE IS HE? 3-2-1", then his route replays as a gold trail, ring, he waves the wallet. "WHICH NUMBER DID YOU PICK? / COMMENT IT!", camera back to a close-up of him. New scene `square.py` (sunny piazza), `plan23.py` (searches shuffle permutations so he never overlaps anyone), rig acts `wallet` and `stash`.
+
+**Self-review of E17** (22.9 s, ~190 people, 12.0 MB):
+- *Difficulty:* medium-hard. The slow moves are easy to follow; the red tour's run and the four fast moves (1 s each, 2-5 near passes with identical members) are where people lose him. Fair: he is never overlapped by another member (planner check) and is 78-100 % visible (mean 99 %). Stubble is a tiny rewatch tell. Three yellow decoys at the edge catch anyone who lost him.
+- *Hook:* reads with the sound off (words + wallet + victim). The wallet is small at phone size; the words carry it.
+- *Sameness:* sheet log/sheets/E17.jpg. Clearly different from E15/E16: warm terracotta, bigger people, a stage with a group that moves, plum band, numbers and trail. The hook -> challenge -> ring -> comment shape is kept because it has won 3 times.
+- *Sound:* swing with walking pizzicato, snaps, muted trumpet, key steps at the red tour and FASTER (138 bpm), shutter + dead stop + clock ticks for the photo, brass ta-da. Peak -1.4 dB, mean -18.6 dB, no voice overlaps. Not checked by ear.
+- *Weak spots:* the route trail is a scribble (it shows how far he went, but it is not pretty); the loop is still a jump (he is at the right of the fan on frame 0, in the photo line on the last frame, both in close-up); the people outside the stage are decoration more than puzzle.
+- *Next:* if watch time holds above E16's 17 s, tracking is a second proven tool next to clue drops and motion clues. Then vary: two targets to track at once, a shell game with bags or hats, or a "spot what changed" between two moments.
