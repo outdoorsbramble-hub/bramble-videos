@@ -854,3 +854,14 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - WILDCARD counting: ep45 (next run) is the wildcard.
 - Engine: beat_music.py drums 'shuffle', lead 'whistle', fx 'boil', 'click'. ep44 kits listed in reviews.md (Kettle, Mug, kitchen island, race tracker, kettle_section blueprint).
 
+
+
+## Updates 2027-01-02 (ep45, WILDCARD: CCTV + gas vision)
+- Evidence so far (Instagram only; YouTube data still ends ~31 Dec): the question-first line + a physical hit holds the first 3 s (skip 29-31 % on ep41-44); a live number the viewer watches move is the only post-drop device with a reach lift (ep41 1,065, ep42 679); ep43's 32 s unbroken shot stalled (142 at 16 h). So: keep a tracker, keep cutting on the beat, and do not repeat the long unbroken shot until its YouTube curve says otherwise.
+- Experiment to judge (ep45-ep47): the drop lands on FOUND FOOTAGE (fixed CCTV cameras, REC/CAM/clock HUD) in a false-colour 'X-vision' that makes the invisible danger visible, with a live meter and a danger line; the answer is a second line on the same meter; the story then REPLAYS the same scene with the design in place.
+- Invisible things (gas, heat, pressure, radio waves): draw them in the overlay from 3D particle paths with proj(), additive ('lighter') radial blobs at alpha ~0.3; fade each particle in over 8 % of its life and out over 20 % (a sin() fade made the spreading phase invisible in round 1).
+- False colour on the low-poly engine: in the overlay, fill grey with 'saturation', then a teal with 'multiply', then draw the glowing effect on top (cheap, no getImageData).
+- Fixed high cameras need the walk paths to start at least ~2 m from the lens, and seated people at the centre of the sofa, or they fill or leave the frame (cost 8 re-rendered bars).
+- Captions this episode: terminal log (monospace typed with a block cursor). Rotation so far: ep38 pill, ep39 highlighter, ep40 Anton build, ep41 slide-up, ep42 sticker, ep43 karaoke, ep44 label tape, ep45 terminal.
+- WILDCARD counting: ep45 was the wildcard; the next one is ep49.
+- Engine: beat_music.py drums 'spy', lead 'vibes', fx 'hiss', 'whoomph', 'sniff'. ep45 kits listed in reviews.md.

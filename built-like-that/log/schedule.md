@@ -1273,3 +1273,20 @@ YouTube: 23 subscribers. Instagram followers 8. Curves read this run: ep33, ep34
   From 1 Feb 2027 new applicants need 20M / 90 d.
 - TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
 - Instagram: ~25.2k views across 43 reels, 8 followers. No UK Reels payout; audience building only.
+
+## 2027-01-02 12:41 run — ep45 gas smell → Instagram Sat 2 Jan 17:00; YouTube Sat 2 Jan 17:00 (WILDCARD: CCTV + gas vision)
+- Slot check (Buffer list_posts 12:45, Instagram scheduled/sending/error: none; ep44 went out 12:31). Earliest open Instagram slot ≥2 h away and <30 h = today 17:00 (4 h 15 min away; 12:30 → 17:00 = 4.5 h ✓; before 23:00 ✓).
+  YouTube: last booked in log/youtube_queue.json = ep44 Sat 12:30 → next free slot Sat 17:00 (Windsor ZajqSGzNxh0, private + publish_at; account_name re-checked = "Built Like That" right before the upload). Instagram post 6b38f8c085d68a419ccb90e8.
+  ep31 v2 mp4 in videos/ is the owner-awaited swap, not a failed upload: left alone. Next: today 21:00 (15:41 run → ep46, YouTube Sat 21:00).
+- TIMING: no nudge (no new evidence: the 17:00 Friday reel ep42 reached 679, the 21:00 Friday reel ep43 142; one pair, different formats, so the 21:00 slot can't be blamed yet). Honest note on 3 a day: unchanged from 09:41; Instagram reach is recovering inside the same plan.
+- Benchmarks: not refreshed (1 Jan entry is fresh; next 4 Jan).
+- CHANNELS: Buffer lists only YouTube + Instagram. No TikTok post.
+
+### Analytics snapshot 2027-01-02 12:45 UK (IG: Windsor builtlikethat_ig; YouTube: Windsor 286774, cache ~3 h, data still to ~31 Dec)
+IG: ep41 1,065 views (reach 963, skip 29.0 %, avg 20.6 s, 18 likes, 1 save), ep42 679 (611, 31.0 %, 12.5 s, 6 likes), ep43 142 (133, 31.1 %, 14.9 s, 2 likes), ep44 0 (just published), ep38 171, ep39 171, ep40 112.
+YouTube: no new rows since 09:45 (newest with data ep35: 50 views). 23 subscribers. IG followers 8.
+
+### Monetisation progress (2027-01-02 12:45)
+- YouTube YPP: 23 / 1,000 subs; engaged (qualified-type) Shorts views ≈ 21.3k / 10M in 90 days (no new data; approximate, windowed reads). Early tier: 23/500 subs, ~21.3k / 3M, public uploads ✓. From 1 Feb 2027 new applicants need 20M / 90 d.
+- TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
+- Instagram: ~25.3k views across 44 reels, 8 followers. No UK Reels payout; audience building only.

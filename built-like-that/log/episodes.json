@@ -1319,5 +1319,34 @@
    "freshness": 8,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 45,
+  "slug": "ep45-gas-smell",
+  "title": "Why does gas smell like rotten eggs?",
+  "date": "2027-01-02",
+  "slot": "17:00 (Sat) on Instagram; YouTube Sat 2 Jan 17:00",
+  "length_s": 64.0,
+  "version": 1,
+  "format": "WILDCARD, CCTV + GAS VISION: 3D party hook 0-3.2 s ('Why does gas smell like rotten eggs? Imagine it didn't.': frame 0 he holds a lit lighter to the hob inside a faint green gas haze, a WHOOMPH at 0.12 s blows him back into a friend's tray, glasses fly; wide: the glow swells across the ceiling, everyone ducks), white-out, black, calm daylight hob knobs ('Real gas has no smell at all.'); DROP 6.0 on CCTV CAM 1 in false-colour GAS VISION (REC, CAM, time-lapse clock): her shopping bag knocks a hob knob (7.85), green gas pours out and spreads along the ceiling while she sits in CAM 2 with headphones; live GAS-IN-THE-AIR meter climbs to a red 5 % CAN IGNITE line; she walks to the light switch, cut at 19.6; quiet dip 20-28 the 1937 New London archive blueprint (school outline, gas in the crawlspace, one spark, 'nearly 300 people died', no people); DROP 2 28.0: 'so now they make it stink' (odorant injector dripping mercaptan into the main), nose + 1 part in a billion, the US 1/5 rule on a big meter, GB law card; REPLAY 42-56 with the stink (yellow cloud, cyan 1 % YOU SMELL IT line): she smells it at 1 %, opens the window, walks past the switch (red X), turns the knob off, leaves; step ticks + 0800 111 999 card; slogan + logo 55.75 over the airing lounge; question 'What does it smell like to you? Eggs or cabbage?' held 4.1 s. Captions NEW: terminal/CCTV log typed with a block cursor.",
+  "voice": "am_michael 1.08",
+  "people": "NEW rider.js kit: hero woman (brown skin, black bun, yellow top); party: man (fair, auburn crop, teal shirt), woman (tan, dark bob, pink top), older man (dark skin, grey side curls + glasses, purple); nobody hurt (a flame flash startles him back, glasses fly)",
+  "buffer_asset": "6b38f8b96e8ec2f4b155d4d6",
+  "posts": {
+   "youtube_windsor": "ZajqSGzNxh0",
+   "instagram": "6b38f8c085d68a419ccb90e8",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 2 Jan 12:45 lists only YouTube + Instagram)",
+  "music": "E minor Em-C-G-D, 120 BPM, NEW drums 'spy', NEW lead 'vibes', fx whoomph/bonk/shatter/flare/hiss/latch/ping/sniff/creak",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 7,
+   "pacing": 8,
+   "ending": 7,
+   "freshness": 9,
+   "accuracy": 10
+  }
  }
 ]
