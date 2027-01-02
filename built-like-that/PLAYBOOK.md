@@ -1,3 +1,10 @@
+> **OWNER DIRECTION 2027-01-02 ~09:00 UK (newest): "please can you re design the people in the videos they are so ugly".** Done the same morning: `engine/beat/rider.js` is a NEW people kit
+> (one sculpted head with no jaw ball, open eyes with iris + pupil + catch-light and lids that blink via `eyes(k)`, soft nose, real lips that part and smile, cheeks, ears, proper neck, shaped male/female torsos,
+> tapered arms and legs with no puppet balls, hands with a palm, four fingers and a thumb, collars, hems, cuffs, sneakers, fabric weave; hair styles 0 side-part crop, 1 ponytail, 2 bun, 3 balding with grey side curls
+> + glasses (`glasses: false` to drop), 4 bob). Same API and joint lengths, so `act()`, `ride()`, `stand()` poses work unchanged. Before/after: `episodes/sample-people/people_before_after.jpg`; turnaround harness
+> `episodes/sample-people/lowpoly/scene.js` (render stills of b00-b04 to check people after any change). ep38-ep43 now import `rider_v1.js` (the old kit) so they re-render as published; never use v1 for new episodes.
+> Lids: do NOT set `lid[i].scale` / `.position` any more (ep43 did); call `r.eyes(0)` for shut eyes (sleeping), `r.eyes(1)` open. Check faces in close stills before every render.
+
 # Built Like That — producer playbook
 
 > **OWNER DIRECTION 2026-12-31 ~10:00 UK (newest; overrides the blueprint-only style trial below):** "the chair video that I just saw wasn't too bad... it had a good combination of

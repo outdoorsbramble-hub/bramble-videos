@@ -7,7 +7,7 @@
 // Set: an invented terraced house (no brands). People: engine/beat/rider.js.
 import { THREE, v3, clamp, seg, ease, lerp } from '/engine/lowpoly/lib.js';
 import { loadBeat } from '/engine/beat/beat.js';
-import { Rider, act, mat, add, rbox, capsule, tex, nz, hash } from '/engine/beat/rider.js';
+import { Rider, act, mat, add, rbox, capsule, tex, nz, hash } from '/engine/beat/rider_v1.js';
 const VO = await loadBeat('/episodes/ep43-smoke-alarm/voice/vo.json'), BAR = VO.bar, KEYS = VO.keys;
 export const CONFIG = { order: KEYS, lead: 0, tail: 0, extra: {}, music: null, sfx: () => [] };
 export const SRC = [];
