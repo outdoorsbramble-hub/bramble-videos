@@ -12,6 +12,8 @@ Each line: topic — the mistake (drama) — the fix (lesson).
 - ✅ ep04 Lost at dusk (Would you survive? quiz) — hurries on / keeps searching / shouts — STOP, stay put at nightfall, 3 whistle blasts, bright marker
 - ✅ ep10 Tracking animals in snow (fox vs dog) — Bramble follows the neat straight trail, finds a fox — fox = one straight line of single prints, narrow diamond print; dog = zigzag, rounder bigger prints
 - Tarp shelter in wind — tarp pitched facing the wind flaps all night — low end into the wind, taut ridgeline
+- ✅ ep18 Tree wells (Biscuit's POV) — Bramble snowshoes too close to a big spruce and drops in head first — stay calm, air pocket, partner in sight digs from the side by the head, never alone in the trees (Wikipedia, Ski Utah, Timberline)
+- Dog paws in snow (Biscuit's POV again?) — ice balls between the pads, limping — trim fur, booties/paw wax, check paws on breaks (needs sources)
 - ✅ ep13 Keeping boots and feet warm — boots left outside the tent freeze solid — knock the ice off, dry socks, boots in a plastic bag inside the sleeping bag (RCPod, AMC, REI)
 - ✅ ep07 Sleeping warm — sleeps straight on the snow — insulated pad underneath matters more than the bag on top (R 5+, stack pads)
 - Bowline knot — knot slips on the bear-hang/tarp — tie a bowline (rabbit out of the hole)

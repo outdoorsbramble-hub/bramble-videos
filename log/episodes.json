@@ -459,5 +459,32 @@
   ],
   "experiment": "parallel-universe split screen (log/experiments.json)",
   "notes": "cine kit; custom thumbnail not tried (channel unverified, refused every time); frame 0 = both camps + question"
+ },
+ {
+  "number": 18,
+  "slug": "ep18-tree-well",
+  "title": "My Human Fell Into a Tree Well Head First… (Biscuit's POV) 😨 #shorts",
+  "topic": "tree wells / snow immersion: what to do if you fall in and how a partner digs someone out",
+  "format": "WILDCARD: first-person POV through Biscuit's eyes (muzzle + paws in frame), Biscuit's own first-person words, no narrator explanation; busted wrong move (digs at the boots), X-ray cutaways of Bramble making an air pocket, SNOW TO HIS FACE gauge in cm, black beat, face reveal, third-person reveal of the pup, loop",
+  "video_id": "co9lFvLkxj4",
+  "url": "https://youtu.be/co9lFvLkxj4",
+  "date": "2027-01-02",
+  "publish_at": "2027-01-02T20:00:00+00:00",
+  "slot": "Sat 20:00 UK (3 pm ET, weekend 12-6 pm ET window; 21:00 CET)",
+  "length_s": 32.9,
+  "facts": [
+   "tree well = loose unconsolidated snow under a tree's branches, can be very deep",
+   "victims often fall in head first; ~90% of volunteers in experiments could not self-rescue",
+   "if you fall in: stay calm, move slowly, clear face, make an air pocket, grab branch/trunk",
+   "partner: don't leave, shout/whistle, call patrol, find the airway first, dig from the side near the head, not from the entry direction",
+   "prevention: partner, keep each other in sight; in most fatal cases the partner did not see the fall"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tree_well",
+   "https://www.skiutah.com/blog/authors/lexi/tips-on-tree-well-safety-for-skiers",
+   "https://timberlinelodge.com/mountain/safety/deep-snow-tree-well-safety/"
+  ],
+  "experiment": "Biscuit's-POV wildcard (log/experiments.json)",
+  "notes": "cine kit; thumbnail not tried (channel unverified, refused every time)"
  }
 ]

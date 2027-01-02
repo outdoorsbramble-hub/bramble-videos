@@ -486,3 +486,16 @@ Honest review from the final file (frames at 0.5, 6, 9, 12.5, 20.5, 26, 30, 33 s
 - **Older episodes:** ep13 149 views / 19 % engaged / 43 % avg view; fall at 4.7-5.9 s (hook → lecture), as predicted by the ep12 pattern. ep15/ep16: no rows yet.
 - **Engine improvement this run:** `K.shotX()` (left/right column split with bloom) and `K.label()` (floating label over a 3D point) added to engine/cine/cine.js.
 
+
+## ep18 tree well (2027-01-02) — co9lFvLkxj4, 32.9 s, publishes Sat 20:00 UK — WILDCARD: Biscuit's POV
+Honest review from 15 frames of the final file (0.05, 3, 5.8, 7.6, 11, 13.2, 19.8, 23.2, 25, 28.5, 30.5, 31, 31.5, 32.6, 32.9 s) and five still passes.
+- **Hook:** frame 0 = pup-height view with Biscuit's snout at the bottom, two legs in snowshoes sticking out of the snow at the foot of a big spruce, "I'M BISCUIT / MY HUMAN JUST FELL IN / HEAD FIRST" complete on screen and said the same way. Reads with the sound off. Weak: the legs sit small and high in the frame, and the snow under the tree is a big flat white area.
+- **Pacing:** one shot per 1.73 s bar; the "wrong end" bust lands at 10.4 s, right where ep14 lost people (7-10 s), so something happens there instead of an explanation. Black beat at 22.5 s on the music's quiet bar. b9 (the run round the trunk, 15.6-17.3 s) is the weakest shot: mostly snow, nothing new happens.
+- **Facts/safety:** all five from Wikipedia, Ski Utah and Timberline this run; "9 in 10" = the 90 % of volunteers who could not self-rescue (all three agree). The risky part, a dog doing the rescue, is answered inside the story ("I can't call for help. Go with a buddy who can.") and again in the description. The "snow to his face" centimetres are illustrative.
+- **Animation:** kicking legs and the calm-down read; Biscuit's dig pose in the wide is convincing; the snout and paws read as a dog's view. Weak: the paws are simple capsules; hands-round-the-face in the X-ray is approximate (hands beside the head, not cupped); the sitting Bramble at the end floats a little above the snow.
+- **Lighting:** first sunny daylight episode in the cine look; bright snow blew out in POV until I darkened it and lowered bloom for rig shots. X-ray blue-white reads as "inside the snow". Still quite white overall in the POV dig shots.
+- **Camera:** POV at pup height with bob on runs and shake on digs is genuinely new for the channel. First pass had the camera inside Biscuit's own body and snow spray flying into the lens; both fixed before the render.
+- **Sound:** 138 BPM gallop drums, square lead, new `dig` and `pant` effects, three yips; voice ~5.8 dB over the music.
+- **Older episodes:** ep14 155 views / 17 % engaged / 85 % avg view; fall at 7.0-10.1 s on the 'why' line, the fourth video in a row to lose people when the explanation starts. ep15 (first story-style) 18 views / 23 % avg view on its first partial day: too early, but not a good sign. ep16/ep17: no rows.
+- **Engine improvements this run:** `makePOV(cam)` (Biscuit's snout, paws and tongue on a camera) added to engine/cine/cast.js; `dig` and `pant` story sounds in beat_music.py; tree-well/X-ray notes in the PLAYBOOK engine map.
+- **Next:** if the POV works, a Biscuit-POV series slot (paw care, avalanche beacon search); make the legs bigger in frame 0; give each POV shot one dark shape (trunk, Bramble, pit) so it never turns into flat white.

@@ -41,3 +41,14 @@ export function makeBiscuit(S){const r=new THREE.Group();S.add(r);const b=new TH
         if(sit){b.rotation.x=-.62*sit;b.position.y=.38-.07*sit;legs.forEach(l=>{if(l.f){l.g.rotation.x=.62*sit;l.lo.rotation.x=0}else{l.g.rotation.x=-.9*sit;l.lo.rotation.x=1.5*sit}})}
         tl.rotation.z=.5*wag*Math.sin(t*14);tl.rotation.x=-.2;ears.forEach((e,i)=>{e.rotation.x=-.5*cl(-ear);e.rotation.z=-(i?1:-1)*(.22+.3*cl(-ear))});
         hd.rotation.set(-lookY+.6*sit*0,lookX,0);hd.rotation.x+=.62*sit;tg.visible=tongue>0;tg.position.y=-.1-.02*tongue}}}
+    // ---------- BISCUIT'S EYES (ep18): first-person rig for a camera at pup height (~.5 m). const P=makePOV(cam); S.add(cam); each frame P.anim(T,{run,dig,lick}).
+    // Snout = tapered wedge (grey top, pale underside, black nose) that fills the bottom ~20 % of a fov 62-68 portrait frame; two paws that swing up into view
+    // for running/digging; a tongue for licks. Hide it (P.g.visible=false) in third-person shots, and hide the third-person Biscuit in POV shots.
+export function makePOV(cam){const g=new THREE.Group();cam.add(g);const wh=mat(0xf4f4f8,{rim:0xbfe4ff,k:.4,roughness:.8});
+    const sh=[[.001,-.13],[.018,-.128],[.03,-.1],[.042,-.04],[.05,.03],[.052,.08]].map(a=>new THREE.Vector2(...a));const sn=new THREE.LatheGeometry(sh,28);sn.rotateX(-Math.PI/2);
+    const top=mesh(sn,mat(0x5f6779,{rim:0x9fd0ff,k:.35,roughness:.8}),g,0,-.118,-.16,false);top.scale.set(1.05,.62,1);const und=mesh(sn.clone(),mat(0xb8bfcc,{rim:0x9fd0ff,k:.3}),g,0,-.128,-.163,false);und.scale.set(1.12,.5,.98);
+    mesh(new THREE.SphereGeometry(.016,16,12),new THREE.MeshStandardMaterial({color:0x101014,roughness:.2}),g,0,-.106,-.292,false).scale.set(1.3,.85,1);
+    const tongue=mesh(new THREE.CapsuleGeometry(.013,.04,4,10),mat(0xff7f98,{k:.2}),g,0,-.13,-.27,false);tongue.rotation.x=Math.PI/2;
+    const pm=mat(0xc9d0dc,{rim:0x6fb8ff,k:.9,roughness:.8});const paws=[-1,1].map(d=>{const p=new THREE.Group();p.position.set(d*.07,-.12,-.06);g.add(p);mesh(new THREE.CapsuleGeometry(.021,.15,4,10),pm,p,0,-.1,0,false);mesh(new THREE.SphereGeometry(.03,14,10),pm,p,0,-.19,-.008,false).scale.set(1,.7,1.3);return p});
+    return{g,tongue,paws,anim(T,{run=0,dig=0,lick=0}={}){g.position.set(0,.004*Math.sin(T*24),0);tongue.visible=lick>0||run>0;tongue.position.set(0,-.128,-.285-.06*lick*Math.max(0,Math.sin(T*16)));
+      paws.forEach((p,i)=>{const s=Math.sin(T*(dig?15:14)+i*Math.PI);p.rotation.set(dig?1.35+.6*s:run?.9+.55*s:.2,0,0);p.visible=!!(dig||run)})}}}

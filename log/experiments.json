@@ -76,7 +76,7 @@
   "also_different": [
    "camera: first-person POV at 0.45 m with muzzle/paws in frame (ep17: locked twin cameras and wides)",
    "voice: Biscuit's inner voice in the first person ('I', 'my human'), not a third-person narrator",
-   "length 38.4 s -> ~31 s (-20 %)",
+   "length 38.4 s -> 32.9 s (-14 %)",
    "setting and palette: bright midday powder forest, blue sky, deep green spruce, sun shafts (ep17: moonlit navy valley)",
    "tracker: SNOW TO HIS FACE distance gauge in cm that rises on the wrong move (ep17: twin thermometers)",
    "music: 138 BPM gallop drums with a square lead (ep17: 112 BPM half-time bell)",
@@ -84,6 +84,9 @@
    "ending: third-person reveal of the pup for the first time, then loop to frame 0"
   ],
   "result": null,
-  "verdict": null
+  "verdict": null,
+  "video_id": "co9lFvLkxj4",
+  "length_s": 32.9,
+  "sameness_test": "log/sheets/compare18.jpg: ep16 (orange sunset lake, above/below split, ARM STRENGTH bar) and ep17 (moonlit left/right universes, twin thermometers) vs ep18 (bright midday spruce forest, first-person pup view with muzzle in frame, blue-white X-ray cutaways, SNOW TO HIS FACE gauge, no split): not 'same template, new topic'. Overlap: words-at-top style (locked story look) and a Bramble face close-up."
  }
 ]
