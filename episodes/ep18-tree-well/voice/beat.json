@@ -1,0 +1,217 @@
+{
+ "frames_per_bar": 52,
+ "key": 2,
+ "seed": 218,
+ "voice": "am_michael",
+ "speed": 1.1,
+ "hold": 2.2,
+ "intro": 2,
+ "drums": "gallop",
+ "lead": "square",
+ "punch": 1.35,
+ "chords": [
+  [
+   38,
+   [
+    62,
+    66,
+    69
+   ]
+  ],
+  [
+   43,
+   [
+    62,
+    67,
+    71
+   ]
+  ],
+  [
+   45,
+   [
+    64,
+    69,
+    73
+   ]
+  ],
+  [
+   42,
+   [
+    61,
+    66,
+    69
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   74,
+   0,
+   78,
+   0,
+   76,
+   74,
+   0,
+   71
+  ],
+  [
+   74,
+   0,
+   79,
+   78,
+   0,
+   76,
+   74,
+   0
+  ],
+  [
+   73,
+   0,
+   76,
+   0,
+   81,
+   0,
+   78,
+   76
+  ],
+  [
+   74,
+   0,
+   0,
+   69,
+   71,
+   0,
+   74,
+   0
+  ]
+ ],
+ "sections": [
+  [
+   "drop",
+   5
+  ],
+  [
+   "big",
+   6
+  ],
+  [
+   "quiet",
+   1
+  ],
+  [
+   "big",
+   3
+  ]
+ ],
+ "fx": [
+  [
+   "wind",
+   0,
+   34,
+   0.3
+  ],
+  [
+   "whumpf",
+   0.15,
+   1.6
+  ],
+  [
+   "pant",
+   3.5,
+   8.6,
+   0.9
+  ],
+  [
+   "dig",
+   8.75,
+   10.3
+  ],
+  [
+   "pant",
+   15.7,
+   17.3,
+   0.9
+  ],
+  [
+   "dig",
+   17.4,
+   22.4,
+   7.5
+  ],
+  [
+   "yip",
+   25.2
+  ],
+  [
+   "yip",
+   25.55
+  ],
+  [
+   "yip",
+   27.2
+  ]
+ ],
+ "lines": [
+  {
+   "at": 0.0,
+   "cap": "i'm g:biscuit|my human just fell in|r:head r:first",
+   "say": "I'm Biscuit. My human just fell in. Head first."
+  },
+  {
+   "at": 2.25,
+   "cap": "under this tree|the snow r:never packs down",
+   "say": "Under this tree, the snow never packs down."
+  },
+  {
+   "at": 3.75,
+   "cap": "r:9 r:in r:10 people|can't climb out alone",
+   "say": "Nine in ten people can't climb out alone."
+  },
+  {
+   "at": 5.1,
+   "cap": "i dig at his boots",
+   "say": "I dig at his boots."
+  },
+  {
+   "at": 6.0,
+   "cap": "r:wrong r:end|he needs g:air",
+   "say": "Wrong end! He needs air."
+  },
+  {
+   "at": 7.05,
+   "cap": "down there|he does it g:right|calm. slow.|g:hands g:round g:his g:face",
+   "say": "Down there, he does it right. Calm. Slow. Hands round his face."
+  },
+  {
+   "at": 9.6,
+   "cap": "i go round the side|g:by g:his g:head",
+   "say": "I go round the side, by his head."
+  },
+  {
+   "at": 11.0,
+   "cap": "dig. dig. dig.",
+   "say": "Dig. Dig. Dig."
+  },
+  {
+   "at": 13.0,
+   "cap": "then r:nothing r:moves",
+   "say": "Then nothing moves."
+  },
+  {
+   "at": 14.05,
+   "cap": "g:fogged g:glasses|big grin",
+   "say": "Fogged glasses. Big grin."
+  },
+  {
+   "at": 15.25,
+   "cap": "i can't call for help|go with a g:buddy g:who g:can",
+   "say": "I can't call for help. Go with a buddy who can."
+  },
+  {
+   "at": 17.0,
+   "cap": "which end|would you dig?",
+   "say": "Which end would you dig?"
+  }
+ ],
+ "bars": 19
+}

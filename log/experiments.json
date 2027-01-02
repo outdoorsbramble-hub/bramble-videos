@@ -16,8 +16,8 @@
    "music: driving beat track with a hit on the crack, not the old bed",
    "Biscuit's role: Bramble rescues him (not 'Biscuit knew better')"
   ],
-  "result": "2027-01-01: no Windsor rows yet (rows end 2026-12-29; ep15 published 12-30 21:00Z, ep16 12-31 21:00Z).",
-  "verdict": "TOO EARLY",
+  "result": "2027-01-02 (rows to 12-30): publish day only: 18 views, 4 engaged (22 %), average view 22.9 % (15 s of 46 s). ep14 took 50 views on its first day in the same slot. Under 100 views: noise, but every number points the wrong way.",
+  "verdict": "UNCLEAR (early signal negative: engaged 22 % vs 35 % predicted; avg view 23 %)",
   "video_id": "58TvzYDID2w",
   "length_s": 46.4,
   "sameness_test": "log/sheets/compare15.jpg: ep14/ep13 covers (flat low-poly, bottom captions, daylight camp) vs ep15 (smooth glowing cine characters, violet whiteout, words at top, cutaway diagram, black beat): not the same template"
@@ -38,7 +38,7 @@
    "story structure: no set-up, one continuous escape with one setback (edge snaps) instead of 4 turns around a crack",
    "Biscuit's role: the landmark on the shore that shows the way he came"
   ],
-  "result": "2027-01-01: no Windsor rows yet (rows end 2026-12-29; ep15 published 12-30 21:00Z, ep16 12-31 21:00Z).",
+  "result": "2027-01-02: no Windsor rows yet (rows end 2026-12-30).",
   "verdict": "TOO EARLY",
   "video_id": "80AkENfnW4c",
   "length_s": 29.4,
@@ -60,10 +60,30 @@
    "music: 112 BPM half-time, bell lead, minor chords (ep16: 171 BPM skip drums, marimba)",
    "ending: Biscuit crosses from one half into the other, then loop to frame 0"
   ],
-  "result": null,
-  "verdict": null,
+  "result": "2027-01-02: no Windsor rows yet (rows end 2026-12-30).",
+  "verdict": "TOO EARLY",
   "video_id": "nMj1DVtiNJg",
   "length_s": 38.4,
   "sameness_test": "log/sheets/compare17.jpg: ep16 (orange sunset lake, above/below-ice split, one ARM STRENGTH bar) vs ep17 (moonlit valley, LEFT/RIGHT split of two universes for most of the video, floating HOLLOW/SLOPE labels in wides, twin thermometers, sunrise). ep15 = violet ridge cutaways. Different structure, layout and palette; not 'same template, new topic'. Overlap: the words-at-top style and Bramble close-ups (locked story look)."
+ },
+ {
+  "ep": "ep18-tree-well",
+  "date": "2027-01-02",
+  "leak": "ep14 (34.8 s, 155 views, 26 engaged = 17 %): held 1.42 to 12 % (4.2 s), then the steepest stretch 1.19 -> 0.92 between 20 % and 29 % = 7.0-10.1 s: the 'why' scene explaining that shovelled snow needs an hour to set ('Shoveled snow needs an hour or more to freeze back into one solid mass'). Fourth video in a row (ep07, ep12, ep13, ep14) where viewers leave when the narrator starts explaining. Those who pass 10 s mostly finish (avg view 85 %). ep15 (story style) has 18 views, 22.9 % avg view: noise, early signal bad. ep16/ep17: no rows.",
+  "borrowed_pattern": "Benchmarks 2027-01-02: dog-POV clips (dachshund / chihuahua POV cams went viral on the novelty of seeing the world from dog height), the biggest Shorts of 2026 are participation games ('Guess the Animal') and 'real end twist' clips; survival Shorts guides say lead with life-or-death stakes. Taken: first-person POV through a pet's eyes, a wrong move that gets busted on screen, and a closing question that makes the viewer pick.",
+  "experiment": "WILDCARD (4th episode since INNOVATION.md): the whole story seen THROUGH BISCUIT'S EYES, told in Biscuit's own first-person words ('I'm Biscuit. My human just fell in. Head first.'). Camera at pup height with his muzzle and paws in frame; no narrator explanation at all: the facts are things Biscuit does (digs at the boots -> busted 'WRONG END', goes round to the side by the head) and what he sees in X-ray cutaways (Bramble calm, hands round his face making an air pocket). A 'SNOW TO HIS FACE' distance gauge that goes UP when he digs at the wrong end.",
+  "prediction": "engaged/views >= 25 % (ep14 17 %), audience_watch_ratio >= 1.0 at 30 % of the video (ep14 0.92 at 29 %), average view % >= 75",
+  "also_different": [
+   "camera: first-person POV at 0.45 m with muzzle/paws in frame (ep17: locked twin cameras and wides)",
+   "voice: Biscuit's inner voice in the first person ('I', 'my human'), not a third-person narrator",
+   "length 38.4 s -> ~31 s (-20 %)",
+   "setting and palette: bright midday powder forest, blue sky, deep green spruce, sun shafts (ep17: moonlit navy valley)",
+   "tracker: SNOW TO HIS FACE distance gauge in cm that rises on the wrong move (ep17: twin thermometers)",
+   "music: 138 BPM gallop drums with a square lead (ep17: 112 BPM half-time bell)",
+   "structure: single continuous rescue with a busted wrong move, no split screen (ep17: two universes side by side)",
+   "ending: third-person reveal of the pup for the first time, then loop to frame 0"
+  ],
+  "result": null,
+  "verdict": null
  }
 ]

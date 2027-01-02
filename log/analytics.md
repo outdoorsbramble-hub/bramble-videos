@@ -360,3 +360,10 @@ Channel median ≈ 130 views (ep05–ep14); ep14's 50 is one day only, so not th
 **Benchmarks:** log/benchmarks.md is 2 days old: not refreshed (owner watches usage).
 **Change for ep17 (log/experiments.json):** parallel-universe split screen: the viewer chooses between two camps on frame 0 and watches both nights at once; the fact (cold air pools in hollows) is shown as visible blue air, never explained in a scene. Prediction: engaged/views ≥ 30 %, watch ratio ≥ 0.8 at 15 %, average view ≥ 60 %.
 
+
+## 2027-01-02 — ep18 run (10:23 UK)
+`account_name` for 251835 = "Bramble Outdoors". Rows end 2026-12-30. Totals (12-20 → now): ep06 1,222 / 620 engaged; ep05 887 / 381; ep07 553 / 273; ep12 486 / 70 (14 %); ep13 257 / 40 (16 %) / 38 % avg view; **ep14 155 / 26 (17 %) / 84.9 % avg view**; ep11 111 / 48; ep09 101 / 36; ep10 76 / 31; **ep15 18 / 4 / 22.9 % avg view (publish day only)**; ep16/ep17 no rows.
+Channel median ≈ 130 views. ep15's 18 is one partial day, so the "three weak in a row" rule can't be applied yet. ep18 is the scheduled wildcard (4th episode since INNOVATION.md).
+**Where they leave (ep14 retention, 34.8 s, 26 engaged = noisy):** held 1.42 to 12 % (4.2 s), then the steepest stretch **1.19 → 0.92 between 20 % and 29 % (7.0-10.1 s)**, the 'why' scene: "Shoveled snow needs an hour or more to freeze back into one solid mass." Past 10 s they stay (avg view 85 %, the best since ep06). Fourth video in a row where the fall starts when the narrator begins explaining (ep07, ep12, ep13, ep14). ep15 (first story-style, 46 s) has an early 23 % average view on 18 views: too few to judge, but not encouraging.
+**Benchmarks:** refreshed (3 days old): biggest Shorts of 2026 are participation games and twist endings; dog-POV clips go viral on the point of view itself.
+**Change for ep18 (log/experiments.json):** WILDCARD, the whole story through Biscuit's eyes in his own words; no narrator explanation at all; the facts are moves he makes (wrong end busted, dig by the head) and what he sees in X-ray cutaways. Prediction: engaged/views ≥ 25 %, watch ratio ≥ 1.0 at 30 %, average view ≥ 75 %.

@@ -210,6 +210,17 @@ for x in G.get('fx',[]):
         for j in range(int(d*3)):
             o=rng.random()*d; k=int(o*SR); tt=T(.04); z=np.sin(2*np.pi*(700+700*rng.random())*tt)*np.exp(-tt/.008)*.12; m=min(len(z),len(y)-k); y[k:k+m]+=z[:m]
         i=int(x[1]*SR); n2=min(len(y),L-i); FALL[i:i+n2]+=np.stack([y[:n2],np.roll(y,500)[:n2]],1)*.8
+    elif x[0]=='dig':      # (Bramble ep18) paws digging snow: crunchy scoop + soft spray, repeated; ["dig",t0,t1(,rate per s)]
+        rate=x[3] if len(x)>3 else 6.5; n_=int((x[2]-x[1])*rate)
+        for j in range(n_):
+            t=T(.16); y=lp(hp(rng.standard_normal(len(t)),900),5200)*np.exp(-t/.035)*(.55+.3*rng.random())+lp(hp(rng.standard_normal(len(t)),2500),9000)*np.minimum(1,t/.02)*np.exp(-t/.07)*.25
+            y+=np.sin(2*np.pi*np.cumsum(140+80*np.exp(-t/.01))/SR)*np.exp(-t/.02)*.25; i=int((x[1]+j/rate+.012*rng.random())*SR); n=min(len(y),L-i); pn=.35*(1 if j%2 else -1)
+            if n>0: FALL[i:i+n]+=np.stack([y[:n]*(1-pn),y[:n]*(1+pn)],1)*.75
+    elif x[0]=='pant':     # (Bramble ep18) a husky pup panting close to the mic (his POV): breathy in/out pairs; ["pant",t0,t1(,gain)]
+        g=x[3] if len(x)>3 else 1; per=.26
+        for j in range(int((x[2]-x[1])/per)):
+            t=T(per*.8); y=lp(hp(rng.standard_normal(len(t)),700),3800)*np.sin(np.pi*t/(per*.8))**2*(.5 if j%2 else .32); i=int((x[1]+j*per)*SR); n=min(len(y),L-i)
+            if n>0: FALL[i:i+n]+=np.stack([y[:n],y[:n]],1)*.55*g
     elif x[0]=='rumble':
         d=x[2]-x[1]; t=T(d); g=(t/d)**1.3; rb=lp(rng.standard_normal((len(t),2)),110,3); rb/=np.abs(rb).max(); fall=rb*(.35+.9*g)[:,None]
         gr=np.sin(2*np.pi*np.cumsum(70+45*np.sin(2*np.pi*.6*t)+60*g+14*np.sin(2*np.pi*7*t))/SR); gr=lp(np.sign(gr)*np.abs(gr)**.4,900)*(.10+.16*g)*(.6+.4*np.sin(2*np.pi*1.1*t)); fall+=gr[:,None]

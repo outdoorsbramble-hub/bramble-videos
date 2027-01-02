@@ -18,3 +18,16 @@ Small stickman survival channel (outlierkit.com/channel/thestickmansurvives): 10
 1. One impossible sentence on frame 0, said and written identically ("He's standing on air"), not a question about a mistake.
 2. The viewer knows the danger before the character does (cutaway/split screen) — dramatic irony instead of "what's he doing wrong?".
 3. The answer is shown, not explained: the fact happens to the character on screen (no lecture scene after a gag).
+
+## 2027-01-02 (WebSearch + WebFetch; nothing watched)
+| source | numbers (as published) | what could be read |
+|---|---|---|
+| revid.ai "Most Viewed YouTube Shorts of 2026" (counts read 27 Dec 2026) | #3 "Guess The Animal" 1.06B; #9 "Guess the Animal" 688M; #6 a kids' slide-safety lesson 844M; #7 buckle-up safety lesson 780M; four "Real End Twist" clips 685M-1.16B | the giants are participation games (guess), plain safety lessons with a character, and twist endings |
+| Dog-POV clips (AOL/Dogtime on a dachshund POV cam; Boing Boing on a chihuahua POV) | reported as viral; no counts given | the hook is the novelty of seeing the world from dog height |
+| The Survival (vidIQ) | 2.6M subs; long-form builds, no Shorts in the sample | not a Shorts benchmark |
+| fluxnote.io survival Shorts guide | no numbers | "Lead with life-or-death stakes"; "This could save your life" hooks |
+
+**3 patterns they share that we do not use**
+1. The viewer plays along: a guess or pick that the video then answers (we only ask at the end).
+2. A twist or a busted wrong move in the middle, not only at the end.
+3. An unusual point of view as the hook itself (POV from a pet's height); we always film Bramble from outside.
