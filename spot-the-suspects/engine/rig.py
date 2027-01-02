@@ -316,10 +316,18 @@ def solve(f, t, pose, view, walk, sid, act, stride, facing, ph, bw):
         R = (fx * (bw + 3), -40); P.props['R'] = 'balloons'
     elif a == 'bucket':
         P.props['L'] = 'bucket'
+    elif a == 'wallet':
+        # E17: holds a stolen wallet up high and shakes it (the reveal brag)
+        k = math.sin(th * 9)
+        R = (fx * (bw + 2), -82 + 2.5 * k); P.props['R'] = 'wallet'
+    elif a == 'stash':
+        # E17: tucking the wallet into the front pocket (hands at the belly)
+        k = math.sin(th * 6)
+        R = (fx * 5, -28 + 2 * k); L = (fx * -5, -30) if not side else (fx * 8, -29); P.props['R'] = 'wallet'
     if side and a not in (None, 'bag', 'watch'):
         # in profile, both hands act toward the front; far hand trails slightly
         if a != 'vendthrow' and L == P.hands[0] or a in ('phone', 'wave', 'point', 'cup', 'drink', 'eat', 'hotdog', 'finger', 'flag', 'throw', 'selfie',
-                                    'floss', 'icecream', 'lolly', 'chat', 'scratch', 'magnify', 'passport', 'banana', 'lettuce', 'balloons'):
+                                    'floss', 'icecream', 'lolly', 'chat', 'scratch', 'magnify', 'passport', 'banana', 'lettuce', 'balloons', 'wallet'):
             L = (facing * 3, -24)
     P.hands = [L, R]
     return P

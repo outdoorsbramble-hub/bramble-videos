@@ -87,6 +87,11 @@ def held(ctx, kind, x, y, f, sd, t):
         ctx.move_to(x - 3, y); ctx.curve_to(x - 3, y - 5, x + 3, y - 5, x + 3, y); ctx.set_source_rgb(*INKC); ctx.set_line_width(1.2); ctx.stroke()
     elif kind == 'passport':
         ctx.rectangle(x - 3, y - 6, 6, 8); ink(ctx, hx('#7b2d26'), 1)
+    elif kind == 'wallet':
+        # E17: a fat purple wallet with a gold clasp and notes poking out
+        ctx.rectangle(x - 3, y - 12, 3, 4); ctx.rectangle(x + 1, y - 13, 3, 5); ctx.set_source_rgb(*hx('#7bd389')); ctx.fill()
+        ctx.rectangle(x - 6, y - 9, 12, 9); ink(ctx, hx('#8e44ad'), 1.1)
+        ctx.rectangle(x - 1.6, y - 6, 3.2, 3); ctx.set_source_rgb(*hx('#ffc93c')); ctx.fill()
     elif kind == 'lolly':
         ctx.move_to(x, y); ctx.line_to(x + 1, y - 11); ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(1.4); ctx.stroke()
         ctx.arc(x + 1, y - 14, 3.6, 0, 6.3); ink(ctx, hx('#ff4d8d'), 1)
