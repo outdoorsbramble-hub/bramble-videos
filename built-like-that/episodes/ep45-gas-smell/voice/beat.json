@@ -1,0 +1,357 @@
+{
+ "frames_per_bar": 60,
+ "key": 0,
+ "seed": 4545,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "hold": 3.4,
+ "intro": 3,
+ "drums": "spy",
+ "lead": "vibes",
+ "punch": 1.5,
+ "chords": [
+  [
+   40,
+   [
+    64,
+    67,
+    71
+   ]
+  ],
+  [
+   36,
+   [
+    60,
+    64,
+    67
+   ]
+  ],
+  [
+   43,
+   [
+    62,
+    67,
+    71
+   ]
+  ],
+  [
+   38,
+   [
+    62,
+    66,
+    69
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   76,
+   0,
+   79,
+   76,
+   0,
+   74,
+   71,
+   0
+  ],
+  [
+   72,
+   0,
+   76,
+   79,
+   0,
+   76,
+   72,
+   0
+  ],
+  [
+   74,
+   0,
+   71,
+   74,
+   0,
+   79,
+   78,
+   0
+  ],
+  [
+   74,
+   78,
+   0,
+   81,
+   79,
+   0,
+   78,
+   0
+  ]
+ ],
+ "hook2": [
+  [
+   88,
+   0,
+   0,
+   0,
+   86,
+   0,
+   83,
+   0
+  ],
+  [
+   84,
+   0,
+   0,
+   0,
+   88,
+   0,
+   84,
+   0
+  ],
+  [
+   86,
+   0,
+   0,
+   0,
+   83,
+   0,
+   86,
+   0
+  ],
+  [
+   90,
+   0,
+   88,
+   0,
+   86,
+   0,
+   83,
+   0
+  ]
+ ],
+ "sections": [
+  [
+   "drop",
+   7
+  ],
+  [
+   "quiet",
+   4
+  ],
+  [
+   "big",
+   14
+  ]
+ ],
+ "fx": [
+  [
+   "whoomph",
+   0.1,
+   1.1
+  ],
+  [
+   "bonk",
+   0.4
+  ],
+  [
+   "shatter",
+   0.6,
+   0.5
+  ],
+  [
+   "flare",
+   2.0,
+   0.9
+  ],
+  [
+   "hiss",
+   2.0,
+   3.2,
+   0.5
+  ],
+  [
+   "latch",
+   7.85
+  ],
+  [
+   "hiss",
+   8.0,
+   19.0,
+   0.34
+  ],
+  [
+   "ping",
+   30.6
+  ],
+  [
+   "ping",
+   31.4
+  ],
+  [
+   "ping",
+   32.2
+  ],
+  [
+   "hiss",
+   41.9,
+   50.2,
+   0.3
+  ],
+  [
+   "sniff",
+   43.9,
+   0.9
+  ],
+  [
+   "creak",
+   49.3,
+   49.9
+  ],
+  [
+   "latch",
+   51.9
+  ],
+  [
+   "hiss",
+   51.9,
+   52.0,
+   0.01
+  ]
+ ],
+ "lines": [
+  {
+   "at": 0.01,
+   "cap": "Why does gas smell|like r:rotten_eggs?",
+   "say": "Why does gas smell like rotten eggs?"
+  },
+  {
+   "at": 1.05,
+   "cap": "Imagine it r:didn't.",
+   "say": "Imagine it didn't."
+  },
+  {
+   "at": 1.72,
+   "cap": "Real gas has|c:no_smell at all.",
+   "say": "Real gas has no smell at all."
+  },
+  {
+   "at": 3.25,
+   "cap": "c:Gas_vision: on.",
+   "say": "Gas vision on."
+  },
+  {
+   "at": 3.9,
+   "cap": "A bag knocks|the r:hob_knob.",
+   "say": "A bag knocks the hob knob."
+  },
+  {
+   "at": 4.75,
+   "cap": "No flame.|Just r:gas.",
+   "say": "No flame. Just gas."
+  },
+  {
+   "at": 5.6,
+   "cap": "She can't see it.|She can't r:smell_it.",
+   "say": "She can't see it. She can't smell it."
+  },
+  {
+   "at": 6.9,
+   "cap": "And it keeps r:coming.",
+   "say": "And it keeps coming."
+  },
+  {
+   "at": 7.6,
+   "cap": "At r:5% in the air,|one spark is enough.",
+   "say": "At five percent in the air, one spark is enough."
+  },
+  {
+   "at": 9.0,
+   "cap": "Even a r:light_switch.",
+   "say": "Even a light switch."
+  },
+  {
+   "at": 10.05,
+   "cap": "In o:1937,|gas leaked|under a school in Texas.",
+   "say": "In nineteen thirty-seven, gas leaked under a school in Texas."
+  },
+  {
+   "at": 11.85,
+   "cap": "No one could|smell it.",
+   "say": "No one could smell it."
+  },
+  {
+   "at": 12.5,
+   "cap": "One spark.|Nearly o:300 people died.",
+   "say": "One spark. Nearly three hundred people died."
+  },
+  {
+   "at": 14.25,
+   "cap": "So now, they make it|c:stink.",
+   "say": "So now, they make it stink."
+  },
+  {
+   "at": 15.1,
+   "cap": "They add a smelly chemical:|a y:mercaptan.",
+   "say": "They add a smelly chemical, a mercaptan."
+  },
+  {
+   "at": 16.5,
+   "cap": "Your nose catches it|under c:1_part|in a c:billion.",
+   "say": "Your nose catches it at under one part in a billion."
+  },
+  {
+   "at": 18.0,
+   "cap": "The US rule:|smell it at c:1/5|of the danger level.",
+   "say": "The American rule: smell it at one fifth of the danger level."
+  },
+  {
+   "at": 20.05,
+   "cap": "British law|demands it c:too.",
+   "say": "British law demands it too."
+  },
+  {
+   "at": 20.95,
+   "cap": "Same morning.|With the y:stink.",
+   "say": "Same morning. With the stink."
+  },
+  {
+   "at": 21.85,
+   "cap": "At c:1%,|she smells it.",
+   "say": "At one percent, she smells it."
+  },
+  {
+   "at": 22.75,
+   "cap": "c:Five_times below|the danger line.",
+   "say": "Five times below the danger line."
+  },
+  {
+   "at": 23.8,
+   "cap": "Plenty of time|to c:act.",
+   "say": "Plenty of time to act."
+  },
+  {
+   "at": 24.5,
+   "cap": "Windows c:open.|Don't touch r:switches.",
+   "say": "Windows open. Don't touch any switches."
+  },
+  {
+   "at": 25.9,
+   "cap": "Gas off.|Get out, and c:call.",
+   "say": "Gas off. Get out, and call."
+  },
+  {
+   "at": 26.9,
+   "cap": "It stinks on c:purpose.",
+   "say": "It stinks on purpose."
+  },
+  {
+   "at": 27.6,
+   "cap": "It's built like that|for a c:reason.",
+   "say": "It's built like that for a reason."
+  },
+  {
+   "at": 28.6,
+   "cap": "What does it smell like|to o:you? Eggs or o:cabbage?",
+   "say": "What does it smell like to you? Eggs, or cabbage?"
+  }
+ ],
+ "bars": 32
+}

@@ -92,6 +92,13 @@ def whistle(m,d=.5):   # (ep44) breathy whistle/flute: sine + a little 2x, slow 
     t=T(d); w=f(m)*(1+.006*np.sin(2*np.pi*5.2*t)*np.minimum(1,t/.15)); ph=2*np.pi*np.cumsum(w)/SR; x=np.sin(ph)+.18*np.sin(2*ph)+.05*np.sin(3*ph)
     br=hp(lp(rng.standard_normal(len(t)),f(m)*3),f(m)*.8)*(.35*np.exp(-t/.05)+.06); return (x*.9+br)*np.minimum(1,t/.018)*np.exp(-t/.9)*np.minimum(1,(d-t)/.03)*.5
 WH={}
+def vibes(m,d=1.1):   # (ep45) vibraphone: soft mallet (1x + 4x partial that fades fast), motor tremolo ~5.5 Hz, long soft ring
+    t=T(d); tr=1+.28*np.sin(2*np.pi*5.5*t); y=(np.sin(2*np.pi*f(m)*t)*np.exp(-t/.55)+.35*np.sin(2*np.pi*f(m)*4*t)*np.exp(-t/.09)+.08*np.sin(2*np.pi*f(m)*10*t)*np.exp(-t/.02))*tr
+    return np.tanh(y*np.minimum(1,t/.003)*1.2)*.5
+VB={}
+def vb(m):
+    if m not in VB: VB[m]=vibes(m)
+    return VB[m]
 def wh(m):
     if m not in WH: WH[m]=whistle(m,B*.9)
     return WH[m]
@@ -108,7 +115,7 @@ SHK=shaker()
 def chord(b): return CH[(b-I)%4]
 def drop(b,big):
     t0=b*BAR; r,c=chord(b); h=HOOK[(b-I)%4]; h2=HOOK2[(b-I)%4]
-    ks,cs={'four':((0,1,2,3),(1,3)),'half':((0,1.5,2.75),(2,)),'break':((0,.75,2.5),(1,3)),'gallop':((0,.5,2,2.5),(1,3)),'skip':((0,1.75,2.5),(1,3,3.5)),'twostep':((0,1.25,2.75),(1,3)),'stomp':((0,.5,2,3.25),(1,2.5,3)),'clock':((0,.75,1.5,2.5),(1,3)),'ratchet':((0,1.5,2.5),(1,3)),'bap':((0,.75,1.75,2.5),(1,3)),'campfire':((0,2,2.75),(1,3)),'halftime':((0,1.75,2.5),(2,)),'shuffle':((0,1.67,2.33),(1,3))}[DR]   # (ep44) shuffle = swung kettle-drum groove: kick 1, the last triplet of 2 and the swung and-of-3, claps 2 + 4 with ghost snares, triplet-swung hats   # (ep43) halftime = half-time groove: kick 1, the a-of-2 and the and-of-3, one fat snare on 3, 16th hats with a roll into the next bar   # (ep42) campfire = folk stomp-clap: stomp 1, 3 and the a-of-3, claps 2 + 4 doubled, a swung shaker on every 16th   # (ep41) bap = boom-bap: kick 1, a-of-1, a-of-2, and-of-3, snare 2 + 4, heavily swung hats   # (ep38) ratchet = kick 1, and-of-2, and-of-3 + a metal clack on every 8th (coaster lift hill)   # (ep37) clock = syncopated kick + ticking 16th rims (countdown feel)   # (ep34) twostep = UK-garage style: kick 1, the 'a' of 2, the 'a' of 3, swung hats   # (ep33) skip = kick on 1, the 'and' of 2 and 3.5; claps 2, 4 and a pickup   # (ep32) gallop = double kick on 1 and 3
+    ks,cs={'four':((0,1,2,3),(1,3)),'half':((0,1.5,2.75),(2,)),'break':((0,.75,2.5),(1,3)),'gallop':((0,.5,2,2.5),(1,3)),'skip':((0,1.75,2.5),(1,3,3.5)),'twostep':((0,1.25,2.75),(1,3)),'stomp':((0,.5,2,3.25),(1,2.5,3)),'clock':((0,.75,1.5,2.5),(1,3)),'ratchet':((0,1.5,2.5),(1,3)),'bap':((0,.75,1.75,2.5),(1,3)),'campfire':((0,2,2.75),(1,3)),'halftime':((0,1.75,2.5),(2,)),'shuffle':((0,1.67,2.33),(1,3)),'spy':((0,1.5,2.5,3.75),(1,3))}[DR]   # (ep45) spy = surveillance groove: kick 1, and-of-2, and-of-3, the a-of-4; claps 2 + 4; ticking rim 8ths + an open hat on the a-of-2   # (ep44) shuffle = swung kettle-drum groove: kick 1, the last triplet of 2 and the swung and-of-3, claps 2 + 4 with ghost snares, triplet-swung hats   # (ep43) halftime = half-time groove: kick 1, the a-of-2 and the and-of-3, one fat snare on 3, 16th hats with a roll into the next bar   # (ep42) campfire = folk stomp-clap: stomp 1, 3 and the a-of-3, claps 2 + 4 doubled, a swung shaker on every 16th   # (ep41) bap = boom-bap: kick 1, a-of-1, a-of-2, and-of-3, snare 2 + 4, heavily swung hats   # (ep38) ratchet = kick 1, and-of-2, and-of-3 + a metal clack on every 8th (coaster lift hill)   # (ep37) clock = syncopated kick + ticking 16th rims (countdown feel)   # (ep34) twostep = UK-garage style: kick 1, the 'a' of 2, the 'a' of 3, swung hats   # (ep33) skip = kick on 1, the 'and' of 2 and 3.5; claps 2, 4 and a pickup   # (ep32) gallop = double kick on 1 and 3
     for q in ks: put(dr,K,t0+q*B,.95*PU); put(dr,np.sin(2*np.pi*f(r-12 if r>40 else r)*T(.22))*np.exp(-T(.22)/.09)*.55*(PU-1)*2,t0+q*B); kt.append(t0+q*B)
     for q in cs: put(dr,C,t0+q*B,.85)
     for q in range(4):
@@ -123,6 +130,9 @@ def drop(b,big):
         if DR=='halftime' and q==3:
             for s in range(6): put(dr,H,t0+(q+.5+s/12)*B,.25+.05*s,.2*(-1)**s)
             put(dr,C,t0+(q+.75)*B,.3)
+        if DR=='spy':
+            put(dr,TK,t0+(q+.5)*B,.42,.35*(-1)**q)
+            if q==1: put(dr,HO,t0+(q+.75)*B,.35,-.2)
         if DR=='clock':
             for s in range(4): put(dr,TK,t0+(q+s/4)*B,.5 if s==0 else .28,.4*(-1)**s)
     for s in range(8):      # driving octave bass, pushed off the kick
@@ -132,7 +142,7 @@ def drop(b,big):
     for m in c+[c[0]+12]: x=sup(m,BAR,5,.18,2200); put(mu,x*env(len(x),.05,1,.8,.08)[:,None],t0,.07 if not big else .11)
     for s,m in enumerate(h):
         if m:
-            put(le,(wh(m)*1.3 if LEAD=='whistle' else mb(m)*1.35 if LEAD=='musicbox' else bj(m)*1.4 if LEAD=='banjo' else rhodes(m)*1.3 if LEAD=='rhodes' else kalimba(m)*1.35 if LEAD=='kalimba' else glass(m,.6)*1.3 if LEAD=='glass' else square(m,B*.48)*1.25 if LEAD=='square' else piano(m,.7)*1.2 if LEAD=='piano' else marimba(m)*1.25 if LEAD=='marimba' else brass(m,B*.46)*1.3 if LEAD=='brass' else pluck(m,.5,1.0 if LEAD=='bell' else 2.4)),t0+s*B/2,.62,-.1); x=sup(m,B*.48,5,.1,5000 if big else 3200); put(le,x*env(len(x),.004,.12,.5,.03)[:,None],t0+s*B/2,.24 if not big else .32)
+            put(le,(vb(m)*1.4 if LEAD=='vibes' else wh(m)*1.3 if LEAD=='whistle' else mb(m)*1.35 if LEAD=='musicbox' else bj(m)*1.4 if LEAD=='banjo' else rhodes(m)*1.3 if LEAD=='rhodes' else kalimba(m)*1.35 if LEAD=='kalimba' else glass(m,.6)*1.3 if LEAD=='glass' else square(m,B*.48)*1.25 if LEAD=='square' else piano(m,.7)*1.2 if LEAD=='piano' else marimba(m)*1.25 if LEAD=='marimba' else brass(m,B*.46)*1.3 if LEAD=='brass' else pluck(m,.5,1.0 if LEAD=='bell' else 2.4)),t0+s*B/2,.62,-.1); x=sup(m,B*.48,5,.1,5000 if big else 3200); put(le,x*env(len(x),.004,.12,.5,.03)[:,None],t0+s*B/2,.24 if not big else .32)
             if big and h2[s]: put(le,pluck(h2[s],.45,.7),t0+s*B/2,.26,.35)
     if (b-I)%4==3:          # fill at the end of every 4 bars
         for s in range(4): put(dr,C,t0+(3+s/4)*B,.35+.12*s)
@@ -151,7 +161,7 @@ for a,b in QUIET:
     for q in range(a,b):
         quiet(q)
         for s,m in enumerate(HOOK[q%4 if a==0 else (q-I)%4]):
-            if m and not(q==b-1 and s>5): put(le,mb(m)*1.2 if LEAD=='musicbox' else wh(m)*1.1 if LEAD=='whistle' else piano(m),q*BAR+s*B/2,.62,-.15)
+            if m and not(q==b-1 and s>5): put(le,vb(m)*1.25 if LEAD=='vibes' else mb(m)*1.2 if LEAD=='musicbox' else wh(m)*1.1 if LEAD=='whistle' else piano(m),q*BAR+s*B/2,.62,-.15)
     n=min(b-a,2.6 if a else 1.35)*BAR; put(fx,riser(n),b*BAR-n-.10,.95)
     if a and b-a>=3:
         for i in range(28): put(dr,C,(b-2)*BAR+i*(2*BAR-.25)/28,.08+.4*(i/28)**2)
@@ -289,6 +299,13 @@ for x in G.get('fx',[]):
         for j in range(int(d*40)):
             k=int(rng.random()*(len(t)-3000)); tt=T(.05); y[k:k+len(tt)]+=np.sin(2*np.pi*np.cumsum((250+600*rng.random())*(1+4*tt))/SR)*np.exp(-tt/.01)*.35
         y=y/np.abs(y).max()*.55*np.minimum(1,t/.25); y[-int(.02*SR):]*=np.linspace(1,0,int(.02*SR)); put(fx,np.stack([y,np.roll(y,180)],1)*g,x[1],.8)
+    elif x[0]=='hiss':     # (ep45) gas escaping from an unlit hob: steady thin hiss (band noise 2.5-9 kHz) with a faint flutter, fades in, stops dead at the end; ["hiss",t0,t1(,gain)]
+        g=x[3] if len(x)>3 else 1.; d=x[2]-x[1]; t=T(d); y=lp(hp(rng.standard_normal(len(t)),2500),9000)*(1+.15*np.sin(2*np.pi*7*t))*np.minimum(1,t/.4)*.5; y[-int(.02*SR):]*=np.linspace(1,0,int(.02*SR)); put(fx,np.stack([y,np.roll(y,90)],1)*g,x[1],.8)
+    elif x[0]=='whoomph':  # (ep45) gas lighting all at once: a deep soft whump + a roaring flare of air that dies away; ["whoomph",sec(,gain)]
+        g=x[2] if len(x)>2 else 1.; t=T(1.8); w=np.sin(2*np.pi*np.cumsum(90*np.exp(-t/.08)+38)/SR)*np.exp(-t/.25)*1.1+lp(hp(rng.standard_normal(len(t)),150),3000)*np.minimum(1,t/.02)*np.exp(-t/.45)*.9; w=np.tanh(w*1.3); put(fx,np.stack([w,w*.95],1)*g,x[1],1.)
+    elif x[0]=='sniff':    # (ep45) two quick sniffs: short airy noise bursts through the nose; ["sniff",sec(,gain)]
+        g=x[2] if len(x)>2 else 1.; t=T(.18); b1=lp(hp(rng.standard_normal(len(t)),1200),5000)*np.sin(np.pi*t/.18)**2*.6
+        for k in (0,.26): put(fx,np.stack([b1,b1],1)*g,x[1]+k,.9)
     elif x[0]=='click':    # (ep44) a kettle switch snapping off: hard plastic thock + a short spring ring; ["click",sec(,gain)]
         g=x[2] if len(x)>2 else 1.; t=T(.4); y=hp(rng.standard_normal(len(t)),1200)*np.exp(-t/.004)*.9+np.sin(2*np.pi*np.cumsum(300+900*np.exp(-t/.006))/SR)*np.exp(-t/.03)*.8+np.sin(2*np.pi*2400*t)*np.exp(-t/.06)*.12
         put(fx,np.stack([y,y],1)*g,x[1],.95)

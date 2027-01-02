@@ -446,6 +446,22 @@
    "people": true,
    "one_change_vs_ref": "the drop lands on a bet the viewer makes (three kettles, pick one) with a persistent race scoreboard, instead of a story or a lecture",
    "results": null
+  },
+  {
+   "ep": 45,
+   "topic": "why gas smells like rotten eggs = natural gas has no smell; a mercaptan stench is added so your nose catches a leak at ~1 %, a fifth of the ~5 % where it can ignite (after the 1937 New London school explosion)",
+   "staging": "evening birthday party in a flat: frame 0 he holds a lit lighter to the hob with a faint green gas haze around it, everyone dancing; at 0.12 s a WHOOMPH of flame blooms off the hob and blows him back, arms up, into a friend's tray, glasses fly; wide: the glow swells out of the kitchen across the ceiling, everyone ducks and turns away; white-out, black at 3.2 s; calm daylight close-up of the hob knobs. No hint of the reason.",
+   "first_line": "Why does gas smell like rotten eggs?",
+   "twist": "'Imagine it didn't. Real gas has no smell at all.' (sets up the mystery; the answer, that the smell is added, comes only after the drop)",
+   "hit_s": 6.0,
+   "bpm": 120,
+   "key": "E minor (Em-C-G-D)",
+   "drums": "spy (NEW)",
+   "lead": "vibes (NEW)",
+   "shots_before_hit": 3,
+   "people": true,
+   "one_change_vs_ref": "the drop lands on CCTV footage in false-colour gas vision (the invisible danger made visible) with a live gas meter, instead of a race/bet or a lecture",
+   "results": null
   }
  ],
  "recent_old_format": {

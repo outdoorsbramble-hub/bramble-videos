@@ -253,5 +253,24 @@
   ],
   "result": null,
   "verdict": null
+ },
+ {
+  "ep": 45,
+  "date": "2027-01-02",
+  "written": "13:35, after voice + music, before any scene code (12:41 run)",
+  "leak": "No new YouTube curve: Windsor's YouTube data still ends ~31 Dec (3 h cache); the only Shorts with new-format data are ep33 (180 views), ep34 (122) and ep35 (50, noise). ep33/ep34 curves (read 09:41) fall hardest 1-6 s after the drop on the first explanation shots (ep33 0.97 -> 0.68 at 8.2-13.0 s) and again right after a slogan/'this is over' beat (ep34 0.55 -> 0.44 at 40-42.7 s). Instagram at 12:45: ep41 countdown + tracker 1,065 views / 29.0 % skip / 20.6 s avg; ep42 relay + scoreboard 679 / 31.0 % / 12.5 s; ep43 one-shot time-lapse 142 / 31.1 % / 14.9 s (evening); ep44 kettle race just published. So the first seconds hold (skip ~29-31 % on ep41-44 vs 36-50 % on ep38-40), but people still leave in the first explanation after the drop; a live tracker with something to watch build is the one device with a lift.",
+  "borrowed_pattern": "'Caught on camera' security-footage Shorts (fixed high-corner CCTV view, timestamp, REC dot, camera numbers) + 'what it would look like if you could see it' visualisations (thermal / X-ray vision) used by science Shorts. No channel's footage, script, title or artwork copied. Benchmarks fresh (1 Jan), not refreshed (3-day rule).",
+  "experiment": "WILDCARD (never made here): CCTV + GAS VISION. After the drop the story is told as found security-camera footage of one morning in a flat (CAM 1 KITCHEN / CAM 2 LOUNGE, timestamps, REC), switched to a false-colour GAS VISION that shows the invisible gas pouring from a knocked hob knob; a live GAS-IN-THE-AIR meter climbs toward a red 5 % IGNITES line. The quiet dip is the 1937 Texas school card (no people). The second drop adds the stink: a blueprint injector drips mercaptan into the main, a cyan 1 % YOU SMELL IT line appears on the meter far below the red one, and the SAME morning replays on CCTV: she smells it at 1 %, opens the windows, leaves the switches, turns the gas off and calls 0800 111 999 while the gas-vision cloud drains out. The explanation is the meter itself (the gap between the two lines is the design).",
+  "prediction": "Instagram skip <= 30 % and avg watch >= 16 s at ~24 h, views >= 500 (an everyday mystery with a twist answer); YouTube audience_watch_ratio >= 0.85 at ~9 s (3 s after the 6.0 s drop) and no fall > 0.08 between 6 and 20 s; comments >= 2 (eggs or cabbage).",
+  "also_different": [
+   "STRUCTURE: found CCTV footage + a replay of the same morning with one change (ep44 three-way race with a bet, ep43 one unbroken time-lapse, ep42 relay)",
+   "CAMERA: fixed high-corner security cameras with a slight fish-eye and scanlines, cut CAM 1 / CAM 2 on the beat (ep44 handheld moving camera around an island)",
+   "SETTING + PALETTE: evening party in the hook, then a false-colour teal/black GAS VISION with a glowing green cloud (ep44 warm mint morning kitchen)",
+   "MUSIC: E minor Em-C-G-D at 120 BPM, NEW 'spy' drums with ticking rims, NEW 'vibes' vibraphone lead (ep44 C major shuffle + whistle at 112.5)",
+   "CAPTIONS: NEW terminal/CCTV log captions, monospace green text typed out with a block cursor (ep44 label-maker tape)",
+   "LENGTH: 64 s (ep44 68.3 s); ENDING: the question over the empty airing kitchen (ep44 over a blurred morning with A/B/C chips)"
+  ],
+  "result": null,
+  "verdict": null
  }
 ]
