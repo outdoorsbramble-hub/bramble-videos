@@ -64,5 +64,28 @@
   "result": null,
   "verdict": null,
   "leak_update": "1 Jan 08:12, after the script was built: ep07 now has a curve, but from only 43 viewers (noise): 1.00 to 0.72 between 4.6 and 11 s, then a slide to 0.40 at 47 s, then flat. ep04 (280 viewers) read exactly: 0.84 at 10 s, 0.48 at 50 s, so it loses 0.36 in that stretch, not 0.40 as written in the prediction. Same shape both times: drop after the hook, then a slow slide."
+ },
+ {
+  "ep": 11,
+  "date": "2027-01-02",
+  "topic": "cracking your knuckles",
+  "wildcard": false,
+  "leak": "Written 06:15, before Windsor's quota resets at 08:00, so it rests on the 1 Jan reading: ep04 (280 viewers) falls 1.27 to 0.84 by 10 s, then slides steadily to 0.48 at 50 s. ep07 (43 viewers, noise) has the same shape. Likely reason for the slide: nothing early in the video is left unanswered, so there is no reason to wait for the end.",
+  "borrowed_pattern": "A side-by-side test with one clear winner to wait for (A against B, same person), as in challenge and 'I did X for 30 days' Shorts; plus a belief everybody was told as a child, busted at the end.",
+  "experiment": "One hand against the other. From the first step the orange hand gets cracked and the blue hand never does, and two counters at the bottom keep score (36,500 against 0). The viewer waits to see which hand is ruined; the answer (neither) comes only at about 50 s, in the dark, on an X-ray.",
+  "prediction": "the curve loses less than 0.30 between 10 s and 50 s (ep04: 0.36); average view percentage above 65 %",
+  "also_different": [
+   "opening: two giant hands in front of his face, one swollen and one perfect, no fainting, no food",
+   "story: a 50-year test of one hand, told on two hands that are characters",
+   "jump in amount: a mechanical clay counter that clunks over, instead of floors or gumballs",
+   "palette: hard split screen, orange against blue",
+   "tracker: two score chips beside his body, never across it",
+   "people: one man as a boy, grown up and old",
+   "music: 103 bpm, about the tempo of the owner's reference (ep10 120, ep09 144)",
+   "length: about 60 s and 146 words (ep10 67.5 s, 158 words)",
+   "ending: a happy, funny payoff (he tells his mother she was wrong) instead of ep10's sad one"
+  ],
+  "result": null,
+  "verdict": null
  }
 ]
