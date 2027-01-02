@@ -1290,5 +1290,34 @@
    "freshness": 8,
    "accuracy": 10
   }
+ },
+ {
+  "ep": 44,
+  "slug": "ep44-kettle-switch",
+  "title": "Why does your kettle switch itself off?",
+  "date": "2027-01-02",
+  "slot": "12:30 (Sat) on Instagram; YouTube Sat 2 Jan 12:30",
+  "length_s": 68.3,
+  "version": 1,
+  "format": "HYBRID, THE KETTLE RACE (PICK ONE): 3D morning-kitchen hook 0-5.2 s ('Why does your kettle switch itself off? Imagine it never did. It has no timer. So how does it know?': frame 0 the kettle at a violent boil, lid flips at 0.2 s and a burst of steam hits the man leaning over it at 0.3 s, his mug flies; wide: kitchen full of steam, tea towel waving, coughing; close: kettle rattling as his hand lunges for the switch), black, calm kettle; DROP 6.4 s on three kettles (A normal / B lid open / C empty) + three flatmates; viewer asked to pick (A/B/C chips, flatmates point); persistent RACE TRACKER (heat, water, status, finishing order, TIME-LAPSE tag); switch-on close; C clicks first 15.6 -> blueprint boil-dry switch; A clicks 23.75 (macro) -> B keeps going -> blueprint steam path (channel in the handle, two-metal disc bends and snaps, jam-jar lid); 3D lid open with escaping-steam ink; quiet dip 38.4-44.8 B's water falling; DROP 2 44.8 B clicks off -> blueprint 'saved by switch 2'; why steam (mountain: boils below 100 C, a 100 C switch never trips); 1955 first self-switching kettle (steam + bimetal strip); morning wide; slogan + logo 60.25; question 'Which one did you pick? A, B or C?' with A/B/C chips, held 4.3 s. Captions NEW: label-maker tape.",
+  "voice": "am_michael 1.08",
+  "people": "three flatmates, NEW rider.js kit: man (dark skin, short black hair, green hoodie), woman (fair, blonde ponytail, red top), woman (brown skin, dark bob, purple top); nobody hurt (a steam burst startles him, a mug flies)",
+  "buffer_asset": "6b38ceaf28e81da6694dad58",
+  "posts": {
+   "youtube_windsor": "xQNUXw-N5go",
+   "instagram": "6b38ceb94ded4d9c9173ffea",
+   "tiktok": null
+  },
+  "tiktok_note": "no TikTok channel in the Buffer org (list_channels 2 Jan 09:43 lists only YouTube + Instagram)",
+  "music": "C major C-G-Am-F, 112.5 BPM, NEW drums 'shuffle', NEW lead 'whistle', fx boil/click/latch/clink/bonk/clunk",
+  "gate": {
+   "hook": 8,
+   "clarity": 8,
+   "visuals": 8,
+   "pacing": 7,
+   "ending": 8,
+   "freshness": 8,
+   "accuracy": 10
+  }
  }
 ]

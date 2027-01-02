@@ -1245,3 +1245,31 @@ IG: ep38 171 views (skip 36.2 %, avg 12.6 s), ep39 167 (38.0 %, 11.6 s), ep40 11
 - YouTube YPP: 23 / 1,000 subs; engaged Shorts views ≈ 21.0k / 10M in 90 days (no new data). Early tier 23/500, ~21.0k / 3M. From 1 Feb 2027 new applicants need 20M / 90 d.
 - TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
 - Instagram: ~23.8k views across 42 reels. No UK Reels payout.
+
+## 2027-01-02 09:41 run — ep44 kettle switch → Instagram Sat 2 Jan 12:30; YouTube Sat 2 Jan 12:30 (HYBRID: the kettle race, pick one)
+- Slot check (Buffer list_posts 09:43, Instagram scheduled/sending/error: none; ep43 went out Fri 21:04). Earliest open Instagram slot ≥2 h away and <30 h = today 12:30 (2 h 47 min away at the start; nothing before lunchtime ✓).
+  YouTube: last booked in log/youtube_queue.json = ep43 Fri 21:00 → next free slot Sat 12:30 (Windsor xQNUXw-N5go, private + publish_at; account_name re-checked = "Built Like That" right before the upload). Instagram post 6b38ceb94ded4d9c9173ffea.
+  ep31 v2 mp4 in videos/ is the owner-awaited swap, not a failed upload: left alone. Next: today 17:00 (12:41 run → ep45, the WILDCARD, YouTube Sat 17:00), then 21:00 (15:41 run).
+- TIMING: no nudge. Honest note on 3 a day: Instagram is recovering inside the same 3-a-day plan (ep41 973, ep42 596 at ~17 h) after ep35-40 stalled at 75-210, so the stall was the formats, not the frequency. YouTube: the first new-format Shorts with data (ep33 180, ep34 122, ep35 50 views at 1-2 days) are far below eps 7-28 (~1.0-1.4k), but their windows are short; watching whether they catch up before blaming 3 a day.
+- Benchmarks: not refreshed (1 Jan entry is fresh; next 4 Jan).
+- CHANNELS: Buffer lists only YouTube + Instagram. No TikTok post.
+
+### Analytics snapshot 2027-01-02 09:45 UK (IG: Windsor builtlikethat_ig; YouTube: Windsor 286774, data now to ~31 Dec)
+| ep | slot | YT views | YT engaged | YT avg view % | IG views | IG reach | IG skip | IG avg watch | IG likes |
+|---|---|---|---|---|---|---|---|---|---|
+| 33 office chair | Tue 17:00 (YT Wed 12:30) | 180 | 106 | 50.3 % | | | | | |
+| 34 revolving doors | Tue 21:00 (YT Wed 17:00) | 122 | 73 | 54.7 % | | | | | |
+| 35 seatbelt | Wed 12:30 (YT Wed 21:00) | 50 | 33 | 25.3 % | 210 | 184 | 28.8 % | 11.6 s | 2 |
+| 38 coaster clicks | Thu 12:30 | n/a yet | | | 171 | 150 | 36.2 % | 12.6 s | 0 |
+| 39 pump click | Thu 17:00 | n/a yet | | | 171 | 167 | 38.9 % | 11.5 s | 1 |
+| 40 washer lock | Thu 21:00 | n/a yet | | | 112 | 105 | 50.0 % | 7.2 s | 0 |
+| 41 UK plug (countdown) | Fri 12:30 | n/a yet | | | 973 | 879 | 29.0 % | 18.7 s | 15 |
+| 42 matches (relay) | Fri 17:00 | n/a yet | | | 596 | 545 | 30.5 % | 12.5 s | 6 |
+| 43 smoke alarm (one shot) | Fri 21:00 | n/a yet | | | 140 (~13 h) | 131 | 30.8 % | 15.1 s | 2 |
+YouTube: 23 subscribers. Instagram followers 8. Curves read this run: ep33, ep34 (reviews.md, ep44).
+
+### Monetisation progress (2027-01-02 09:45)
+- YouTube YPP: 23 / 1,000 subs; engaged (qualified-type) Shorts views ≈ 21.3k / 10M in 90 days (adds ep33-35; approximate, windowed reads). Early tier: 23/500 subs, ~21.3k / 3M, public uploads ✓.
+  From 1 Feb 2027 new applicants need 20M / 90 d.
+- TikTok Creator Rewards: no TikTok channel in Buffer. 0 / 10,000 followers, 0 / 100,000 30-day views.
+- Instagram: ~25.2k views across 43 reels, 8 followers. No UK Reels payout; audience building only.

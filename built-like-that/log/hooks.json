@@ -397,7 +397,7 @@
    "shots_before_hit": 4,
    "people": true,
    "one_change_vs_ref": "the hook names NO answer at all (ep31/ep32 curves fell hardest right after hook lines that named the answer); the twist line promises a numbered countdown instead",
-   "results": null
+   "results": "IG ~21 h (2 Jan 09:45): 973 views, reach 879, skip 29.0 %, avg 18.7 s, 15 likes, 1 save"
   },
   {
    "ep": 42,
@@ -413,7 +413,7 @@
    "shots_before_hit": 4,
    "people": true,
    "one_change_vs_ref": "the drop lands on a try-fail relay (four attempts, one per half bar) instead of a first story beat; the hook is three separate flares hitting three people in the first 5 s",
-   "results": null
+   "results": "IG ~17 h (2 Jan 09:45): 596 views, reach 545, skip 30.5 %, avg 12.5 s, 6 likes"
   },
   {
    "ep": 43,
@@ -429,6 +429,22 @@
    "shots_before_hit": 4,
    "people": true,
    "one_change_vs_ref": "a comic domestic hook (a knock, not a disaster) for a question nearly everyone has lived; the drop lands on a one-shot time-lapse of the same night with a live tracker instead of a cut to a diagram",
+   "results": "IG ~13 h (2 Jan 09:45): 140 views, reach 131, skip 30.8 %, avg 15.1 s, 2 likes"
+  },
+  {
+   "ep": 44,
+   "topic": "why kettles switch themselves off = steam runs down a channel to a two-metal disc that snaps (lid open: the steam escapes); a second disc under the floor cuts an empty or boiled-dry kettle",
+   "staging": "shared kitchen, morning: frame 0 the kettle already at a violent boil (steam column, lid rattling, jug jiggling on its base); its lid flips open at 0.2 s and a burst of steam hits the man leaning over it at 0.3 s, his mug flies out of his hand and lands on the island; he recoils arms up, a flatmate backs away; wide: the kitchen full of steam, one flatmate waving a tea towel at it, the man coughing and backing off, the third arriving; close: the kettle rattling on its base as his hand lunges for the switch; black 5.2 s; calm close-up of the same kettle, quiet. No hint of the reason.",
+   "first_line": "Why does your kettle switch itself off?",
+   "twist": "'Imagine it never did. It has no timer. So how does it know?' (promise, no answer; 'no thermometer' cut at the gate: temperature-control kettles have electronic sensors)",
+   "hit_s": 6.4,
+   "bpm": 112.5,
+   "key": "C major (C-G-Am-F)",
+   "drums": "shuffle (NEW)",
+   "lead": "whistle (NEW)",
+   "shots_before_hit": 4,
+   "people": true,
+   "one_change_vs_ref": "the drop lands on a bet the viewer makes (three kettles, pick one) with a persistent race scoreboard, instead of a story or a lecture",
    "results": null
   }
  ],
@@ -616,5 +632,6 @@
   "length_s": 70.9,
   "curve": "1.14 at 1 % -> 1.10 at 6 % -> 0.93 at 13 % (9.2 s) -> 0.78 at 16 % (11.3 s) -> 0.72 at 20 % -> 0.64 at 30 % -> 0.55 at 50 % -> 0.44 at 70 % -> 0.32 at 92 % -> 0.28 at 93 % (65 s, question starts) -> 0.17 at 100 %",
   "leak": "steepest fall 9.2-11.3 s, 2-4 s after the 7.47 s drop, on the textbook lines 'Inside, a magnetron fires microwaves. They shake the water in your food'"
- }
+ },
+ "read_note_2027-01-02_09:45": "Skip rates for ep41-43 all 29-31 % (better than ep38-40 at 36-50 %): the question-first line + a physical comic hit is holding the first 3 s; the difference in views now comes from what follows the drop (scoreboard formats ep41/42 lead)."
 }

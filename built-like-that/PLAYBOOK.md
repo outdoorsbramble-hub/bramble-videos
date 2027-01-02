@@ -840,3 +840,17 @@ No copyrighted characters, logos or other channels' content. Every episode clear
 - cairo gotcha: show_text leaves a current point, so call new_path() before an arc or the arc starts with a stray line (ep43 question clock).
 - Captions this episode: karaoke sweep. Rotation so far: ep38 pill, ep39 highlighter, ep40 Anton build, ep41 slide-up, ep42 sticker, ep43 karaoke.
 - Engine: beat_music.py drums 'halftime', lead 'musicbox', fx 'chirp', 'beep'. ep43 kits listed in reviews.md.
+
+
+## Updates 2027-01-02 (ep44, HYBRID: the kettle race, pick one)
+- INSTAGRAM EVIDENCE (2 of 2): the two reels with a RUNNING SCOREBOARD the viewer watches fill recovered reach (ep41 countdown tracker 973 views / 18.7 s avg; ep42 relay scoreboard 596) vs 112-171 for ep38-40. Default from now on: every episode carries some live tracker/scoreboard after the drop, in a NEW shape each time
+  (ep41 0/4 counter, ep42 relay board, ep43 clock + battery, ep44 three-lane race with a finishing order). Skip on ep41-44 is 29-31 % (ep38-40 36-50 %): the question-first line + a physical comic hit holds the first 3 s.
+- RETENTION (ep33, ep34, small samples): the slogan + logo loses viewers wherever it sits (ep34 lost 0.11 right after its mid-video slogan). Keep the slogan to one short line over action, straight into the question; never a pause around it.
+- Experiment to judge (ep44-ep46): the drop lands on a BET the viewer makes (three variants, pick one, A/B/C chips), the finishing order is the explanation, and the question pays off the bet ('Which one did you pick?').
+- Accuracy: never say an appliance has 'no thermometer / no sensor' in general: temperature-control kettles have electronic sensors. Say what the classic design does instead.
+- Framing: a three-lane tracker at full size covers heads in wide shots; keep trackers within y 118-364 (scale ~0.76) or aim the camera so faces sit below y 420. Small kettle-size props read best as a row seen along its axis (camera beside the row), not front-on.
+- Hybrid tip: draw ink that must track a 3D object inside scene.js's overlay with proj() (ep44 b17 escaping-steam arrows), not at fixed positions in render.py.
+- Captions this episode: label-maker tape. Rotation so far: ep38 pill, ep39 highlighter, ep40 Anton build, ep41 slide-up, ep42 sticker, ep43 karaoke, ep44 label tape.
+- WILDCARD counting: ep45 (next run) is the wildcard.
+- Engine: beat_music.py drums 'shuffle', lead 'whistle', fx 'boil', 'click'. ep44 kits listed in reviews.md (Kettle, Mug, kitchen island, race tracker, kettle_section blueprint).
+

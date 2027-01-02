@@ -1,0 +1,333 @@
+{
+ "frames_per_bar": 64,
+ "key": 0,
+ "seed": 4444,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "hold": 3.2,
+ "intro": 3,
+ "drums": "shuffle",
+ "lead": "whistle",
+ "punch": 1.5,
+ "chords": [
+  [
+   36,
+   [
+    60,
+    64,
+    67
+   ]
+  ],
+  [
+   43,
+   [
+    59,
+    62,
+    67
+   ]
+  ],
+  [
+   45,
+   [
+    60,
+    64,
+    69
+   ]
+  ],
+  [
+   41,
+   [
+    60,
+    65,
+    69
+   ]
+  ]
+ ],
+ "hook": [
+  [
+   72,
+   0,
+   76,
+   79,
+   0,
+   76,
+   74,
+   0
+  ],
+  [
+   74,
+   0,
+   71,
+   74,
+   0,
+   79,
+   74,
+   0
+  ],
+  [
+   72,
+   0,
+   69,
+   72,
+   0,
+   76,
+   72,
+   0
+  ],
+  [
+   77,
+   0,
+   76,
+   74,
+   72,
+   0,
+   74,
+   76
+  ]
+ ],
+ "hook2": [
+  [
+   84,
+   0,
+   0,
+   0,
+   83,
+   0,
+   79,
+   0
+  ],
+  [
+   83,
+   0,
+   0,
+   0,
+   79,
+   0,
+   81,
+   0
+  ],
+  [
+   81,
+   0,
+   0,
+   0,
+   79,
+   0,
+   76,
+   0
+  ],
+  [
+   81,
+   0,
+   79,
+   0,
+   77,
+   0,
+   79,
+   0
+  ]
+ ],
+ "sections": [
+  [
+   "drop",
+   6
+  ],
+  [
+   "big",
+   9
+  ],
+  [
+   "quiet",
+   3
+  ],
+  [
+   "big",
+   7
+  ]
+ ],
+ "fx": [
+  [
+   "boil",
+   0.0,
+   5.2,
+   1.0
+  ],
+  [
+   "clink",
+   0.25
+  ],
+  [
+   "bonk",
+   0.32
+  ],
+  [
+   "clunk",
+   0.95
+  ],
+  [
+   "latch",
+   13.0
+  ],
+  [
+   "latch",
+   13.27
+  ],
+  [
+   "latch",
+   13.53
+  ],
+  [
+   "boil",
+   13.6,
+   23.75,
+   0.35
+  ],
+  [
+   "click",
+   15.6
+  ],
+  [
+   "click",
+   23.75
+  ],
+  [
+   "boil",
+   23.75,
+   44.8,
+   0.32
+  ],
+  [
+   "click",
+   44.8,
+   1.2
+  ],
+  [
+   "click",
+   58.3,
+   0.7
+  ]
+ ],
+ "lines": [
+  {
+   "at": 0.01,
+   "cap": "Why does your kettle|switch r:itself_off?",
+   "say": "Why does your kettle switch itself off?"
+  },
+  {
+   "at": 0.98,
+   "cap": "Imagine it r:never did.",
+   "say": "Imagine it never did."
+  },
+  {
+   "at": 1.72,
+   "cap": "No timer.|So how does it c:know?",
+   "say": "It has no timer. So how does it know?"
+  },
+  {
+   "at": 3.28,
+   "cap": "Three kettles.",
+   "say": "Three kettles."
+  },
+  {
+   "at": 3.9,
+   "cap": "o:Normal.|c:Lid_open.|y:Empty.",
+   "say": "One normal. One with the lid open. One empty."
+  },
+  {
+   "at": 5.32,
+   "cap": "Which clicks off r:first?",
+   "say": "Which one clicks off first?"
+  },
+  {
+   "at": 7.45,
+   "cap": "The y:empty one!",
+   "say": "The empty one!"
+  },
+  {
+   "at": 8.15,
+   "cap": "A second switch|under the floor|feels it r:overheat",
+   "say": "A second switch under the floor feels it overheat,"
+  },
+  {
+   "at": 9.5,
+   "cap": "and cuts the c:power.",
+   "say": "and cuts the power."
+  },
+  {
+   "at": 10.2,
+   "cap": "Now the other two|are r:boiling.",
+   "say": "Now the other two are boiling."
+  },
+  {
+   "at": 11.2,
+   "cap": "o:Click!|The normal one.",
+   "say": "Click! The normal one."
+  },
+  {
+   "at": 12.1,
+   "cap": "But the open one|keeps r:going.",
+   "say": "But the open one keeps going."
+  },
+  {
+   "at": 13.1,
+   "cap": "What flipped the switch?|c:Steam.",
+   "say": "What flipped the switch? Steam."
+  },
+  {
+   "at": 14.3,
+   "cap": "A channel carries it down|to a disc|of two c:metals.",
+   "say": "A channel carries it down to a little disc made of two metals."
+  },
+  {
+   "at": 15.95,
+   "cap": "The heat bends it|until it o:snaps,|like a jam-jar lid.",
+   "say": "The heat bends it until it snaps, like a jam jar lid."
+  },
+  {
+   "at": 17.55,
+   "cap": "Lid open?|The steam r:escapes.",
+   "say": "Lid open? The steam escapes."
+  },
+  {
+   "at": 18.5,
+   "cap": "So does it boil r:forever?",
+   "say": "So does it boil forever?"
+  },
+  {
+   "at": 19.55,
+   "cap": "r:Lower.|r:Lower.",
+   "say": "Lower. Lower."
+  },
+  {
+   "at": 21.35,
+   "cap": "Boiled dry,|the floor switch|c:saves_it too.",
+   "say": "Boiled dry, the floor switch saves it too."
+  },
+  {
+   "at": 22.6,
+   "cap": "Why steam? Up a o:mountain,|water boils|below c:100°C.",
+   "say": "Why steam? Up a mountain, water boils below a hundred degrees."
+  },
+  {
+   "at": 24.7,
+   "cap": "The steam is there|c:whenever it boils.",
+   "say": "But the steam is there whenever it boils."
+  },
+  {
+   "at": 25.8,
+   "cap": "The first kettle|to switch itself off,|in o:1955,|used c:steam too.",
+   "say": "The first kettle to switch itself off, in nineteen fifty-five, used steam too."
+  },
+  {
+   "at": 28.1,
+   "cap": "It's built like that|for a c:reason.",
+   "say": "It's built like that for a reason."
+  },
+  {
+   "at": 28.95,
+   "cap": "Which one did you|o:pick? A, B or C?",
+   "say": "Which one did you pick? A, B, or C?"
+  }
+ ],
+ "bars": 32
+}
