@@ -1,20 +1,25 @@
 # Self-reviews
 
 ## Fix next (take at least one per episode)
-- [ ] **Script length is still over: ep10 has 158 words and runs 67.5 s** (rule 140-155). ep08 175, ep09 165+. Next one: 145 at most, and try for 60 s
+- [ ] **Knuckles ep11: nobody has heard the cracks.** They are made in code (three tiny snaps and a hollow body). Ask whether they sound satisfying or horrible
+- [ ] Five ep11 shots are Benny standing small under the counter in the same orange and blue room. Use a closer camera or a different room for at least two of the five amounts
+- [ ] The score chips touch the doctor's cheeks in the X-ray shots, and the text over the chips is tiny on a phone: one bigger chip, or build the score into the set
+- [ ] Viewers leave the moment the closing question appears (ep07, ep08, few people). Put a last joke or surprise UNDER the question, not before it
+- [ ] ep12 must be a WILDCARD
+- [x] (ep11: 146 words, 60.7 s) **Script length is still over: ep10 has 158 words and runs 67.5 s** (rule 140-155). ep08 175, ep09 165+. Next one: 145 at most, and try for 60 s
 - [ ] **Nobody has heard ep10's laughs.** They are computer-voice syllables cut onto the beat and only checked by measurement. Ask whether they sound funny or creepy before using them again
-- [ ] The laugh line crosses hands, feet and props in about ten shots. Next tracker: keep it off the body or make it part of the set
-- [ ] The heart shot holds 4 s on one picture. Two pictures for any line over 3.5 s
+- [x] (ep11: two chips either side of his legs, off in close shots) The laugh line crosses hands, feet and props in about ten shots. Next tracker: keep it off the body or make it part of the set
+- [x] (ep11: longest shot 4.1 s, the closing question; the longest body shot, 3.5 s, changes three times) The heart shot holds 4 s on one picture. Two pictures for any line over 3.5 s
 - [ ] Two fall rooms (yellow, green) have nothing happening except him landing: give each room its own joke
 - [x] (ep10: 27 shots, longest 4 s; the long ice-test line became two pictures) One shot nearly 6 s long (ep09's 30 faces)
 - [x] (ep10: carved into the floor he falls through) Show the amounts another way than the gumball tray
-- [ ] The benchmarks are thin: use a browser to get real view counts for 6-10 Shorts (due 2 Jan)
+- [ ] The benchmarks are thin for the second time (2 Jan): YouTube pages come back empty in this run. Needs a browser, or links from the owner
 - [x] (ep10: crop, puffs, braids, bun, curls, bald with glasses: `person()` in sets10) Too many people share Benny's spiky hair
 - [x] **When a true story is attached to a step, the step must be what that person really had** (ep08: 70 days is what NASA's volunteer did, three weeks is what the five students did). ep07 says "a plate of ghost peppers", but the man in the 23-day story ate a burger with ghost pepper purée in a contest. Put corrections in the script, not only in the description
 - [x] (ep09: no strip; a small bubble in the lower left, switched off in shots where it would cover something) The day and battery strip covers whatever sits at 74-80 % of the height
 - [x] (ep09: two rows everywhere except the title and the question; camera aimed 0.4 higher in every shot) Third captions row touches his hair or eyes on close shots
 - [x] (ep09's whole experiment: bell, flood, stomach at a table, all in step one) Give the calm first step a threat or a joke inside its first 2 seconds
-- [ ] Render time: ep10 810 frames at 17-28 s, about 5 h with fixes; ep09 795 frames at 17-37 s took 4 h 25 min; ep08 830 frames took 5 h 20 min. Cheaper sets (fewer lights, no 5-person shots) or start straight after the small preview
+- [ ] Render time: ep11 728 frames at 17-21 s took 3 h 45 min (no fix round needed: the quarter-second preview caught the faults first); ep10 810 frames at 17-28 s, about 5 h with fixes; ep09 795 frames at 17-37 s took 4 h 25 min; ep08 830 frames took 5 h 20 min. Cheaper sets (fewer lights, no 5-person shots) or start straight after the small preview
 - [x] Meter down the side covering props: replaced by a strip at the bottom (ep08)
 - [x] (ep10: `Vein()`, a glass tube with cells that pile up when it is pinched) Arteries should look like tubes with blood in them
 - [ ] **Keep the 26 Dec rules every time:** natural question, half the video on literally way too much, each step causing the next, only facts worth telling a friend, no unexplained jokes. ep05 is the first one built on them: wait for the owner's verdict before calling it solved
@@ -49,6 +54,21 @@
 - [x] Reactions should build: ep02 goes puffed, side-eye, happy, wide-eyed, woozy, scream, smug, desperate
 - [x] Stronger last line: ep02 ends on a joke with a surprise (the duck has the toilet)
 - [x] Clay numbers stay clear of other objects: now on their own sign board (ep02)
+
+## ep11 KNUCKLES (2 Jan 2027), scored on the finished file, 52 frames, before upload
+60.7 s, 24 shots, five steps, 146 words. Experiment: one hand against the other, with the score on screen and the answer held back to 50 s.
+| hook | sound off | affected | funny | variety | pace | climb | clean image | facts | stop scrolling | interesting | detail |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 9 | 9 | 8 | 8 | 8 | 9 | 9 | 8 | 10 | 8 | 9 | 8 |
+
+- **Best shot:** the X-ray flickering on over a doctor who can't bear to look, then both skeleton hands dancing when it goes green. Close second: the gas bubble in sunglasses, shrinking while a 20-minute clock runs down and two furious bones wait.
+- **Worst shot:** the two-crack step (11.7 to 14 s). "Nothing" is honest but it is Benny standing in the same room as nine seconds earlier, and it sits where viewers slide away. Next worst: the closing question, the stillest second of the video (57 s).
+- **Danger is small in this one,** and that is the truth: most of it is funny rather than frightening. If viewers want a body falling apart, it will do worse than gum or laughing.
+- **Fixed during the run:** the first finger bones stood upright with round ends and could be read as something rude (now they lie sideways with dog-bone ends); a blue mitten in a white nightcap looked like a famous cartoon (now it is the clean hand from the opening, asleep in cobwebs); the doctor seen from behind went dark brown and looked like another person (now he faces us); the raised hands in the study looked like rabbits; "PRIZE" only flashed for a tenth of a second; a caption cut off before the word cartilage.
+- **Facts:** every line sourced. Weaker than they sound: thicker cartilage and puffy hands are differences between groups, not proof of cause; two studies disagree about grip; one doctor's own hands prove little, though bigger studies agree about arthritis. All said in the description.
+- **Not checked:** nobody has listened to it. Speech recognition hears every word.
+- **Compared with ep10:** shorter, clearer reason to wait for the end, happier ending, amounts you can read. ep10 has the better first fall, more places, and a stranger true story.
+- **Sameness test:** six stills beside ep09's and ep10's: different palette, characters (hands), tracker, jump between steps, story shape and ending. The same: words at the top, on purpose.
 
 ## ep10 LAUGHING (1 Jan 2027), scored on the finished file, 92 frames, before upload
 67.5 s, 27 shots, five steps, 158 words. Experiment: no clean endings, he falls through a floor at every jump in amount.

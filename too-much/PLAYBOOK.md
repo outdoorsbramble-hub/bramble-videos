@@ -25,6 +25,14 @@ Not proven yet either. Worked example: `episodes/ep09-chewing-gum/`.
 - Before keeping a new character ask "does this look like somebody else's cartoon?" No red crosses on hospitals (protected sign). Check where his hands are in every still.
 - Don't stand Benny in the floor to make him shorter: put a counter in front of him.
 
+## SCORE BUILD (ep11, 2 Jan): one hand against the other
+Not proven yet. Worked example: `episodes/ep11-knuckles/` (README has the build order and facts).
+- `comp6.py`: words as in comp5, plus two score chips beside his legs: `"track":[[t,count,(roll seconds),(label)]]`, `"track_on":[[a,b],...]`, `"hi":[[a,b]]` pulses the blue one. Leave them off in close shots. A word on screen needs at least .35 s: after mkj.py compare each block's last word with its end time.
+- `from sets11 import *`: `duo()` orange and blue split room, `Odo()` clay counter with five turning drums (`.update(value,shake,t)`), `BigHand(-1 or 1,cuff)` giant hand with a face (`puff`, `st` stretch, `curl`, `bend`), `mitten(b,1)`, `Star('CRACK!')`, `Shock()`, `Sparks()`, `plate(text,loc,w)`, `Joint()` two bones and the gap between them, `Bub()` gas bubble, `Strap()` tendon and the band that rips, `XHand()` glowing hand bones, `library()`, `stage11()`, `frame_()` picture frame, `tash(b)`, `bow(b)`.
+- 102.9 bpm (`frames_per_bar` 70) gives exactly 7 of our frames a beat, about the tempo of the owner's reference.
+- A head seen from behind in a dark room turns dark brown: light it, or keep the face to the camera.
+- Amount under the words: caption in one row (size 112) and the counter at z 6.45, camera 13.4 away.
+
 ## FALL BUILD (ep10, 1 Jan): one body falling through the floors
 Not proven yet. Worked example: `episodes/ep10-laughing/` (README has the build order and facts).
 - `comp5.py`: words as in comp4, plus a live line: `"wave":[[t,amplitude,heat,lines,(y)]]`, `"cuts":[t]` white flash when a floor breaks. Move its height with the fifth number when a sign or face is in the way.

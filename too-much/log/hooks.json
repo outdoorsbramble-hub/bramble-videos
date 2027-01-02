@@ -145,6 +145,34 @@
    "results": "13 h: 503 public views, 6 likes; watch data not in yet",
    "video_id": "EVdC2AgvdYo",
    "published": "2027-01-01 19:00 UK (scheduled)"
+  },
+  {
+   "ep": 11,
+   "posted": true,
+   "topic": "cracking your knuckles",
+   "opening": "Benny screaming between two giant hands with faces: one with swollen knuckles, one smug and perfect; then a finger is pulled like toffee and CRACK fills the screen on the drop",
+   "first_line": "What happens if you crack your knuckles too much?",
+   "twist": "after 50 years of cracking one hand: no arthritis in either, and he tells his mother she was wrong (50 to 56 s)",
+   "drop_s": 2.92,
+   "second_drop_s": 49.58,
+   "bpm": 102.9,
+   "key": "B minor colour, i-VI-iv-V, transposed up 2",
+   "drums": "half",
+   "lead": "bell",
+   "steps": [
+    "1 crack",
+    "2 cracks",
+    "5 a day",
+    "18,000 cracks",
+    "36,500 cracks"
+   ],
+   "shots": 24,
+   "words": 146,
+   "length_s": 60.7,
+   "owner": null,
+   "results": null,
+   "video_id": "BwbhLdGzYIE",
+   "published": "2027-01-02 19:00 UK (scheduled)"
   }
  ]
 }
