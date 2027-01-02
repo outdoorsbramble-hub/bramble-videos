@@ -15,10 +15,10 @@ Alternate the type: don't do two food or two body episodes in a row.
 - [ ] EXERCISE (body) "What happens if you exercise too much?"
 - [ ] GAMING (everyday) "What happens if you play too many video games?"
 - [ ] TIME ALONE (feelings) "What happens if you spend too much time alone?"
-- [ ] KNUCKLE CRACKING (everyday) "What happens if you crack your knuckles too much?": maybe nothing happens, which is a fun twist
 - [x] STAYING IN BED (body): ep08, 30 Dec. Took the place of SLEEP at the top: sleep has no far end that climbs in real amounts, bed does (1 night to 70 days) and its last step is a true story. Left out on purpose: bedsores (grim), blood sugar changes (dull), blood clots (frightening, no room)
 - [x] CHEWING GUM (food): ep09, 31 Dec. Taken before CARROTS because it climbs in pieces you can count and ends on two real patients. Left out on purpose: the weight the two sorbitol patients lost (never-list), gum used in hospitals to wake up the gut after surgery (good, no room), the toddler with four coins stuck in gum (frightening). Next should not be a food or a gut one: SUNSHINE, KNUCKLE CRACKING or LAUGHING
 - [x] LAUGHING (feelings): ep10, 1 Jan. Left out on purpose: the woman on a Chinese train whose jaw stuck open (true, but worse than the steps after it), deaths, calories, "1,000 people and 14 schools" (the main researcher doubts it). Next: not a feelings or a bathroom one. SUNSHINE, KNUCKLE CRACKING or SALT
+- [x] KNUCKLE CRACKING (everyday): ep11, 2 Jan. Taken before SUNSHINE because it climbs in real cracks you can count and ends on a 50-year true story; sunshine needs a skin effect on Benny, which is hard to do well. Left out on purpose: the 83 decibels (a computer model), neck cracking (frightening). Next: a food or an outdoor one (SALT, CARROTS, SUNSHINE), and ep12 must be a WILDCARD
 - [x] BANANA (food): ep01
 - [x] WATER (body): ep02
 - [x] SCREEN TIME (everyday): ep03. Left out on purpose: "blue light keeps you awake" (Stanford says the evidence isn't there for adults)

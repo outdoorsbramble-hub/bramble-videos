@@ -115,6 +115,10 @@ Hook 9, clear with the sound off 8, Benny affected 9, funny 8, variety 9 (11 dif
 - **Risk:** 16 lines of facts is a lot. If the owner finds it too full, drop the thousand step to one line.
 
 ## Numbers
+- **2027-01-02, 08:16 UK:** public views: ep01 BANANA 1,313 (8 likes). ep02 WATER 22 (1). ep03 SCREEN TIME 1,354 (7). ep04 WALKING 655 (6). ep05 SUGAR 132 (2). ep06 LOUD MUSIC 5 (0). ep07 SPICY FOOD 265 (2). ep08 STAYING IN BED 154 (1). **ep09 CHEWING GUM 1,235 after 37 hours (9 likes). ep10 LAUGHING 503 after 13 hours (6 likes).** 0 comments on all. 7 subscribers.
+- Watch data: ep01 454 engaged, 83 %. ep03 833, 59 %, 35 s. ep04 280, 68 %, 38 s. ep05 60, 63 %. ep07 59, 49 %, 32 s. ep08 21, 42 %, 29 s. Nothing yet for ep09 and ep10.
+- Where they leave: ep03, the only curve with many viewers, drops from 1.07 to 0.87 between 4 and 10 s and then slides evenly all the way. ep07 and ep08 (59 and 21 people) both hold flat for the last ten seconds and empty out the moment the closing question comes up.
+- What this shows: the last two episodes were shown to more people on their first night than the three before them, and have the most likes per day. What it does not show: whether people watched longer. The new story episodes with any watch data (ep07, ep08) are below ep03 and ep04 in per cent watched, from far too few viewers to call it.
 - **2027-01-01, 08:12 UK:** public views: ep01 BANANA 1,313 (8 likes). ep02 WATER 20 (1). ep03 SCREEN TIME 1,347 (7). ep04 WALKING 654 (6). ep05 SUGAR 130 (2). ep06 LOUD MUSIC 4 (0). ep07 SPICY FOOD 263 (1). ep08 STAYING IN BED 93 after 37 hours (1). **ep09 CHEWING GUM 1,034 after 13 hours (9 likes), the most likes of any episode.** 0 comments on all. 5 subscribers gained.
 - Watch data: ep01 454 engaged, 83 %. ep03 833, 59 %, 38 s. ep04 280, 68 %, 41 s. ep05 58, 63 %, 43 s. ep07 43, 53 %, 36 s (too few). Nothing yet for ep08 and ep09.
 - ep07's curve (43 people, noise): 1.00 at 4.6 s, 0.72 at 11 s, 0.40 at 47 s, then flat until the question.

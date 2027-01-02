@@ -18,8 +18,8 @@
    "music: music-box lullaby, a real quiet dark section before the last step",
    "ending: he recovers, then loops back into frame 0"
   ],
-  "result": "37 h (1 Jan 08:12): 93 public views, 1 like, still no watch data",
-  "verdict": "TOO EARLY (shown to few people, so it may never get a fair reading)"
+  "result": "61 h (2 Jan 08:16): 154 public views, 1 like; 21 engaged of 62 counted, 42 % watched, 29 s. Curve from 21 people (noise): 1.05 at 4 s, 0.71 at 11 s, 0.57 at 18-25 s, 0.38 at 32 s, 0.19 from 49 s",
+  "verdict": "UNCLEAR, leaning NO: 42 % is the lowest of the series against a prediction of 65 %, and the 4-11 s fall is 0.34, not under 0.25, but 21 viewers prove nothing"
  },
  {
   "ep": 9,
@@ -39,8 +39,8 @@
    "music: 144 bpm, major, four on the floor (ep08: 131, music box, break)",
    "ending: he swallows his gum when asked the question, which leads back to frame 0"
   ],
-  "result": "13 h (1 Jan 08:12): 1,034 public views, 9 likes: the best first night of the series (ep07 119, ep08 60 at the same age). No watch data or curve yet, so the prediction itself cannot be checked",
-  "verdict": "LOOKS GOOD, TOO EARLY: views are up, retention unknown"
+  "result": "37 h (2 Jan 08:16): 1,235 public views, 9 likes. Still no watch data",
+  "verdict": "LOOKS GOOD ON VIEWS, TOO EARLY: retention unknown"
  },
  {
   "ep": 10,
@@ -61,8 +61,8 @@
    "ending: the only episode whose last step is not funny, then he tries to hold a giggle in and bursts into frame 0",
    "script: 158 words, four facts before the long last step (ep09 165+)"
   ],
-  "result": null,
-  "verdict": null,
+  "result": "13 h (2 Jan 08:16): 503 public views, 6 likes: second best first night after ep09 (1,034). No watch data yet",
+  "verdict": "TOO EARLY",
   "leak_update": "1 Jan 08:12, after the script was built: ep07 now has a curve, but from only 43 viewers (noise): 1.00 to 0.72 between 4.6 and 11 s, then a slide to 0.40 at 47 s, then flat. ep04 (280 viewers) read exactly: 0.84 at 10 s, 0.48 at 50 s, so it loses 0.36 in that stretch, not 0.40 as written in the prediction. Same shape both times: drop after the hook, then a slow slide."
  },
  {
@@ -86,6 +86,7 @@
    "ending: a happy, funny payoff (he tells his mother she was wrong) instead of ep10's sad one"
   ],
   "result": null,
-  "verdict": null
+  "verdict": null,
+  "leak_update": "2 Jan 08:16, after the script was built: ep03 (833 viewers, the only solid curve) falls 1.07 at 4 s to 0.87 at 10 s, then slides evenly to 0.44 at 43 s and 0.21 at the end. ep07 (59 viewers, noise) 1.02 to 0.76 between 4 and 11 s, flat at 0.34 from 53 to 60 s, then 0.20 to 0.02 once the closing question appears. ep08 (21, noise) the same: nearly everyone still there leaves on the question. In the 10 to 50 s stretch: ep03 loses 0.55, ep04 0.36, ep07 0.41. So the prediction (under 0.30) would beat all of them."
  }
 ]

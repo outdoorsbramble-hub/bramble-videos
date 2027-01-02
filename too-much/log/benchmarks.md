@@ -1,4 +1,9 @@
 # Too Much: benchmarks (better "too much" and what-happens-to-your-body Shorts)
+## 2027-01-02: refreshed, still thin. YouTube pages come back empty here (1 tried), so NOTHING below was watched and no view counts were seen
+- Titles on our own topic found in search: "What Happens If You Crack Your Knuckles? 🦴 #animation #facts" (youtube.com/shorts/jR-AC4tadkI), "What Happens If You Crack Your Knuckles? No, It Doesn't Cause Arthritis" (youtube.com/shorts/Wjf3gfHuWPc), "What Happens If You Crack Your Knuckles Every Day? A 50-Year Test" (youtube.com/watch?v=jAnkSZJd8pM). So the topic and the 50-year doctor are known territory; the one-hand-against-the-other way of telling it is what has to stand out.
+- Also seen: "What Happens to Your Body When You Drink These?" (youtube.com/shorts/_2_M_BxV9Z4): several things compared in one Short.
+- Patterns we rarely use: (1) the answer to a common worry in the title ("No, it doesn't cause..."); (2) a test with a length of time in it ("A 50-Year Test"); (3) two or more things side by side, so there is a winner to wait for (ep11 does this).
+- This check needs a real browser with YouTube open. The daily run does not have one. Two thin tries in a row: ask the owner for a few links he likes instead of searching again.
 ## 2026-12-30: first try, thin. No browser in this run, and YouTube pages did not load, so NOTHING below was watched
 - YouTube refused or returned empty pages for every Short tried (3 of 3), so no per-video views, lengths or layouts were seen.
 - Titles seen in search results only: "What Happens If You Drink Too Much Tea?", "What happens if you drink 3l of water daily", "What happens when you drink energy drinks?", "WHAT HAPPENS IF YOU NEVER SLEEP FROM BIRTH?". Several come from see-through skeleton channels, the look the owner's 28 Dec reference has.

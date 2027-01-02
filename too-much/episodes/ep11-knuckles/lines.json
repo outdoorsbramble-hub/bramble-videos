@@ -1,0 +1,74 @@
+{
+ "n1": [
+  "What happens if you crack your knuckles too much?",
+  0.92
+ ],
+ "a1": [
+  "One crack. On one hand only.",
+  0.88
+ ],
+ "a2": [
+  "Your bones pull apart, and the gap between them doubles.",
+  0.88
+ ],
+ "a3": [
+  "A gas bubble bursts in, like a firework.",
+  0.88
+ ],
+ "b1": [
+  "Two cracks. Nothing.",
+  0.88
+ ],
+ "b2": [
+  "That bubble takes twenty minutes to melt away.",
+  0.88
+ ],
+ "c1": [
+  "Five cracks a day. Now it's a habit.",
+  0.88
+ ],
+ "c2": [
+  "In one study, people like this had thicker cartilage, the padding on your bones.",
+  0.88
+ ],
+ "d1": [
+  "Ten years. That's eighteen thousand cracks.",
+  0.88
+ ],
+ "d2": [
+  "Another study found puffy hands, and a weaker grip.",
+  0.88
+ ],
+ "d3": [
+  "One person yanked so hard, they tore the band that holds a tendon down.",
+  0.88
+ ],
+ "e1": [
+  "Thirty six thousand, five hundred cracks.",
+  0.86
+ ],
+ "e2": [
+  "One boy was told he'd get arthritis.",
+  0.88
+ ],
+ "e3": [
+  "So for fifty years, he cracked one hand, and never the other.",
+  0.88
+ ],
+ "e4": [
+  "Then, he compared them.",
+  0.84
+ ],
+ "e5": [
+  "No arthritis. In either hand.",
+  0.86
+ ],
+ "e6": [
+  "He won a prize for it, and said: Mother, you were wrong!",
+  0.88
+ ],
+ "q": [
+  "So, do you crack yours?",
+  0.88
+ ]
+}
